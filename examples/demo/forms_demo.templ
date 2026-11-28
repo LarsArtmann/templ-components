@@ -96,8 +96,8 @@ templ formsDemoContent() {
 				Name:      "status",
 				Label:     "Status",
 				Value:     "active",
-				HxGet:    demoURL("/api/users"),
-				HxTarget: "#user-results",
+				HxGet:     demoURL("/api/users"),
+				HxTarget:  "#user-results",
 				Options: []forms.SelectOption{
 					{Value: "", Label: "All"},
 					{Value: "active", Label: "Active"},
@@ -163,7 +163,7 @@ templ formsDemoContent() {
 	@demoSection("Segmented Control", "forms-segmented") {
 		<div class="flex flex-wrap items-center gap-6">
 			@forms.SegmentedControl(forms.SegmentedControlProps{
-				Name:  "duration",
+				Name: "duration",
 				Items: []forms.SegmentedControlItem{
 					{Label: "15m", Value: "15m"},
 					{Label: "1h", Value: "60m"},
@@ -183,4 +183,5 @@ templ formsDemoContent() {
 		</div>
 	}
 	@formsDemoSection()
+	@searchDemoSection()
 }

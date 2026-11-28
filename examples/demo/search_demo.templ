@@ -1,0 +1,54 @@
+package main
+
+import (
+	"github.com/larsartmann/templ-components/display"
+	"github.com/larsartmann/templ-components/forms"
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// searchDemoSection shows the search pair in its two modes: a client-side
+// search over rendered rows (no request leaves the page) and the results
+// region with its count line, empty state and truncated note.
+templ searchDemoSection() {
+	@demoSection("Search", "forms-search")
+	<div class="max-w-md space-y-6">
+		@forms.SearchBox(forms.SearchBoxProps{
+			BaseProps:   utils.BaseProps{ID: "demo-search", Nonce: demoNonceConst},
+			Label:       "Search the team (runs in the browser)",
+			Placeholder: "Try `alice` or `admin frank`",
+			Rows:        "#demo-search-rows",
+			Debounce:    150,
+		})
+		<div id="demo-search-rows" class="divide-y divide-gray-200 dark:divide-gray-800">
+			for _, u := range demoUsers() {
+				<li class="flex items-center justify-between py-2 text-sm" data-tc-search-item>
+					<span data-tc-search-field>{ u.name }</span>
+					<span class="text-gray-500 dark:text-gray-400" data-tc-search-field>{ u.email }</span>
+				</li>
+			}
+			<p class="py-2 text-xs text-gray-500 dark:text-gray-400">
+				<span data-tc-search-count>{ len(demoUsers()) }</span> of { len(demoUsers()) } shown
+			</p>
+		</div>
+		@display.SearchResults(display.SearchResultsProps{
+			ID:         "demo-search-results",
+			Query:      "in",
+			Count:      40,
+			Shown:      2,
+			ClearText:  "Clear search",
+			ClearHref:  demoURL("/forms#forms-search"),
+		}) {
+			<ul class="divide-y divide-gray-200 dark:divide-gray-800 text-sm">
+				<li class="py-2">Invoice March</li>
+				<li class="py-2">Parking invoice</li>
+			</ul>
+		}
+		@display.SearchResults(display.SearchResultsProps{
+			ID:        "demo-search-empty",
+			Query:     "zzz",
+			ClearText: "Clear search",
+			ClearHref: demoURL("/forms#forms-search"),
+		})
+	</div>
+	@demoCodeSnippet("Go", `forms.SearchBox(forms.SearchBoxProps{Action: "/users", Results: "user-results", PushURL: true})`)
+}
