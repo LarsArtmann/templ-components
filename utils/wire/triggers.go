@@ -218,3 +218,77 @@ func clampPercent(percent int) int {
 		return percent
 	}
 }
+
+// searchEventName is the native event of <input type="search">: the user pressed
+// Enter or cleared the field. It is deliberately NOT an Event constant — it
+// is a trigger-only name, not a value consumers select.
+const searchEventName = "search"
+
+// DefaultDebounceMS is the delay a search or filter input waits after the
+// last keystroke before it sends its request: long enough to skip past a
+// word being typed, short enough that the results feel immediate. It is the
+// zero-value default of forms.SearchInputProps and forms.SearchBoxProps
+// (forms.FilterInputProps keeps its documented zero-means-none contract).
+const DefaultDebounceMS = 300
+
+// HxSyncReplace is the hx-sync strategy of a wired search input: a new
+// request from the same element ABORTS the one still in flight, so a slow
+// first response can never overwrite a later one (ADR-0051). htmx only —
+// Datastar has no hx-sync attribute.
+const HxSyncReplace = "this:replace"
+
+// SearchTrigger renders the hx-trigger of a search input for the given
+// debounce in milliseconds:
+//
+//	n > 0 → "input changed delay:<n>ms, search"
+//	n = 0 → "input, search"
+//	n < 0 → "input"
+//
+// "changed" skips an input event that left the value as it was; the native
+// "search" event fires when the user presses Enter or clears the field, so
+// an explicit submit is never held back by the delay. The plain event name
+// (no filter expression such as keyup[key=='Enter']) is deliberate: htmx
+// compiles filter expressions with new Function, which a script-src CSP
+// without 'unsafe-eval' blocks.
+func SearchTrigger(debounceMS int) string {
+	if debounceMS < 0 {
+		return string(EventInput)
+	}
+
+	trigger := string(EventInput)
+	if debounceMS > 0 {
+		trigger += " changed delay:" + strconv.Itoa(debounceMS) + "ms"
+	}
+
+	return trigger + ", " + searchEventName
+}
+
+// SearchInputAttributes renders the wiring of a text input that searches or
+// filters as the user types: the action with the input-event and
+// form-encoding defaults, the search trigger, and — under htmx only —
+// hx-sync="this:replace" so a stale response is replaced, never applied
+// over a newer one. debounceMS follows SearchTrigger; a nil action or an
+// empty URL wires nothing (nil). Under Datastar the output is exactly
+// Action.WithFormDefaults(EventInput).Attributes(): the debounce stays the
+// __debounce.<n>ms event modifier and no sync attribute exists.
+func SearchInputAttributes(w *Action, debounceMS int) templ.Attributes {
+	if w == nil {
+		return nil
+	}
+
+	action := w.WithFormDefaults(EventInput)
+	action.DebounceMS = max(debounceMS, 0)
+
+	attrs := action.Attributes()
+	if attrs == nil || action.transport() == TransportDatastar {
+		return attrs
+	}
+
+	if action.Event == EventInput && action.ThrottleMS == 0 {
+		attrs["hx-trigger"] = SearchTrigger(debounceMS)
+	}
+
+	attrs["hx-sync"] = HxSyncReplace
+
+	return attrs
+}

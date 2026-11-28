@@ -641,7 +641,7 @@ func TestWireDemoFilterInputRendersBothDialects(t *testing.T) {
 	html := fetchDemoHTML(t)
 	for _, want := range []string{
 		`hx-get="/demo/api/wire/filter"`,
-		`hx-trigger="input changed delay:300ms"`,
+		`hx-trigger="input changed delay:300ms, search"`,
 		`hx-target="#wire-filter-out"`,
 		`data-on:input__debounce.300ms="@get(&#39;/demo/api/wire/filter&#39;, {contentType: &#39;form&#39;})"`,
 		`id="wire-filter-out"`,

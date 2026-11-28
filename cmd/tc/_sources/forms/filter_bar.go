@@ -55,7 +55,7 @@ func DefaultFilterBarProps() FilterBarProps {
 
 // filterBarTrigger is the composite auto-submit trigger: selects and
 // checkboxes re-submit; text inputs do NOT (they change on blur — wire
-// search inputs through FilterInput's debounced keyup instead). This is
+// search inputs through FilterInput's debounced input trigger instead).
 // footgun #2 of docs/recipes/horizontal-filter-bar.md, encoded.
 const filterBarTrigger = "change from:find select, change from:find input[type=checkbox]"
 

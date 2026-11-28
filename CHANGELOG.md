@@ -8,6 +8,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **`wire.DefaultDebounceMS` and `wire.SearchTrigger`.** The search debounce
+  is one named constant (300 ms) and the trigger of a wired search input one
+  function: `input changed delay:300ms, search` under htmx, so an explicit
+  Enter or a cleared field is never held back by the delay. It emits plain
+  event names only — htmx compiles a filter such as `keyup[key=='Enter']`
+  with `new Function`, which a CSP without `'unsafe-eval'` blocks.
+  `wire.SearchInputAttributes` renders the whole input wiring (form-encoded
+  input event, search trigger, stale-request guard) for both dialects.
 - **`recipes.Imprint` and `recipes.PrivacyPolicy`: the two legal pages every
   published site owes its visitors.** `Imprint` renders the provider
   identification (responsible party card with address and contact channels as
@@ -26,6 +34,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   subtests across behaviour, a11y attributes, and edge cases, plus seven
   golden baselines and two standalone demo routes (`/recipes/imprint`,
   `/recipes/privacy`).
+
+### Fixed
+
+
+- **A wired input no longer lets a slow first response overwrite a later one.**
+  `forms.FilterInput` (and the new search inputs) render
+  `hx-sync="this:replace"` under htmx: a new request from the same input
+  aborts the one still in flight, so typing "a", then "ab" can no longer end
 
 ## [1.28.0] — 2026-11-29
 

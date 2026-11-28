@@ -168,14 +168,15 @@ templ wireDemo(transport demoTransport) {
 		<p class="text-sm text-gray-500 dark:text-gray-400 mb-3">
 			<code>forms.FilterInput</code>: a <code>&lt;search&gt;</code> form whose input auto-submits
 			as you type, debounced 300ms. Under htmx it renders
-			<code>hx-trigger="input changed delay:300ms"</code>; under Datastar
+			<code>hx-trigger="input changed delay:300ms, search"</code> plus <code>hx-sync="this:replace"</code>
+			(a slow earlier response is aborted by the next request); under Datastar
 			<code>data-on:input__debounce.300ms</code> (the modifier spelling decoded from the pinned
 			bundle) with the form encoding path — so the query travels as a clean <code>?q=</code>
 			parameter on either runtime. One endpoint serves both via <code>wire.Handler</code>.
 		</p>
 		@demoCodeSnippet(
 			"Go",
-			`&wire.Action{URL: "/api/wire/filter", Target: "#wire-filter-out"} // hx-trigger="input changed delay:300ms"
+			`&wire.Action{URL: "/api/wire/filter", Target: "#wire-filter-out"} // hx-trigger="input changed delay:300ms, search" + hx-sync
 &wire.Action{Transport: wire.TransportDatastar, URL: "/api/wire/filter"} // data-on:input__debounce.300ms`,
 		)
 		<div class="max-w-md">

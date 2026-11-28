@@ -35,7 +35,9 @@ type FilterInputProps struct {
 	// DebounceMS delays the wired request until typing pauses for this many
 	// milliseconds. Default 300 via DefaultFilterInputProps; 0 disables the
 	// debounce (a request fires on every keystroke). htmx renders it as the
-	// `input changed delay:<n>ms` trigger; Datastar as the
+	// `input changed delay:<n>ms, search` trigger (wire.SearchTrigger) plus
+	// hx-sync="this:replace", so a slow earlier response is replaced by a
+	// later one instead of overwriting it; Datastar as the
 	// `__debounce.<n>ms` event modifier (spelling decoded from the pinned
 	// v1.0.3 bundle — see docs/datastar-runtime-facts.md).
 	DebounceMS int
@@ -49,10 +51,11 @@ type FilterInputProps struct {
 	Wire *wire.Action
 }
 
-// DefaultFilterInputProps returns sensible defaults (300ms debounce).
+// DefaultFilterInputProps returns sensible defaults (300ms debounce,
+// wire.DefaultDebounceMS).
 func DefaultFilterInputProps() FilterInputProps {
 	return FilterInputProps{
-		DebounceMS: 300,
+		DebounceMS: wire.DefaultDebounceMS,
 	}
 }
 
@@ -63,18 +66,18 @@ func filterInputClass() string {
 
 // filterInputWireAttributes renders the wiring for a FilterInput. The
 // component-level DebounceMS always wins — it is this component's single
-// source of truth for the trigger delay. Event and ContentType defaults
-// (input / form encoding) come from wire.Action.WithFormDefaults via
-// wireHosted. An empty URL wires nothing (inert form).
+// source of truth for the trigger delay, and its zero value means NO
+// debounce (the documented FilterInput contract; SearchInput/SearchBox
+// default zero to wire.DefaultDebounceMS). Event and ContentType defaults
+// (input / form encoding) plus the search trigger and the stale-request
+// guard (hx-sync="this:replace", htmx only — ADR-0051) come from
+// wire.SearchInputAttributes. An empty URL wires nothing (inert form).
 func filterInputWireAttributes(w *wire.Action, debounceMS int) templ.Attributes {
-	if w == nil {
-		return nil
+	if debounceMS <= 0 {
+		debounceMS = -1
 	}
 
-	action := *w
-	action.DebounceMS = debounceMS
-
-	return wireHosted(&action, wire.EventInput)
+	return wire.SearchInputAttributes(w, debounceMS)
 }
 
 // FilterInput renders a debounced search/filter input that auto-submits as

@@ -21,8 +21,9 @@ func TestFilterInputWiring(t *testing.T) {
 			},
 		}))
 		utils.AssertContains(t, output, `hx-get="/api/search"`)
-		utils.AssertContains(t, output, `hx-trigger="input changed delay:300ms"`)
+		utils.AssertContains(t, output, `hx-trigger="input changed delay:300ms, search"`)
 		utils.AssertContains(t, output, `hx-target="#results"`)
+		utils.AssertContains(t, output, `hx-sync="this:replace"`)
 		utils.AssertContains(t, output, `name="q"`)
 	})
 
@@ -38,6 +39,7 @@ func TestFilterInputWiring(t *testing.T) {
 		}))
 		utils.AssertContains(t, output, `data-on:input__debounce.300ms=`)
 		utils.AssertContains(t, output, `@get(&#39;/api/search&#39;, {contentType: &#39;form&#39;})`)
+		utils.AssertNotContains(t, output, "hx-sync")
 	})
 
 	t.Run("zero debounce emits no delay modifier", func(t *testing.T) {
@@ -49,7 +51,7 @@ func TestFilterInputWiring(t *testing.T) {
 				URL: "/api/search",
 			},
 		}))
-		utils.AssertContains(t, output, `hx-trigger="input"`)
+		utils.AssertContains(t, output, `hx-trigger="input, search"`)
 		utils.AssertNotContains(t, output, "delay:")
 	})
 
@@ -68,8 +70,43 @@ func TestFilterInputWiring(t *testing.T) {
 			DebounceMS: 300,
 			Wire:       &wire.Action{URL: "/api/search"},
 		}))
-		utils.AssertContains(t, output, `hx-trigger="input changed delay:300ms"`)
+		utils.AssertContains(t, output, `hx-trigger="input changed delay:300ms, search"`)
 	})
+
+	t.Run("a custom debounce renders in the search trigger", func(t *testing.T) {
+		t.Parallel()
+		output := utils.Render(t, FilterInput(FilterInputProps{
+			Name:       "q",
+			DebounceMS: 120,
+			Wire:       &wire.Action{URL: "/api/search"},
+		}))
+		utils.AssertContains(t, output, `hx-trigger="input changed delay:120ms, search"`)
+	})
+}
+
+// TestFilterInputCancelsStaleRequests pins the stale-request guard of wired
+// inputs (ADR-0051): the htmx dialect carries hx-sync="this:replace" so a
+// slow first response is aborted by the next request; the Datastar dialect
+// has no such attribute and must never render it.
+func TestFilterInputCancelsStaleRequests(t *testing.T) {
+	t.Parallel()
+
+	htmx := utils.Render(t, FilterInput(FilterInputProps{
+		Name:       "q",
+		DebounceMS: 300,
+		Wire:       &wire.Action{URL: "/api/search", Target: "#results"},
+	}))
+	utils.AssertContains(t, htmx, `hx-sync="this:replace"`)
+
+	datastar := utils.Render(t, FilterInput(FilterInputProps{
+		Name:       "q",
+		DebounceMS: 300,
+		Wire:       &wire.Action{Transport: wire.TransportDatastar, URL: "/api/search"},
+	}))
+	utils.AssertNotContains(t, datastar, "hx-sync")
+
+	unwired := utils.Render(t, FilterInput(DefaultFilterInputProps()))
+	utils.AssertNotContains(t, unwired, "hx-sync")
 }
 
 func TestFilterInputA11y(t *testing.T) {

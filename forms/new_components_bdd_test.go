@@ -452,7 +452,7 @@ func TestFilterInputUserCanSearchAsTheyType(t *testing.T) {
 			},
 		}))
 		utils.AssertContains(t, output, `hx-target="#user-list"`)
-		utils.AssertContains(t, output, `hx-trigger="input changed delay:300ms"`)
+		utils.AssertContains(t, output, `hx-trigger="input changed delay:300ms, search"`)
 	})
 
 	t.Run("without javascript the form still submits natively", func(t *testing.T) {
