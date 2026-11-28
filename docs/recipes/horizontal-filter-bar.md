@@ -164,7 +164,13 @@ just work.
 hx-trigger="change from:find select, change from:find input[type=checkbox]"
 ```
 
-If you also have a text search input, add `keyup changed delay:400ms from:find input[type=search]`.
+If you also have a text search input, do not hand it a keyup trigger: render a
+`forms.SearchInput` (or `FilterInput`) child instead. It owns its own trigger —
+`input changed delay:300ms, search` with 300 being `wire.DefaultDebounceMS` —
+plus `hx-sync="this:replace"`, so a slow earlier response cannot overwrite a
+later one. A keyup filter such as `keyup[key=='Enter']` is never the answer: htmx
+compiles filter expressions with `new Function`, which a CSP without
+`'unsafe-eval'` blocks.
 
 ### 3. (Bonus) Disable controls during the request
 

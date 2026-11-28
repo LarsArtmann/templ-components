@@ -133,7 +133,7 @@
     results.forEach(function (hit, i) {
       var link = document.createElement("a");
       link.className = "doc-search-hit";
-      link.href = hit.url + (hit.section ? "#" + hit.section.id : "");
+      link.href = hit.doc.url + (hit.section ? "#" + hit.section.id : "");
       link.setAttribute("role", "option");
       link.id = "doc-search-option-" + i;
 

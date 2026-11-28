@@ -1,6 +1,7 @@
 package display
 
 import (
+	"net/url"
 	"strings"
 	"testing"
 
@@ -182,15 +183,57 @@ func TestDataTableSortURL(t *testing.T) {
 	utils.AssertContains(t, got, "sort=name")
 	utils.AssertContains(t, got, "dir=asc")
 
-	// URL with existing query params
+	// URL with existing query params: the sibling survives (the query is
+	// re-encoded, so its key order is not asserted — see
+	// TestDataTableSortURLKeepsSiblingParameters for the exact form).
 	got2 := dataTableSortURL("/users?page=1", "sort", "name", SortDesc, "dir")
-	utils.AssertContains(t, got2, "/users?page=1&")
+	utils.AssertContains(t, got2, "/users?")
+	utils.AssertContains(t, got2, "page=1")
 	utils.AssertContains(t, got2, "dir=desc")
 
 	// Empty baseURL returns empty
 	got3 := dataTableSortURL("", "sort", "name", SortAsc, "dir")
 	if got3 != "" {
 		t.Errorf("dataTableSortURL with empty baseURL = %q, want empty", got3)
+	}
+}
+
+// TestDataTableSortURLKeepsSiblingParameters pins the fix for sort links
+// dropping the rest of the query: a search (?q=) or a page (?page=) must
+// survive a sort click, while an older sort/dir pair is replaced, not
+// duplicated.
+func TestDataTableSortURLKeepsSiblingParameters(t *testing.T) {
+	t.Parallel()
+
+	tests := []struct {
+		name string
+		base string
+		dir  SortDirection
+		want string
+	}{
+		{name: "the search query survives", base: "/users?q=ada&page=2", dir: SortAsc, want: "/users?dir=asc&page=2&q=ada&sort=name"},
+		{name: "an old sort pair is replaced", base: "/users?sort=email&dir=desc&q=ada", dir: SortAsc, want: "/users?dir=asc&q=ada&sort=name"},
+		{name: "a plain base keeps its shape", base: "/users", dir: SortDesc, want: "/users?dir=desc&sort=name"},
+		{name: "a fragment stays last", base: "/users?q=ada#rows", dir: SortAsc, want: "/users?dir=asc&q=ada&sort=name#rows"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			if got := dataTableSortURL(tt.base, "sort", "name", tt.dir, "dir"); got != tt.want {
+				t.Errorf("dataTableSortURL(%q) = %q, want %q", tt.base, got, tt.want)
+			}
+		})
+	}
+
+	parsed, err := url.Parse(dataTableSortURL("/users?q=ada%20l", "sort", "name", SortAsc, "dir"))
+	if err != nil {
+		t.Fatalf("parse sort URL: %v", err)
+	}
+
+	if got := parsed.Query().Get("q"); got != "ada l" {
+		t.Errorf("q = %q after a sort round-trip, want %q", got, "ada l")
 	}
 }
 

@@ -81,19 +81,26 @@ func columnSortKey(col DataTableColumn) string {
 	return strings.ToLower(col.Label)
 }
 
-// dataTableSortURL builds a sort URL: baseURL?sortParam=sortKey&dirParam=direction.
+// dataTableSortURL builds a sort URL: the base URL's existing query kept,
+// with sortParam=sortKey and dirParam=direction set on top of it — so a
+// sibling parameter such as ?q= survives a sort click. A base URL that does
+// not parse renders no link (""), like an empty one.
 func dataTableSortURL(baseURL, sortParam, sortKey string, direction SortDirection, dirParam string) string {
 	if baseURL == "" {
 		return ""
 	}
-	params := url.Values{}
-	params.Set(sortParam, sortKey)
-	params.Set(dirParam, string(direction))
-	sep := "?"
-	if strings.Contains(baseURL, "?") {
-		sep = "&"
+
+	parsed, err := url.Parse(baseURL)
+	if err != nil {
+		return ""
 	}
-	return baseURL + sep + params.Encode()
+
+	query := parsed.Query()
+	query.Set(sortParam, sortKey)
+	query.Set(dirParam, string(direction))
+	parsed.RawQuery = query.Encode()
+
+	return parsed.String()
 }
 
 // dataTableTypedHeaders computes TypedHeaders from columns + sort state.

@@ -103,8 +103,8 @@ func commandPaletteJS(id string) string {
 		"function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))" +
 		".filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true';});}" +
 		"function groups(){return d.querySelectorAll('[data-tc-palette-group]');}" +
-		"function setActive(opt){if(active)active.removeAttribute('data-tc-palette-active');" +
-		"active=opt;if(active){active.setAttribute('data-tc-palette-active','true');" +
+		"function setActive(opt){if(active){active.removeAttribute('data-tc-palette-active');active.setAttribute('aria-selected','false');}" +
+		"active=opt;if(active){active.setAttribute('data-tc-palette-active','true');active.setAttribute('aria-selected','true');" +
 		"input.setAttribute('aria-activedescendant',active.id);" +
 		"active.scrollIntoView({block:'nearest'});}else{input.removeAttribute('aria-activedescendant');}}" +
 		"function applyFilter(){" +

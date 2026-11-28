@@ -186,3 +186,57 @@ func TestCommandPaletteWireE2E(t *testing.T) {
 		t.Fatalf("wire select: %v", err)
 	}
 }
+
+// TestCommandPaletteActiveOptionIsAriaSelectedE2E proves in a real browser
+// that the palette announces its active option: exactly the active row
+// carries aria-selected="true" and every other option "false", both for the
+// first match and after an ArrowDown move. Before the fix setActive only
+// set data-tc-palette-active, so a screen reader never heard which row
+// Enter would activate.
+func TestCommandPaletteActiveOptionIsAriaSelectedE2E(t *testing.T) {
+	if !browserConfigured() {
+		t.Skip("no browser (set CHROMEDP_CHROME_PATH)")
+	}
+
+	srv := commandPaletteE2EServer(t)
+
+	ctx, cancel := newTab(t)
+	defer cancel()
+
+	tabCtx, tabCancel := context.WithTimeout(ctx, 120*time.Second)
+	defer tabCancel()
+
+	if err := chromedp.Do(tabCtx,
+		chromedp.Navigate(srv.URL),
+		chromedp.WaitVisible(chromedp.CSS("[data-tc-palette-open]")),
+		chromedp.Click(chromedp.CSS("[data-tc-palette-open]")),
+		pollTrue(`document.getElementById('e2e-palette').open`, pollFast()...),
+	); err != nil {
+		t.Fatalf("open palette: %v", err)
+	}
+
+	// "e" matches the two link rows (Open target page, External docs) and
+	// hides "Run job": the first visible row becomes the active one.
+	if err := chromedp.Do(tabCtx,
+		chromedp.SendKeys(chromedp.CSS("#e2e-palette-input"), "e"),
+		pollTrue(`document.getElementById('e2e-palette-item-2').getAttribute('data-tc-palette-hidden')==='true'`, pollFast()...),
+		pollTrue(ariaSelectedJS("e2e-palette-item-0", "e2e-palette-item-1"), pollFast()...),
+	); err != nil {
+		t.Fatalf("first active option is not aria-selected: %v", err)
+	}
+
+	// ArrowDown moves the active option to the next visible row; the
+	// previous one must fall back to aria-selected="false".
+	if err := chromedp.Do(tabCtx,
+		evalVoid(dispatchKeyJS("#e2e-palette-input", "ArrowDown", false, false)),
+		pollTrue(ariaSelectedJS("e2e-palette-item-1", "e2e-palette-item-0"), pollFast()...),
+	); err != nil {
+		t.Fatalf("ArrowDown did not move aria-selected: %v", err)
+	}
+}
+
+// ariaSelectedJS is the in-page predicate "active is selected, other is not".
+func ariaSelectedJS(active, other string) string {
+	return "document.getElementById('" + active + "').getAttribute('aria-selected')==='true'" +
+		"&&document.getElementById('" + other + "').getAttribute('aria-selected')==='false'"
+}

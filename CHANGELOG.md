@@ -37,11 +37,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
-
 - **A wired input no longer lets a slow first response overwrite a later one.**
   `forms.FilterInput` (and the new search inputs) render
   `hx-sync="this:replace"` under htmx: a new request from the same input
   aborts the one still in flight, so typing "a", then "ab" can no longer end
+  with the results for "a" (ADR-0051). The Datastar dialect is unchanged.
+- **DataTable sort links dropped every other query parameter.** Clicking a
+  column header on `/users?q=ada` linked to `/users?sort=name&dir=asc`: the
+  search was silently cleared. The sort URL now starts from the base URL's
+  existing query and only sets the sort and direction on top of it.
+- **The command palette never marked its active option as selected.**
+  `aria-selected="true"` was missing from the highlighted row, so a screen
+  reader did not announce which row Enter would activate. Moving the
+  highlight now sets it on the active option and `false` on the others.
+- **Website docs-search results linked to `undefined`.** The result links
+  were built from a `url` field the hits do not have (a hit is
+  `{doc, score, section, terms}`); they now use `hit.doc.url`.
+- The horizontal filter bar recipe and the `FilterDropdown.HxTrigger` doc
+  name the real debounce (300 ms, `wire.DefaultDebounceMS`) instead of 400
+  and 500 ms, and the recipe no longer suggests a `keyup` filter expression.
 
 ## [1.28.0] — 2026-11-29
 

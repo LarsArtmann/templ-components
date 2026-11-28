@@ -27,7 +27,7 @@ type FilterDropdownProps struct {
 	// HxSwap controls how the response is swapped (default: "innerHTML").
 	HxSwap string
 	// HxTrigger overrides the default "change" trigger. Use e.g.
-	// "change delay:500ms" for debounced filtering.
+	// "change delay:300ms" (wire.DefaultDebounceMS) for debounced filtering.
 	HxTrigger string
 	// HxInclude is a CSS selector or keyword (e.g. "closest form") to
 	// include additional form values in the request.
