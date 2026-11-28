@@ -1,0 +1,111 @@
+package utils
+
+import "unicode"
+
+// TextSegment is one run of a text with its match state: highlighting is
+// data (ADR-0051). A scorer splits a result's text into segments and marks
+// the runs that matched the query; MarkedText renders them. Nothing here
+// carries HTML — a segment's Text is always escaped, so a result that
+// contains markup renders it literally.
+type TextSegment struct {
+	// Text is the run's plain text.
+	Text string
+	// Marked reports whether the run matched the query and renders inside a
+	// <mark> element.
+	Marked bool
+}
+
+// MarkText splits text into segments, marking every case-folded occurrence
+// of any term — the server-side twin of the client matcher's highlighting.
+// Terms are lower-cased rune by rune before they are looked up in the
+// equally folded text, an empty term is ignored, and overlapping
+// occurrences all count. The segments concatenate back to exactly text, and
+// a text with no occurrence is one unmarked segment. It is the convenience
+// source of the segments MarkedText renders.
+//
+//	@utils.MarkedText(utils.MarkText("Invoice March", "inv"))
+func MarkText(text string, terms ...string) []TextSegment {
+	runes := []rune(text)
+	folded := foldRunes(runes)
+
+	marked := make([]bool, len(runes))
+	found := false
+
+	for _, term := range terms {
+		needle := foldRunes([]rune(term))
+		if len(needle) == 0 || len(needle) > len(folded) {
+			continue
+		}
+
+		for at := 0; at+len(needle) <= len(folded); at++ {
+			if !runesEqual(folded[at:at+len(needle)], needle) {
+				continue
+			}
+
+			for i := at; i < at+len(needle); i++ {
+				marked[i] = true
+			}
+
+			found = true
+		}
+	}
+
+	if !found {
+		return []TextSegment{{Text: text}}
+	}
+
+	segments := make([]TextSegment, 0, 3)
+
+	for i := 0; i < len(runes); {
+		state := marked[i]
+		j := i + 1
+
+		for j < len(runes) && marked[j] == state {
+			j++
+		}
+
+		segments = append(segments, TextSegment{Text: string(runes[i:j]), Marked: state})
+		i = j
+	}
+
+	return segments
+}
+
+// foldRunes lower-cases every rune on its own (unicode.ToLower), so index i
+// of the result is index i of the input — the same folding rule the client
+// matcher applies.
+func foldRunes(runes []rune) []rune {
+	folded := make([]rune, len(runes))
+	for i, r := range runes {
+		folded[i] = unicode.ToLower(r)
+	}
+
+	return folded
+}
+
+func runesEqual(a, b []rune) bool {
+	for i := range b {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+
+	return true
+}
+
+// MarkedText renders text segments, escaping every run and wrapping each
+// marked run in exactly one <mark> element. It never interprets its input
+// as HTML and adds no attributes and no classes, so a consumer styles the
+// marks through its own CSS (the `mark` element's browser default is a
+// reasonable highlight).
+//
+//	@utils.MarkedText(utils.MarkText("Invoice March", "inv"))
+templ MarkedText(segments []TextSegment) {
+	for _, segment := range segments {
+		if segment.Marked {
+			<mark>{ segment.Text }</mark>
+		} else {
+			{ segment.Text }
+		}
+	}
+}

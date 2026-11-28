@@ -211,10 +211,25 @@ func TestDataTableSortURLKeepsSiblingParameters(t *testing.T) {
 		dir  SortDirection
 		want string
 	}{
-		{name: "the search query survives", base: "/users?q=ada&page=2", dir: SortAsc, want: "/users?dir=asc&page=2&q=ada&sort=name"},
-		{name: "an old sort pair is replaced", base: "/users?sort=email&dir=desc&q=ada", dir: SortAsc, want: "/users?dir=asc&q=ada&sort=name"},
+		{
+			name: "the search query survives",
+			base: "/users?q=ada&page=2",
+			dir:  SortAsc,
+			want: "/users?dir=asc&page=2&q=ada&sort=name",
+		},
+		{
+			name: "an old sort pair is replaced",
+			base: "/users?sort=email&dir=desc&q=ada",
+			dir:  SortAsc,
+			want: "/users?dir=asc&q=ada&sort=name",
+		},
 		{name: "a plain base keeps its shape", base: "/users", dir: SortDesc, want: "/users?dir=desc&sort=name"},
-		{name: "a fragment stays last", base: "/users?q=ada#rows", dir: SortAsc, want: "/users?dir=asc&q=ada&sort=name#rows"},
+		{
+			name: "a fragment stays last",
+			base: "/users?q=ada#rows",
+			dir:  SortAsc,
+			want: "/users?dir=asc&q=ada&sort=name#rows",
+		},
 	}
 
 	for _, tt := range tests {

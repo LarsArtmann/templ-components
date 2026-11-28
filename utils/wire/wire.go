@@ -222,6 +222,10 @@ type Action struct {
 	// exclusive; setting both renders both (Datastar pipelines them
 	// delay-then-throttle) — prefer one.
 	ThrottleMS int
+	// PushURL asks htmx to update the browser URL with each request
+	// (hx-push-url="true"), so a search result page is shareable and Reload
+	// repeats it. Datastar has no equivalent and ignores the field.
+	PushURL bool
 	// PreventDefault suppresses the triggering event's native default action
 	// in the Datastar dialect (the __prevent event modifier). The runtime
 	// auto-preventDefaults ONLY form+submit — decoded from the pinned v1.0.3
@@ -315,6 +319,10 @@ func (a Action) htmxAttributes() templ.Attributes {
 
 	if a.Target != "" {
 		attrs["hx-target"] = a.Target
+	}
+
+	if a.PushURL {
+		attrs["hx-push-url"] = "true"
 	}
 
 	if style := htmxSwapStyle(a.Swap); style != "" {

@@ -130,6 +130,7 @@ templ Combobox(props ComboboxProps) {
 			</ul>
 		</div>
 	}
+	@utils.SearchMatcherScript(props.Nonce)
 	<script { utils.ScriptAttrs(props.Nonce)... }>
 		if (!window.tcComboboxAttached) {
 			window.tcComboboxAttached = true;
@@ -148,11 +149,12 @@ templ Combobox(props ComboboxProps) {
 				if (!list) return;
 				var hidden = document.querySelector('[data-combobox-value="' + id + '"]');
 				if (hidden) hidden.value = '';
-				var query = input.value.toLowerCase();
+				var query = input.value;
+				var matcher = window.tcSearch ? window.tcSearch.matches : null;
 				var visible = 0;
 				list.querySelectorAll('[data-combobox-option]').forEach(function(opt) {
-					var label = opt.getAttribute('data-combobox-label').toLowerCase();
-					var match = label.includes(query);
+					var label = opt.getAttribute('data-combobox-label');
+					var match = matcher ? matcher(query, [label]) : label.toLowerCase().includes(query.toLowerCase());
 					opt.style.display = match ? '' : 'none';
 					if (match) visible++;
 				});

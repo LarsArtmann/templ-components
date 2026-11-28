@@ -58,9 +58,7 @@ func TestSearchTriggerNeverUsesACSPUnsafeFilter(t *testing.T) {
 func TestSearchInputAttributes(t *testing.T) {
 	t.Parallel()
 
-	base := func(transport Transport) *Action {
-		return &Action{Transport: transport, URL: "/api/search", Target: "#results"}
-	}
+	base := searchInputProbeAction
 
 	t.Run("htmx renders the search trigger and the replace sync", func(t *testing.T) {
 		t.Parallel()
@@ -110,6 +108,19 @@ func TestSearchInputAttributes(t *testing.T) {
 			}
 		}
 	})
+}
+
+func searchInputProbeAction(transport Transport) *Action {
+	return &Action{Transport: transport, URL: "/api/search", Target: "#results"}
+}
+
+// TestSearchInputAttributesEdgeCases covers the trigger outside its main
+// path: no debounce, nothing to wire, the consumer's action left alone, and
+// an explicit non-input event.
+func TestSearchInputAttributesEdgeCases(t *testing.T) {
+	t.Parallel()
+
+	base := searchInputProbeAction
 
 	t.Run("negative debounce is the plain input event under htmx", func(t *testing.T) {
 		t.Parallel()
@@ -175,5 +186,21 @@ func TestSearchInputAttributesAreHTMXOnlyForSync(t *testing.T) {
 		if key == "hx-sync" {
 			t.Fatalf("Datastar dialect must never render hx-sync, got %v", attrs)
 		}
+	}
+}
+
+// TestSearchInputAttributesPushURL pins the dialect split of the URL update:
+// PushURL renders under htmx and never under Datastar.
+func TestSearchInputAttributesPushURL(t *testing.T) {
+	t.Parallel()
+
+	htmx := &Action{URL: "/api/search", PushURL: true}
+	if got, _ := SearchInputAttributes(htmx, 300)["hx-push-url"].(string); got != "true" {
+		t.Errorf("htmx hx-push-url = %q, want true", got)
+	}
+
+	datastar := &Action{Transport: TransportDatastar, URL: "/api/search", PushURL: true}
+	if got, ok := SearchInputAttributes(datastar, 300)["hx-push-url"]; ok {
+		t.Errorf("Datastar dialect rendered hx-push-url %q", got)
 	}
 }

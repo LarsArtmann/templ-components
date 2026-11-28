@@ -203,13 +203,13 @@ var packageDeps = map[string][]string{
 		"external_link.go", "heading_tag.go", "heatmap.go",
 		"kanban.go", "lightbox.go", "line_chart.go", "modal_go.go",
 		"pie_chart.go", "position.go", "prose.go", "segment_bar.go", "shared.go",
-		"sparkline.go", "status_dot.go", "tone_adapters.go",
+		"search_results.go", "sparkline.go", "status_dot.go", "tone_adapters.go",
 	},
 	pkgFeedback: {enumsGoFile, "styles.go", "tone_adapters.go"},
 	pkgForms: {
 		"aria.go", "calendar_nav.go", enumsGoFile,
 		"filter_bar.go", "filter_chips.go", "ids.go",
-		"input_classes.go", "radio.go", "segmented_control.go",
+		"input_classes.go", "radio.go", "search_input.go", "segmented_control.go",
 	},
 	pkgLayout: {
 		"appshell_types.go", "container_types.go",

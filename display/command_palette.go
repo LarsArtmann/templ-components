@@ -108,11 +108,11 @@ func commandPaletteJS(id string) string {
 		"input.setAttribute('aria-activedescendant',active.id);" +
 		"active.scrollIntoView({block:'nearest'});}else{input.removeAttribute('aria-activedescendant');}}" +
 		"function applyFilter(){" +
-		"var q=(input.value||'').trim().toLowerCase();var any=false;" +
+		"var q=(input.value||'').trim(),M=window.tcSearch,any=false;" +
 		"groups().forEach(function(g){" +
 		"var gAny=false;" +
 		"g.querySelectorAll('[data-tc-palette-item]').forEach(function(o){" +
-		"var hit=!q||o.textContent.toLowerCase().indexOf(q)!==-1;" +
+		"var hit=!q||(M?M.matches(q,[o.textContent]):o.textContent.toLowerCase().indexOf(q.toLowerCase())!==-1);" +
 		"o.setAttribute('data-tc-palette-hidden',hit?'false':'true');if(hit)gAny=true;});" +
 		"g.setAttribute('data-tc-palette-hidden',gAny?'false':'true');if(gAny)any=true;});" +
 		"if(empty)empty.setAttribute('data-tc-palette-hidden',any?'true':'false');" +

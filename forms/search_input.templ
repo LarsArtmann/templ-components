@@ -1,0 +1,116 @@
+// SearchInput: the bare search input of the search pair (ADR-0051). See
+// search_input.go for the props; docs/recipes/search.md for the recipe.
+package forms
+
+import (
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// SearchInput renders a labelled <input type="search"> with its wiring. It
+// renders no <form>, so it sits inside any form (a FilterBar, a settings
+// form) without nesting one; SearchBox is the one that brings the form.
+//
+//	@forms.SearchInput(forms.SearchInputProps{
+//		Label:  "Search users",
+//		Wire:   &wire.Action{URL: "/api/users/search", Target: "#user-list"},
+//	})
+templ SearchInput(props SearchInputProps) {
+	{{ inputID := utils.EnsureID("search-input", props.ID) }}
+	{{ wired := searchInputAttributes(props) }}
+	{{ accessibleName := utils.Coalesce(props.AriaLabel, "Search") }}
+	if searchInputClientSide(props) {
+		@utils.SearchMatcherScript(props.Nonce)
+	}
+	<div class={ utils.Class("flex flex-col", props.Class) }>
+		if props.Label != "" {
+			<label for={ inputID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
+				{ props.Label }
+			</label>
+		}
+	<input
+		type="search"
+		id={ inputID }
+		enterkeyhint="search"
+		autocomplete="off"
+		if props.Name != "" {
+			name={ props.Name }
+		}
+		value={ props.Value }
+		if props.Placeholder != "" {
+			placeholder={ props.Placeholder }
+		}
+		class={ filterInputClass() }
+		if props.Results != "" {
+			aria-controls={ props.Results }
+		}
+		if props.Description != "" {
+			aria-describedby={ inputID + "-description" }
+		}
+		if props.Label == "" || props.AriaLabel != "" {
+			aria-label={ accessibleName }
+		}
+		{ wired... }
+	/>
+	if props.Description != "" {
+		<p id={ inputID + "-description" } class="mt-1 text-xs text-gray-500 dark:text-gray-400">{ props.Description }</p>
+	}
+	</div>
+}
+
+// SearchBox renders the search field with its behaviour: a <search>
+// landmark wrapping a GET form around a SearchInput, so the query lands in
+// the URL without any JavaScript, plus as-you-type wiring and optional
+// client-side matching.
+//
+//	@forms.SearchBox(forms.SearchBoxProps{
+//		Action:  "/users",
+//		Results: "user-results",
+//		PushURL: true,
+//	})
+templ SearchBox(props SearchBoxProps) {
+	{{ wired := searchBoxWire(props) }}
+	{{ fieldName := utils.Coalesce(props.Name, "q") }}
+	<search
+		if props.ID != "" {
+			id={ props.ID + "-box" }
+		}
+		data-tc-search-box
+		class={ utils.Class("inline-flex w-full max-w-sm flex-col gap-1", props.Class) }
+		if props.AriaLabel != "" {
+			aria-label={ props.AriaLabel }
+		}
+		{ props.Attrs... }
+	>
+		<form
+			if props.Action != "" {
+				action={ props.Action }
+			}
+			method="GET"
+		>
+			@SearchInput(SearchInputProps{
+				BaseProps:   utils.BaseProps{ID: props.ID, AriaLabel: props.AriaLabel, Nonce: props.Nonce},
+				Name:        fieldName,
+				Label:       props.Label,
+				Value:       props.Value,
+				Placeholder: props.Placeholder,
+				Results:     props.Results,
+				Debounce:    props.Debounce,
+				Wire:        wired,
+				PushURL:     props.PushURL,
+				Rows:        props.Rows,
+				Index:       props.Index,
+				Limit:       props.Limit,
+			})
+			if props.SubmitText != "" {
+				<noscript>
+					<button
+						type="submit"
+						class="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400"
+					>
+						{ props.SubmitText }
+					</button>
+				</noscript>
+			}
+		</form>
+	</search>
+}

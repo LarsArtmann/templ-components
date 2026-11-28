@@ -8,6 +8,34 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **The search pair: `forms.SearchInput`, `forms.SearchBox` and
+  `display.SearchResults` (ADR-0051).** `SearchInput` is the bare
+  `<input type="search">` that fits inside any existing form (it renders no
+  `<form>`); `SearchBox` wraps it in a GET `<search>` form, so the query
+  reaches the URL without JavaScript, with a noscript submit button, optional
+  `PushURL`, and either server wiring or a static index. `SearchResults`
+  owns the search states: the count line in a polite live region, the empty
+  state with its clear action, the unavailable state and the truncated note
+  ("showing the first N"). Zero debounce means `wire.DefaultDebounceMS` for
+  both search inputs; `FilterInput` keeps its documented zero-means-none.
+  Recipe: `docs/recipes/search.md`.
+- **Highlighting as data: `utils.TextSegment`, `utils.MarkText` and
+  `utils.MarkedText`.** A scorer splits a text into marked and unmarked runs
+  and `MarkedText` renders every run escaped, one `<mark>` per match; nothing
+  passes through `templ.Raw`.
+- **One client-side matcher (`window.tcSearch`, `utils.SearchMatcherJS`).**
+  A CSP-safe module scores every client-side search with the rule the Go
+  engine in go-cqrs-lite `search/v4` uses: every term must match, a field
+  equal to the term scores 3x its weight, a word prefix 2x, a substring 1x.
+  It filters rendered rows (`SearchInput.Rows`), ranks a static index
+  (`SearchInput.Index`, fetched once, stale responses discarded), highlights
+  through the CSS Custom Highlight API with a `<mark>` fallback, and is now
+  the filter of `display.CommandPalette` and `forms.Combobox`.
+  `utils.TestSearchConformanceCorpus` replays the shared corpus against the
+  real script in node.
+- **`wire.Action.PushURL`.** Renders `hx-push-url="true"` under htmx; the
+  Datastar dialect ignores it (pinned by the dialect contract test).
+
 - **`wire.DefaultDebounceMS` and `wire.SearchTrigger`.** The search debounce
   is one named constant (300 ms) and the trigger of a wired search input one
   function: `input changed delay:300ms, search` under htmx, so an explicit

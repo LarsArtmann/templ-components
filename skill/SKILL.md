@@ -37,9 +37,9 @@ Bundled references (read on demand, not upfront):
 
 Released API: **v1.28.0**. The catalogue tracks the source tree, so a component can appear here before it reaches your pin — and names are exported from the package named in the per-package index (`FilterBar` is `forms.FilterBar`, not `display`). If a name is undefined on your pin, bump the pin before hand-rolling.
 
-140 components across 11 packages (nine counted templ packages, plus `utils` and `icons`)
+143 components across 11 packages (nine counted templ packages, plus `utils` and `icons`)
 
-- 140 templ components + 102 icons. Full signatures and one-liners live in `references/component-catalogue.md`; this
+- 143 templ components + 102 icons. Full signatures and one-liners live in `references/component-catalogue.md`; this
   section is the index. If you're about to hand-roll something, check here first.
 
 ### By use case (start here)
@@ -52,6 +52,7 @@ Released API: **v1.28.0**. The catalogue tracks the source tree, so a component 
 | **Detail page**                | `Split`, `Card`, `DefinitionList`, `DefinitionGrid`, `Tabs`, `PageHeader`, `SectionHeading`, `DateRange`, `Breadcrumbs`                                                                                                                                                                                                                                                                 |
 | **Settings / data-entry form** | `Form`, `Input`, `Select` (supports `Groups` for optgroups), `Textarea`, `Toggle`, `Checkbox`, `RadioGroup`, `ValidationSummary`, `DirtyGuard`                                                                                                                                                                                                                                          |
 | **Filter bar (horizontal)**    | `FilterBar` (auto-submit GET form, composite change trigger, Reset, noscript Apply, sticky opt-in, `Wire`) — children are plain controls; recipe `docs/recipes/horizontal-filter-bar.md` documents the footguns; `FilterChips` (zero-JS link-based chips, `aria-current`, `FilterToggleHref` query builder); `SegmentedControl` (segmented single-select — radio or link mode, zero JS) |
+| **Search**                     | `SearchBox` (GET `<search>` form, as-you-type wiring, `hx-sync` stale-response guard, optional static index) or bare `SearchInput` inside another form; `display.SearchResults` (polite count line, empty + clear, unavailable, truncated); `utils.MarkedText` for highlight-as-data; one CSP-safe client matcher for rows, index, palette, combobox. Recipe `docs/recipes/search.md`   |
 | **Feedback / notifications**   | `Toast`, `ToastContainer`, `Alert`, `Spinner`, `ProgressBar`, `CircularProgress`, `GlobalErrorHandling`                                                                                                                                                                                                                                                                                 |
 | **Navigation**                 | `Nav`, `SimpleNav`, `SidebarNav`, `Breadcrumbs`, `Pagination`, `MobileMenu`                                                                                                                                                                                                                                                                                                             |
 | **Modal / overlay**            | `Modal`, `Drawer`, `Dropdown`, `Tooltip`, `Popover`, `Accordion`                                                                                                                                                                                                                                                                                                                        |
@@ -61,21 +62,21 @@ Released API: **v1.28.0**. The catalogue tracks the source tree, so a component 
 
 ### By package
 
-#### `display` — 53 components
+#### `display` — 54 components
 
 Accordion, AreaChart, Avatar, Badge, BarChart, Button, Card, Carousel, CodeBlock,
 CollapsibleSection, CommandPalette, ContextMenu, CopyButton, CountBadge, DataState,
 DataTable, DateRange, DefinitionGrid, DefinitionList, Drawer, Dropdown, EmptyState,
 ExternalLink, Eyebrow, Grid, Heatmap, HoverCard, Image, KanbanBoard, Lightbox, LineChart,
 ListNote, LivePill, Modal, PageHeader, PieChart, Popover, Prose, RelativeTime, Scrollback,
-SectionHeading, SegmentBar, SimpleCard, SimpleEmptyState, Sparkline, StatCard, StatusBadge,
+SearchResults, SectionHeading, SegmentBar, SimpleCard, SimpleEmptyState, Sparkline, StatCard, StatusBadge,
 StatusBadgeWith, StatusDot, Table, Tabs, Tooltip.
 
-#### `forms` — 26 components
+#### `forms` — 28 components
 
 Calendar, Checkbox, Combobox, DatePicker, DirtyGuard, FieldError, FileInput, FilterBar,
 FilterChips, FilterDropdown, FilterInput, Form, FormFieldWrapper, Input, InputGroup, Label,
-Radio, RadioGroup, Rating, SegmentedControl, Select, Slider, TagsInput, Textarea, Toggle,
+SearchBox, SearchInput,Radio, RadioGroup, Rating, SegmentedControl, Select, Slider, TagsInput, Textarea, Toggle,
 ValidationSummary.
 
 #### `feedback` — 15 components

@@ -1,0 +1,82 @@
+// SearchResults: the results half of the search pair (ADR-0051). See
+// search_results.go for the props; docs/recipes/search.md for the recipe.
+package display
+
+import (
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// searchResultsPlural returns "result" or "results" for a count.
+func searchResultsPlural(count int) string {
+	return utils.Ternary(count == 1, "result", "results")
+}
+
+// SearchResults renders the region a search answers into: the count line
+// in a polite live region, the results, the empty state with its clear
+// action, the unavailable state, and the note that the list is truncated.
+//
+//	@display.SearchResults(display.SearchResultsProps{
+//		Query: r.Query,
+//		Count: r.TotalCount,
+//		Items: list,
+//	})
+templ SearchResults(props SearchResultsProps) {
+	{{ state := searchResultsStateOf(props) }}
+	{{ shown := searchResultsShown(props) }}
+	<div
+		id={ utils.EnsureID("search-results", props.ID) }
+		data-tc-search-results
+		data-tc-search-empty={ utils.Ternary(state == searchResultsEmpty, "true", "false") }
+		data-tc-search-state={ string(state) }
+		class={ utils.Class("flex flex-col gap-2", props.Class) }
+		aria-label={ utils.Coalesce(props.AriaLabel, "Search results") }
+		{ props.Attrs... }
+	>
+		if state == searchResultsUnavailable {
+			<p role="alert" class="text-sm text-red-700 dark:text-red-400">{ props.Unavailable }</p>
+		} else if state == searchResultsIdle {
+			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="sr-only"></p>
+			if props.Items != nil {
+				@props.Items
+			} else {
+				{ children... }
+			}
+		} else if state == searchResultsEmpty {
+			<div class="rounded-md border border-gray-200 p-4 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300">
+				<p>No results for <q>{ props.Query }</q></p>
+				if props.ClearText != "" {
+					if props.ClearHref != "" {
+						<a
+							href={ props.ClearHref }
+							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
+						>
+							{ props.ClearText }
+						</a>
+					} else {
+						<button
+							type="button"
+							data-tc-search-clear
+							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
+						>
+							{ props.ClearText }
+						</button>
+					}
+				}
+			</div>
+		} else {
+			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="text-sm text-gray-600 dark:text-gray-400">
+				<span data-tc-search-count-value>{ shown }</span>{ " " + searchResultsPlural(shown) + " for " }<q>{ props.Query }</q>
+			</p>
+			if props.Items != nil {
+				@props.Items
+			} else {
+				{ children... }
+			}
+			if searchResultsTruncated(props) {
+				<p class="text-sm text-gray-500 dark:text-gray-400">
+					Showing the first { shown } of { props.Count }. Refine your search.
+				</p>
+			}
+		}
+	</div>
+}

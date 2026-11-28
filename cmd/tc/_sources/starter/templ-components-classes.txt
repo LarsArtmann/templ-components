@@ -2985,16 +2985,16 @@ func commandPaletteJS(id string) string {
 		"function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))" +
 		".filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true';});}" +
 		"function groups(){return d.querySelectorAll('[data-tc-palette-group]');}" +
-		"function setActive(opt){if(active)active.removeAttribute('data-tc-palette-active');" +
-		"active=opt;if(active){active.setAttribute('data-tc-palette-active','true');" +
+		"function setActive(opt){if(active){active.removeAttribute('data-tc-palette-active');active.setAttribute('aria-selected','false');}" +
+		"active=opt;if(active){active.setAttribute('data-tc-palette-active','true');active.setAttribute('aria-selected','true');" +
 		"input.setAttribute('aria-activedescendant',active.id);" +
 		"active.scrollIntoView({block:'nearest'});}else{input.removeAttribute('aria-activedescendant');}}" +
 		"function applyFilter(){" +
-		"var q=(input.value||'').trim().toLowerCase();var any=false;" +
+		"var q=(input.value||'').trim(),M=window.tcSearch,any=false;" +
 		"groups().forEach(function(g){" +
 		"var gAny=false;" +
 		"g.querySelectorAll('[data-tc-palette-item]').forEach(function(o){" +
-		"var hit=!q||o.textContent.toLowerCase().indexOf(q)!==-1;" +
+		"var hit=!q||(M?M.matches(q,[o.textContent]):o.textContent.toLowerCase().indexOf(q.toLowerCase())!==-1);" +
 		"o.setAttribute('data-tc-palette-hidden',hit?'false':'true');if(hit)gAny=true;});" +
 		"g.setAttribute('data-tc-palette-hidden',gAny?'false':'true');if(gAny)any=true;});" +
 		"if(empty)empty.setAttribute('data-tc-palette-hidden',any?'true':'false');" +
@@ -3182,6 +3182,7 @@ templ CommandPalette(props CommandPaletteProps) {
 			</div>
 		</div>
 	</dialog>
+	@utils.SearchMatcherScript(props.Nonce)
 	@utils.ScriptComponent(props.Nonce, commandPaletteJS(id), "command palette script")
 }
 
@@ -8208,6 +8209,193 @@ func scrollbackToneClass(tone ScrollbackTone) string {
 	return utils.Lookup(scrollbackToneLookup, tone, scrollbackToneLookup[ScrollbackToneNeutral])
 }
 
+# ── display/search_results.go ─────────────────────────────────────────────
+// SearchResults: the results half of the search pair (ADR-0051). A Search
+// turns free text into ranked hits — forms.SearchInput and forms.SearchBox
+// take the text, display.SearchResults shows what came back. A Filter
+// narrows by closed-set facets instead (FilterInput, FilterBar, FilterChips);
+// a Pick chooses or navigates (Combobox, CommandPalette). See
+// docs/recipes/search.md.
+package display
+
+import (
+	"github.com/a-h/templ"
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// SearchResultsProps configures the results region of a search. The region
+// owns the search states (ADR-0051): results with a count line, the empty
+// state for a query that matched nothing, an unavailable state, and the
+// note that the list is truncated. EmptyState and DataState stay generic;
+// this component is their search-specific sibling.
+type SearchResultsProps struct {
+	utils.BaseProps
+
+	// Query is the current query. It is escaped everywhere it renders: the
+	// count line, the empty state ("No results for …"), and the truncated
+	// note.
+	Query string
+	// Count is the total number of matches the search found, including the
+	// ones not rendered. Zero with Items rendered means "all of them" (the
+	// count line then names the number of items shown via Shown).
+	Count int
+	// Shown is the number of results rendered in Items. Zero means the
+	// items are the complete result set. A Shown below Count renders the
+	// truncated note ("showing the first N, refine your search").
+	Shown int
+	// Items renders the results themselves — the consumer's list, table or
+	// result cards. An empty Query renders no items and no empty state:
+	// nothing was searched for yet.
+	Items templ.Component
+	// Unavailable, when non-empty, is the reason the search could not run
+	// ("Search is temporarily unavailable"). The region then renders the
+	// unavailable state instead of items, the empty state, or the count.
+	Unavailable string
+	// ClearText labels the empty state's clear action ("Clear search" via
+	// DefaultSearchResultsProps). Empty renders no action.
+	ClearText string
+	// ClearHref makes the clear action a link to this URL (the unfiltered
+	// page). Empty renders a button carrying data-tc-search-clear, which
+	// clears the search input that controls this region.
+	ClearHref string
+}
+
+// DefaultSearchResultsProps returns sensible defaults.
+func DefaultSearchResultsProps() SearchResultsProps {
+	return SearchResultsProps{ //nolint:exhaustruct_v5 // intentionally minimal defaults
+		ClearText: "Clear search",
+	}
+}
+
+// searchResultsState is the state ladder of the results region.
+type searchResultsState string
+
+const (
+	// searchResultsUnavailable: the search could not run.
+	searchResultsUnavailable searchResultsState = "unavailable"
+	// searchResultsIdle: no query yet — nothing to say.
+	searchResultsIdle searchResultsState = "idle"
+	// searchResultsEmpty: a query that matched nothing.
+	searchResultsEmpty searchResultsState = "empty"
+	// searchResultsHits: results to show.
+	searchResultsHits searchResultsState = "hits"
+)
+
+// searchResultsStateOf resolves the state ladder: unavailable first (the
+// region cannot answer), then idle (no query), empty, then hits.
+func searchResultsStateOf(props SearchResultsProps) searchResultsState {
+	switch {
+	case props.Unavailable != "":
+		return searchResultsUnavailable
+	case props.Query == "":
+		return searchResultsIdle
+	case props.Count == 0:
+		return searchResultsEmpty
+	default:
+		return searchResultsHits
+	}
+}
+
+// searchResultsShown resolves how many results the count line names: Shown
+// when set, otherwise Count.
+func searchResultsShown(props SearchResultsProps) int {
+	if props.Shown > 0 {
+		return props.Shown
+	}
+
+	return props.Count
+}
+
+// searchResultsTruncated reports whether more matches exist than are
+// rendered, which renders the note that says so.
+func searchResultsTruncated(props SearchResultsProps) bool {
+	return props.Count > searchResultsShown(props)
+}
+
+# ── display/search_results.templ ─────────────────────────────────────────────
+// SearchResults: the results half of the search pair (ADR-0051). See
+// search_results.go for the props; docs/recipes/search.md for the recipe.
+package display
+
+import (
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// searchResultsPlural returns "result" or "results" for a count.
+func searchResultsPlural(count int) string {
+	return utils.Ternary(count == 1, "result", "results")
+}
+
+// SearchResults renders the region a search answers into: the count line
+// in a polite live region, the results, the empty state with its clear
+// action, the unavailable state, and the note that the list is truncated.
+//
+//	@display.SearchResults(display.SearchResultsProps{
+//		Query: r.Query,
+//		Count: r.TotalCount,
+//		Items: list,
+//	})
+templ SearchResults(props SearchResultsProps) {
+	{{ state := searchResultsStateOf(props) }}
+	{{ shown := searchResultsShown(props) }}
+	<div
+		id={ utils.EnsureID("search-results", props.ID) }
+		data-tc-search-results
+		data-tc-search-empty={ utils.Ternary(state == searchResultsEmpty, "true", "false") }
+		data-tc-search-state={ string(state) }
+		class={ utils.Class("flex flex-col gap-2", props.Class) }
+		aria-label={ utils.Coalesce(props.AriaLabel, "Search results") }
+		{ props.Attrs... }
+	>
+		if state == searchResultsUnavailable {
+			<p role="alert" class="text-sm text-red-700 dark:text-red-400">{ props.Unavailable }</p>
+		} else if state == searchResultsIdle {
+			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="sr-only"></p>
+			if props.Items != nil {
+				@props.Items
+			} else {
+				{ children... }
+			}
+		} else if state == searchResultsEmpty {
+			<div class="rounded-md border border-gray-200 p-4 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300">
+				<p>No results for <q>{ props.Query }</q></p>
+				if props.ClearText != "" {
+					if props.ClearHref != "" {
+						<a
+							href={ props.ClearHref }
+							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
+						>
+							{ props.ClearText }
+						</a>
+					} else {
+						<button
+							type="button"
+							data-tc-search-clear
+							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
+						>
+							{ props.ClearText }
+						</button>
+					}
+				}
+			</div>
+		} else {
+			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="text-sm text-gray-600 dark:text-gray-400">
+				<span data-tc-search-count-value>{ shown }</span>{ " " + searchResultsPlural(shown) + " for " }<q>{ props.Query }</q>
+			</p>
+			if props.Items != nil {
+				@props.Items
+			} else {
+				{ children... }
+			}
+			if searchResultsTruncated(props) {
+				<p class="text-sm text-gray-500 dark:text-gray-400">
+					Showing the first { shown } of { props.Count }. Refine your search.
+				</p>
+			}
+		}
+	</div>
+}
+
 # ── display/section_heading.templ ─────────────────────────────────────────────
 package display
 
@@ -10030,19 +10218,26 @@ func columnSortKey(col DataTableColumn) string {
 	return strings.ToLower(col.Label)
 }
 
-// dataTableSortURL builds a sort URL: baseURL?sortParam=sortKey&dirParam=direction.
+// dataTableSortURL builds a sort URL: the base URL's existing query kept,
+// with sortParam=sortKey and dirParam=direction set on top of it — so a
+// sibling parameter such as ?q= survives a sort click. A base URL that does
+// not parse renders no link (""), like an empty one.
 func dataTableSortURL(baseURL, sortParam, sortKey string, direction SortDirection, dirParam string) string {
 	if baseURL == "" {
 		return ""
 	}
-	params := url.Values{}
-	params.Set(sortParam, sortKey)
-	params.Set(dirParam, string(direction))
-	sep := "?"
-	if strings.Contains(baseURL, "?") {
-		sep = "&"
+
+	parsed, err := url.Parse(baseURL)
+	if err != nil {
+		return ""
 	}
-	return baseURL + sep + params.Encode()
+
+	query := parsed.Query()
+	query.Set(sortParam, sortKey)
+	query.Set(dirParam, string(direction))
+	parsed.RawQuery = query.Encode()
+
+	return parsed.String()
 }
 
 // dataTableTypedHeaders computes TypedHeaders from columns + sort state.
@@ -12170,6 +12365,7 @@ templ Combobox(props ComboboxProps) {
 			</ul>
 		</div>
 	}
+	@utils.SearchMatcherScript(props.Nonce)
 	<script { utils.ScriptAttrs(props.Nonce)... }>
 		if (!window.tcComboboxAttached) {
 			window.tcComboboxAttached = true;
@@ -12188,11 +12384,12 @@ templ Combobox(props ComboboxProps) {
 				if (!list) return;
 				var hidden = document.querySelector('[data-combobox-value="' + id + '"]');
 				if (hidden) hidden.value = '';
-				var query = input.value.toLowerCase();
+				var query = input.value;
+				var matcher = window.tcSearch ? window.tcSearch.matches : null;
 				var visible = 0;
 				list.querySelectorAll('[data-combobox-option]').forEach(function(opt) {
-					var label = opt.getAttribute('data-combobox-label').toLowerCase();
-					var match = label.includes(query);
+					var label = opt.getAttribute('data-combobox-label');
+					var match = matcher ? matcher(query, [label]) : label.toLowerCase().includes(query.toLowerCase());
 					opt.style.display = match ? '' : 'none';
 					if (match) visible++;
 				});
@@ -12626,7 +12823,7 @@ func DefaultFilterBarProps() FilterBarProps {
 
 // filterBarTrigger is the composite auto-submit trigger: selects and
 // checkboxes re-submit; text inputs do NOT (they change on blur — wire
-// search inputs through FilterInput's debounced keyup instead). This is
+// search inputs through FilterInput's debounced input trigger instead).
 // footgun #2 of docs/recipes/horizontal-filter-bar.md, encoded.
 const filterBarTrigger = "change from:find select, change from:find input[type=checkbox]"
 
@@ -12930,7 +13127,7 @@ type FilterDropdownProps struct {
 	// HxSwap controls how the response is swapped (default: "innerHTML").
 	HxSwap string
 	// HxTrigger overrides the default "change" trigger. Use e.g.
-	// "change delay:500ms" for debounced filtering.
+	// "change delay:300ms" (wire.DefaultDebounceMS) for debounced filtering.
 	HxTrigger string
 	// HxInclude is a CSS selector or keyword (e.g. "closest form") to
 	// include additional form values in the request.
@@ -13135,7 +13332,9 @@ type FilterInputProps struct {
 	// DebounceMS delays the wired request until typing pauses for this many
 	// milliseconds. Default 300 via DefaultFilterInputProps; 0 disables the
 	// debounce (a request fires on every keystroke). htmx renders it as the
-	// `input changed delay:<n>ms` trigger; Datastar as the
+	// `input changed delay:<n>ms, search` trigger (wire.SearchTrigger) plus
+	// hx-sync="this:replace", so a slow earlier response is replaced by a
+	// later one instead of overwriting it; Datastar as the
 	// `__debounce.<n>ms` event modifier (spelling decoded from the pinned
 	// v1.0.3 bundle — see docs/datastar-runtime-facts.md).
 	DebounceMS int
@@ -13149,10 +13348,11 @@ type FilterInputProps struct {
 	Wire *wire.Action
 }
 
-// DefaultFilterInputProps returns sensible defaults (300ms debounce).
+// DefaultFilterInputProps returns sensible defaults (300ms debounce,
+// wire.DefaultDebounceMS).
 func DefaultFilterInputProps() FilterInputProps {
 	return FilterInputProps{
-		DebounceMS: 300,
+		DebounceMS: wire.DefaultDebounceMS,
 	}
 }
 
@@ -13163,18 +13363,18 @@ func filterInputClass() string {
 
 // filterInputWireAttributes renders the wiring for a FilterInput. The
 // component-level DebounceMS always wins — it is this component's single
-// source of truth for the trigger delay. Event and ContentType defaults
-// (input / form encoding) come from wire.Action.WithFormDefaults via
-// wireHosted. An empty URL wires nothing (inert form).
+// source of truth for the trigger delay, and its zero value means NO
+// debounce (the documented FilterInput contract; SearchInput/SearchBox
+// default zero to wire.DefaultDebounceMS). Event and ContentType defaults
+// (input / form encoding) plus the search trigger and the stale-request
+// guard (hx-sync="this:replace", htmx only — ADR-0051) come from
+// wire.SearchInputAttributes. An empty URL wires nothing (inert form).
 func filterInputWireAttributes(w *wire.Action, debounceMS int) templ.Attributes {
-	if w == nil {
-		return nil
+	if debounceMS <= 0 {
+		debounceMS = -1
 	}
 
-	action := *w
-	action.DebounceMS = debounceMS
-
-	return wireHosted(&action, wire.EventInput)
+	return wire.SearchInputAttributes(w, debounceMS)
 }
 
 // FilterInput renders a debounced search/filter input that auto-submits as
@@ -14503,6 +14703,361 @@ func pluralStars(n int) string {
 		return ""
 	}
 	return "s"
+}
+
+# ── forms/search_input.go ─────────────────────────────────────────────
+// Search components: the free-text half of the filter/search/pick trio
+// (ADR-0051). A Filter narrows by closed-set facets (FilterInput, FilterBar,
+// FilterChips); a Search turns free text into ranked hits (SearchInput,
+// SearchBox, display.SearchResults); a Pick chooses or navigates (Combobox,
+// CommandPalette). See docs/recipes/search.md.
+package forms
+
+import (
+	"maps"
+	"strconv"
+
+	"github.com/a-h/templ"
+	"github.com/larsartmann/templ-components/utils"
+	"github.com/larsartmann/templ-components/utils/wire"
+)
+
+// SearchInputProps configures the bare search input: a labelled
+// <input type="search"> with its wiring, debounce and request
+// cancellation. It renders no <form>, so it sits inside any form (a
+// FilterBar, a settings form) without nesting one.
+type SearchInputProps struct {
+	utils.BaseProps
+
+	// Name is the field name submitted with the request. "q" via
+	// DefaultSearchInputProps; empty renders no name attribute.
+	Name string
+	// Label shows a visible caption above the input. When empty, set
+	// AriaLabel so screen readers can still announce the field.
+	Label string
+	// Value pre-fills the input, so the query survives a re-render.
+	Value string
+	// Placeholder shows hint text inside the empty input.
+	Placeholder string
+	// Description shows a small caption below the input, linked through
+	// aria-describedby (what the search covers, how results are ranked).
+	Description string
+	// Results is the id of the region that shows the results. Non-empty
+	// renders aria-controls on the input, pointing at that region.
+	Results string
+	// Debounce is the delay in milliseconds after the last keystroke
+	// before a request goes out. Zero means the default
+	// (wire.DefaultDebounceMS, 300); a negative value means none (a
+	// request on every keystroke).
+	Debounce int
+	// Wire, when set with a non-empty URL, sends the query as the user
+	// types through the configured transport instead of waiting for a
+	// form submit. The component applies the input event and form
+	// encoding, the search trigger (wire.SearchTrigger) and — under htmx
+	// — hx-sync="this:replace", so a stale response never overwrites a
+	// newer one. Target renders for htmx only; Datastar targeting is
+	// response-driven (wrap the handler in wire.Handler). Nil wires nothing.
+	Wire *wire.Action
+	// Rows is a CSS selector for a region whose [data-tc-search-item]
+	// rows the input filters in the browser as the user types: matching
+	// rows stay, the others are hidden, and the first
+	// [data-tc-search-count] inside the region receives the number of
+	// visible rows. Empty does no client-side filtering.
+	Rows string
+	// Index is the URL of a static search index for a client-side search
+	// with no server round-trip: {"fields":[{"name","weight"}],
+	// "docs":[{"id","url","fields":{"name":"text"}}]}. It is fetched once
+	// and cached; the top matches (Limit) render into the Results region
+	// through its <template data-tc-search-template>, or as a plain list
+	// of links when the region has no template. Empty does nothing.
+	Index string
+	// Limit is the most results a client-side index search renders
+	// (0 = 20).
+	Limit int
+	// PushURL asks htmx to update the browser URL with each as-you-type
+	// request, so a search result page is shareable (htmx dialect only; a
+	// SearchBox's form already puts the query in the URL on submit).
+	PushURL bool
+}
+
+// searchInputLimitDefault is the number of results a client-side index
+// search renders when Limit is unset.
+const searchInputLimitDefault = 20
+
+// DefaultSearchInputProps returns sensible defaults: the conventional "q"
+// field name, a placeholder, and the default debounce (the zero value of
+// Debounce already means wire.DefaultDebounceMS).
+func DefaultSearchInputProps() SearchInputProps {
+	return SearchInputProps{ //nolint:exhaustruct_v5 // intentionally minimal defaults
+		Name:        "q",
+		Placeholder: "Search…",
+	}
+}
+
+// SearchBoxProps configures the search field with its behaviour: a
+// <search> landmark wrapping a GET form around a SearchInput, so the query
+// lands in the URL without any JavaScript, plus optional wiring for a
+// server search and an optional static index for a client-side one.
+type SearchBoxProps struct {
+	utils.BaseProps
+
+	// Name is the query parameter the GET form submits. Empty also means
+	// "q": a search form without a named field would submit nothing.
+	Name string
+	// Label shows a visible caption above the input.
+	Label string
+	// Value pre-fills the input with the current query.
+	Value string
+	// Placeholder shows hint text inside the empty input.
+	Placeholder string
+	// Action is the URL the form submits to via GET: the no-JS search. When
+	// Wire is nil and Action is set, the input also gets default htmx
+	// wiring derived from it (as-you-type requests to the same URL). Empty
+	// submits to the current URL.
+	Action string
+	// Wire, when set with a non-empty URL, owns the as-you-type wiring in
+	// both dialects (see SearchInputProps.Wire). Nil falls back to the
+	// Action-derived htmx wiring.
+	Wire *wire.Action
+	// Debounce: zero means the default (wire.DefaultDebounceMS, 300 ms), a
+	// negative value means none. The opposite of FilterInput, whose zero
+	// means none (that contract is pinned by existing consumers).
+	Debounce int
+	// Index is the URL of a static search index for a client-side search
+	// (see SearchInputProps.Index).
+	Index string
+	// Results is the id of the results region: it renders aria-controls on
+	// the input and names where a client-side index search renders.
+	Results string
+	// Rows is a CSS selector for a region whose [data-tc-search-item] rows
+	// the box filters in the browser (see SearchInputProps.Rows).
+	Rows string
+	// Limit is the most results a client-side index search renders
+	// (0 = 20).
+	Limit int
+	// PushURL asks htmx to update the browser URL with each request, so a
+	// search result page is shareable (htmx dialect only). The zero value
+	// leaves the URL alone.
+	PushURL bool
+	// SubmitText renders a submit button for browsers without JavaScript
+	// (inside <noscript>, like FilterBar's Apply). "Search" via
+	// DefaultSearchBoxProps; empty renders no button — pressing Enter still
+	// submits the form natively.
+	SubmitText string
+}
+
+// DefaultSearchBoxProps returns sensible defaults.
+func DefaultSearchBoxProps() SearchBoxProps {
+	return SearchBoxProps{ //nolint:exhaustruct_v5 // intentionally minimal defaults
+		Name:        "q",
+		Placeholder: "Search…",
+		SubmitText:  "Search",
+	}
+}
+
+// searchInputDebounce resolves a search input's Debounce to the value the
+// wiring and the client matcher use: a positive value as given, zero to the
+// default, a negative value to none.
+func searchInputDebounce(debounce int) int {
+	switch {
+	case debounce > 0:
+		return debounce
+	case debounce == 0:
+		return wire.DefaultDebounceMS
+	default:
+		return -1
+	}
+}
+
+// searchInputClientSide reports whether the input filters in the browser
+// (rows or a static index), which is when the matcher script is needed.
+func searchInputClientSide(props SearchInputProps) bool {
+	return props.Rows != "" || props.Index != ""
+}
+
+// searchInputAttributes renders the input's own attributes: the wiring, the
+// client matcher's hooks, and the id of the results region.
+func searchInputAttributes(props SearchInputProps) templ.Attributes {
+	attrs := wire.SearchInputAttributes(props.Wire, searchInputDebounce(props.Debounce))
+	if attrs == nil {
+		attrs = templ.Attributes{}
+	}
+
+	if props.PushURL && props.Wire != nil {
+		action := *props.Wire
+		action.PushURL = true
+		attrs = wire.SearchInputAttributes(&action, searchInputDebounce(props.Debounce))
+	}
+
+	if attrs == nil {
+		attrs = templ.Attributes{}
+	}
+
+	maps.Copy(attrs, props.Attrs)
+
+	if searchInputClientSide(props) {
+		debounce := searchInputDebounce(props.Debounce)
+		attrs["data-tc-search"] = ""
+		attrs["data-tc-search-debounce"] = strconv.Itoa(max(debounce, 0))
+
+		if props.Rows != "" {
+			attrs["data-tc-search-rows"] = props.Rows
+		}
+
+		if props.Index != "" {
+			attrs["data-tc-search-index"] = props.Index
+		}
+
+		attrs["data-tc-search-limit"] = strconv.Itoa(
+			utils.Ternary(props.Limit > 0, props.Limit, searchInputLimitDefault),
+		)
+	}
+
+	return attrs
+}
+
+// searchBoxWire resolves the effective wiring of a SearchBox: the consumer's
+// Wire action when it carries a URL, otherwise default htmx wiring derived
+// from Action (GET to the action URL, the results region as target), nil
+// when neither is set (a pure no-JS or client-side search).
+func searchBoxWire(props SearchBoxProps) *wire.Action {
+	if props.Wire != nil && props.Wire.URL != "" {
+		return props.Wire
+	}
+
+	if props.Action == "" {
+		return nil
+	}
+
+	return &wire.Action{URL: props.Action, Target: searchBoxTarget(props)} //nolint:exhaustruct_v5 // read-only GET wiring; the other fields are their zero values
+}
+
+// searchBoxTarget renders the htmx target selector of a SearchBox: the
+// results region when Results names one, else htmx's default.
+func searchBoxTarget(props SearchBoxProps) string {
+	if props.Results == "" {
+		return ""
+	}
+
+	return "#" + props.Results
+}
+
+# ── forms/search_input.templ ─────────────────────────────────────────────
+// SearchInput: the bare search input of the search pair (ADR-0051). See
+// search_input.go for the props; docs/recipes/search.md for the recipe.
+package forms
+
+import (
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// SearchInput renders a labelled <input type="search"> with its wiring. It
+// renders no <form>, so it sits inside any form (a FilterBar, a settings
+// form) without nesting one; SearchBox is the one that brings the form.
+//
+//	@forms.SearchInput(forms.SearchInputProps{
+//		Label:  "Search users",
+//		Wire:   &wire.Action{URL: "/api/users/search", Target: "#user-list"},
+//	})
+templ SearchInput(props SearchInputProps) {
+	{{ inputID := utils.EnsureID("search-input", props.ID) }}
+	{{ wired := searchInputAttributes(props) }}
+	{{ accessibleName := utils.Coalesce(props.AriaLabel, "Search") }}
+	if searchInputClientSide(props) {
+		@utils.SearchMatcherScript(props.Nonce)
+	}
+	<div class={ utils.Class("flex flex-col", props.Class) }>
+		if props.Label != "" {
+			<label for={ inputID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
+				{ props.Label }
+			</label>
+		}
+	<input
+		type="search"
+		id={ inputID }
+		enterkeyhint="search"
+		autocomplete="off"
+		if props.Name != "" {
+			name={ props.Name }
+		}
+		value={ props.Value }
+		if props.Placeholder != "" {
+			placeholder={ props.Placeholder }
+		}
+		class={ filterInputClass() }
+		if props.Results != "" {
+			aria-controls={ props.Results }
+		}
+		if props.Description != "" {
+			aria-describedby={ inputID + "-description" }
+		}
+		if props.Label == "" || props.AriaLabel != "" {
+			aria-label={ accessibleName }
+		}
+		{ wired... }
+	/>
+	if props.Description != "" {
+		<p id={ inputID + "-description" } class="mt-1 text-xs text-gray-500 dark:text-gray-400">{ props.Description }</p>
+	}
+	</div>
+}
+
+// SearchBox renders the search field with its behaviour: a <search>
+// landmark wrapping a GET form around a SearchInput, so the query lands in
+// the URL without any JavaScript, plus as-you-type wiring and optional
+// client-side matching.
+//
+//	@forms.SearchBox(forms.SearchBoxProps{
+//		Action:  "/users",
+//		Results: "user-results",
+//		PushURL: true,
+//	})
+templ SearchBox(props SearchBoxProps) {
+	{{ wired := searchBoxWire(props) }}
+	{{ fieldName := utils.Coalesce(props.Name, "q") }}
+	<search
+		if props.ID != "" {
+			id={ props.ID + "-box" }
+		}
+		data-tc-search-box
+		class={ utils.Class("inline-flex w-full max-w-sm flex-col gap-1", props.Class) }
+		if props.AriaLabel != "" {
+			aria-label={ props.AriaLabel }
+		}
+		{ props.Attrs... }
+	>
+		<form
+			if props.Action != "" {
+				action={ props.Action }
+			}
+			method="GET"
+		>
+			@SearchInput(SearchInputProps{
+				BaseProps:   utils.BaseProps{ID: props.ID, AriaLabel: props.AriaLabel, Nonce: props.Nonce},
+				Name:        fieldName,
+				Label:       props.Label,
+				Value:       props.Value,
+				Placeholder: props.Placeholder,
+				Results:     props.Results,
+				Debounce:    props.Debounce,
+				Wire:        wired,
+				PushURL:     props.PushURL,
+				Rows:        props.Rows,
+				Index:       props.Index,
+				Limit:       props.Limit,
+			})
+			if props.SubmitText != "" {
+				<noscript>
+					<button
+						type="submit"
+						class="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-blue-500 dark:bg-blue-500 dark:hover:bg-blue-400"
+					>
+						{ props.SubmitText }
+					</button>
+				</noscript>
+			}
+		</form>
+	</search>
 }
 
 # ── forms/segmented_control.go ─────────────────────────────────────────────
@@ -21082,6 +21637,119 @@ func iconPathExempt(path string) bool {
 	return false
 }
 
+# ── utils/marked_text.templ ─────────────────────────────────────────────
+package utils
+
+import "unicode"
+
+// TextSegment is one run of a text with its match state: highlighting is
+// data (ADR-0051). A scorer splits a result's text into segments and marks
+// the runs that matched the query; MarkedText renders them. Nothing here
+// carries HTML — a segment's Text is always escaped, so a result that
+// contains markup renders it literally.
+type TextSegment struct {
+	// Text is the run's plain text.
+	Text string
+	// Marked reports whether the run matched the query and renders inside a
+	// <mark> element.
+	Marked bool
+}
+
+// MarkText splits text into segments, marking every case-folded occurrence
+// of any term — the server-side twin of the client matcher's highlighting.
+// Terms are lower-cased rune by rune before they are looked up in the
+// equally folded text, an empty term is ignored, and overlapping
+// occurrences all count. The segments concatenate back to exactly text, and
+// a text with no occurrence is one unmarked segment. It is the convenience
+// source of the segments MarkedText renders.
+//
+//	@utils.MarkedText(utils.MarkText("Invoice March", "inv"))
+func MarkText(text string, terms ...string) []TextSegment {
+	runes := []rune(text)
+	folded := foldRunes(runes)
+
+	marked := make([]bool, len(runes))
+	found := false
+
+	for _, term := range terms {
+		needle := foldRunes([]rune(term))
+		if len(needle) == 0 || len(needle) > len(folded) {
+			continue
+		}
+
+		for at := 0; at+len(needle) <= len(folded); at++ {
+			if !runesEqual(folded[at:at+len(needle)], needle) {
+				continue
+			}
+
+			for i := at; i < at+len(needle); i++ {
+				marked[i] = true
+			}
+
+			found = true
+		}
+	}
+
+	if !found {
+		return []TextSegment{{Text: text}}
+	}
+
+	segments := make([]TextSegment, 0, 3)
+
+	for i := 0; i < len(runes); {
+		state := marked[i]
+		j := i + 1
+
+		for j < len(runes) && marked[j] == state {
+			j++
+		}
+
+		segments = append(segments, TextSegment{Text: string(runes[i:j]), Marked: state})
+		i = j
+	}
+
+	return segments
+}
+
+// foldRunes lower-cases every rune on its own (unicode.ToLower), so index i
+// of the result is index i of the input — the same folding rule the client
+// matcher applies.
+func foldRunes(runes []rune) []rune {
+	folded := make([]rune, len(runes))
+	for i, r := range runes {
+		folded[i] = unicode.ToLower(r)
+	}
+
+	return folded
+}
+
+func runesEqual(a, b []rune) bool {
+	for i := range b {
+		if a[i] != b[i] {
+			return false
+		}
+	}
+
+	return true
+}
+
+// MarkedText renders text segments, escaping every run and wrapping each
+// marked run in exactly one <mark> element. It never interprets its input
+// as HTML and adds no attributes and no classes, so a consumer styles the
+// marks through its own CSS (the `mark` element's browser default is a
+// reasonable highlight).
+//
+//	@utils.MarkedText(utils.MarkText("Invoice March", "inv"))
+templ MarkedText(segments []TextSegment) {
+	for _, segment := range segments {
+		if segment.Marked {
+			<mark>{ segment.Text }</mark>
+		} else {
+			{ segment.Text }
+		}
+	}
+}
+
 # ── utils/motion.go ─────────────────────────────────────────────
 package utils
 
@@ -21267,6 +21935,157 @@ func ScriptComponent(nonce, script, errLabel string) templ.Component {
 		return nil
 	})
 }
+
+# ── utils/search_matcher.go ─────────────────────────────────────────────
+package utils
+
+import "github.com/a-h/templ"
+
+// SearchMatcherJS is the ONE client-side search matcher of the library
+// (ADR-0051): every piece of markup that filters or ranks by free text in the
+// browser scores with this rule — SearchBox over rendered rows or a static
+// index, CommandPalette, Combobox. The scoring rule mirrors search.Score of
+// go-cqrs-lite `search/v4` exactly (every term must match; a field equal to
+// the term scores 3× its weight, a term that starts a word of the field 2×,
+// a substring 1×; the document score is the sum of the per-term best field
+// scores; order is score descending, ties by id ascending). A conformance
+// corpus both runtimes replay pins the two together
+// (TestSearchConformanceCorpus).
+//
+// The module is a singleton on window.tcSearch, guarded so several emitters
+// on one page define it once. It is CSP-safe: no eval, no new Function, no
+// innerHTML — rendered results are built from createElement and textContent.
+//
+// The scoring half (terms, fold, fieldScore, score, rank, matches) is pure.
+// The behaviour half listens on document for inputs carrying data-tc-search:
+//
+//	data-tc-search-rows="<selector>"  container whose [data-tc-search-item]
+//	                                  rows are hidden when they do not match;
+//	                                  the first [data-tc-search-count] inside
+//	                                  it (or the aria-controls region) gets
+//	                                  the number of visible rows
+//	data-tc-search-index="<url>"      a static index, fetched once and cached:
+//	{fields:[{name,weight}], docs:[{id, url, fields:{name:text}}}]} rendered
+//	                                  into the aria-controls region
+//	data-tc-search-debounce="<ms>"    delay after the last keystroke
+//	data-tc-search-limit="<n>"        most results rendered from an index
+//
+// A response that arrives after a newer request started is discarded (a
+// sequence number plus AbortController), so a slow first response can never
+// overwrite the second. Enter runs the match at once but never during an IME
+// composition (isComposing or keyCode 229); Escape clears the field.
+//
+// Highlighting uses the CSS Custom Highlight API (range name "tc-search")
+// when window.CSS.highlights exists and falls back to <mark> elements built
+// from text nodes otherwise.
+//
+// Render it through SearchMatcherScript; never inline it by hand.
+const SearchMatcherJS = searchMatcherCoreJS + searchMatcherDriverJS
+
+// SearchMatcherScript renders the client matcher through ScriptComponent
+// (nonce'd, omit-empty). Every component that relies on window.tcSearch
+// emits it before its visible output.
+func SearchMatcherScript(nonce string) templ.Component {
+	return ScriptComponent(nonce, SearchMatcherJS, "search matcher script")
+}
+
+// searchMatcherCoreJS is the pure scoring rule. Fold lower-cases per
+// character so an index in the folded text is an index in the original.
+const searchMatcherCoreJS = "if(!window.tcSearch){window.tcSearch=(function(){" +
+	"'use strict';" +
+	"var ALNUM=/[\\p{L}\\p{Nd}]/u;" +
+	"function isSpace(c){return c===32||(c>=9&&c<=13)||c===133||c===160||c===5760||(c>=8192&&c<=8202)||c===8232||c===8233||c===8239||c===8287||c===12288;}" +
+	"function fold(text){var s=String(text==null?'':text),out='',i,low;for(i=0;i<s.length;i++){low=s.charAt(i).toLowerCase();out+=low.length===1?low:s.charAt(i);}return out;}" +
+	"function terms(query){var words=[],current='',quoted=false,active=false,s=String(query==null?'':query),i,c;" +
+	"for(i=0;i<s.length;i++){c=s.charCodeAt(i);" +
+	"if(c===34){quoted=!quoted;active=true;}" +
+	"else if(!quoted&&isSpace(c)){if(active){words.push(current);}current='';active=false;}" +
+	"else{current+=s.charAt(i);active=true;}}" +
+	"if(active){words.push(current);}return words;}" +
+	"function wordPrefix(field,term){var from=0,idx,at,head,prev;for(;;){idx=field.indexOf(term,from);if(idx<0){return false;}at=idx;if(at===0){return true;}" +
+	"head=field.slice(0,at);prev=head.charAt(head.length-1);if(head.charCodeAt(head.length-1)>=0xDC00&&head.charCodeAt(head.length-1)<=0xDFFF){prev=head.slice(-2);}" +
+	"if(!ALNUM.test(prev)){return true;}from=at+term.length;}}" +
+	"function fieldScore(field,term){if(field===''){return 0;}if(field===term){return 3;}if(wordPrefix(field,term)){return 2;}return field.indexOf(term)!==-1?1:0;}" +
+	"function score(query,fields,doc){var ts=terms(query),i,j;if(!ts.length){return 0;}" +
+	"var values=fields.map(function(f){var v=doc.fields&&doc.fields[f.name];return fold(v==null?'':v);});var total=0;" +
+	"for(i=0;i<ts.length;i++){var ft=fold(ts[i]),best=0;for(j=0;j<fields.length;j++){var w=fields[j].weight||1;var s=fieldScore(values[j],ft)*w;if(s>best){best=s;}}" +
+	"if(best===0){return 0;}total+=best;}return total;}" +
+	"function rank(query,fields,docs){var out=[],i;for(i=0;i<docs.length;i++){out.push({id:docs[i].id,score:score(query,fields,docs[i]),doc:docs[i]});}" +
+	"if(!terms(query).length){return out;}" +
+	"return out.filter(function(h){return h.score>0;}).sort(function(a,b){if(b.score!==a.score){return b.score-a.score;}return a.id<b.id?-1:(a.id>b.id?1:0);});}" +
+	"function matches(query,texts){var ts=terms(query);if(!ts.length){return true;}var folded=texts.map(function(t){return fold(t);});" +
+	"return ts.every(function(t){var ft=fold(t);return folded.some(function(f){return fieldScore(f,ft)>0;});});}" +
+	"function markRanges(root,query){var ranges=[],ts=terms(query),walker,n,text,folded,k,idx;" +
+	"if(!ts.length){return ranges;}" +
+	"walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);" +
+	"while((n=walker.nextNode())){" +
+	"if(!n.nodeValue||/^(SCRIPT|STYLE|MARK|TEMPLATE)$/i.test(n.parentNode.nodeName)){continue;}" +
+	"text=n.nodeValue;folded=fold(text);" +
+	"for(k=0;k<ts.length;k++){idx=folded.indexOf(fold(ts[k]));while(idx!==-1){ranges.push({node:n,start:idx,end:idx+ts[k].length});idx=folded.indexOf(fold(ts[k]),idx+1);}}}" +
+	"return ranges;}" +
+	"function unwrapMarks(root){var marks=root.querySelectorAll('mark'),i;for(i=0;i<marks.length;i++){var m=marks[i],p=m.parentNode;if(!p){continue;}p.replaceChild(m.firstChild||document.createTextNode(''),m);}root.normalize();}" +
+	"function highlight(root,query){var ranges,useAPI=!!(window.CSS&&CSS.highlights&&typeof Highlight==='function'),i,r;" +
+	"if(!useAPI){unwrapMarks(root);}" +
+	"ranges=markRanges(root,query).sort(function(a,b){return a.node===b.node?b.start-a.start:0;});" +
+	"if(!ranges.length){if(useAPI){CSS.highlights.delete('tc-search');}return;}" +
+	"if(useAPI){var h=new (Highlight)(document.createRange());for(i=0;i<ranges.length;i++){r=document.createRange();r.setStart(ranges[i].node,ranges[i].start);r.setEnd(ranges[i].node,ranges[i].end);h.add(r);}CSS.highlights.set('tc-search',h);return;}" +
+	"for(i=0;i<ranges.length;i++){var node=ranges[i].node;if(!node.nodeValue||ranges[i].end>node.nodeValue.length){continue;}var tail=node.splitText(ranges[i].start);tail.splitText(ranges[i].end-ranges[i].start);" +
+	"var mark=document.createElement('mark');node.parentNode.insertBefore(mark,tail);mark.appendChild(tail);}}" +
+	"return {fold:fold,terms:terms,fieldScore:fieldScore,score:score,rank:rank,matches:matches,highlight:highlight};})()}"
+
+// searchMatcherDriverJS is the behaviour half over [data-tc-search] inputs.
+const searchMatcherDriverJS = "(function(){" +
+	"'use strict';" +
+	"if(!window.tcSearch||window.tcSearchDriverAttached){return;}window.tcSearchDriverAttached=true;" +
+	"var S=window.tcSearch,seq=0,timer=null,controller=null,cache={}," +
+	"limitOf=function(input){var n=parseInt(input.getAttribute('data-tc-search-limit'),10);return isNaN(n)||n<1?20:n;}," +
+	"delayOf=function(input){var n=parseInt(input.getAttribute('data-tc-search-debounce'),10);return isNaN(n)?300:Math.max(0,n);}," +
+	"regionOf=function(input){var id=input.getAttribute('aria-controls');var el=id?document.getElementById(id):null;return el||input.closest('[data-tc-search-box]')||document;};" +
+	"function textFieldsOf(row){var named=row.querySelectorAll('[data-tc-search-field]'),texts=[],i;if(!named.length){return [row.textContent];}" +
+	"for(i=0;i<named.length;i++){texts.push(named[i].textContent);}return texts;}" +
+	"function setCount(scope,count){var el=scope.querySelector('[data-tc-search-count]');if(!el){return;}el.setAttribute('data-tc-search-count-value',String(count));" +
+	"var slot=el.querySelector('[data-tc-search-count-value]');if(slot){slot.textContent=String(count);}else{el.textContent=String(count);}}" +
+	"function filterRows(input){var selector=input.getAttribute('data-tc-search-rows');var container=selector?document.querySelector(selector):null;if(!container){return;}" +
+	"var rows=container.querySelectorAll('[data-tc-search-item]'),visible=0,i;for(i=0;i<rows.length;i++){var hit=S.matches(input.value,textFieldsOf(rows[i]));rows[i].hidden=!hit;if(hit){visible++;}}" +
+	"container.setAttribute('data-tc-search-empty',visible===0&&rows.length>0?'true':'false');setCount(container,visible);}" +
+	"function loadIndex(url){if(cache[url]){return cache[url];}" +
+	"cache[url]=fetch(url,{credentials:'same-origin'}).then(function(res){if(!res.ok){throw new Error('search index '+res.status);}" +
+	"return res.json();}).then(function(ix){var fields=(ix&&ix.fields||[]).map(function(f){return {name:String(f.name),weight:Number(f.weight)||0};});" +
+	"if(!fields.length){throw new Error('search index has no fields');}return {fields:fields,docs:(ix&&ix.docs)||[]};}," +
+	"function(err){delete cache[url];throw err;});return cache[url];}" +
+	"function fill(node,doc){var slots=node.querySelectorAll('[data-tc-search-field]'),links=node.querySelectorAll('[data-tc-search-href]'),i;" +
+	"for(i=0;i<slots.length;i++){var key=slots[i].getAttribute('data-tc-search-field');slots[i].textContent=doc.fields&&doc.fields[key]!=null?String(doc.fields[key]):'';}" +
+	"for(i=0;i<links.length;i++){var href=links[i].getAttribute('data-tc-search-href');links[i].setAttribute('href',href&&href!=='true'?String(doc.fields[href]||''):String(doc.url||''));}}" +
+	"function defaultValue(doc,fields,names){var i,j;for(j=0;j<names.length;j++){for(i=0;i<fields.length;i++){if(fields[i].name===names[j]&&doc.fields&&doc.fields[names[j]]){return String(doc.fields[names[j]]);}}}return '';}" +
+	"function buildDefault(doc,fields){var li=document.createElement('li'),a=document.createElement('a'),title=document.createElement('span'),body=defaultValue(doc,fields,['body','description','text']);" +
+	"a.setAttribute('href',String(doc.url||''));title.setAttribute('data-tc-search-highlight','');title.setAttribute('data-tc-search-field','title');" +
+	"title.textContent=defaultValue(doc,fields,['title','name','label'])||String(doc.id||'');a.appendChild(title);li.appendChild(a);" +
+	"if(body){var p=document.createElement('p');p.setAttribute('data-tc-search-highlight','');p.setAttribute('data-tc-search-field','body');p.textContent=body;li.appendChild(p);}return li;}" +
+	"function buildFromTemplate(template,doc){var node=template.content.firstElementChild.cloneNode(true);fill(node,doc);return node;}" +
+	"function renderIndex(input){var target=regionOf(input),url=input.getAttribute('data-tc-search-index');if(!url||!target.replaceChildren){return;}" +
+	"var my=++seq;if(controller){controller.abort();}controller=typeof AbortController==='function'?new AbortController():null;" +
+	"loadIndex(url).then(function(ix){if(my!==seq){return;}" +
+	"var template=target.querySelector('template[data-tc-search-template]')||document.getElementById(target.id+'-template');" +
+	"var hits=S.rank(input.value,ix.fields,ix.docs),top=hits.slice(0,limitOf(input)),list=document.createElement('ul'),old=target.querySelectorAll('[data-tc-search-list]'),i;" +
+	"list.setAttribute('data-tc-search-list','');for(i=0;i<top.length;i++){list.appendChild(template?buildFromTemplate(template,top[i].doc):buildDefault(top[i].doc,ix.fields));}" +
+	"for(i=0;i<old.length;i++){old[i].remove();}target.appendChild(list);" +
+	"target.setAttribute('data-tc-search-empty',top.length===0?'true':'false');setCount(target,top.length);" +
+	"var marked=target.querySelectorAll('[data-tc-search-highlight]');for(i=0;i<marked.length;i++){S.highlight(marked[i],input.value);}}," +
+	"function(err){if(my!==seq){return;}target.setAttribute('data-tc-search-error','true');});}" +
+	"function run(input){if(input.getAttribute('data-tc-search-rows')){filterRows(input);}if(input.getAttribute('data-tc-search-index')){renderIndex(input);}}" +
+	"function schedule(input){if(timer){clearTimeout(timer);timer=null;}var wait=delayOf(input);if(!wait){run(input);return;}timer=setTimeout(function(){timer=null;run(input);},wait);}" +
+	"document.addEventListener('input',function(e){var input=e.target.closest?e.target.closest('[data-tc-search]'):null;if(!input){return;}schedule(input);});" +
+	"document.addEventListener('keydown',function(e){" +
+	"var input=e.target.closest?e.target.closest('[data-tc-search]'):null;if(!input){return;}" +
+	"if(e.isComposing||e.keyCode===229){return;}" +
+	"if(e.key==='Enter'){if(timer){clearTimeout(timer);timer=null;}run(input);return;}" +
+	"if(e.key==='Escape'&&input.value){input.value='';run(input);input.dispatchEvent(new Event('input',{bubbles:true}));e.preventDefault();}});" +
+	"document.addEventListener('click',function(e){var button=e.target.closest?e.target.closest('[data-tc-search-clear]'):null;if(!button){return;}" +
+	"var region=button.closest('[data-tc-search-results]'),box=button.closest('[data-tc-search-box]'),id=region?region.id:'';" +
+	"var input=id?document.querySelector('[aria-controls=\"'+id+'\"]'):null;input=input||((box||document).querySelector('[data-tc-search]'));" +
+	"if(!input){return;}e.preventDefault();if(timer){clearTimeout(timer);timer=null;}input.value='';run(input);input.focus();" +
+	"input.dispatchEvent(new Event('input',{bubbles:true}));});" +
+	"})();\n"
 
 # ── utils/svg/doc.go ─────────────────────────────────────────────
 // Package svg provides shared SVG rendering primitives and path constants
@@ -22877,6 +23696,80 @@ func clampPercent(percent int) int {
 	}
 }
 
+// searchEventName is the native event of <input type="search">: the user pressed
+// Enter or cleared the field. It is deliberately NOT an Event constant — it
+// is a trigger-only name, not a value consumers select.
+const searchEventName = "search"
+
+// DefaultDebounceMS is the delay a search or filter input waits after the
+// last keystroke before it sends its request: long enough to skip past a
+// word being typed, short enough that the results feel immediate. It is the
+// zero-value default of forms.SearchInputProps and forms.SearchBoxProps
+// (forms.FilterInputProps keeps its documented zero-means-none contract).
+const DefaultDebounceMS = 300
+
+// HxSyncReplace is the hx-sync strategy of a wired search input: a new
+// request from the same element ABORTS the one still in flight, so a slow
+// first response can never overwrite a later one (ADR-0051). htmx only —
+// Datastar has no hx-sync attribute.
+const HxSyncReplace = "this:replace"
+
+// SearchTrigger renders the hx-trigger of a search input for the given
+// debounce in milliseconds:
+//
+//	n > 0 → "input changed delay:<n>ms, search"
+//	n = 0 → "input, search"
+//	n < 0 → "input"
+//
+// "changed" skips an input event that left the value as it was; the native
+// "search" event fires when the user presses Enter or clears the field, so
+// an explicit submit is never held back by the delay. The plain event name
+// (no filter expression such as keyup[key=='Enter']) is deliberate: htmx
+// compiles filter expressions with new Function, which a script-src CSP
+// without 'unsafe-eval' blocks.
+func SearchTrigger(debounceMS int) string {
+	if debounceMS < 0 {
+		return string(EventInput)
+	}
+
+	trigger := string(EventInput)
+	if debounceMS > 0 {
+		trigger += " changed delay:" + strconv.Itoa(debounceMS) + "ms"
+	}
+
+	return trigger + ", " + searchEventName
+}
+
+// SearchInputAttributes renders the wiring of a text input that searches or
+// filters as the user types: the action with the input-event and
+// form-encoding defaults, the search trigger, and — under htmx only —
+// hx-sync="this:replace" so a stale response is replaced, never applied
+// over a newer one. debounceMS follows SearchTrigger; a nil action or an
+// empty URL wires nothing (nil). Under Datastar the output is exactly
+// Action.WithFormDefaults(EventInput).Attributes(): the debounce stays the
+// __debounce.<n>ms event modifier and no sync attribute exists.
+func SearchInputAttributes(w *Action, debounceMS int) templ.Attributes {
+	if w == nil {
+		return nil
+	}
+
+	action := w.WithFormDefaults(EventInput)
+	action.DebounceMS = max(debounceMS, 0)
+
+	attrs := action.Attributes()
+	if attrs == nil || action.transport() == TransportDatastar {
+		return attrs
+	}
+
+	if action.Event == EventInput && action.ThrottleMS == 0 {
+		attrs["hx-trigger"] = SearchTrigger(debounceMS)
+	}
+
+	attrs["hx-sync"] = HxSyncReplace
+
+	return attrs
+}
+
 # ── utils/wire/wire.go ─────────────────────────────────────────────
 package wire
 
@@ -23102,6 +23995,10 @@ type Action struct {
 	// exclusive; setting both renders both (Datastar pipelines them
 	// delay-then-throttle) — prefer one.
 	ThrottleMS int
+	// PushURL asks htmx to update the browser URL with each request
+	// (hx-push-url="true"), so a search result page is shareable and Reload
+	// repeats it. Datastar has no equivalent and ignores the field.
+	PushURL bool
 	// PreventDefault suppresses the triggering event's native default action
 	// in the Datastar dialect (the __prevent event modifier). The runtime
 	// auto-preventDefaults ONLY form+submit — decoded from the pinned v1.0.3
@@ -23195,6 +24092,10 @@ func (a Action) htmxAttributes() templ.Attributes {
 
 	if a.Target != "" {
 		attrs["hx-target"] = a.Target
+	}
+
+	if a.PushURL {
+		attrs["hx-push-url"] = "true"
 	}
 
 	if style := htmxSwapStyle(a.Swap); style != "" {

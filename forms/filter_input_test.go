@@ -51,7 +51,8 @@ func TestFilterInputWiring(t *testing.T) {
 				URL: "/api/search",
 			},
 		}))
-		utils.AssertContains(t, output, `hx-trigger="input, search"`)
+		utils.AssertContains(t, output, `hx-trigger="input"`)
+		utils.AssertContains(t, output, `hx-sync="this:replace"`)
 		utils.AssertNotContains(t, output, "delay:")
 	})
 

@@ -93,3 +93,26 @@ func ExampleForm_wire() {
 	})
 	// Output:
 }
+
+func ExampleSearchInput() {
+	_ = SearchInput(SearchInputProps{
+		Name:    "q",
+		Label:   "Search users",
+		Results: "user-results",
+		Wire: &wire.Action{
+			URL:    "/api/users/search",
+			Target: "#user-results",
+		},
+	})
+	// Output:
+}
+
+func ExampleSearchBox() {
+	_ = SearchBox(SearchBoxProps{
+		Action:  "/users",
+		Label:   "Search users",
+		Results: "user-results",
+		PushURL: true,
+	})
+	// Output:
+}

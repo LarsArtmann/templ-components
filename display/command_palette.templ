@@ -146,5 +146,6 @@ templ CommandPalette(props CommandPaletteProps) {
 			</div>
 		</div>
 	</dialog>
+	@utils.SearchMatcherScript(props.Nonce)
 	@utils.ScriptComponent(props.Nonce, commandPaletteJS(id), "command palette script")
 }

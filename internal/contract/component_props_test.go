@@ -92,6 +92,8 @@ func componentTypes() []any {
 		forms.RadioGroupProps{},
 		forms.FilterDropdownProps{},
 		forms.FilterInputProps{},
+		forms.SearchInputProps{},
+		forms.SearchBoxProps{},
 		forms.FilterBarProps{},
 		forms.FilterChipsProps{},
 		forms.SegmentedControlProps{},
@@ -165,6 +167,7 @@ func componentTypes() []any {
 		display.SegmentBarProps{},
 		display.LightboxProps{},
 		display.ProseProps{},
+		display.SearchResultsProps{},
 
 		// feedback/layout/navigation/htmx additions (2026-09-13)
 		navigation.FooterProps{},

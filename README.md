@@ -84,7 +84,7 @@ UI in a Go binary — without adopting a frontend stack.
 - **Security and polish are defaults, not TODOs.** CSP-nonce threading on every script, dark mode and `prefers-reduced-motion` support on every component, logical RTL properties throughout — each enforced by a regression test, not a code-review memo. Every nonce-consuming component is inventoried in [`docs/nonce-consumers.md`](docs/nonce-consumers.md), and `tc doctor` scans your repo for nonce-less call sites.
 - **Pay for what you use.** Pure Go + templ + Tailwind CSS v4 in seven small modules; import one package or all of them.
 
-140 server-rendered components · 76 typed string enums (75 with IsValid()) · 102 SVG icons — in one `go get`.
+143 server-rendered components · 76 typed string enums (75 with IsValid()) · 102 SVG icons — in one `go get`.
 
 The long-form pitch, with screenshots: [Why templ-components](https://templcomponents.lars.software/sales).
 
@@ -111,7 +111,7 @@ Components build on the native platform first — no polyfills, no framework JS:
 | SVG icons      | 102                                                                               |
 | Typed enums    | 76 (75 with IsValid)                                                              |
 | Packages       | 19 (across 7 Go modules)                                                          |
-| Tests          | ~1750 test functions + ~1,900 subtests                                            |
+| Tests          | ~1800 test functions + ~1,900 subtests                                            |
 | Visual goldens | 206 pixel-level regression tests (chromedp)                                       |
 | Dependencies   | 3 (`templ`, `tailwind-merge-go`, `go-error-family`)                               |
 | Last verified  | 2026-11-04 (recompute via `go test ./utils/... -run TestDocsCountDrift -count=1`) |
@@ -148,7 +148,7 @@ class of project is best at — lives in
 
 ## Component Catalog
 
-### `display` — Data Display (53 components)
+### `display` — Data Display (54 components)
 
 Cards, tables (Table + DataTable), tabs, modals, badges, buttons, avatars, tooltips, accordions, dropdowns, stat cards, page headers, definition lists, responsive grid, carousel, sparklines, bar charts, external links, collapsible sections, copyable code blocks, heatmaps, **native SVG charts** (LineChart, AreaChart, PieChart/Donut), **dual-transport kanban boards** (drag-and-drop + keyboard moves, optimistic moves with a pending register + failure revert), eyebrows, terminal-style log scrollbacks, and more.
 
@@ -219,7 +219,7 @@ Alerts, toasts, spinners, progress bars, skeletons, step indicators, loading sta
 @feedback.SkeletonCardGrid(feedback.SkeletonCardGridProps{Count: 6})
 ```
 
-### `forms` — Form Controls (26 components)
+### `forms` — Form Controls (28 components)
 
 Inputs, selects, textareas, checkboxes, radios, toggles, file inputs, date pickers, comboboxes, sliders, ratings, tags input, validation, debounced filter inputs.
 
@@ -423,7 +423,7 @@ of regression:
 
 | Tier                     | What                                                                 | Where                                | Catches                                                                                                                                         |
 | ------------------------ | -------------------------------------------------------------------- | ------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| **HTML golden**          | Snapshot the rendered HTML (CSS classes sorted, auto-IDs normalized) | `utils/golden` — 360 `.golden` files | Structure, attribute, and class changes                                                                                                         |
+| **HTML golden**          | Snapshot the rendered HTML (CSS classes sorted, auto-IDs normalized) | `utils/golden` — 362 `.golden` files | Structure, attribute, and class changes                                                                                                         |
 | **Drift-guard scanners** | Cross-cutting invariant tests                                        | `utils/`                             | Dark-mode gaps, missing `motion-reduce:`, physical RTL props, CSP nonce regressions, lint-config drift, stale CSS, ordered-substring flake risk |
 | **Visual regression**    | Pixel-level PNG diff in headless Chromium                            | `visualtest/` (separate module)      | Layout shifts, dark-mode color regressions, RTL mirroring                                                                                       |
 
