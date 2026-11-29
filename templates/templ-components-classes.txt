@@ -19861,6 +19861,12 @@ var update = flag.Bool("update", false, "update golden files instead of comparin
 // rewrites the expression instead of normalizing it.
 var classRe = regexp.MustCompile(`(?m)(^|\s)class="([^"]*)"`)
 
+// classReSubmatches is the number of strings classRe's FindStringSubmatch
+// returns: the full match, the boundary prefix (group 1), and the class value
+// (group 2). A shorter slice means the regex shape changed, and
+// normalizeClasses leaves the match untouched rather than corrupt it.
+const classReSubmatches = 3
+
 // autoIDRe matches EnsureID-generated identifiers (utils.EnsureID):
 // tc-<prefix>-<digits>-<digits> (fallback: timestamp + counter — tried first because digits are valid hex)
 // tc-<prefix>-<16 hex chars> (crypto/rand primary path)
@@ -19987,7 +19993,7 @@ func normalizeIDs(html string) string {
 func normalizeClasses(html string) string {
 	return classRe.ReplaceAllStringFunc(html, func(match string) string {
 		sub := classRe.FindStringSubmatch(match)
-		if len(sub) < 3 {
+		if len(sub) < classReSubmatches {
 			return match
 		}
 
@@ -27991,42 +27997,17 @@ func jsStringLiteral(s string) string {
 	b.WriteByte('\'')
 
 	for i := 0; i < len(s); {
-		c := s[i]
-		if c < utf8.RuneSelf {
+		currentByte := s[i]
+		if currentByte < utf8.RuneSelf {
 			i++
 
-			switch c {
-			case '\\', '\'':
-				b.WriteByte('\\')
-				b.WriteByte(c)
-			case '\n':
-				b.WriteString(`\n`)
-			case '\r':
-				b.WriteString(`\r`)
-			default:
-				if c < 0x20 || c == 0x7f {
-					writeHexEscape(&b, c)
-
-					continue
-				}
-
-				b.WriteByte(c)
-			}
+			writeASCIIByte(&b, currentByte)
 
 			continue
 		}
 
 		r, size := utf8.DecodeRuneInString(s[i:])
-		switch {
-		case r == utf8.RuneError && size == 1:
-			writeHexEscape(&b, c)
-		case r == '\u2028':
-			b.WriteString(`\u2028`)
-		case r == '\u2029':
-			b.WriteString(`\u2029`)
-		default:
-			b.WriteString(s[i : i+size])
-		}
+		writeRuneBytes(&b, r, currentByte, s[i:i+size])
 
 		i += size
 	}
@@ -28034,6 +28015,48 @@ func jsStringLiteral(s string) string {
 	b.WriteByte('\'')
 
 	return b.String()
+}
+
+// writeASCIIByte appends one ASCII byte (anything below utf8.RuneSelf):
+// quotes and backslashes are escaped, line breaks use their short escapes,
+// control characters and DEL use hex escapes, everything printable passes
+// through verbatim.
+func writeASCIIByte(b *strings.Builder, currentByte byte) {
+	switch currentByte {
+	case '\\', '\'':
+		b.WriteByte('\\')
+		b.WriteByte(currentByte)
+	case '\n':
+		b.WriteString(`\n`)
+	case '\r':
+		b.WriteString(`\r`)
+	default:
+		if currentByte < 0x20 || currentByte == 0x7f {
+			writeHexEscape(b, currentByte)
+
+			return
+		}
+
+		b.WriteByte(currentByte)
+	}
+}
+
+// writeRuneBytes appends one non-ASCII rune to the literal. Invalid UTF-8
+// (RuneError decoded from a single byte) falls back to the hex escape of the
+// offending lead byte; the Unicode line and paragraph separators are always
+// escaped (the two separators a JS string literal must not carry verbatim);
+// every other rune passes through verbatim. raw is the rune's UTF-8 encoding.
+func writeRuneBytes(b *strings.Builder, r rune, leadByte byte, raw string) {
+	switch {
+	case r == utf8.RuneError && len(raw) == 1:
+		writeHexEscape(b, leadByte)
+	case r == '\u2028':
+		b.WriteString(`\u2028`)
+	case r == '\u2029':
+		b.WriteString(`\u2029`)
+	default:
+		b.WriteString(raw)
+	}
 }
 
 // writeHexEscape appends \xNN for one non-printable byte.
@@ -28055,8 +28078,14 @@ import (
 )
 
 // signalChipBaseClass is the chip shape both looks share. BaseProps.Class
-// merges into it.
-const signalChipBaseClass = "inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none motion-reduce:duration-0"
+// merges into it. The focus ring is pinned to black (light) and white (dark)
+// instead of inheriting currentColor: the pressed look paints the label
+// white, so the inherited ring faded into the light page background exactly
+// when the chip was pressed. The pinned pair keeps WCAG 1.4.11 non-text
+// contrast (3:1) against BOTH adjacent surfaces — the pressed chip's accent
+// fill (accent 600 in both themes) and the page background — in either
+// theme, under the demo's branded accent ramp and the library default alike.
+const signalChipBaseClass = "inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-white motion-reduce:transition-none motion-reduce:duration-0"
 
 // signalChipSelectedClass is the pressed look: filled with the accent ramp,
 // white label on top. The fill is the accent 600 shade at rest in BOTH

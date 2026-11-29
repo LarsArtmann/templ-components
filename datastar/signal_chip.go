@@ -208,42 +208,17 @@ func jsStringLiteral(s string) string {
 	b.WriteByte('\'')
 
 	for i := 0; i < len(s); {
-		c := s[i]
-		if c < utf8.RuneSelf {
+		currentByte := s[i]
+		if currentByte < utf8.RuneSelf {
 			i++
 
-			switch c {
-			case '\\', '\'':
-				b.WriteByte('\\')
-				b.WriteByte(c)
-			case '\n':
-				b.WriteString(`\n`)
-			case '\r':
-				b.WriteString(`\r`)
-			default:
-				if c < 0x20 || c == 0x7f {
-					writeHexEscape(&b, c)
-
-					continue
-				}
-
-				b.WriteByte(c)
-			}
+			writeASCIIByte(&b, currentByte)
 
 			continue
 		}
 
 		r, size := utf8.DecodeRuneInString(s[i:])
-		switch {
-		case r == utf8.RuneError && size == 1:
-			writeHexEscape(&b, c)
-		case r == '\u2028':
-			b.WriteString(`\u2028`)
-		case r == '\u2029':
-			b.WriteString(`\u2029`)
-		default:
-			b.WriteString(s[i : i+size])
-		}
+		writeRuneBytes(&b, r, currentByte, s[i:i+size])
 
 		i += size
 	}
@@ -251,6 +226,48 @@ func jsStringLiteral(s string) string {
 	b.WriteByte('\'')
 
 	return b.String()
+}
+
+// writeASCIIByte appends one ASCII byte (anything below utf8.RuneSelf):
+// quotes and backslashes are escaped, line breaks use their short escapes,
+// control characters and DEL use hex escapes, everything printable passes
+// through verbatim.
+func writeASCIIByte(b *strings.Builder, currentByte byte) {
+	switch currentByte {
+	case '\\', '\'':
+		b.WriteByte('\\')
+		b.WriteByte(currentByte)
+	case '\n':
+		b.WriteString(`\n`)
+	case '\r':
+		b.WriteString(`\r`)
+	default:
+		if currentByte < 0x20 || currentByte == 0x7f {
+			writeHexEscape(b, currentByte)
+
+			return
+		}
+
+		b.WriteByte(currentByte)
+	}
+}
+
+// writeRuneBytes appends one non-ASCII rune to the literal. Invalid UTF-8
+// (RuneError decoded from a single byte) falls back to the hex escape of the
+// offending lead byte; the Unicode line and paragraph separators are always
+// escaped (the two separators a JS string literal must not carry verbatim);
+// every other rune passes through verbatim. raw is the rune's UTF-8 encoding.
+func writeRuneBytes(b *strings.Builder, r rune, leadByte byte, raw string) {
+	switch {
+	case r == utf8.RuneError && len(raw) == 1:
+		writeHexEscape(b, leadByte)
+	case r == '\u2028':
+		b.WriteString(`\u2028`)
+	case r == '\u2029':
+		b.WriteString(`\u2029`)
+	default:
+		b.WriteString(raw)
+	}
 }
 
 // writeHexEscape appends \xNN for one non-printable byte.

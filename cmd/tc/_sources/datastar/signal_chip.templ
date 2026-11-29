@@ -7,8 +7,14 @@ import (
 )
 
 // signalChipBaseClass is the chip shape both looks share. BaseProps.Class
-// merges into it.
-const signalChipBaseClass = "inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none motion-reduce:duration-0"
+// merges into it. The focus ring is pinned to black (light) and white (dark)
+// instead of inheriting currentColor: the pressed look paints the label
+// white, so the inherited ring faded into the light page background exactly
+// when the chip was pressed. The pinned pair keeps WCAG 1.4.11 non-text
+// contrast (3:1) against BOTH adjacent surfaces — the pressed chip's accent
+// fill (accent 600 in both themes) and the page background — in either
+// theme, under the demo's branded accent ramp and the library default alike.
+const signalChipBaseClass = "inline-flex cursor-pointer items-center rounded-full border px-3 py-1 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black dark:focus-visible:outline-white motion-reduce:transition-none motion-reduce:duration-0"
 
 // signalChipSelectedClass is the pressed look: filled with the accent ramp,
 // white label on top. The fill is the accent 600 shade at rest in BOTH

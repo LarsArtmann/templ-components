@@ -259,6 +259,17 @@ func TestDatastarSignalChipDemo(t *testing.T) {
 // The chip label and its count badge are 14px.
 const wcagAATextContrast = 4.5
 
+const (
+	// contrastSetupSteps is the length of the sweep's shared setup actions:
+	// navigate, runtime-ready poll, hover-capability probe.
+	contrastSetupSteps = 3
+
+	// contrastThemeSteps is the number of actions appended per theme:
+	// theme toggle, animation settle, rest capture, pressed-chip hover,
+	// settle, capture, unpressed-chip hover, settle, capture, reset, settle.
+	contrastThemeSteps = 11
+)
+
 // contrastRecord is one browser-measured WCAG contrast ratio. Name spells
 // out what was measured; see contrastRecordName.
 type contrastRecord struct {
@@ -312,13 +323,16 @@ func TestDatastarSignalChipContrast(t *testing.T) {
 			records      []contrastRecord
 		)
 
-		steps := []chromedp.Action[chromedp.Void]{
-			chromedp.Navigate(srv.URL + "/" + palette.query),
+		themes := []string{"light", "dark"}
+
+		steps := make([]chromedp.Action[chromedp.Void], 0, contrastSetupSteps+len(themes)*contrastThemeSteps)
+		steps = append(steps,
+			chromedp.Navigate(srv.URL+"/"+palette.query),
 			pollTrue(`window.__dsReady===true && document.querySelectorAll('#chips button').length===3`),
 			evalExprInto(`matchMedia('(hover: hover)').matches`, &hoverCapable),
-		}
+		)
 
-		for _, theme := range []string{"light", "dark"} {
+		for _, theme := range themes {
 			steps = append(steps,
 				evalVoid(`document.documentElement.classList.toggle('dark', `+strconv.FormatBool(theme == "dark")+`)`),
 				waitAnimationsSettled(),

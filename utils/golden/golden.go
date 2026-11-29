@@ -38,6 +38,12 @@ var update = flag.Bool("update", false, "update golden files instead of comparin
 // rewrites the expression instead of normalizing it.
 var classRe = regexp.MustCompile(`(?m)(^|\s)class="([^"]*)"`)
 
+// classReSubmatches is the number of strings classRe's FindStringSubmatch
+// returns: the full match, the boundary prefix (group 1), and the class value
+// (group 2). A shorter slice means the regex shape changed, and
+// normalizeClasses leaves the match untouched rather than corrupt it.
+const classReSubmatches = 3
+
 // autoIDRe matches EnsureID-generated identifiers (utils.EnsureID):
 // tc-<prefix>-<digits>-<digits> (fallback: timestamp + counter — tried first because digits are valid hex)
 // tc-<prefix>-<16 hex chars> (crypto/rand primary path)
@@ -164,7 +170,7 @@ func normalizeIDs(html string) string {
 func normalizeClasses(html string) string {
 	return classRe.ReplaceAllStringFunc(html, func(match string) string {
 		sub := classRe.FindStringSubmatch(match)
-		if len(sub) < 3 {
+		if len(sub) < classReSubmatches {
 			return match
 		}
 
