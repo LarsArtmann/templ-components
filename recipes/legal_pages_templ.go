@@ -380,7 +380,7 @@ func legalTitleBlock(page legalPage) templ.Component {
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "\" class=\"flex items-center gap-1.5 rounded-sm hover:text-gray-900 hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 21, "\" class=\"-m-1.5 flex items-center gap-1.5 rounded-sm p-1.5 hover:text-gray-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:text-white\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

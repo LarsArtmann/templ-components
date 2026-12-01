@@ -108,7 +108,7 @@ templ legalTitleBlock(page legalPage) {
 				for _, link := range page.related {
 					<a
 						href={ link.Href }
-						class="flex items-center gap-1.5 rounded-sm hover:text-gray-900 hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+						class="-m-1.5 flex items-center gap-1.5 rounded-sm p-1.5 hover:text-gray-900 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:text-white"
 					>
 						@icons.Icon(icons.Document, "h-4 w-4 flex-shrink-0")
 						<span>{ link.Label }</span>

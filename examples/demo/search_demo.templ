@@ -20,12 +20,14 @@ templ searchDemoSection() {
 			Debounce:    150,
 		})
 		<div id="demo-search-rows" class="divide-y divide-gray-200 dark:divide-gray-800">
-			for _, u := range demoUsers() {
-				<li class="flex items-center justify-between py-2 text-sm" data-tc-search-item>
-					<span data-tc-search-field>{ u.name }</span>
-					<span class="text-gray-500 dark:text-gray-400" data-tc-search-field>{ u.email }</span>
-				</li>
-			}
+			<ul class="divide-y divide-gray-200 dark:divide-gray-800">
+				for _, u := range demoUsers() {
+					<li class="flex items-center justify-between py-2 text-sm" data-tc-search-item>
+						<span data-tc-search-field>{ u.name }</span>
+						<span class="text-gray-500 dark:text-gray-400" data-tc-search-field>{ u.email }</span>
+					</li>
+				}
+			</ul>
 			<p class="py-2 text-xs text-gray-500 dark:text-gray-400">
 				<span data-tc-search-count>{ len(demoUsers()) }</span> of { len(demoUsers()) } shown
 			</p>

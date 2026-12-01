@@ -33,7 +33,7 @@ func commandPaletteE2EPage() templ.Component {
 					{Label: "External docs", Href: "https://example.com"},
 				}},
 				{Label: "Actions", Items: []display.CommandItem{
-					{Label: "Run job", Hint: "wire flow", Wire: action},
+					{Label: "Run job", Hint: "action flow", Wire: action},
 				}},
 			},
 		}
@@ -222,7 +222,7 @@ func TestCommandPaletteActiveOptionIsAriaSelectedE2E(t *testing.T) {
 		pollTrue(`document.getElementById('e2e-palette-item-2').getAttribute('data-tc-palette-hidden')==='true'`, pollFast()...),
 		pollTrue(ariaSelectedJS("e2e-palette-item-0", "e2e-palette-item-1"), pollFast()...),
 	); err != nil {
-		t.Fatalf("first active option is not aria-selected: %v", err)
+		t.Fatalf("first active option is not aria-selected: %v\noptions [id, hidden, aria-selected, active, input]: %s", err, paletteOptionState(tabCtx))
 	}
 
 	// ArrowDown moves the active option to the next visible row; the
@@ -231,8 +231,28 @@ func TestCommandPaletteActiveOptionIsAriaSelectedE2E(t *testing.T) {
 		evalVoid(dispatchKeyJS("#e2e-palette-input", "ArrowDown", false, false)),
 		pollTrue(ariaSelectedJS("e2e-palette-item-1", "e2e-palette-item-0"), pollFast()...),
 	); err != nil {
-		t.Fatalf("ArrowDown did not move aria-selected: %v", err)
+		t.Fatalf("ArrowDown did not move aria-selected: %v\noptions [id, hidden, aria-selected, active, input]: %s", err, paletteOptionState(tabCtx))
 	}
+}
+
+// paletteOptionState returns the palette's option attributes as JSON so a
+// failed assertion names the state the browser was actually in.
+func paletteOptionState(ctx context.Context) string {
+	var snapshot string
+
+	err := chromedp.Do(ctx, chromedp.Func(func(ctx context.Context, tgt *chromedp.Target) error {
+		value, err := chromedp.Evaluate[string](
+			`JSON.stringify(Array.from(document.querySelectorAll('[data-tc-palette-item]')).map(function(o){return [o.id,o.getAttribute('data-tc-palette-hidden'),o.getAttribute('aria-selected'),o.hasAttribute('data-tc-palette-active')]}).concat([['input',document.getElementById('e2e-palette-input').value]]))`,
+		)(ctx, tgt)
+		snapshot = value
+
+		return err
+	}))
+	if err != nil {
+		return "unavailable: " + err.Error() + " " + snapshot
+	}
+
+	return snapshot
 }
 
 // ariaSelectedJS is the in-page predicate "active is selected, other is not".
