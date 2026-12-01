@@ -3,8 +3,6 @@ package wire
 import (
 	"strings"
 	"testing"
-
-	"github.com/a-h/templ"
 )
 
 func TestDefaultDebounceMSMatchesSearchTriggerDefault(t *testing.T) {
@@ -27,7 +25,11 @@ func TestSearchTrigger(t *testing.T) {
 		debounce int
 		want     string
 	}{
-		{name: "positive debounce delays the input and adds the search event", debounce: 300, want: "input changed delay:300ms, search"},
+		{
+			name:     "positive debounce delays the input and adds the search event",
+			debounce: 300,
+			want:     "input changed delay:300ms, search",
+		},
 		{name: "custom debounce", debounce: 50, want: "input changed delay:50ms, search"},
 		{name: "zero debounce keeps the search event without a delay", debounce: 0, want: "input, search"},
 		{name: "negative debounce is the plain input event", debounce: -1, want: "input"},
@@ -50,7 +52,11 @@ func TestSearchTriggerNeverUsesACSPUnsafeFilter(t *testing.T) {
 	for _, debounce := range []int{-1, 0, 1, DefaultDebounceMS} {
 		got := SearchTrigger(debounce)
 		if strings.Contains(got, "[") || strings.Contains(got, "==") {
-			t.Errorf("SearchTrigger(%d) = %q carries a filter expression; htmx compiles those with new Function", debounce, got)
+			t.Errorf(
+				"SearchTrigger(%d) = %q carries a filter expression; htmx compiles those with new Function",
+				debounce,
+				got,
+			)
 		}
 	}
 }
@@ -80,7 +86,10 @@ func TestSearchInputAttributes(t *testing.T) {
 		t.Parallel()
 
 		attrs := SearchInputAttributes(base(TransportDatastar), 300)
-		if got, _ := attrs["data-on:input__debounce.300ms"].(string); !strings.Contains(got, "@get('/api/search', {contentType: 'form'})") {
+		if got, _ := attrs["data-on:input__debounce.300ms"].(string); !strings.Contains(
+			got,
+			"@get('/api/search', {contentType: 'form'})",
+		) {
 			t.Errorf("data-on:input__debounce.300ms = %q, want the form-encoded get", got)
 		}
 
@@ -97,6 +106,7 @@ func TestSearchInputAttributes(t *testing.T) {
 		got := SearchInputAttributes(base(TransportDatastar), 300)
 		action := base(TransportDatastar).WithFormDefaults(EventInput)
 		action.DebounceMS = 300
+
 		want := action.Attributes()
 		if len(got) != len(want) {
 			t.Fatalf("Datastar search wiring %v differs from the form-defaulted action %v", got, want)
@@ -176,7 +186,7 @@ func TestSearchInputAttributesEdgeCases(t *testing.T) {
 func TestSearchInputAttributesAreHTMXOnlyForSync(t *testing.T) {
 	t.Parallel()
 
-	var attrs templ.Attributes = SearchInputAttributes(&Action{URL: "/api/search"}, 0)
+	attrs := SearchInputAttributes(&Action{URL: "/api/search"}, 0)
 	if got, _ := attrs["hx-sync"].(string); got != HxSyncReplace {
 		t.Fatalf("htmx dialect must render hx-sync, got %v", attrs)
 	}
