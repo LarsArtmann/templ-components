@@ -217,12 +217,19 @@ func TestCommandPaletteActiveOptionIsAriaSelectedE2E(t *testing.T) {
 
 	// "e" matches the two link rows (Open target page, External docs) and
 	// hides "Run job": the first visible row becomes the active one.
-	if err := chromedp.Do(tabCtx,
+	if err := chromedp.Do(
+		tabCtx,
 		chromedp.SendKeys(chromedp.CSS("#e2e-palette-input"), "e"),
-		pollTrue(`document.getElementById('e2e-palette-item-2').getAttribute('data-tc-palette-hidden')==='true'`, pollFast()...),
+		pollTrue(
+			`document.getElementById('e2e-palette-item-2').getAttribute('data-tc-palette-hidden')==='true'`,
+			pollFast()...),
 		pollTrue(ariaSelectedJS("e2e-palette-item-0", "e2e-palette-item-1"), pollFast()...),
 	); err != nil {
-		t.Fatalf("first active option is not aria-selected: %v\noptions [id, hidden, aria-selected, active, input]: %s", err, paletteOptionState(tabCtx))
+		t.Fatalf(
+			"first active option is not aria-selected: %v\noptions [id, hidden, aria-selected, active, input]: %s",
+			err,
+			paletteOptionState(tabCtx),
+		)
 	}
 
 	// ArrowDown moves the active option to the next visible row; the
@@ -231,7 +238,11 @@ func TestCommandPaletteActiveOptionIsAriaSelectedE2E(t *testing.T) {
 		evalVoid(dispatchKeyJS("#e2e-palette-input", "ArrowDown", false, false)),
 		pollTrue(ariaSelectedJS("e2e-palette-item-1", "e2e-palette-item-0"), pollFast()...),
 	); err != nil {
-		t.Fatalf("ArrowDown did not move aria-selected: %v\noptions [id, hidden, aria-selected, active, input]: %s", err, paletteOptionState(tabCtx))
+		t.Fatalf(
+			"ArrowDown did not move aria-selected: %v\noptions [id, hidden, aria-selected, active, input]: %s",
+			err,
+			paletteOptionState(tabCtx),
+		)
 	}
 }
 
@@ -243,7 +254,10 @@ func paletteOptionState(ctx context.Context) string {
 	err := chromedp.Do(ctx, chromedp.Func(func(ctx context.Context, tgt *chromedp.Target) error {
 		value, err := chromedp.Evaluate[string](
 			`JSON.stringify(Array.from(document.querySelectorAll('[data-tc-palette-item]')).map(function(o){return [o.id,o.getAttribute('data-tc-palette-hidden'),o.getAttribute('aria-selected'),o.hasAttribute('data-tc-palette-active')]}).concat([['input',document.getElementById('e2e-palette-input').value]]))`,
-		)(ctx, tgt)
+		)(
+			ctx,
+			tgt,
+		)
 		snapshot = value
 
 		return err

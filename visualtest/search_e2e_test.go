@@ -18,7 +18,6 @@ import (
 	"github.com/larsartmann/templ-components/display"
 	"github.com/larsartmann/templ-components/forms"
 	"github.com/larsartmann/templ-components/layout"
-	"github.com/larsartmann/templ-components/utils"
 )
 
 // searchE2EMembers is the row set of the rows mode: names and roles.
@@ -55,8 +54,8 @@ func searchE2EPage() templ.Component {
 
 		searches := []templ.Component{
 			forms.SearchBox(forms.SearchBoxProps{
-				BaseProps: utils.BaseProps{ID: "rows-box", Nonce: "e2e-nonce"},
-				Label:     "Filter the team", Placeholder: "Type a name or role", Results: "e2e-empty",
+				ID: "rows-box", Nonce: "e2e-nonce",
+				Label: "Filter the team", Placeholder: "Type a name or role", Results: "e2e-empty",
 				Rows: "#e2e-rows", Debounce: 50,
 			}),
 			templ.ComponentFunc(rows.Render),
@@ -64,8 +63,8 @@ func searchE2EPage() templ.Component {
 				ID: "e2e-empty", Query: "nothing", ClearText: "Clear search",
 			}),
 			forms.SearchBox(forms.SearchBoxProps{
-				BaseProps: utils.BaseProps{ID: "index-box", Nonce: "e2e-nonce"},
-				Label:     "Search the docs", Placeholder: "Type a title", Results: "e2e-index-results",
+				ID: "index-box", Nonce: "e2e-nonce",
+				Label: "Search the docs", Placeholder: "Type a title", Results: "e2e-index-results",
 				Index: "/search.json", Debounce: 50,
 			}),
 		}
@@ -140,11 +139,16 @@ func waitRows(want string) chromedp.Action[chromedp.Void] {
 // clearSearchInput empties an input the way a user's select-all + delete
 // does: the value goes, one input event tells the page.
 func clearSearchInput(id string) chromedp.Action[chromedp.Void] {
-	return evalVoid(`(function(){var i=document.getElementById('` + id + `');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));})()`)
+	return evalVoid(
+		`(function(){var i=document.getElementById('` + id + `');i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));})()`,
+	)
 }
 
 func mustJSON(value string) string {
-	encoded, _ := json.Marshal(value)
+	encoded, err := json.Marshal(value)
+	if err != nil {
+		return `""`
+	}
 
 	return string(encoded)
 }
@@ -173,23 +177,43 @@ func TestSearchBoxRowsE2E(t *testing.T) {
 	}
 
 	for _, step := range steps {
-		if err := chromedp.Do(tabCtx, clearSearchInput("rows-box"), chromedp.SendKeys(input, step.keys), waitRows(step.state)); err != nil {
+		if err := chromedp.Do(
+			tabCtx,
+			clearSearchInput("rows-box"),
+			chromedp.SendKeys(input, step.keys),
+			waitRows(step.state),
+		); err != nil {
 			t.Fatalf("%s: %v", step.name, err)
 		}
 	}
 
-	if err := chromedp.Do(tabCtx,
-		clearSearchInput("rows-box"), chromedp.SendKeys(input, "zzz"), waitRows(`["0"]`),
-		chromedp.Focus(input), chromedp.KeyEvent(kb.Escape), waitRows(`["Alice Smith","Bob Jones","Frank Miller","Grace Lee","4"]`),
-		chromedp.SendKeys(input, "grace"), waitRows(`["Grace Lee","1"]`),
-		chromedp.Click(chromedp.CSS("#e2e-empty [data-tc-search-clear]")), waitRows(`["Alice Smith","Bob Jones","Frank Miller","Grace Lee","4"]`),
+	if err := chromedp.Do(
+		tabCtx,
+		clearSearchInput("rows-box"),
+		chromedp.SendKeys(input, "zzz"),
+		waitRows(`["0"]`),
+		chromedp.Focus(
+			input,
+		),
+		chromedp.KeyEvent(kb.Escape),
+		waitRows(`["Alice Smith","Bob Jones","Frank Miller","Grace Lee","4"]`),
+		chromedp.SendKeys(input, "grace"),
+		waitRows(`["Grace Lee","1"]`),
+		chromedp.Click(
+			chromedp.CSS("#e2e-empty [data-tc-search-clear]"),
+		),
+		waitRows(`["Alice Smith","Bob Jones","Frank Miller","Grace Lee","4"]`),
 	); err != nil {
 		t.Fatalf("escape and clear: %v", err)
 	}
 
 	value := ""
 
-	if err := chromedp.Do(tabCtx, evalExprInto(`document.getElementById('rows-box').value`, &value)); err != nil || value != "" {
+	if err := chromedp.Do(
+		tabCtx,
+		evalExprInto(`document.getElementById('rows-box').value`, &value),
+	); err != nil ||
+		value != "" {
 		t.Fatalf("clear left the input at %q (err %v)", value, err)
 	}
 }
@@ -215,7 +239,11 @@ func TestSearchBoxIndexE2E(t *testing.T) {
 
 	count := ""
 
-	if err := chromedp.Do(tabCtx, evalExprInto(`document.querySelector('#e2e-index-results [data-tc-search-count]').textContent`, &count)); err != nil || count != "3" {
+	if err := chromedp.Do(
+		tabCtx,
+		evalExprInto(`document.querySelector('#e2e-index-results [data-tc-search-count]').textContent`, &count),
+	); err != nil ||
+		count != "3" {
 		t.Fatalf("index count = %q (err %v), want 3", count, err)
 	}
 
@@ -243,8 +271,12 @@ func TestSearchConformanceBrowserReplay(t *testing.T) {
 	tabCtx, _ := openSearchE2EPage(t)
 
 	var got string
+
 	expr := `(function(input){return JSON.stringify(input.cases.map(function(c){return window.tcSearch.rank(c.query,c.fields,c.docs).map(function(h){return h.id;});}));})(` +
-		strings.TrimRight(string(raw), "\n") + `)`
+		strings.TrimRight(
+			string(raw),
+			"\n",
+		) + `)`
 
 	if err := chromedp.Do(tabCtx, evalExprInto(expr, &got)); err != nil {
 		t.Fatalf("replay: %v", err)
@@ -260,7 +292,7 @@ func TestSearchConformanceBrowserReplay(t *testing.T) {
 		t.Fatalf("corpus is not JSON: %v", err)
 	}
 
-	var want [][]string
+	want := make([][]string, 0, len(corpus.Cases))
 
 	for _, testCase := range corpus.Cases {
 		want = append(want, testCase.Want)
