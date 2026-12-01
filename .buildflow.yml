@@ -32,6 +32,17 @@
 # goimports-offline writeShellApplication (goToolchain first on PATH +
 # GOTOOLCHAIN=local + GOPROXY=off, the cqrs-htmx pattern);
 # checks.x86_64-linux.format is green (496 files, 0 changed).
+#
+# FINDINGS BASELINE (2026-12-01): BuildFlow a0d6341 promotes file-size-check
+# (Go files > 350 lines), binary-check and docs-gates to error-severity
+# findings, which made the pre-commit hook reject EVERY commit (60 findings on
+# a clean master). .buildflow-baseline.json accepts exactly those: 54
+# position-pinned oversized files + 1 tracked spike PNG by finding id, and
+# the five docs-gates rules by rule (their ids embed the worktree path, so a
+# pinned id would only match one checkout). It is a RATCHET: a NEW oversized
+# file still fails the hook. Pay it down by splitting files and running
+# `buildflow baseline remove <id>`; never add to it without a TODO row.
+baseline: .buildflow-baseline.json
 tool_options:
   go-version-auto-configure:
     respect_patch_floor: true

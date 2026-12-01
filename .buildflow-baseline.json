@@ -1,0 +1,852 @@
+{
+  "summary": {
+    "total": 55,
+    "bySeverity": {
+      "warning": 55
+    },
+    "byFixStrategy": {
+      "none": 55
+    },
+    "filesAffected": 0,
+    "filesScanned": 0,
+    "suppressed": 0
+  },
+  "rule_accepts": [
+    "docs-gates:annotate",
+    "docs-gates:audit-all",
+    "docs-gates:cadence",
+    "docs-gates:freshness",
+    "docs-gates:routing"
+  ],
+  "schema_version": 1,
+  "tool": {
+    "name": "buildflow-baseline"
+  },
+  "findings": [
+    {
+      "id": "binary-check:BC001:4dd41345eab0ff8d",
+      "rule": "BC001",
+      "toolName": "binary-check",
+      "message": "accepted noise for rule \"BC001\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:062c934a956a613e",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:07f69a9156fbbf88",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:10253d0cfd147300",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:19b4222006cd39a8",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:1b82e4762ece5426",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:205377a5902db257",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:225f0ed56ce4610e",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:2696d4eaf37dc304",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:2898c780fc9f13af",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:2e6920c8e5ed6a9b",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:2f6f6676a9e0c37b",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:304f29330f39e3e0",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:31fd3244e6ebd5ec",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:31fda1269a923767",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:374d73ec70657ebe",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:393afffb9a80ef04",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:3dd3ece4646f45e2",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:4a9c580c5f221221",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:4dfe33d0a0040e49",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:5f53f8ad6ed42a57",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:6039d3c457089916",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:64f16c67b8bf1205",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:6ecb9b519270aead",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:702daa10566f1e47",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:7098f775e66e1361",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:70f0451050caac12",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:72cb814d8b2927ef",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:7c31d7bbeddc226a",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:7f5bd788b1f486c4",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:812103e737576506",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:830f09cca948f9ba",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:836972ee1ca7ac6a",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:8379d9ba0011a163",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:91ea85d4c4b8080a",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:9c95bde4d7b2199d",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:9e017a948c01921b",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:a30737ab8733952a",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:a451c2f5ec3394e5",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:a57dceb0008ecdc7",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:a7e657725eee1da0",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:bc272476d3cc63db",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:bd01874cf02839ef",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:be65f370686ad036",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:c18bc7e8ed4638af",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:c430000433c7b7d6",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:c792f6d1f0ba62fc",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:c795b29b105b2dd0",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:c7f470f8a4b9e075",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:cf779d1d25ed3a93",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:d9f506be1aa4c330",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:dc001b93a6e5790b",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:e1a783ed59302321",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:f4c2830b27bf7af0",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    },
+    {
+      "id": "file-size-check:go-file-too-large:ff99ecdc21479924",
+      "rule": "go-file-too-large",
+      "toolName": "file-size-check",
+      "message": "accepted noise for rule \"go-file-too-large\" (added via buildflow baseline add)",
+      "severity": "warning",
+      "position": {
+        "file": "",
+        "line": 0,
+        "column": 0,
+        "offset": -1
+      },
+      "fixStrategy": "none",
+      "confidence": 0
+    }
+  ]
+}
