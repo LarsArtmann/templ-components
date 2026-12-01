@@ -100,7 +100,7 @@ func TestBaseRenderFullProps(t *testing.T) {
 	utils.AssertContains(t, output, `href="/style.css"`)
 	utils.AssertContains(t, output, `href="/fav.ico"`)
 	utils.AssertContains(t, output, `nonce="abc"`)
-	utils.AssertContains(t, output, "htmx.org@2.0.10")
+	utils.AssertContains(t, output, "htmx.org@2.0.11")
 	utils.AssertContains(t, output, "htmx-ext-response-targets@2.0.4")
 	utils.AssertContains(t, output, "response-targets.min.js")
 }

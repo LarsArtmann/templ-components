@@ -59,6 +59,11 @@ type CardProps struct {
 	// HeaderClass, when set, overrides the default header wrapper classes.
 	// Consumer classes are merged LAST so they win via tailwind-merge.
 	HeaderClass string
+	// SubtitleClass, when set, is merged after the muted-text classes of the
+	// subtitle <p>. Consumer classes are merged LAST so they win via
+	// tailwind-merge: pass a darker pair such as "text-gray-700 dark:text-gray-300"
+	// when the page background is not near-white (gray-500 fails WCAG AA there).
+	SubtitleClass string
 	// ContainerAware, when true, wraps the card in a @container div and swaps
 	// sm: breakpoint classes for @sm: so padding adapts to container width,
 	// not the viewport. Default false (viewport breakpoints). The @container
@@ -135,7 +140,7 @@ templ cardInner(props CardProps) {
 						@headingTag(props.TitleTag, utils.Class("text-base font-semibold leading-6 text-gray-900 dark:text-white break-after-avoid", props.TitleClass), props.Title)
 					}
 					if props.Subtitle != "" {
-						<p class={ utils.Class(mutedTextClass, "mt-1") }>{ props.Subtitle }</p>
+						<p class={ utils.Class(mutedTextClass, "mt-1", props.SubtitleClass) }>{ props.Subtitle }</p>
 					}
 				</div>
 				if props.HeaderAction != nil {

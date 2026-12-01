@@ -575,6 +575,21 @@ The re-record against the SAME pinned binary
 stale hashes (the dissolved compact-label pair among them) and added the
 eight above. Gate green (`Found total 0`).
 
+## 2026-12-01 Pass — htmx 2.0.11, muted-text part classes, templ v0.3.1118 (0 new; 143 → 143)
+
+The per-part muted-text classes (`SubtitleClass`, `SubTitleClass`,
+`DescriptionClass`) changed the class expression that precedes
+`{ props.Subtitle }` in `display/card.templ` and `display/page_header.templ`,
+so the two-token group those two files shared with
+`recipes/settings_layout.templ` hash-changed and surfaced as "new". It is the
+same accepted class as before (a one-line text interpolation across three
+files; nothing to extract), now three tokens. The new test files joined
+existing accepted groups (table-driven assert scaffolding). No real
+duplication was introduced.
+
+Re-recorded with the same pinned binary (`93432fd910fb`): **143 groups**,
+gate green (`Found total 0`).
+
 ## Excluded: `cmd/tc/_sources/**` (embedded scaffolder copies)
 
 `cmd/tc/_sources/` contains byte-identical COPIES of the library's `.templ`

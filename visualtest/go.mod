@@ -8,7 +8,7 @@ module github.com/larsartmann/templ-components/visualtest
 go 1.27
 
 require (
-	github.com/a-h/templ v0.3.1100
+	github.com/a-h/templ v0.3.1118
 	github.com/chromedp/cdproto v0.160.11
 	github.com/chromedp/chromedp v0.24.0
 	github.com/larsartmann/go-datastar/static v0.8.0

@@ -4,17 +4,23 @@ package layout
 import "github.com/larsartmann/templ-components/utils/cdn"
 
 // HTMXVersion is a pinned HTMX main-script version. Use the exported constants
-// (e.g. HTMXVersion2_0_10) for compile-time safety; custom versions can be
+// (e.g. HTMXVersion2_0_11) for compile-time safety; custom versions can be
 // constructed via HTMXVersion("x.y.z") but will render without SRI (no integrity hash).
 type HTMXVersion string
 
 const (
-	// HTMXVersion2_0_10 is the htmx main-script version DefaultPageProps pins.
+	// HTMXVersion2_0_10 is an htmx main-script version with a pinned SRI hash.
+	// Kept exported for consumers that pin it explicitly.
 	HTMXVersion2_0_10 HTMXVersion = "2.0.10"
+
+	// HTMXVersion2_0_11 is the htmx main-script version DefaultPageProps pins.
+	// It is also the version embedded for HTMXSelfHost (pinned by
+	// TestPinnedHTMXBundleContract in htmx_bundle_test.go).
+	HTMXVersion2_0_11 HTMXVersion = "2.0.11"
 
 	// defaultHTMXVersion is the internal default; always equals the latest
 	// exported HTMXVersion constant.
-	defaultHTMXVersion HTMXVersion = HTMXVersion2_0_10
+	defaultHTMXVersion HTMXVersion = HTMXVersion2_0_11
 )
 
 // HTMX 2.x split its extensions into standalone pnpm packages with independent
@@ -47,12 +53,16 @@ const sriResponseTargets = "sha384-T41oglUPvXLGBVyRdZsVRxNWnOOqCynaPubjUVjxhsjFT
 //
 //	curl -sL https://cdn.jsdelivr.net/npm/htmx.org@<v> | openssl dgst -sha384 -binary | openssl base64 -A
 //
+// sriHTMXMain2_0_10 is the sha384 SRI hash of the htmx.org@2.0.10 CDN build.
+const sriHTMXMain2_0_10 = "sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+
 // sriHTMXMainDefault is the sha384 SRI hash for the pinned default htmx version.
-const sriHTMXMainDefault = "sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+const sriHTMXMainDefault = "sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
 
 //nolint:gochecknoglobals // Version-keyed SRI lookup table.
 var sriHTMXMainByVersion = map[HTMXVersion]string{
-	HTMXVersion2_0_10: sriHTMXMainDefault,
+	HTMXVersion2_0_10: sriHTMXMain2_0_10,
+	HTMXVersion2_0_11: sriHTMXMainDefault,
 }
 
 // resolveCDNBase returns cdnBase if non-empty, otherwise defaultCDNBase.

@@ -193,7 +193,7 @@ theming, compiled-CSS rule, dark-mode checklist, recipes, and adoption tracking.
 - **CSP-safe by construction.** No `eval()`, no inline event handlers, no `javascript:` URLs;
   every inline script renders through `utils.ScriptComponent`/`layout.Script`.
 - **Single source of truth.** SVG path data in `utils/svg` + `icons/icon_paths.go`, feedback
-  styles in `feedback/styles.go`, shared class constants (`cardShellClass`, `mutedTextClass`).
+  styles in `feedback/styles.go`, shared class constants (`cardShellClass`, `MutedTextClass`).
 - **Composition over configuration.** Props embed `utils.BaseProps`; consumers override via
   `@theme` CSS variables, never by editing Go. Slots are `templ.Component` children.
 
@@ -262,7 +262,7 @@ separate FULL pre-push verify.
 ## Flake commands (canonical entry points)
 
 Build automation lives in `flake.nix`, not a Makefile. These wrap the pinned `templ`
-(v0.3.1100, matching every `go.mod` — the flake-built `templGen` from the upstream tag) so generation is reproducible.
+(v0.3.1118, matching every `go.mod` — the flake-built `templGen` from the upstream tag) so generation is reproducible.
 
 | Command                                | What it does                                                     |
 | -------------------------------------- | ---------------------------------------------------------------- |
@@ -416,7 +416,10 @@ enforcement layer.
 - **Web Components / Shadow DOM are permanently rejected** (ADR-0033) — never re-evaluate.
 - **`Card` shell is sharp** (`cardShellClass`, no `rounded-*`); restore rounding via `Class`.
   `SimpleCard` composes `Card`; `StatCard` uses the same shell.
-- **Muted text:** `mutedTextClass` + a margin, never a bespoke string.
+- **Muted text:** `MutedTextClass` (exported) + a margin, never a bespoke string. The four
+  components that render it (`Card`, `PageHeader`, `SectionHeading`, `EmptyState`) take a per-part
+  class (`SubtitleClass`, `SubTitleClass`, `DescriptionClass`) merged LAST, for light surfaces
+  where gray-500 fails WCAG AA.
 - **SVG paths:** reference `utils/svg` / `icons`; never inline `d="M..."`.
 - **ProgressBar clamp:** `max(0, min(100, v))` (Go builtins).
 - **templ language traps:**

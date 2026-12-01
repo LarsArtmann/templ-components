@@ -69,6 +69,11 @@ type SectionHeadingProps struct {
 	Level    HeadingLevel
 	Align    TextAlign
 	SubTitle string
+	// SubTitleClass, when set, is merged after the muted-text classes of the
+	// subtitle <p>. Consumer classes are merged LAST so they win via
+	// tailwind-merge: pass a darker pair such as "text-gray-700 dark:text-gray-300"
+	// when the page background is not near-white (gray-500 fails WCAG AA there).
+	SubTitleClass string
 }
 
 // SectionHeading renders a section-level heading with configurable heading
@@ -107,7 +112,7 @@ templ SectionHeading(props SectionHeadingProps) {
 				<h2 class={ sectionHeadingTitleClass(props.Level, "") }>{ props.Title }</h2>
 		}
 		if props.SubTitle != "" {
-			<p class={ utils.Class(mutedTextClass, "mt-1") }>{ props.SubTitle }</p>
+			<p class={ utils.Class(mutedTextClass, "mt-1", props.SubTitleClass) }>{ props.SubTitle }</p>
 		}
 	</div>
 }

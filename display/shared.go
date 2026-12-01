@@ -7,10 +7,21 @@ import (
 	"github.com/larsartmann/templ-components/utils"
 )
 
-// mutedTextClass is the shared Tailwind class string for secondary/muted text
-// (Card subtitle, PageHeader subtitle, EmptyState description). Callers combine
-// it with a margin utility via utils.Class, e.g. utils.Class(mutedTextClass, "mt-1").
-const mutedTextClass = "text-sm text-gray-500 dark:text-gray-400"
+// MutedTextClass is the shared Tailwind class string for secondary/muted text
+// (Card subtitle, PageHeader subtitle, SectionHeading subtitle, EmptyState
+// description). On a light page background that is not near-white, gray-500
+// drops below WCAG AA; the components expose a per-part class for that case
+// (CardProps.SubtitleClass, PageHeaderProps.SubtitleClass,
+// SectionHeadingProps.SubTitleClass, EmptyStateProps.DescriptionClass), and
+// custom text composes the constant directly:
+//
+//	utils.Class(display.MutedTextClass, "text-gray-700 dark:text-gray-300")
+//
+// Consumer classes are merged LAST so they win via tailwind-merge.
+const MutedTextClass = "text-sm text-gray-500 dark:text-gray-400"
+
+// mutedTextClass is the package-local name of MutedTextClass.
+const mutedTextClass = MutedTextClass
 
 // Motion class constants — re-exported from utils for backward compatibility.
 // Use utils.TransitionFast, utils.TransitionNormal, etc. directly in new code.

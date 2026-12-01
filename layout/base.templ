@@ -112,8 +112,8 @@ type PageProps struct {
 	CSSPath string
 	Favicon string
 	// HTMXVersion controls auto-injection of the htmx `<script>` tag.
-	// DefaultPageProps sets it to HTMXVersion2_0_10, which emits
-	// `<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10" ...>`.
+	// DefaultPageProps sets it to HTMXVersion2_0_11, which emits
+	// `<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11" ...>`.
 	// Set HTMXVersion to "" (the zero value) to disable auto-injection — for
 	// example when you bundle htmx yourself, serve it from a local path via
 	// HeadContent, or don't use htmx at all.
@@ -197,7 +197,7 @@ type PageProps struct {
 // override when integrating with an existing asset pipeline:
 //
 //   - CSSPath ("/app.css") — set to "" if you serve styles another way.
-//   - HTMXVersion (HTMXVersion2_0_10) — set to "" to suppress the htmx CDN tag.
+//   - HTMXVersion (HTMXVersion2_0_11) — set to "" to suppress the htmx CDN tag.
 //
 // HTMXResponseTargets defaults to true (loads the response-targets extension
 // alongside htmx); set to false to skip the extra request when unused.
@@ -210,7 +210,7 @@ func DefaultPageProps() PageProps {
 		DarkThemeColor:      DefaultDarkThemeColor,
 		CSSPath:             "/app.css",
 		Favicon:             "/favicon.svg",
-		HTMXVersion:         HTMXVersion2_0_10,
+		HTMXVersion:         HTMXVersion2_0_11,
 		HTMXSrc:             HTMXSelfHost,
 		HTMXUseSRI:          true,
 		HTMXResponseTargets: true,

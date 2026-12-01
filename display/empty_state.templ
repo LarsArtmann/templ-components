@@ -14,10 +14,15 @@ type EmptyStateProps struct {
 	// empty state is the first heading level after a page <h1>.
 	TitleTag    HeadingTagType
 	Description string
-	Icon        icons.Name
-	ActionText  string
-	ActionHref  string
-	ActionAttrs templ.Attributes
+	// DescriptionClass, when set, is merged after the muted-text classes of the
+	// description <p>. Consumer classes are merged LAST so they win via
+	// tailwind-merge: pass a darker pair such as "text-gray-700 dark:text-gray-300"
+	// when the page background is not near-white (gray-500 fails WCAG AA there).
+	DescriptionClass string
+	Icon             icons.Name
+	ActionText       string
+	ActionHref       string
+	ActionAttrs      templ.Attributes
 }
 
 // DefaultEmptyStateProps returns sensible defaults
@@ -81,7 +86,7 @@ templ EmptyState(props EmptyStateProps) {
 			}
 			@headingTag(props.TitleTag, "mt-4 text-base font-semibold text-gray-900 dark:text-white", props.Title)
 			if props.Description != "" {
-				<p class={ utils.Class(mutedTextClass, "mt-2") }>{ props.Description }</p>
+				<p class={ utils.Class(mutedTextClass, "mt-2", props.DescriptionClass) }>{ props.Description }</p>
 			}
 			if props.ActionText != "" {
 				<div class="mt-6">

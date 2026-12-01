@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Per-part classes for muted text, and `display.MutedTextClass` exported.**
+  `CardProps.SubtitleClass`, `PageHeaderProps.SubtitleClass`,
+  `SectionHeadingProps.SubTitleClass` and `EmptyStateProps.DescriptionClass`
+  are merged after the default muted-text classes (gray-500 / gray-400), so a
+  consumer can pass a darker pair such as `text-gray-700 dark:text-gray-300`
+  on light surfaces that are not near-white, where the default fails WCAG AA
+  (4.31:1 on the light-gray console page this was reported from; axe flags
+  the default on `bg-gray-200` as well and is clean with the override).
+  Before, the only escapes were retheming every gray-500 on the page or a
+  fragile descendant selector. The zero value renders byte-identically.
+  Custom text composes the exported constant:
+  `utils.Class(display.MutedTextClass, "mt-1")`.
 - **The search pair: `forms.SearchInput`, `forms.SearchBox` and
   `display.SearchResults` (ADR-0051).** `SearchInput` is the bare
   `<input type="search">` that fits inside any existing form (it renders no
@@ -89,6 +101,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **HTMX 2.0.11 (was 2.0.10), and the embedded copy is now the real
+  artifact.** `layout/static/htmx.min.js` holds the unmodified
+  `dist/htmx.min.js` of htmx.org 2.0.11 (52 KB; the 2.0.10 file was a
+  beautified copy of the minified build, 82 KB, matching no upstream
+  release). The embed, the CDN URL `DefaultPageProps()` emits and its SRI
+  hash are the same bytes now, so a page runs one htmx build whether it
+  self-hosts or loads the CDN script. `layout.HTMXVersion2_0_11` is the new
+  default; `layout.HTMXVersion2_0_10` stays exported with its SRI hash.
+  Re-verified in the 2.0.11 bytes: the `responseHandling` defaults, the
+  `htmx:afterRequest` success flag, queue-last while a request is in flight,
+  the `[autofocus]` focus pass and the indicator/request class names are
+  unchanged. A new guard (`TestPinnedHTMXBundleContract`) pins the bundle's
+  sha256, its version marker and those tokens, so a future bump is a
+  reviewed edit.
+- **templ v0.3.1118 (was v0.3.1100), pin and generator in lockstep.** All
+  nine `go.mod` pins, the flake's generator derivation and the `tc doctor`
+  constant moved together. Upstream 0.3.1118 carries the x/net fix for HTML
+  sanitization vulnerabilities and parser performance fixes; the generated
+  code is byte-identical apart from its `// templ: version:` header. Consumers
+  on templ v0.3.1100 keep compiling; the pin only floors what the module
+  proxy resolves.
 - **Clone-gate baseline re-recorded at 143 groups at t=1.** The legal pages
   and the search pair surfaced 11 groups; 3 were real duplication and were
   removed (shared results tail, one compact field-label sub-template, single

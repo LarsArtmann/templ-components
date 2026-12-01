@@ -18,7 +18,7 @@ Re-inlining these is exactly what the art-dupl gate flags.
 | `browser` / `distserver`                                                                           | `visualtest/internal/`                          | Capture tools (`ogshot`, `shots`, `siteshots`) — pinned Chromium + static-dist server.               |
 | `feedbackStyleMap` / `feedbackStyle` / `feedbackIcon` / `feedbackRole`                             | `feedback/styles.go`                            | Any new alert/toast-like surface (shared `FeedbackType` styling).                                    |
 | `DismissButton`                                                                                    | `utils/dismiss.templ`                           | Shared dismiss control (Alert, ErrorAlert); `data-dismiss="alert"`.                                  |
-| `cardShellClass` / `mutedTextClass`                                                                | `display/card.templ` / `display/shared.go`      | Card shells and secondary text.                                                                      |
+| `cardShellClass` / `MutedTextClass`                                                                | `display/card.templ` / `display/shared.go`      | Card shells and secondary text; muted-text parts take a per-part class.                              |
 | Motion constants (`transitionFast`, `transitionNormal`, `transitionColors`, `transitionTransform`) | `display/shared.go`                             | Any transition — never inline timing strings.                                                        |
 
 ## Per-component testing checklist

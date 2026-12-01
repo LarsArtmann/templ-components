@@ -61,7 +61,7 @@ semantics owner — definitions do not move into the generator.
   (multiple of 50 within 49 of live).
 - **Computed by:** `utils.TestDocsCountDrift` (`countLibraryTests`).
 
-## Goldens — **369 HTML / 210 pixel**
+## Goldens — **373 HTML / 210 pixel**
 
 - **Definition:** committed baseline files under the golden testdata trees.
 - **Computed by:** `utils.TestDocsCountDrift` (file counts per tree).

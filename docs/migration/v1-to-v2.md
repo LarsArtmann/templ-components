@@ -63,7 +63,7 @@ go get github.com/larsartmann/templ-components/charts/echarts@latest  # ECharts 
 ## 2. HTMX self-host by default
 
 HTMX is now **embedded inline** in the page by default (v2.0). No external CDN
-request is made. The embedded version is HTMX 2.0.10.
+request is made. The embedded version is HTMX 2.0.11.
 
 ### What changed
 
@@ -78,7 +78,7 @@ request is made. The embedded version is HTMX 2.0.10.
 ```go
 props := layout.DefaultPageProps()
 props.HTMXSrc = "" // clear self-host sentinel to use CDN
-// HTMXVersion is already set to "2.0.10" in DefaultPageProps
+// HTMXVersion is already set to "2.0.11" in DefaultPageProps
 ```
 
 **If you want self-host (new default)**: nothing. It just works.

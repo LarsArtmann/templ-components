@@ -1275,6 +1275,11 @@ type CardProps struct {
 	// HeaderClass, when set, overrides the default header wrapper classes.
 	// Consumer classes are merged LAST so they win via tailwind-merge.
 	HeaderClass string
+	// SubtitleClass, when set, is merged after the muted-text classes of the
+	// subtitle <p>. Consumer classes are merged LAST so they win via
+	// tailwind-merge: pass a darker pair such as "text-gray-700 dark:text-gray-300"
+	// when the page background is not near-white (gray-500 fails WCAG AA there).
+	SubtitleClass string
 	// ContainerAware, when true, wraps the card in a @container div and swaps
 	// sm: breakpoint classes for @sm: so padding adapts to container width,
 	// not the viewport. Default false (viewport breakpoints). The @container
@@ -1351,7 +1356,7 @@ templ cardInner(props CardProps) {
 						@headingTag(props.TitleTag, utils.Class("text-base font-semibold leading-6 text-gray-900 dark:text-white break-after-avoid", props.TitleClass), props.Title)
 					}
 					if props.Subtitle != "" {
-						<p class={ utils.Class(mutedTextClass, "mt-1") }>{ props.Subtitle }</p>
+						<p class={ utils.Class(mutedTextClass, "mt-1", props.SubtitleClass) }>{ props.Subtitle }</p>
 					}
 				</div>
 				if props.HeaderAction != nil {
@@ -4261,10 +4266,15 @@ type EmptyStateProps struct {
 	// empty state is the first heading level after a page <h1>.
 	TitleTag    HeadingTagType
 	Description string
-	Icon        icons.Name
-	ActionText  string
-	ActionHref  string
-	ActionAttrs templ.Attributes
+	// DescriptionClass, when set, is merged after the muted-text classes of the
+	// description <p>. Consumer classes are merged LAST so they win via
+	// tailwind-merge: pass a darker pair such as "text-gray-700 dark:text-gray-300"
+	// when the page background is not near-white (gray-500 fails WCAG AA there).
+	DescriptionClass string
+	Icon             icons.Name
+	ActionText       string
+	ActionHref       string
+	ActionAttrs      templ.Attributes
 }
 
 // DefaultEmptyStateProps returns sensible defaults
@@ -4328,7 +4338,7 @@ templ EmptyState(props EmptyStateProps) {
 			}
 			@headingTag(props.TitleTag, "mt-4 text-base font-semibold text-gray-900 dark:text-white", props.Title)
 			if props.Description != "" {
-				<p class={ utils.Class(mutedTextClass, "mt-2") }>{ props.Description }</p>
+				<p class={ utils.Class(mutedTextClass, "mt-2", props.DescriptionClass) }>{ props.Description }</p>
 			}
 			if props.ActionText != "" {
 				<div class="mt-6">
@@ -5702,7 +5712,7 @@ func kanbanAnnounceJS() string {
 // with a visible flash and a role="alert" announcement — on failure.
 //
 // Success has three independent clearers so pending can never stick: htmx's
-// afterRequest with successful===true (verified in the vendored htmx 2.0.10
+// afterRequest with successful===true (verified in the vendored htmx 2.0.11
 // source: fires from onload after the swap, with successful = !isError), the
 // Datastar bundle's datastar-fetch "finished" lifecycle type (verified in
 // the pinned v1.0.3 bundle: dispatched in finally after every action — after
@@ -7060,6 +7070,11 @@ type PageHeaderProps struct {
 	// SubtitleComponent, when set, renders inside the subtitle <p> instead
 	// of the Subtitle string. Takes precedence over Subtitle.
 	SubtitleComponent templ.Component
+	// SubtitleClass, when set, is merged after the muted-text classes of the
+	// subtitle <p>. Consumer classes are merged LAST so they win via
+	// tailwind-merge: pass a darker pair such as "text-gray-700 dark:text-gray-300"
+	// when the page background is not near-white (gray-500 fails WCAG AA there).
+	SubtitleClass string
 	// Breadcrumb renders above the title (optional). Pass a navigation.Breadcrumbs
 	// component or any custom breadcrumb markup.
 	Breadcrumb templ.Component
@@ -7109,7 +7124,7 @@ templ PageHeader(props PageHeaderProps) {
 					}
 				</h1>
 				if props.SubtitleComponent != nil || props.Subtitle != "" {
-					<p class={ utils.Class(mutedTextClass, "mt-1") }>
+					<p class={ utils.Class(mutedTextClass, "mt-1", props.SubtitleClass) }>
 						if props.SubtitleComponent != nil {
 							@props.SubtitleComponent
 						} else {
@@ -8459,6 +8474,11 @@ type SectionHeadingProps struct {
 	Level    HeadingLevel
 	Align    TextAlign
 	SubTitle string
+	// SubTitleClass, when set, is merged after the muted-text classes of the
+	// subtitle <p>. Consumer classes are merged LAST so they win via
+	// tailwind-merge: pass a darker pair such as "text-gray-700 dark:text-gray-300"
+	// when the page background is not near-white (gray-500 fails WCAG AA there).
+	SubTitleClass string
 }
 
 // SectionHeading renders a section-level heading with configurable heading
@@ -8497,7 +8517,7 @@ templ SectionHeading(props SectionHeadingProps) {
 				<h2 class={ sectionHeadingTitleClass(props.Level, "") }>{ props.Title }</h2>
 		}
 		if props.SubTitle != "" {
-			<p class={ utils.Class(mutedTextClass, "mt-1") }>{ props.SubTitle }</p>
+			<p class={ utils.Class(mutedTextClass, "mt-1", props.SubTitleClass) }>{ props.SubTitle }</p>
 		}
 	</div>
 }
@@ -8688,10 +8708,21 @@ import (
 	"github.com/larsartmann/templ-components/utils"
 )
 
-// mutedTextClass is the shared Tailwind class string for secondary/muted text
-// (Card subtitle, PageHeader subtitle, EmptyState description). Callers combine
-// it with a margin utility via utils.Class, e.g. utils.Class(mutedTextClass, "mt-1").
-const mutedTextClass = "text-sm text-gray-500 dark:text-gray-400"
+// MutedTextClass is the shared Tailwind class string for secondary/muted text
+// (Card subtitle, PageHeader subtitle, SectionHeading subtitle, EmptyState
+// description). On a light page background that is not near-white, gray-500
+// drops below WCAG AA; the components expose a per-part class for that case
+// (CardProps.SubtitleClass, PageHeaderProps.SubtitleClass,
+// SectionHeadingProps.SubTitleClass, EmptyStateProps.DescriptionClass), and
+// custom text composes the constant directly:
+//
+//	utils.Class(display.MutedTextClass, "text-gray-700 dark:text-gray-300")
+//
+// Consumer classes are merged LAST so they win via tailwind-merge.
+const MutedTextClass = "text-sm text-gray-500 dark:text-gray-400"
+
+// mutedTextClass is the package-local name of MutedTextClass.
+const mutedTextClass = MutedTextClass
 
 // Motion class constants — re-exported from utils for backward compatibility.
 // Use utils.TransitionFast, utils.TransitionNormal, etc. directly in new code.
@@ -16471,8 +16502,8 @@ type PageProps struct {
 	CSSPath string
 	Favicon string
 	// HTMXVersion controls auto-injection of the htmx `<script>` tag.
-	// DefaultPageProps sets it to HTMXVersion2_0_10, which emits
-	// `<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.10" ...>`.
+	// DefaultPageProps sets it to HTMXVersion2_0_11, which emits
+	// `<script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.11" ...>`.
 	// Set HTMXVersion to "" (the zero value) to disable auto-injection — for
 	// example when you bundle htmx yourself, serve it from a local path via
 	// HeadContent, or don't use htmx at all.
@@ -16556,7 +16587,7 @@ type PageProps struct {
 // override when integrating with an existing asset pipeline:
 //
 //   - CSSPath ("/app.css") — set to "" if you serve styles another way.
-//   - HTMXVersion (HTMXVersion2_0_10) — set to "" to suppress the htmx CDN tag.
+//   - HTMXVersion (HTMXVersion2_0_11) — set to "" to suppress the htmx CDN tag.
 //
 // HTMXResponseTargets defaults to true (loads the response-targets extension
 // alongside htmx); set to false to skip the extra request when unused.
@@ -16569,7 +16600,7 @@ func DefaultPageProps() PageProps {
 		DarkThemeColor:      DefaultDarkThemeColor,
 		CSSPath:             "/app.css",
 		Favicon:             "/favicon.svg",
-		HTMXVersion:         HTMXVersion2_0_10,
+		HTMXVersion:         HTMXVersion2_0_11,
 		HTMXSrc:             HTMXSelfHost,
 		HTMXUseSRI:          true,
 		HTMXResponseTargets: true,
@@ -17325,17 +17356,23 @@ package layout
 import "github.com/larsartmann/templ-components/utils/cdn"
 
 // HTMXVersion is a pinned HTMX main-script version. Use the exported constants
-// (e.g. HTMXVersion2_0_10) for compile-time safety; custom versions can be
+// (e.g. HTMXVersion2_0_11) for compile-time safety; custom versions can be
 // constructed via HTMXVersion("x.y.z") but will render without SRI (no integrity hash).
 type HTMXVersion string
 
 const (
-	// HTMXVersion2_0_10 is the htmx main-script version DefaultPageProps pins.
+	// HTMXVersion2_0_10 is an htmx main-script version with a pinned SRI hash.
+	// Kept exported for consumers that pin it explicitly.
 	HTMXVersion2_0_10 HTMXVersion = "2.0.10"
+
+	// HTMXVersion2_0_11 is the htmx main-script version DefaultPageProps pins.
+	// It is also the version embedded for HTMXSelfHost (pinned by
+	// TestPinnedHTMXBundleContract in htmx_bundle_test.go).
+	HTMXVersion2_0_11 HTMXVersion = "2.0.11"
 
 	// defaultHTMXVersion is the internal default; always equals the latest
 	// exported HTMXVersion constant.
-	defaultHTMXVersion HTMXVersion = HTMXVersion2_0_10
+	defaultHTMXVersion HTMXVersion = HTMXVersion2_0_11
 )
 
 // HTMX 2.x split its extensions into standalone pnpm packages with independent
@@ -17368,12 +17405,16 @@ const sriResponseTargets = "sha384-T41oglUPvXLGBVyRdZsVRxNWnOOqCynaPubjUVjxhsjFT
 //
 //	curl -sL https://cdn.jsdelivr.net/npm/htmx.org@<v> | openssl dgst -sha384 -binary | openssl base64 -A
 //
+// sriHTMXMain2_0_10 is the sha384 SRI hash of the htmx.org@2.0.10 CDN build.
+const sriHTMXMain2_0_10 = "sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+
 // sriHTMXMainDefault is the sha384 SRI hash for the pinned default htmx version.
-const sriHTMXMainDefault = "sha384-H5SrcfygHmAuTDZphMHqBJLc3FhssKjG7w/CeCpFReSfwBWDTKpkzPP8c+cLsK+V"
+const sriHTMXMainDefault = "sha384-2OatzQy1H+Zd/IIrjr1TcuDGqLXeHhbooAyJY1KdQMKnr4LZ22k31GBLdYKHmVjg"
 
 //nolint:gochecknoglobals // Version-keyed SRI lookup table.
 var sriHTMXMainByVersion = map[HTMXVersion]string{
-	HTMXVersion2_0_10: sriHTMXMainDefault,
+	HTMXVersion2_0_10: sriHTMXMain2_0_10,
+	HTMXVersion2_0_11: sriHTMXMainDefault,
 }
 
 // resolveCDNBase returns cdnBase if non-empty, otherwise defaultCDNBase.
@@ -17948,7 +17989,7 @@ type LoadMoreProps struct {
 	Wire *wire.Action
 	// FocusOnSwap renders autofocus on the button so the replacement button
 	// receives focus after the outerHTML self-swap — verified against the
-	// embedded htmx 2.0.10 runtime, which focuses swapped-in [autofocus]
+	// embedded htmx 2.0.11 runtime, which focuses swapped-in [autofocus]
 	// elements. Without it the clicked button is REMOVED from the DOM and
 	// focus silently drops to <body>, stranding keyboard and screen-reader
 	// users mid-list. Set it ONLY on swap-RESPONSE renders (the replacement

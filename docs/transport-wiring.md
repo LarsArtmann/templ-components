@@ -213,7 +213,7 @@ The same call decodes GET query parameters (`wire.DecodeForm[Filter](r)` with
 How the two runtimes communicate "work in progress" — verified against the
 pinned bundles, so you don't have to:
 
-- **htmx 2.0.10 (the self-hosted bundle here) sets no `aria-busy`.** The
+- **htmx 2.0.11 (the self-hosted bundle here) sets no `aria-busy`.** The
   embedded bundle contains no aria attributes at all. Loading state is CSS:
   the `htmx-request` class on the requesting element plus
   `htmx-indicator`-style visibility rules. The `htmx` module's components
@@ -309,7 +309,7 @@ documented as a copy-pasteable recipe:
 The essentials: render the form INSIDE its swap region, wrap the handler in
 `wire.Handler`, re-render the form with `ValidationSummary` + `Input.Error`
 (values preserved) on invalid input, and answer **200 OK even for errors** —
-htmx 2.0.10's default `responseHandling` does not swap 4xx/5xx, and the
+htmx 2.0.11's default `responseHandling` does not swap 4xx/5xx, and the
 pinned Datastar bundle dispatches a fetch error event at status >= 400
 (both verified against the runtime bundles).
 
@@ -680,7 +680,7 @@ stays in its module, where it already exists:
 (LoadMore's outerHTML self-swap) REMOVES the focused element — without help,
 focus drops to `<body>` and keyboard/screen-reader users lose their place.
 The htmx runtime focuses swapped-in `[autofocus]` elements (verified in the
-embedded 2.0.10 source), so `LoadMoreProps.FocusOnSwap` renders `autofocus`
+embedded 2.0.11 source), so `LoadMoreProps.FocusOnSwap` renders `autofocus`
 on the button. Set it ONLY on the swap-RESPONSE render (the replacement
 button) — an initial-page autofocus steals focus at document parse. Triggers
 that are NOT themselves swapped (e.g. a SwapOOB trigger patching content

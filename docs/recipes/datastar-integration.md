@@ -270,7 +270,7 @@ HTMX and Datastar use different attribute namespaces (`hx-*` vs `data-*`), so
 they can coexist on the same page without conflict:
 
 ```go
-@layout.Base(layout.PageProps{HTMXVersion: layout.HTMXVersion2_0_10}) {
+@layout.Base(layout.PageProps{HTMXVersion: layout.HTMXVersion2_0_11}) {
     // Datastar runtime
     @datastar.SDKScript(datastar.DefaultSDKScriptProps())
 

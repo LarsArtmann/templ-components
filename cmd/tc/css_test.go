@@ -25,7 +25,7 @@ func newCSSConsumer(t *testing.T, pin string) string {
 
 	root := t.TempDir()
 	writeCSSFile(t, filepath.Join(root, "go.mod"), "module example.com/app\n\ngo 1.27\n\nrequire (\n\t"+
-		libraryModulePath+" "+pin+"\n\tgithub.com/a-h/templ v0.3.1100 // indirect\n)\n")
+		libraryModulePath+" "+pin+"\n\tgithub.com/a-h/templ v0.3.1118 // indirect\n)\n")
 	writeCSSFile(t, filepath.Join(root, "css", "app.css"), consumerEntry)
 
 	return root
@@ -465,7 +465,7 @@ func TestCSSDirectives(t *testing.T) {
 func TestRequireVersionFindsModuleInBothForms(t *testing.T) {
 	t.Parallel()
 
-	content := "module x\n\nrequire github.com/a-h/templ v0.3.1100\n\nrequire (\n\t" + libraryModulePath +
+	content := "module x\n\nrequire github.com/a-h/templ v0.3.1118\n\nrequire (\n\t" + libraryModulePath +
 		" v1.27.2 // indirect\n\t" + libraryModulePath + "/utils v1.27.2\n)\n\nreplace " + libraryModulePath +
 		" => ../templ-components\n"
 
@@ -476,7 +476,7 @@ func TestRequireVersionFindsModuleInBothForms(t *testing.T) {
 	}{
 		{module: libraryModulePath, want: "v1.27.2", found: true},
 		{module: libraryModulePath + "/utils", want: "v1.27.2", found: true},
-		{module: "github.com/a-h/templ", want: "v0.3.1100", found: true},
+		{module: "github.com/a-h/templ", want: "v0.3.1118", found: true},
 		{module: "example.com/absent", want: "", found: false},
 	}
 

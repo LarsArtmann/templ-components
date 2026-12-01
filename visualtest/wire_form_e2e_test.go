@@ -179,7 +179,7 @@ func wireFormVerdict(name, email, transport string) templ.Component {
 // wireFormEndpoint validates server-side and ALWAYS answers 200 with a
 // fragment: the re-rendered form (errors inline, values preserved) on
 // invalid input, or the success verdict plus a fresh form. 200 is the
-// zero-config parity pattern: htmx 2.0.10's default responseHandling is
+// zero-config parity pattern: htmx 2.0.11's default responseHandling is
 // {code:"[45]..", swap:false, error:true} (verified in the pinned bundle),
 // and the pinned Datastar bundle dispatches a fetch lifecycle error event at
 // status >= 400 — a 422 needs runtime configuration to swap in either.

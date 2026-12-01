@@ -293,7 +293,7 @@ func kanbanAnnounceJS() string {
 // with a visible flash and a role="alert" announcement — on failure.
 //
 // Success has three independent clearers so pending can never stick: htmx's
-// afterRequest with successful===true (verified in the vendored htmx 2.0.10
+// afterRequest with successful===true (verified in the vendored htmx 2.0.11
 // source: fires from onload after the swap, with successful = !isError), the
 // Datastar bundle's datastar-fetch "finished" lifecycle type (verified in
 // the pinned v1.0.3 bundle: dispatched in finally after every action — after

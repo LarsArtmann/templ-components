@@ -157,7 +157,7 @@ golden.
 
 Both runtimes punish 4xx by default, so the error fragment travels as 200:
 
-- **htmx 2.0.10** ships `responseHandling` defaults of
+- **htmx 2.0.11** ships `responseHandling` defaults of
   `{code: "204", swap: false}, {code: "[23]..", swap: true}, {code: "[45]..", swap: false, error: true}`
   — a 422 does **not** swap (it fires `htmx:responseError`) unless you change
   `htmx.config.responseHandling` or handle `htmx:beforeSwap`.

@@ -21,7 +21,7 @@ import (
 // screen-reader users mid-interaction.
 //
 // Contract 1 — LoadMore self-replaces its own trigger: the response button
-// (FocusOnSwap) carries autofocus, and the embedded htmx 2.0.10 runtime
+// (FocusOnSwap) carries autofocus, and the embedded htmx 2.0.11 runtime
 // focuses swapped-in [autofocus] elements (verified against
 // layout/static/htmx.min.js), so focus lands on the REPLACEMENT button.
 //

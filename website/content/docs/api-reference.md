@@ -67,7 +67,7 @@ type Action struct {
 
 Some components expose additional typed class overrides so you can tweak their
 internal layout without replacing the whole component. For example, `CardProps`
-includes `TitleClass` and `HeaderClass`:
+includes `TitleClass`, `SubtitleClass` and `HeaderClass`:
 
 ```templ
 @display.Card(display.CardProps{

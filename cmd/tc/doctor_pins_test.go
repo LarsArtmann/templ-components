@@ -29,7 +29,7 @@ func TestTemplRequireVersion(t *testing.T) {
 go 1.27
 
 require (
-	github.com/a-h/templ v0.3.1100
+	github.com/a-h/templ v0.3.1118
 	github.com/larsartmann/templ-components v1.27.0
 )
 
@@ -37,7 +37,7 @@ require (
 	github.com/Oudwins/tailwind-merge-go v0.2.3 // indirect
 )
 `,
-			want:   "0.3.1100",
+			want:   "0.3.1118",
 			wantOK: true,
 		},
 		{
@@ -53,26 +53,26 @@ require github.com/a-h/templ v0.3.1020
 		},
 		{
 			name:    "single-line indirect resolves",
-			content: "require github.com/a-h/templ v0.3.1100 // indirect\n",
-			want:    "0.3.1100",
+			content: "require github.com/a-h/templ v0.3.1118 // indirect\n",
+			want:    "0.3.1118",
 			wantOK:  true,
 		},
 		{
 			name: "trailing comment stripped",
 			content: `require (
-	github.com/a-h/templ v0.3.1100 // pinned to the generator
+	github.com/a-h/templ v0.3.1118 // pinned to the generator
 )
 `,
-			want:   "0.3.1100",
+			want:   "0.3.1118",
 			wantOK: true,
 		},
 		{
 			name: "replace block does not masquerade",
-			content: `require github.com/a-h/templ v0.3.1100
+			content: `require github.com/a-h/templ v0.3.1118
 
 replace github.com/a-h/templ => github.com/fork/templ v9.9.9
 `,
-			want:   "0.3.1100",
+			want:   "0.3.1118",
 			wantOK: true,
 		},
 		{
@@ -84,10 +84,10 @@ replace github.com/a-h/templ => github.com/fork/templ v9.9.9
 exclude github.com/a-h/templ v0.3.900
 
 require (
-	github.com/a-h/templ v0.3.1100
+	github.com/a-h/templ v0.3.1118
 )
 `,
-			want:   "0.3.1100",
+			want:   "0.3.1118",
 			wantOK: true,
 		},
 		{
@@ -126,7 +126,7 @@ func TestCheckTemplVersionPinnedAtVerdicts(t *testing.T) {
 	}{
 		{
 			name:     "block-form current pin passes",
-			goMod:    "module c\n\nrequire (\n\tgithub.com/a-h/templ v0.3.1100\n)\n",
+			goMod:    "module c\n\nrequire (\n\tgithub.com/a-h/templ v0.3.1118\n)\n",
 			wantPASS: true,
 		},
 		{

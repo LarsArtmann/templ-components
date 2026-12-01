@@ -67,7 +67,7 @@ func TestBaseUserGetsCompleteHTMLPage(t *testing.T) {
 		props.HTMXSrc = "" // opt into CDN mode to test version rendering
 		props.HTMXVersion = defaultHTMXVersion
 		output := utils.Render(t, Base(props))
-		utils.AssertContains(t, output, "htmx.org@2.0.10")
+		utils.AssertContains(t, output, "htmx.org@2.0.11")
 	})
 
 	t.Run("user sees HTMX loaded with SRI when enabled", func(t *testing.T) {

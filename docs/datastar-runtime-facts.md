@@ -203,7 +203,7 @@ new bundle unless marked otherwise:
   - **NEW (2026-09-07, e2e-proven) — fetch error status dispatches a
     lifecycle error event**: the fetch options include an error hook that
     fires when `response.status >= 400` (dispatches the `datastar-fetch`
-    error with the status). Combined with htmx 2.0.10's default
+    error with the status). Combined with htmx 2.0.11's default
     `responseHandling` (`{code: "[45]..", swap: false, error: true}` — 4xx/5xx
     responses DO NOT swap), server-side validation errors must travel as
     **200 OK + error fragment** for zero-config parity on both runtimes. The

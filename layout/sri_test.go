@@ -16,9 +16,14 @@ func TestHtmxMainSRI(t *testing.T) {
 		want    string
 	}{
 		{
-			name:    "pinned 2.0.10 returns main SRI hash",
+			name:    "pinned default 2.0.11 returns main SRI hash",
 			version: defaultHTMXVersion,
 			want:    sriHTMXMainDefault,
+		},
+		{
+			name:    "legacy 2.0.10 keeps its SRI hash",
+			version: HTMXVersion2_0_10,
+			want:    sriHTMXMain2_0_10,
 		},
 		{
 			name:    "unknown version returns empty (no wrong hash)",
@@ -55,6 +60,16 @@ func TestHtmxScriptURL(t *testing.T) {
 		t,
 		"htmxScriptURL(defaultHTMXVersion, \"\")",
 		htmxScriptURL(defaultHTMXVersion, ""),
+		"https://cdn.jsdelivr.net/npm/htmx.org@2.0.11",
+	)
+}
+
+func TestHtmxScriptURLLegacyVersion(t *testing.T) {
+	t.Parallel()
+	utils.AssertEqual(
+		t,
+		"htmxScriptURL(HTMXVersion2_0_10, \"\")",
+		htmxScriptURL(HTMXVersion2_0_10, ""),
 		"https://cdn.jsdelivr.net/npm/htmx.org@2.0.10",
 	)
 }
@@ -75,7 +90,7 @@ func TestHtmxScriptURLOverride(t *testing.T) {
 		t,
 		"htmxScriptURL with unpkg override",
 		htmxScriptURL(defaultHTMXVersion, "https://unpkg.com"),
-		"https://unpkg.com/htmx.org@2.0.10",
+		"https://unpkg.com/htmx.org@2.0.11",
 	)
 }
 
@@ -85,7 +100,7 @@ func TestHtmxScriptURLTrailingSlash(t *testing.T) {
 		t,
 		"htmxScriptURL with trailing slash trimmed",
 		htmxScriptURL(defaultHTMXVersion, "https://unpkg.com/"),
-		"https://unpkg.com/htmx.org@2.0.10",
+		"https://unpkg.com/htmx.org@2.0.11",
 	)
 }
 

@@ -66,23 +66,24 @@
           goToolchain = inputs'.nixpkgs.legacyPackages.go_1_27;
           golangciLint = inputs'.nixpkgs.legacyPackages.golangci-lint;
 
-          # templ GENERATOR: built from the true upstream v0.3.1100 tag (the
-          # latest release). nixpkgs lags at a 0.3.1020-era build whose version
-          # string cannot be trusted, and the zero-diff-generate invariant
-          # demands the shell generator == every go.mod pin (TODO #335 window,
-          # executed 2026-11-04). The v0.3.1100 tag ships a STALE vendor/
-          # directory (modules.txt vs go.mod), so buildGoModule must remove it
-          # and vendor from go.mod directly.
+          # templ GENERATOR: built from the true upstream v0.3.1118 tag (the
+          # latest release; moved here from v0.3.1100 on 2026-12-01 as ONE event
+          # with every go.mod pin and the full regeneration). nixpkgs lags at a
+          # 0.3.1020-era build whose version string cannot be trusted, and the
+          # zero-diff-generate invariant demands the shell generator == every
+          # go.mod pin (TODO #335 window, executed 2026-11-04 on v0.3.1100).
+          # Both tags ship a STALE vendor/ directory (modules.txt vs go.mod), so
+          # buildGoModule must remove it and vendor from go.mod directly.
           templGen = (pkgs.buildGoModule.override { go = goToolchain; }) {
             pname = "templ-gen";
-            version = "v0.3.1100";
+            version = "v0.3.1118";
             src = pkgs.fetchFromGitHub {
               owner = "a-h";
               repo = "templ";
-              rev = "v0.3.1100";
-              hash = "sha256-QViQAMtCqaXS4GodlSCW/nE4Sox+EF49sbb7h9RBIS0=";
+              rev = "v0.3.1118";
+              hash = "sha256-4ARBfwLD37FSCC3pgYWomsXRThl8NkHLte8awD0/Ddo=";
             };
-            vendorHash = "sha256-MMAoHofeZzGNFsjxY4nrPRyaiKOk4fLYY+kIVmdAL3g=";
+            vendorHash = "sha256-SI3Y7eqw+sLvBmRi7r4Oc30ovIKvFRGxdXF8fyKog9g=";
             postPatch = "rm -rf vendor";
             subPackages = [ "cmd/templ" ];
           };

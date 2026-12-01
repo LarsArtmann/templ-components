@@ -11,10 +11,10 @@ A Go component library built on [templ](https://templ.guide) and [Tailwind CSS](
 | Layer         | Technology                           |
 | ------------- | ------------------------------------ |
 | Language      | Go 1.26                              |
-| Templates     | templ v0.3.1100                      |
+| Templates     | templ v0.3.1118                      |
 | Styling       | Tailwind CSS v4 (via class strings)  |
 | Class merging | tailwind-merge-go v0.2.1             |
-| Interactivity | HTMX 2.0.10 + vanilla JS             |
+| Interactivity | HTMX 2.0.11 + vanilla JS             |
 | Build         | `templ generate` + `go build`        |
 | CI            | GitHub Actions (lint + build + test) |
 

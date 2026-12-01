@@ -319,3 +319,20 @@ func TestGoldenSweepTableRowClass(t *testing.T) {
 		}))},
 	})
 }
+
+func TestGoldenSweepMutedTextPartClass(t *testing.T) {
+	t.Parallel()
+
+	for _, part := range mutedTextParts(t) {
+		t.Run(part.name, func(t *testing.T) {
+			t.Parallel()
+
+			golden.AssertSnapshots(t, []golden.Snapshot{
+				{
+					Name: "muted_text_class_" + strings.ToLower(strings.ReplaceAll(part.name, " ", "_")),
+					HTML: part.overridden,
+				},
+			})
+		})
+	}
+}

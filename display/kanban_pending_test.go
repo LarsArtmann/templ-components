@@ -161,7 +161,7 @@ func TestKanbanJSOptimisticPending(t *testing.T) {
 // array, no dedup), a failure reverts EVERY registered move of that board
 // while leaving other boards' entries untouched, and a result arriving after
 // the board's register was cleared is a no-op. Under htmx the requests
-// themselves serialize (the vendored 2.0.10 source queues a second submit on
+// themselves serialize (the vendored 2.0.11 source queues a second submit on
 // the same form as "last" behind the in-flight request), while Datastar
 // actions run concurrently — the registry is conservative and correct under
 // both timings.
