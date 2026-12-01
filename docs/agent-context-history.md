@@ -554,3 +554,27 @@ failure reports an explicit `dupl: dupl-skip` — a wrong-binary result can
 never ride a PASS again. Rule: treat ANY daemon commit touching generated
 artifacts, go.mod, or tooling as untrusted until tree-verified; the daemon
 committed the hardening edit itself within seconds of it leaving the editor.
+
+## 2026-12-01 — a mixed tree swept into one trap commit (§mixed-tree-sweep)
+
+The main checkout carried three buckets at once: the finished legal-page
+recipes, pre-v1.28.0 residue (every `go.mod` with the replace directives
+re-added, `utils/version.go` back at 1.27.2, two script self-tests undone),
+and five uncommitted status reports from three sessions. At 05:03 one commit
+(`ce967782`, "feat: add Imprint and PrivacyPolicy legal-page recipes") landed
+all 102 files on `wip/legal-pages` and pushed it. The message described the
+first bucket only; merging the branch would have reverted the published
+v1.28.0 release. The hook would have rejected two oversized files, so it was
+bypassed. Author process unknown: daemon or sibling session, both write as
+the same identity.
+
+Repair: a fresh branch off `master` with the commit applied but NOT
+committed, every residue path restored to `master`, the mixed count-bearing
+docs re-edited by hand, and all artifacts regenerated from `master`'s
+toolchain. The oversized files were split (tests into render/structure/
+resolve files, demo props into `legal_demo.go`) instead of baselined. Rules:
+(1) rule (6) of the single-writer protocol above; (2) a commit message that
+names one feature on a branch with a dirty multi-owner tree is a claim to
+VERIFY against `git show --stat`, never to trust; (3) "regenerated
+artifacts" in a mixed commit are unverified by definition — regenerate, do
+not merge.
