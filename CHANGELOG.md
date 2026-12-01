@@ -84,6 +84,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - The horizontal filter bar recipe and the `FilterDropdown.HxTrigger` doc
   name the real debounce (300 ms, `wire.DefaultDebounceMS`) instead of 400
   and 500 ms, and the recipe no longer suggests a `keyup` filter expression.
+- The cross-browser spike's playwright pin and its lockstep guard name the
+  version the locked nixpkgs driver provides again (1.64.1).
+
+### Changed
+
+- **Clone-gate baseline re-recorded at 143 groups at t=1.** The legal pages
+  and the search pair surfaced 11 groups; 3 were real duplication and were
+  removed (shared results tail, one compact field-label sub-template, single
+  nil guard), 8 are one-line template fragments and signature tails accepted
+  per ADR-0009 (137 → 143, same pinned fork binary `v0.9.1-…-93432fd`).
+- The legal pages' related links carry hit-box padding so they meet the
+  24px touch-target minimum.
 
 ## [1.28.0] — 2026-11-29
 
