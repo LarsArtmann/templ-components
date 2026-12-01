@@ -114,11 +114,7 @@ templ FilterDropdown(props FilterDropdownProps) {
 				method="GET"
 				class="inline-flex flex-col"
 			>
-				if props.Label != "" {
-					<label for={ props.ID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-						{ props.Label }
-					</label>
-				}
+				@compactLabel(props.ID, props.Label)
 				<select
 					name={ props.Name }
 					id={ props.ID }
@@ -144,11 +140,7 @@ templ FilterDropdown(props FilterDropdownProps) {
 				}
 			</form>
 		} else {
-			if props.Label != "" {
-				<label for={ props.ID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-					{ props.Label }
-				</label>
-			}
+			@compactLabel(props.ID, props.Label)
 			<select
 				name={ props.Name }
 				id={ props.ID }

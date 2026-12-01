@@ -8347,52 +8347,43 @@ templ SearchResults(props SearchResultsProps) {
 		aria-label={ utils.Coalesce(props.AriaLabel, "Search results") }
 		{ props.Attrs... }
 	>
-		if state == searchResultsUnavailable {
-			<p role="alert" class="text-sm text-red-700 dark:text-red-400">{ props.Unavailable }</p>
-		} else if state == searchResultsIdle {
-			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="sr-only"></p>
-			if props.Items != nil {
-				@props.Items
-			} else {
-				{ children... }
-			}
-		} else if state == searchResultsEmpty {
-			<div class="rounded-md border border-gray-200 p-4 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300">
-				<p>No results for <q>{ props.Query }</q></p>
-				if props.ClearText != "" {
-					if props.ClearHref != "" {
-						<a
-							href={ props.ClearHref }
-							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
-						>
-							{ props.ClearText }
-						</a>
-					} else {
-						<button
-							type="button"
-							data-tc-search-clear
-							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
-						>
-							{ props.ClearText }
-						</button>
-					}
+		{{ clearClass := "mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400" }}
+	if state == searchResultsUnavailable {
+		<p role="alert" class="text-sm text-red-700 dark:text-red-400">{ props.Unavailable }</p>
+	} else if state == searchResultsEmpty {
+		<div class="rounded-md border border-gray-200 p-4 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300">
+			<p>No results for <q>{ props.Query }</q></p>
+			if props.ClearText != "" {
+				if props.ClearHref != "" {
+					<a href={ props.ClearHref } class={ clearClass }>
+						{ props.ClearText }
+					</a>
+				} else {
+					<button type="button" data-tc-search-clear class={ clearClass }>
+						{ props.ClearText }
+					</button>
 				}
-			</div>
+			}
+		</div>
+	} else {
+		if state == searchResultsIdle {
+			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="sr-only"></p>
 		} else {
 			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="text-sm text-gray-600 dark:text-gray-400">
 				<span data-tc-search-count-value>{ shown }</span>{ " " + searchResultsPlural(shown) + " for " }<q>{ props.Query }</q>
 			</p>
-			if props.Items != nil {
-				@props.Items
-			} else {
-				{ children... }
-			}
-			if searchResultsTruncated(props) {
-				<p class="text-sm text-gray-500 dark:text-gray-400">
-					Showing the first { shown } of { props.Count }. Refine your search.
-				</p>
-			}
 		}
+		if props.Items != nil {
+			@props.Items
+		} else {
+			{ children... }
+		}
+		if state != searchResultsIdle && searchResultsTruncated(props) {
+			<p class="text-sm text-gray-500 dark:text-gray-400">
+				Showing the first { shown } of { props.Count }. Refine your search.
+			</p>
+		}
+	}
 	</div>
 }
 
@@ -13069,10 +13060,7 @@ import (
 //	})
 templ FilterChips(props FilterChipsProps) {
 	{{
-		label := props.AriaLabel
-		if label == "" {
-			label = filterChipsLabel
-		}
+		label := utils.Coalesce(props.AriaLabel, filterChipsLabel)
 	}}
 	<div
 		if props.ID != "" {
@@ -13214,11 +13202,7 @@ templ FilterDropdown(props FilterDropdownProps) {
 				method="GET"
 				class="inline-flex flex-col"
 			>
-				if props.Label != "" {
-					<label for={ props.ID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-						{ props.Label }
-					</label>
-				}
+				@compactLabel(props.ID, props.Label)
 				<select
 					name={ props.Name }
 					id={ props.ID }
@@ -13244,11 +13228,7 @@ templ FilterDropdown(props FilterDropdownProps) {
 				}
 			</form>
 		} else {
-			if props.Label != "" {
-				<label for={ props.ID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-					{ props.Label }
-				</label>
-			}
+			@compactLabel(props.ID, props.Label)
 			<select
 				name={ props.Name }
 				id={ props.ID }
@@ -13400,11 +13380,7 @@ templ FilterInput(props FilterInputProps) {
 			class={ utils.Class("inline-flex flex-col", props.Class) }
 			{ props.Attrs... }
 		>
-			if props.Label != "" {
-				<label for={ inputID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-					{ props.Label }
-				</label>
-			}
+			@compactLabel(inputID, props.Label)
 			<input
 				type="search"
 				id={ inputID }
@@ -14284,6 +14260,16 @@ templ Label(forID, text string, required bool) {
 	</label>
 }
 
+// compactLabel renders the small above-control label that the filter and
+// search inputs share; empty text renders nothing.
+templ compactLabel(forID, text string) {
+	if text != "" {
+		<label for={ forID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
+			{ text }
+		</label>
+	}
+}
+
 // helpText renders the shared help text paragraph for form fields
 templ helpText(id, text string) {
 	if text != "" {
@@ -14878,17 +14864,14 @@ func searchInputClientSide(props SearchInputProps) bool {
 // searchInputAttributes renders the input's own attributes: the wiring, the
 // client matcher's hooks, and the id of the results region.
 func searchInputAttributes(props SearchInputProps) templ.Attributes {
-	attrs := wire.SearchInputAttributes(props.Wire, searchInputDebounce(props.Debounce))
-	if attrs == nil {
-		attrs = templ.Attributes{}
-	}
-
+	action := props.Wire
 	if props.PushURL && props.Wire != nil {
-		action := *props.Wire
-		action.PushURL = true
-		attrs = wire.SearchInputAttributes(&action, searchInputDebounce(props.Debounce))
+		pushed := *props.Wire
+		pushed.PushURL = true
+		action = &pushed
 	}
 
+	attrs := wire.SearchInputAttributes(action, searchInputDebounce(props.Debounce))
 	if attrs == nil {
 		attrs = templ.Attributes{}
 	}
@@ -14929,7 +14912,11 @@ func searchBoxWire(props SearchBoxProps) *wire.Action {
 		return nil
 	}
 
-	return &wire.Action{URL: props.Action, Target: searchBoxTarget(props)} //nolint:exhaustruct_v5 // read-only GET wiring; the other fields are their zero values
+	//nolint:exhaustruct_v5 // read-only GET wiring; the other fields are their zero values
+	return &wire.Action{
+		URL:    props.Action,
+		Target: searchBoxTarget(props),
+	}
 }
 
 // searchBoxTarget renders the htmx target selector of a SearchBox: the
@@ -14967,11 +14954,7 @@ templ SearchInput(props SearchInputProps) {
 		@utils.SearchMatcherScript(props.Nonce)
 	}
 	<div class={ utils.Class("flex flex-col", props.Class) }>
-		if props.Label != "" {
-			<label for={ inputID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-				{ props.Label }
-			</label>
-		}
+		@compactLabel(inputID, props.Label)
 	<input
 		type="search"
 		id={ inputID }
@@ -29805,10 +29788,7 @@ templ SignalChip(props SignalChipProps) {
 // Selected is pressed at first paint and declares the signal's initial value.
 templ SignalChipGroup(props SignalChipGroupProps) {
 	{{
-		label := props.AriaLabel
-		if label == "" {
-			label = signalChipGroupLabel
-		}
+		label := utils.Coalesce(props.AriaLabel, signalChipGroupLabel)
 	}}
 	<div
 		if props.ID != "" {

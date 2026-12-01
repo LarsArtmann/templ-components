@@ -32,51 +32,42 @@ templ SearchResults(props SearchResultsProps) {
 		aria-label={ utils.Coalesce(props.AriaLabel, "Search results") }
 		{ props.Attrs... }
 	>
-		if state == searchResultsUnavailable {
-			<p role="alert" class="text-sm text-red-700 dark:text-red-400">{ props.Unavailable }</p>
-		} else if state == searchResultsIdle {
-			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="sr-only"></p>
-			if props.Items != nil {
-				@props.Items
-			} else {
-				{ children... }
-			}
-		} else if state == searchResultsEmpty {
-			<div class="rounded-md border border-gray-200 p-4 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300">
-				<p>No results for <q>{ props.Query }</q></p>
-				if props.ClearText != "" {
-					if props.ClearHref != "" {
-						<a
-							href={ props.ClearHref }
-							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
-						>
-							{ props.ClearText }
-						</a>
-					} else {
-						<button
-							type="button"
-							data-tc-search-clear
-							class="mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
-						>
-							{ props.ClearText }
-						</button>
-					}
+		{{ clearClass := "mt-2 inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400" }}
+	if state == searchResultsUnavailable {
+		<p role="alert" class="text-sm text-red-700 dark:text-red-400">{ props.Unavailable }</p>
+	} else if state == searchResultsEmpty {
+		<div class="rounded-md border border-gray-200 p-4 text-sm text-gray-700 dark:border-gray-700 dark:text-gray-300">
+			<p>No results for <q>{ props.Query }</q></p>
+			if props.ClearText != "" {
+				if props.ClearHref != "" {
+					<a href={ props.ClearHref } class={ clearClass }>
+						{ props.ClearText }
+					</a>
+				} else {
+					<button type="button" data-tc-search-clear class={ clearClass }>
+						{ props.ClearText }
+					</button>
 				}
-			</div>
+			}
+		</div>
+	} else {
+		if state == searchResultsIdle {
+			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="sr-only"></p>
 		} else {
 			<p aria-live="polite" aria-atomic="true" data-tc-search-count class="text-sm text-gray-600 dark:text-gray-400">
 				<span data-tc-search-count-value>{ shown }</span>{ " " + searchResultsPlural(shown) + " for " }<q>{ props.Query }</q>
 			</p>
-			if props.Items != nil {
-				@props.Items
-			} else {
-				{ children... }
-			}
-			if searchResultsTruncated(props) {
-				<p class="text-sm text-gray-500 dark:text-gray-400">
-					Showing the first { shown } of { props.Count }. Refine your search.
-				</p>
-			}
 		}
+		if props.Items != nil {
+			@props.Items
+		} else {
+			{ children... }
+		}
+		if state != searchResultsIdle && searchResultsTruncated(props) {
+			<p class="text-sm text-gray-500 dark:text-gray-400">
+				Showing the first { shown } of { props.Count }. Refine your search.
+			</p>
+		}
+	}
 	</div>
 }

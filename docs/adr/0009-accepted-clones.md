@@ -542,6 +542,39 @@ count. Recorded with the same pinned binary the CI lane installs
 (`v0.9.1-…-93432fd` via `scripts/pinned-art-dupl.sh`); `check` verified
 zero new groups immediately after.
 
+## 2026-12-01 Pass — open-work merge (8 new; 137 → 143)
+
+The integration of the legal-page recipes and the search pair onto master
+surfaced 11 "new" groups. Three were real duplication and were removed
+outright rather than accepted: the items-or-children slot rendered twice in
+`display/search_results.templ` (the idle and results states now share one
+tail), the four inline compact `<label>` blocks across `forms`
+(`filter_dropdown`, `filter_input`, `search_input` now call one
+`compactLabel` sub-template), and the duplicated nil guard in
+`forms.searchInputAttributes`. The chip-row label fallback in
+`datastar.SignalChipGroup` and `forms.FilterChips` also shrank from four
+lines to one `utils.Coalesce` call each.
+
+The remaining 8 are ACCEPT, none an extraction candidate:
+
+- **Signature tails** (the appendix's false-positive class): `...string`
+  variadic tails (`display/table.templ`, `utils/utils.go`,
+  `website/cmd/site/main.go`) and `parts ...string) []byte` vs
+  `terms ...string) []TextSegment`.
+- **One-to-two-line template fragments**: `<q>{ props.Query }</q>` and
+  `props.ClearText` inside one `search_results.templ`;
+  `page.labels.Contents` twice in one `legal_pages.templ`; `<span>` label
+  wrappers in `feedback/progressbar.templ` vs `recipes/legal_pages.templ`;
+  `li.Name` vs `party.Name`.
+- **Cross-module one-liners**: the two `label := utils.Coalesce(...)`
+  lines above, which cannot share code (datastar and forms are different
+  modules) and name different constants.
+
+The re-record against the SAME pinned binary
+(`v0.9.1-0.20261017225421-93432fd910fb`) took **143 groups** — it shed two
+stale hashes (the dissolved compact-label pair among them) and added the
+eight above. Gate green (`Found total 0`).
+
 ## Excluded: `cmd/tc/_sources/**` (embedded scaffolder copies)
 
 `cmd/tc/_sources/` contains byte-identical COPIES of the library's `.templ`
@@ -719,8 +752,8 @@ The merged tip validates against the same pinned binary at **145 groups,
 ## Consequences
 
 - The canonical check is `art-dupl check -c .art-dupl.json -t 1 --type-aware`
-  — it fails ONLY on clones not in the accepted baseline (currently 137
-  groups at t=1, per the 2026-11-25 re-record with the same fork
+  — it fails ONLY on clones not in the accepted baseline (currently 143
+  groups at t=1, per the 2026-12-01 re-record with the same fork
   detector `v0.9.1-0.20261017225421-93432fd910fb`; the 2026-11-06 merged
   re-record was 145 groups, the 2026-10-23 full re-take 150 groups). The
   analyzer-generation

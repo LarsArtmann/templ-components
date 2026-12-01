@@ -103,11 +103,7 @@ templ FilterInput(props FilterInputProps) {
 			class={ utils.Class("inline-flex flex-col", props.Class) }
 			{ props.Attrs... }
 		>
-			if props.Label != "" {
-				<label for={ inputID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-					{ props.Label }
-				</label>
-			}
+			@compactLabel(inputID, props.Label)
 			<input
 				type="search"
 				id={ inputID }

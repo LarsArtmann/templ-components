@@ -94,10 +94,7 @@ templ SignalChip(props SignalChipProps) {
 // Selected is pressed at first paint and declares the signal's initial value.
 templ SignalChipGroup(props SignalChipGroupProps) {
 	{{
-		label := props.AriaLabel
-		if label == "" {
-			label = signalChipGroupLabel
-		}
+		label := utils.Coalesce(props.AriaLabel, signalChipGroupLabel)
 	}}
 	<div
 		if props.ID != "" {

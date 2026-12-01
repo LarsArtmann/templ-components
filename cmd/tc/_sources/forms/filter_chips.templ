@@ -16,10 +16,7 @@ import (
 //	})
 templ FilterChips(props FilterChipsProps) {
 	{{
-		label := props.AriaLabel
-		if label == "" {
-			label = filterChipsLabel
-		}
+		label := utils.Coalesce(props.AriaLabel, filterChipsLabel)
 	}}
 	<div
 		if props.ID != "" {

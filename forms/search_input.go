@@ -170,17 +170,14 @@ func searchInputClientSide(props SearchInputProps) bool {
 // searchInputAttributes renders the input's own attributes: the wiring, the
 // client matcher's hooks, and the id of the results region.
 func searchInputAttributes(props SearchInputProps) templ.Attributes {
-	attrs := wire.SearchInputAttributes(props.Wire, searchInputDebounce(props.Debounce))
-	if attrs == nil {
-		attrs = templ.Attributes{}
-	}
-
+	action := props.Wire
 	if props.PushURL && props.Wire != nil {
-		action := *props.Wire
-		action.PushURL = true
-		attrs = wire.SearchInputAttributes(&action, searchInputDebounce(props.Debounce))
+		pushed := *props.Wire
+		pushed.PushURL = true
+		action = &pushed
 	}
 
+	attrs := wire.SearchInputAttributes(action, searchInputDebounce(props.Debounce))
 	if attrs == nil {
 		attrs = templ.Attributes{}
 	}
@@ -221,7 +218,11 @@ func searchBoxWire(props SearchBoxProps) *wire.Action {
 		return nil
 	}
 
-	return &wire.Action{URL: props.Action, Target: searchBoxTarget(props)} //nolint:exhaustruct_v5 // read-only GET wiring; the other fields are their zero values
+	//nolint:exhaustruct_v5 // read-only GET wiring; the other fields are their zero values
+	return &wire.Action{
+		URL:    props.Action,
+		Target: searchBoxTarget(props),
+	}
 }
 
 // searchBoxTarget renders the htmx target selector of a SearchBox: the

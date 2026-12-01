@@ -17,6 +17,16 @@ templ Label(forID, text string, required bool) {
 	</label>
 }
 
+// compactLabel renders the small above-control label that the filter and
+// search inputs share; empty text renders nothing.
+templ compactLabel(forID, text string) {
+	if text != "" {
+		<label for={ forID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
+			{ text }
+		</label>
+	}
+}
+
 // helpText renders the shared help text paragraph for form fields
 templ helpText(id, text string) {
 	if text != "" {

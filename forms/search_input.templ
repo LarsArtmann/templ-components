@@ -22,11 +22,7 @@ templ SearchInput(props SearchInputProps) {
 		@utils.SearchMatcherScript(props.Nonce)
 	}
 	<div class={ utils.Class("flex flex-col", props.Class) }>
-		if props.Label != "" {
-			<label for={ inputID } class="mb-1 block text-xs font-medium text-gray-600 dark:text-gray-400">
-				{ props.Label }
-			</label>
-		}
+		@compactLabel(inputID, props.Label)
 	<input
 		type="search"
 		id={ inputID }
