@@ -22,11 +22,6 @@ fail() {
 ok() { printf 'ok: %s\n' "$*"; }
 
 cd "$TMP"
-# A hook exports GIT_DIR/GIT_INDEX_FILE for the REAL repository: inherited
-# here, git init and git config would rewrite that repository instead of
-# the fixture (2026-11-29: a pre-commit run left a test user and disabled
-# signing in the repo config). The fixture must be hermetic.
-unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 git init -q
 git config user.email test@example.com
 git config user.name test

@@ -32,6 +32,7 @@ func TestDemoCSPNonceIntegrity(t *testing.T) {
 		"/", "/layout", "/display", "/feedback", "/forms", "/navigation",
 		"/icons", "/htmx", "/datastar", "/wire", "/kanban", "/echarts",
 		"/recipes", "/users", "/error-pages", "/recipes/dashboard",
+		"/recipes/imprint", "/recipes/privacy",
 		"/errors/404",
 	}
 

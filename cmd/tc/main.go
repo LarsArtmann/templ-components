@@ -236,8 +236,8 @@ var packageDeps = map[string][]string{
 		"notfound404_types.go", "styles.go",
 	},
 	pkgRecipes: {
-		"dashboard_types.go", "login_card_types.go",
-		"settings_layout_types.go",
+		"dashboard_types.go", "legal_pages.go", "legal_pages_types.go",
+		"login_card_types.go", "settings_layout_types.go",
 	},
 }
 

@@ -58,6 +58,8 @@ var pages = []page{
 	{"recipes-settings", "/recipes/settings"},
 	{"recipes-login", "/recipes/login"},
 	{"recipes-auth", "/recipes/auth"},
+	{"recipes-imprint", "/recipes/imprint"},
+	{"recipes-privacy", "/recipes/privacy"},
 }
 
 const (

@@ -29,6 +29,32 @@ func TestRenderErrorPropagation(t *testing.T) {
 			Title:    "X",
 			Sections: []SettingsSection{{ID: "s", Title: "S", Body: templ.Raw("<form>")}},
 		}),
+		"imprint": Imprint(ImprintProps{
+			Party: ResponsibleParty{
+				Name:    "X",
+				Address: []string{"Street"},
+				Email:   "x@example.com",
+				Phone:   "+49 30 123456",
+			},
+			Facts: []ImprintFact{
+				{Label: "L", Value: "V"},
+				{Label: "Linked", Href: "https://example.com"},
+			},
+			Sections: []LegalSection{{
+				Heading:    "H",
+				Paragraphs: []string{"P"},
+				Links:      []LegalLink{{Label: "L", Href: "/"}},
+				Body:       templ.Raw("<table></table>"),
+			}},
+		}),
+		"privacy_policy": PrivacyPolicy(PrivacyPolicyProps{
+			Party:  ResponsibleParty{Name: "X"},
+			Rights: []string{"Access"},
+			Sections: []LegalSection{{
+				Heading: "H",
+				Body:    templ.Raw("<table></table>"),
+			}},
+		}),
 	}
 
 	for name, component := range components {
@@ -157,5 +183,98 @@ func TestCoverageMatrix(t *testing.T) {
 			Sections: []SettingsSection{{ID: "only", Title: "Only", Body: marker}},
 		}))
 		utils.AssertContains(t, output, `id="only"`)
+	})
+
+	t.Run("imprint maximal", func(t *testing.T) {
+		t.Parallel()
+
+		output := utils.Render(t, Imprint(ImprintProps{
+			Class:     "imprint-class",
+			AriaLabel: "Imprint label",
+			Party: ResponsibleParty{
+				Name:    "Acme GmbH",
+				Address: []string{"Street 1", "City"},
+				Email:   "hi@acme.de",
+				Phone:   "+49 30 123456",
+			},
+			Eyebrow: "Legal",
+			Title:   "Custom title",
+			Intro:   "Intro text",
+			Updated: "1 January 2026",
+			Related: []LegalLink{{Label: "Privacy", Href: "/privacy"}},
+			Facts: []ImprintFact{
+				{Label: "Register", Value: "HRB 1"},
+				{Label: "Linked", Href: "https://example.com"},
+			},
+			Sections: []LegalSection{
+				{Heading: "Alpha", Paragraphs: []string{"a"}, Links: []LegalLink{{Label: "l", Href: "/l"}}},
+				{Heading: "Beta", Body: marker},
+				{Heading: "Gamma"},
+			},
+		}))
+
+		utils.AssertContainsAll(
+			t,
+			output,
+			"imprint-class",
+			"Imprint label",
+			"Custom title",
+			"Intro text",
+			"1 January 2026",
+			"HRB 1",
+			`href="/privacy"`,
+		)
+	})
+
+	t.Run("imprint minimal without facts", func(t *testing.T) {
+		t.Parallel()
+
+		output := utils.Render(t, Imprint(ImprintProps{Party: ResponsibleParty{Name: "Only a name"}}))
+
+		utils.AssertContains(t, output, "Only a name")
+		utils.AssertNotContains(t, output, "<dl")
+		utils.AssertNotContains(t, output, "<details")
+	})
+
+	t.Run("privacy policy maximal", func(t *testing.T) {
+		t.Parallel()
+
+		output := utils.Render(t, PrivacyPolicy(PrivacyPolicyProps{
+			Class:     "policy-class",
+			AriaLabel: "Policy label",
+			Party: ResponsibleParty{
+				Name:    "Acme GmbH",
+				Address: []string{"Street 1"},
+				Email:   "hi@acme.de",
+				Phone:   "+49 30 123456",
+			},
+			Eyebrow: "Legal",
+			Title:   "Custom policy",
+			Intro:   "Intro text",
+			Updated: "1 January 2026",
+			Related: []LegalLink{{Label: "Imprint", Href: "/imprint"}},
+			Rights:  []string{"Access", "Erasure"},
+			Sections: []LegalSection{
+				{Heading: "Alpha", Paragraphs: []string{"a"}, Links: []LegalLink{{Label: "l", Href: "/l"}}},
+				{Heading: "Beta", Body: marker},
+				{Heading: "Gamma"},
+			},
+		}))
+
+		utils.AssertContainsAll(t, output,
+			"policy-class", "Policy label", "Custom policy", "Access", "Erasure", `href="/imprint"`, `data-test="slot"`)
+	})
+
+	t.Run("privacy policy minimal", func(t *testing.T) {
+		t.Parallel()
+
+		output := utils.Render(t, PrivacyPolicy(PrivacyPolicyProps{
+			Party:    ResponsibleParty{Name: "Only a name"},
+			Sections: []LegalSection{{Heading: "One"}},
+		}))
+
+		utils.AssertContains(t, output, "Only a name")
+		utils.AssertNotContains(t, output, "Your rights")
+		utils.AssertNotContains(t, output, "<details")
 	})
 }

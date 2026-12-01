@@ -1,0 +1,307 @@
+package recipes
+
+import (
+	"github.com/larsartmann/templ-components/display"
+	"github.com/larsartmann/templ-components/icons"
+	"github.com/larsartmann/templ-components/layout"
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// Imprint renders the provider identification a site must publish: the
+// responsible party with its address and contact channels, the disclosures
+// that depend on its legal form, and any closing notes on liability and
+// copyright. Sections with three or more contents entries get a contents list
+// beside the content; it hides from print.
+//
+//	@recipes.Imprint(recipes.ImprintProps{
+//	   Party: recipes.ResponsibleParty{Name: "Acme GmbH", Email: "hi@acme.de"},
+//	   Facts: []recipes.ImprintFact{{Label: "VAT ID", Value: "DE123456789"}},
+//	   Labels: recipes.GermanLegalLabels(),
+//	})
+templ Imprint(props ImprintProps) {
+	{{ page := legalImprintView(props) }}
+	@legalScaffold(page, legalImprintLead(page))
+}
+
+// PrivacyPolicy renders a data-protection notice: the responsible controller
+// with its contact channels, the visitor's rights as a highlighted list, and
+// the policy's numbered or plain sections. Sections with three or more
+// contents entries get a contents list beside the content; it hides from
+// print.
+//
+//	@recipes.PrivacyPolicy(recipes.PrivacyPolicyProps{
+//	   Party:  controller,
+//	   Rights: []string{"Access", "Erasure"},
+//	   Sections: []recipes.LegalSection{
+//	     {Heading: "Hosting", Paragraphs: []string{"This site runs on …"}},
+//	   },
+//	})
+templ PrivacyPolicy(props PrivacyPolicyProps) {
+	{{ page := legalPrivacyPolicyView(props) }}
+	@legalScaffold(page, legalPrivacyPolicyLead(page))
+}
+
+// legalLinkClass is the inline link style of the party block: tinted, with a
+// quiet underline, and blue in both themes.
+const legalLinkClass = "break-all text-blue-600 underline decoration-gray-300 underline-offset-2 hover:text-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-blue-400 dark:decoration-gray-600 dark:hover:text-blue-300"
+
+// legalContentsFramedClass and legalContentsPlainClass are the two looks of a
+// contents link: hanging on the vertical rule beside the content, or as a
+// plain row inside the disclosure above it.
+const legalContentsFramedClass = "-ms-px block border-s-2 border-transparent py-1.5 ps-4 text-sm leading-5 text-gray-600 hover:border-blue-600 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:border-gray-700 dark:text-gray-400 dark:hover:border-blue-400 dark:hover:text-white"
+
+const legalContentsPlainClass = "block rounded-md px-3 py-1.5 text-sm leading-5 text-gray-600 hover:bg-gray-50 hover:text-gray-900 focus-visible:outline-2 focus-visible:outline-offset-2 dark:text-gray-400 dark:hover:bg-gray-700/50 dark:hover:text-white"
+
+// legalScaffold is the shared frame of both legal screens: the title block,
+// the contents list beside the content when the page is long enough, and the
+// anchored sections. lead renders before the sections as the party block.
+templ legalScaffold(page legalPage, lead templ.Component) {
+	<div
+		if page.root.ID != "" {
+			id={ page.root.ID }
+		}
+		class={ utils.Class("py-10", page.root.Class) }
+		if page.root.AriaLabel != "" {
+			aria-label={ page.root.AriaLabel }
+		}
+		{ page.root.Attrs... }
+	>
+		@layout.Container(layout.ContainerProps{Width: layout.ContainerWidthMD}) {
+			@legalTitleBlock(page)
+			if len(page.contents) > 0 {
+				@layout.Split(layout.SplitProps{
+					Ratio:         layout.SplitRatio1To4,
+					AsidePosition: layout.AsidePositionStart,
+					Gap:           "gap-8",
+					Main:          legalSections(page, lead),
+					Aside:         legalContents(page),
+				})
+			} else {
+				@legalSections(page, lead)
+			}
+		}
+	</div>
+}
+
+// legalTitleBlock renders the eyebrow, the h1, the lead text, and the meta
+// row of last-updated date and related documents.
+templ legalTitleBlock(page legalPage) {
+	<div class="mb-10">
+		if page.eyebrow != "" {
+			@display.Eyebrow(display.EyebrowProps{Text: page.eyebrow, BaseProps: utils.BaseProps{Class: "mb-2"}})
+		}
+		<h1 class="text-3xl font-bold tracking-tight text-gray-900 dark:text-white break-after-avoid">
+			{ page.title }
+		</h1>
+		if page.intro != "" {
+			<p class="mt-3 max-w-prose text-base leading-7 text-gray-600 dark:text-gray-400">{ page.intro }</p>
+		}
+		if page.updated != "" || len(page.related) > 0 {
+			<div class="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-500 dark:text-gray-400">
+				if page.updated != "" {
+					<p class="flex items-center gap-1.5">
+						@icons.Icon(icons.Calendar, "h-4 w-4 flex-shrink-0")
+						<span>{ page.labels.Updated }:</span>
+						<span class="font-medium text-gray-700 dark:text-gray-300">{ page.updated }</span>
+					</p>
+				}
+				for _, link := range page.related {
+					<a
+						href={ link.Href }
+						class="flex items-center gap-1.5 rounded-sm hover:text-gray-900 hover:underline dark:hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2"
+					>
+						@icons.Icon(icons.Document, "h-4 w-4 flex-shrink-0")
+						<span>{ link.Label }</span>
+					</a>
+				}
+			</div>
+		}
+	</div>
+}
+
+// legalContents renders the contents list twice from one source: a closed
+// disclosure above the content on narrow viewports, and a sticky list beside
+// it from the md breakpoint. Both hide from print.
+templ legalContents(page legalPage) {
+	<details class="rounded-md border border-gray-200 bg-white print:hidden dark:border-gray-700 dark:bg-gray-800 md:hidden">
+		<summary class="flex cursor-pointer list-none items-center justify-between gap-2 px-4 py-3 text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:ring-inset dark:text-gray-300 dark:hover:bg-gray-700/50 dark:focus:ring-blue-400">
+			<span>{ page.labels.Contents }</span>
+			@icons.Icon(icons.ChevronDown, "h-4 w-4 flex-shrink-0 text-gray-500 dark:text-gray-400")
+		</summary>
+		<nav aria-label={ page.labels.Contents } class="border-t border-gray-200 p-2 dark:border-gray-700">
+			<ol class="space-y-1">
+				@legalContentsEntries(page, legalContentsPlainClass)
+			</ol>
+		</nav>
+	</details>
+	<div class="hidden print:hidden md:sticky md:top-8 md:block">
+		<nav aria-label={ page.labels.Contents }>
+			<p class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+				{ page.labels.Contents }
+			</p>
+			<ol class="mt-3 space-y-1 border-s border-gray-200 dark:border-gray-700">
+				@legalContentsEntries(page, legalContentsFramedClass)
+			</ol>
+		</nav>
+	</div>
+}
+
+// legalContentsEntries renders one link per contents entry with the given
+// link class.
+templ legalContentsEntries(page legalPage, linkClass string) {
+	for _, entry := range page.contents {
+		<li>
+			<a href={ "#" + entry.ID } class={ linkClass }>
+				{ entry.Label }
+			</a>
+		</li>
+	}
+}
+
+// legalSections renders the party block followed by the anchored sections,
+// each as a prose block headed by its h2.
+templ legalSections(page legalPage, lead templ.Component) {
+	<div class="space-y-10">
+		if lead != nil {
+			@lead
+		}
+		for _, section := range page.anchored {
+			@display.Prose(display.ProseProps{}) {
+				<h2
+					id={ section.ID }
+					class="scroll-mt-24 text-xl font-semibold tracking-tight text-gray-900 dark:text-white break-after-avoid"
+				>
+					{ section.Heading }
+				</h2>
+				for _, paragraph := range section.Paragraphs {
+					<p>{ paragraph }</p>
+				}
+				if len(legalLinks(section.Links)) > 0 {
+					<ul class="list-none p-0">
+						for _, link := range legalLinks(section.Links) {
+							<li class="flex items-start gap-2">
+								@icons.Icon(icons.Link, "mt-1 h-4 w-4 flex-shrink-0 text-gray-400 dark:text-gray-500")
+								<a href={ link.Href } class="break-words">{ link.Label }</a>
+							</li>
+						}
+					</ul>
+				}
+				if section.Body != nil {
+					@section.Body
+				}
+			}
+		}
+	</div>
+}
+
+// legalImprintLead renders the provider card: the party identity beside the
+// imprint's labelled facts. Nothing renders when the party is empty.
+templ legalImprintLead(page legalPage) {
+	if page.partyID != "" {
+		@display.Card(display.CardProps{
+			BaseProps: utils.BaseProps{ID: page.partyID, Class: "scroll-mt-24"},
+			Title:     page.partyHeading,
+			TitleTag:  display.HeadingTagH2,
+			Body:      legalPartyBody(page),
+		})
+	}
+}
+
+// legalPrivacyPolicyLead renders the controller card: the party identity and,
+// under it, the visitor's rights. Nothing renders when the party is empty.
+templ legalPrivacyPolicyLead(page legalPage) {
+	if page.partyID != "" {
+		@display.Card(display.CardProps{
+			BaseProps: utils.BaseProps{ID: page.partyID, Class: "scroll-mt-24"},
+			Title:     page.partyHeading,
+			TitleTag:  display.HeadingTagH2,
+			Body:      legalPartyIdentity(page.party),
+			Footer:    legalRightsFooter(page),
+		})
+	}
+}
+
+// legalRights renders the visitor's rights as a labelled row of badges.
+templ legalRights(page legalPage) {
+	if len(page.rights) > 0 {
+		<div class="flex flex-wrap items-center gap-2">
+			<span class="me-2 text-sm font-medium text-gray-700 dark:text-gray-300">{ page.labels.Rights }:</span>
+			for _, right := range page.rights {
+				@display.Badge(display.BadgeProps{Text: right, Type: display.BadgePrimary})
+			}
+		</div>
+	}
+}
+
+// legalPartyBody renders the party identity, alone or in a two-column grid
+// with the imprint facts once the card is wide enough.
+templ legalPartyBody(page legalPage) {
+	if len(page.facts) == 0 {
+		@legalPartyIdentity(page.party)
+	} else {
+		@display.Grid(display.GridProps{Cols: display.GridCols2, Gap: display.GridGapXL, ContainerAware: true}) {
+			@legalPartyIdentity(page.party)
+			@legalFactList(page.facts)
+		}
+	}
+}
+
+// legalPartyIdentity renders the party's name, postal address, and contact
+// channels.
+templ legalPartyIdentity(party ResponsibleParty) {
+	<div class="min-w-0">
+		<p class="text-lg font-semibold leading-7 text-gray-900 dark:text-white break-after-avoid">{ party.Name }</p>
+		if len(party.Address) > 0 {
+			<address class="mt-2 text-sm not-italic leading-6 text-gray-600 dark:text-gray-400">
+				for _, line := range party.Address {
+					<span class="block break-words">{ line }</span>
+				}
+			</address>
+		}
+		if party.Email != "" || party.Phone != "" {
+			<ul class="mt-4 space-y-2">
+				if party.Email != "" {
+					<li class="flex items-start gap-2 text-sm leading-6">
+						@icons.Icon(icons.Mail, "mt-1 h-4 w-4 flex-shrink-0 text-gray-400 dark:text-gray-500")
+						<a href={ "mailto:" + party.Email } class={ legalLinkClass }>
+							{ party.Email }
+						</a>
+					</li>
+				}
+				if party.Phone != "" {
+					<li class="flex items-start gap-2 text-sm leading-6">
+						@icons.Icon(icons.Phone, "mt-1 h-4 w-4 flex-shrink-0 text-gray-400 dark:text-gray-500")
+						<a href={ legalTelHref(party.Phone) } class={ legalLinkClass }>
+							{ party.Phone }
+						</a>
+					</li>
+				}
+			</ul>
+		}
+	</div>
+}
+
+// legalFactList renders the imprint facts as a stacked definition list; a
+// fact without a label or without any value is skipped.
+templ legalFactList(facts []ImprintFact) {
+	<dl class="space-y-4">
+		for _, fact := range facts {
+			if fact.Label != "" && (fact.Value != "" || fact.Href != "") {
+				<div>
+					<dt class="text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">
+						{ fact.Label }
+					</dt>
+					<dd class="m-0 mt-1 text-sm leading-6 break-words text-gray-900 dark:text-white">
+						if fact.Href != "" {
+							<a href={ fact.Href } class={ legalLinkClass }>
+								{ utils.Coalesce(fact.Value, fact.Href) }
+							</a>
+						} else {
+							{ fact.Value }
+						}
+					</dd>
+				</div>
+			}
+		}
+	</dl>
+}

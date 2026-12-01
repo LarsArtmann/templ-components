@@ -6,8 +6,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
-## [1.28.0] — 2026-11-29
-
 ### Added
 
 - **`datastar.SignalChip` and `datastar.SignalChipGroup`: signal-driven filter
@@ -47,6 +45,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   (the flag makes it work in vendored projects). `tc init` now scaffolds the
   class corpus and the stylesheet too. Both layouts are compile-proven:
   `TestCSSVendoredLayoutCompilesWithTailwind`, `TestCSSSyncCompilesWithTailwind`.
+- **`recipes.Imprint` and `recipes.PrivacyPolicy`: the two legal pages every
+  published site owes its visitors.** `Imprint` renders the provider
+  identification (responsible party card with address and contact channels as
+  a definition grid, optional disclosure facts, and the closing liability
+  sections); `PrivacyPolicy` renders the controller card plus the policy's
+  sections, with the visitor's rights summarized as badges in the controller
+  card's footer. Both share one scaffold: title block with eyebrow and
+  last-updated stamp, contents list that appears automatically once the page
+  has three or more entries (mobile `<details>` disclosure, desktop sticky
+  aside, hidden from print), anchored sections, and English/German default
+  label sets (`EnglishLegalLabels()`/`GermanLegalLabels()`). Section anchors
+  derive from the consumer's `ID` or a slug of the heading and are made
+  unique per page; consumer hrefs pass through templ's URL sanitizer, emails
+  and phone numbers become `mailto:`/`tel:` links. The component carries no
+  legal text — every disclosure is consumer-supplied. Proven by 31
+  subtests across behaviour, a11y attributes, and edge cases, plus seven
+  golden baselines and two standalone demo routes (`/recipes/imprint`,
+  `/recipes/privacy`).
 
 ### Fixed
 
