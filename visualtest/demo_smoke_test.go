@@ -40,6 +40,8 @@ func TestDemoSmokeAllRoutes(t *testing.T) {
 		{"/recipes/settings", "Settings Recipe"},
 		{"/recipes/login", "Login Recipe"},
 		{"/recipes/auth", "Auth Layout Recipe"},
+		{"/recipes/imprint", "Imprint Recipe"},
+		{"/recipes/privacy", "Privacy Policy Recipe"},
 	}
 
 	for _, route := range routes {

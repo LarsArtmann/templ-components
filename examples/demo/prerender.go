@@ -87,6 +87,18 @@ func prerender(outputDir string) error {
 			"Auth layout recipe demo",
 			recipesAuthPage,
 		},
+		prerenderPage{
+			"recipes/imprint.html",
+			"Imprint Recipe - templ-components",
+			"Imprint recipe demo",
+			recipesImprintPage,
+		},
+		prerenderPage{
+			"recipes/privacy.html",
+			"Privacy Policy Recipe - templ-components",
+			"Privacy policy recipe demo",
+			recipesPrivacyPolicyPage,
+		},
 	)
 
 	ctx := context.Background()

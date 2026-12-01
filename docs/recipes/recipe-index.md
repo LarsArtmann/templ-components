@@ -21,5 +21,6 @@ Practical guides for common templ-components patterns.
 | [File Uploads](file-upload.md)                                | Multipart uploads over wire — `Enctype` + `FileInput` + one handler, both dialects            |
 | [Multi-Step Forms](multi-step-forms.md)                       | Server-owned wizard state machine — `StepIndicator` + per-step wired fragments, both dialects |
 | [Split Identity Page](split-identity-page.md)                 | Two-zone status page (identity + actions) with Eyebrow + Scrollback                           |
+| [Legal Pages](legal-pages.md)                                 | Imprint + Privacy Policy screens from one `ResponsibleParty` — contents list, anchors, i18n   |
 | [Vendored Tailwind Scanning](vendored-tailwind-scanning.md)   | Deterministic `@source` scanning for vendored consumers (class-inventory file)                |
 | [Dogfooded Marketing Page](dogfood-marketing-page.md)         | The site sells the library through the library — derived counts, self-render, dark overrides  |

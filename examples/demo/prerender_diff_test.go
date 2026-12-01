@@ -99,6 +99,8 @@ func TestPrerenderMatchesLiveServer(t *testing.T) {
 		prerenderRoute{"recipes/settings.html", "/recipes/settings"},
 		prerenderRoute{"recipes/login.html", "/recipes/login"},
 		prerenderRoute{"recipes/auth.html", "/recipes/auth"},
+		prerenderRoute{"recipes/imprint.html", "/recipes/imprint"},
+		prerenderRoute{"recipes/privacy.html", "/recipes/privacy"},
 	)
 
 	for _, route := range routes {

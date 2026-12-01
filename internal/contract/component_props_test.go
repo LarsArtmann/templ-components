@@ -136,11 +136,13 @@ func componentTypes() []any {
 		errorpage.ErrorDetailProps{},
 		errorpage.ErrorAlertProps{},
 
-		// recipes (3)
+		// recipes (6)
 		recipes.DashboardProps{},
 		recipes.SettingsLayoutProps{},
 		recipes.LoginCardProps{},
 		recipes.AuthLayoutProps{},
+		recipes.ImprintProps{},
+		recipes.PrivacyPolicyProps{},
 
 		// charts/echarts (2) — added 2026-09-13: the conventions linter
 		// (conventions_test.go) found these missing from the inventory.

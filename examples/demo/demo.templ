@@ -129,6 +129,8 @@ templ demoHomeStandAlone() {
 			@demoStandardLink("/recipes/settings", "Settings")
 			@demoStandardLink("/recipes/login", "Login card")
 			@demoStandardLink("/recipes/auth", "Auth layout")
+			@demoStandardLink("/recipes/imprint", "Imprint")
+			@demoStandardLink("/recipes/privacy", "Privacy policy")
 			@demoStandardLink("/errors/playground", "Error playground")
 		</div>
 	</div>
@@ -230,6 +232,8 @@ templ recipesDemo() {
 		@recipeLinkCard("/recipes/settings", "Settings", "recipes.SettingsLayout — aside nav + section cards.", icons.Settings)
 		@recipeLinkCard("/recipes/login", "Login card", "recipes.LoginCard — centered sign-in card.", icons.UserCircle)
 		@recipeLinkCard("/recipes/auth", "Auth layout", "recipes.AuthLayout — split-screen branding + auth card.", icons.ShieldCheck)
+		@recipeLinkCard("/recipes/imprint", "Imprint", "recipes.Imprint — provider card, legal facts, liability sections.", icons.Document)
+		@recipeLinkCard("/recipes/privacy", "Privacy policy", "recipes.PrivacyPolicy — controller card, rights strip, sticky contents.", icons.Lock)
 		@recipeLinkCard("/errors/playground", "Error playground", "Live ErrorPage builder — pick a family and status.", icons.Wrench)
 	</div>
 }

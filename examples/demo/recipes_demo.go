@@ -210,10 +210,10 @@ func renderRecipeAuth(w http.ResponseWriter, r *http.Request) {
 		func(props layout.PageProps) templ.Component { return recipesAuthPageState(props, st) })
 }
 
-// registerRecipeRoutes mounts the four standalone recipe screens. They keep
-// their own layout.Base (edge-to-edge, no demo shell) because they
-// demonstrate full-screen compositions the way consumers build them; the
-// demo shell links to them from the Recipes page and the home page.
+// registerRecipeRoutes mounts the standalone recipe screens. They keep their
+// own layout.Base (edge-to-edge, no demo shell) because they demonstrate
+// full-screen compositions the way consumers build them; the demo shell
+// links to them from the Recipes page and the home page.
 func registerRecipeRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /recipes/dashboard", func(w http.ResponseWriter, r *http.Request) {
 		renderRecipePageState(
@@ -227,16 +227,22 @@ func registerRecipeRoutes(mux *http.ServeMux) {
 	mux.Handle("/recipes/settings", http.HandlerFunc(renderRecipeSettings))
 	mux.Handle("/recipes/login", http.HandlerFunc(renderRecipeLogin))
 	mux.Handle("/recipes/auth", http.HandlerFunc(renderRecipeAuth))
-}
-
-func renderRecipePageState(
-	w http.ResponseWriter,
-	r *http.Request,
-	title, description string,
-	page func(layout.PageProps) templ.Component,
-) {
-	w.Header().Set("Content-Type", "text/html; charset=utf-8")
-	if err := page(demoPageProps(title, description)).Render(r.Context(), w); err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-	}
+	mux.HandleFunc("GET /recipes/imprint", func(w http.ResponseWriter, r *http.Request) {
+		renderRecipePageState(
+			w,
+			r,
+			"Imprint Recipe - templ-components",
+			"Imprint recipe demo",
+			recipesImprintPage,
+		)
+	})
+	mux.HandleFunc("GET /recipes/privacy", func(w http.ResponseWriter, r *http.Request) {
+		renderRecipePageState(
+			w,
+			r,
+			"Privacy Policy Recipe - templ-components",
+			"Privacy policy recipe demo",
+			recipesPrivacyPolicyPage,
+		)
+	})
 }

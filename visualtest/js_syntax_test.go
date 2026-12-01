@@ -38,6 +38,7 @@ func TestDemoInlineScriptsAreSyntaxValid(t *testing.T) {
 		"/htmx", "/datastar", "/wire", "/kanban", "/echarts", "/error-pages", "/recipes",
 		"/users",
 		"/recipes/dashboard", "/recipes/settings", "/recipes/login", "/recipes/auth",
+		"/recipes/imprint", "/recipes/privacy",
 		"/errors/full", "/errors/404", "/errors/404-page", "/errors/400",
 		"/errors/403", "/errors/409",
 	}

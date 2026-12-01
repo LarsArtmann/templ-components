@@ -535,3 +535,26 @@ templ signupFormBody(st recipeSignupState) {
 		</div>
 	}
 }
+
+// Imprint recipe: the provider identification screen, the identity card with
+// the legal facts beside it, the closing liability sections, and the contents
+// list the page grows once it has three entries.
+templ recipesImprintPage(props layout.PageProps) {
+	@layout.Base(props) {
+		@recipeUtilityBarFlow()
+		<main class="min-w-0">
+			@recipes.Imprint(demoImprintProps())
+		</main>
+	}
+}
+
+// Privacy policy recipe: the controller card with the visitor's rights under
+// it, followed by the policy's sections beside a sticky contents list.
+templ recipesPrivacyPolicyPage(props layout.PageProps) {
+	@layout.Base(props) {
+		@recipeUtilityBarFlow()
+		<main class="min-w-0">
+			@recipes.PrivacyPolicy(demoPrivacyPolicyProps())
+		</main>
+	}
+}
