@@ -14,7 +14,7 @@ Per-package component counts are machine-guarded in FEATURES.md/SKILL.md (`utils
 
 > **Datastar runtime facts:** `docs/datastar-runtime-facts.md` (SSE datalines, `'unsafe-eval'` CSP requirement, `LiveRegionProps.Retry`, wire/bundle contract guards). Bumping `go-datastar/static` or `go-error-family`: follow `docs/external-dependency-bumps.md` — verify-at-source → subtree diff + sha256 → bump → re-audit → contract guards.
 >
-> **HTMX vocabulary:** request facts, response headers, render and error contract live in `go-htmx` (`github.com/larsartmann/go-htmx`, v0.1.0), the module ported out of `cqrs-htmx/v4/htmx`. The `htmx` module of this repository embeds the script bundle; it is not the vocabulary.
+> **HTMX vocabulary:** request facts, response headers, render and error contract live in `go-htmx` (`github.com/larsartmann/go-htmx`, v0.1.0), the module ported out of `cqrs-htmx/v4/htmx`. The `htmx` module of this repository holds templ components that render `hx-*` attributes and small inline scripts (confirm, out-of-band swap, loading, polling, view transitions, the global error handler); it embeds no script bundle (the `layout` module embeds the runtime, `layout/embed.go`). It is not the vocabulary.
 
 ## Build & Test Commands
 
