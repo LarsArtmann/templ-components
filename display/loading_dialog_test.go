@@ -45,3 +45,15 @@ func TestLoadingDialogDefaults(t *testing.T) {
 	utils.AssertContains(t, output, "Please wait...")
 	utils.AssertNotContains(t, output, `data-tc-open="true"`)
 }
+
+func TestLoadingDialogHorizontalCentering(t *testing.T) {
+	t.Parallel()
+
+	output := utils.Render(t, LoadingDialog(LoadingDialogProps{
+		ID: "d1", Title: "Saving", Message: "Saving...",
+	}))
+
+	utils.AssertContains(t, output, `<dialog id="d1" class="`)
+	utils.AssertContains(t, output, "max-w-sm mx-auto overflow-hidden")
+	utils.AssertNotContains(t, output, "mx-4")
+}

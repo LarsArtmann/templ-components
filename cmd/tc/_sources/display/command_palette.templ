@@ -74,7 +74,7 @@ templ CommandPalette(props CommandPaletteProps) {
 			for _, group := range props.Groups {
 				if len(group.Items) > 0 {
 					<div
-						class="py-1"
+						class="py-1 data-[tc-palette-hidden=true]:hidden"
 						role="group"
 						aria-label={ group.Label }
 						data-tc-palette-group

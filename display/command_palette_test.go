@@ -1,6 +1,8 @@
 package display
 
 import (
+	"regexp"
+	"strings"
 	"testing"
 
 	"github.com/larsartmann/templ-components/utils"
@@ -196,4 +198,38 @@ func TestCommandPaletteEmptyMessage(t *testing.T) {
 
 	utils.AssertContains(t, html, "Nothing matches.")
 	utils.AssertContains(t, html, `data-tc-palette-empty`)
+}
+
+func TestCommandPaletteGroupContainersHideWhenEmpty(t *testing.T) {
+	t.Parallel()
+
+	html := utils.Render(t, CommandPalette(CommandPaletteProps{
+		ID: "grouped",
+		Groups: []CommandGroup{
+			{
+				Label: "Pages",
+				Items: []CommandItem{
+					{Label: "Dashboard", Href: "/dashboard"},
+					{Label: "Reports", Href: "/reports"},
+				},
+			},
+			{
+				Label: "Actions",
+				Items: []CommandItem{{Label: "Sign out", Href: "/logout"}},
+			},
+		},
+	}))
+
+	groupRe := regexp.MustCompile(`<div[^>]*data-tc-palette-group[^>]*>`)
+	groups := groupRe.FindAllString(html, -1)
+
+	if len(groups) != 2 {
+		t.Fatalf("expected 2 palette group containers, found %d:\n%s", len(groups), html)
+	}
+
+	for _, group := range groups {
+		if !strings.Contains(group, "data-[tc-palette-hidden=true]:hidden") {
+			t.Errorf("palette group container missing hide class data-[tc-palette-hidden=true]:hidden: %s", group)
+		}
+	}
 }

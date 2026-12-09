@@ -124,7 +124,7 @@ func LoadingDialog(props LoadingDialogProps) templ.Component {
 			ariaLabel:   utils.Coalesce(props.AriaLabel, props.Message, props.Title, "Loading"),
 			kind:        OverlayModal,
 			nonce:       props.Nonce,
-			dialogClass: utils.Class("tc-modal bg-white dark:bg-gray-900 rounded-lg shadow-xl dark:shadow-black/20 max-w-sm w-full mx-4 overflow-hidden print:hidden", props.Class),
+			dialogClass: utils.Class("tc-modal bg-white dark:bg-gray-900 rounded-lg shadow-xl dark:shadow-black/20 max-w-sm w-full mx-auto overflow-hidden print:hidden", props.Class),
 			attrs:       props.Attrs,
 		}).Render(templ.WithChildren(ctx, templ_7745c5c3_Var2), templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {

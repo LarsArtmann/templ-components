@@ -77,6 +77,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **Every `tc-modal` dialog is centred again (`Modal`, `LoadingDialog`,
+  `Lightbox`, `CommandPalette`).** The UA stylesheet centres a `<dialog>`
+  with `margin: auto`; Tailwind v4's preflight resets that margin to zero and
+  the `tc-modal` profile restored neither axis, so on a 1440 px viewport the
+  default `Modal` sat 3 px from the left edge, `LoadingDialog` 26 px and the
+  command palette 35 px. The profile now declares `margin-inline: auto`, and
+  `LoadingDialog` trades its `mx-4` for `mx-auto`; on a 390 px viewport all
+  three are centred with their gutters. Drawers are untouched (`tc-drawer`
+  sets its own `margin-inline`).
+- **`CommandPalette` hides a group that has no matching item.** The filter
+  script already set `data-tc-palette-hidden="true"` on such groups, but only
+  the items carried the matching `hidden` variant, so empty group headings
+  stacked above the "no results" notice.
 - **A wired input no longer lets a slow first response overwrite a later one.**
   `forms.FilterInput` (and the new search inputs) render
   `hx-sync="this:replace"` under htmx: a new request from the same input

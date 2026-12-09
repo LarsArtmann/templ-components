@@ -3115,7 +3115,7 @@ templ CommandPalette(props CommandPaletteProps) {
 			for _, group := range props.Groups {
 				if len(group.Items) > 0 {
 					<div
-						class="py-1"
+						class="py-1 data-[tc-palette-hidden=true]:hidden"
 						role="group"
 						aria-label={ group.Label }
 						data-tc-palette-group
@@ -6942,7 +6942,7 @@ templ LoadingDialog(props LoadingDialogProps) {
 		ariaLabel:   utils.Coalesce(props.AriaLabel, props.Message, props.Title, "Loading"),
 		kind:        OverlayModal,
 		nonce:       props.Nonce,
-		dialogClass: utils.Class("tc-modal bg-white dark:bg-gray-900 rounded-lg shadow-xl dark:shadow-black/20 max-w-sm w-full mx-4 overflow-hidden print:hidden", props.Class),
+		dialogClass: utils.Class("tc-modal bg-white dark:bg-gray-900 rounded-lg shadow-xl dark:shadow-black/20 max-w-sm w-full mx-auto overflow-hidden print:hidden", props.Class),
 		attrs:       props.Attrs,
 	}) {
 		<div class="py-6 text-center" aria-busy="true">

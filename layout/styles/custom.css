@@ -275,6 +275,7 @@ progress.tc-progress::-moz-progress-bar {
 
   /* --- Modal: centered, scale + fade animation --- */
   dialog.tc-modal {
+    margin-inline: auto;
     opacity: 0;
     transform: scale(0.95);
     transition:

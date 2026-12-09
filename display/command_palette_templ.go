@@ -246,7 +246,7 @@ func CommandPalette(props CommandPaletteProps) templ.Component {
 		itemOffset := 0
 		for _, group := range props.Groups {
 			if len(group.Items) > 0 {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<div class=\"py-1\" role=\"group\" aria-label=\"")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 20, "<div class=\"py-1 data-[tc-palette-hidden=true]:hidden\" role=\"group\" aria-label=\"")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}

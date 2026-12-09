@@ -76,3 +76,26 @@ func TestCSSSyncCompilesWithTailwind(t *testing.T) {
 		}
 	}
 }
+
+func TestDistributionStylesheetCentersModal(t *testing.T) {
+	t.Parallel()
+
+	repoRoot := filepath.Join("..", "..")
+	stylesheet := readCSSFile(t, filepath.Join(repoRoot, "templates", "styles.css"))
+
+	const (
+		selector    = "dialog.tc-modal{"
+		declaration = "margin-inline:auto"
+	)
+
+	_, block, found := strings.Cut(stylesheet, selector)
+	if !found {
+		t.Fatalf("the compiled stylesheet lacks a %s rule", selector)
+	}
+
+	block, _, _ = strings.Cut(block, "}")
+
+	if !strings.Contains(block, declaration) {
+		t.Errorf("the dialog.tc-modal rule lacks %s; got declaration block:\n%s", declaration, block)
+	}
+}

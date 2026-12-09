@@ -57,6 +57,9 @@ find . -name '*_templ.go' -print0 | xargs -0 rm && templ generate ./... && go bu
 nix shell nixpkgs#govulncheck -c nix develop -c scripts/release.sh <ver> "<summary>"
 ```
 
+- Plain `buildflow` is the canonical gate (`--dry-run --verbose` first); never overlap two
+  full BuildFlow runs (SQLITE_BUSY on every checkpoint).
+
 ### Tagging policy: sibling pins + tag-tree hygiene (2026-09-25, M18)
 
 - **visualtest/website pins ride the RELEASE VERSION, never pseudo-versions**; `assert_release_tree` (release step 8b) rejects zero-commit pseudo-version sibling pins (history: `docs/agent-context-history.md#tagging-policy`).
