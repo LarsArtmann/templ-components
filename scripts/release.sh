@@ -390,6 +390,11 @@ fi
 # which runs in the go test step below and would fail the cut on drift).
 bash "$(dirname "$0")/gen-class-inventory.sh"
 
+# The inventory embeds utils.Version, so every cut changes it. The starter
+# ships a tracked twin of it (cmd/tc/_sources/starter); without this copy
+# cmd/tc's TestStarterFilesMatchTemplates fails the cut (v1.29.0 attempt 1).
+cp templates/templ-components-classes.txt cmd/tc/_sources/starter/templ-components-classes.txt
+
 # Root module (workspace mode — replaces removed, tags don't exist yet).
 go build ./...
 go test ./... -count=1 -race
