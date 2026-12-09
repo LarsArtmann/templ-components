@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.29.0] — 2026-12-09
+
 ### Added
 
 - **Per-part classes for muted text, and `display.MutedTextClass` exported.**
