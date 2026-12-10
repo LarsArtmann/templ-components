@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **`display.SearchResults` is a named landmark.** Its root element now
+  carries `role="region"` next to the `aria-label` it always rendered.
+  An `aria-label` on a `<div>` without a role is invalid HTML (the
+  attribute is prohibited on generic elements), which is what turned the
+  W3C HTML validation gate red on master; screen readers also get a
+  "Search results" region they can jump to by landmark. No visual change.
+
 ## [1.29.0] — 2026-12-09
 
 ### Added
