@@ -67,8 +67,9 @@ What you get without writing JavaScript:
   second one;
 - `hx-push-url="true"`: the URL carries the query, so the page is shareable;
 - the GET form is the no-JS fallback, with a submit button inside `<noscript>`;
-- the count line is a polite live region, the empty state carries a clear
-  action, the truncated note says "showing the first N".
+- the results region is a named `region` landmark ("Search results", or the
+  `AriaLabel` you pass), the count line is a polite live region, the empty
+  state carries a clear action, the truncated note says "showing the first N".
 
 The handler renders `display.SearchResults` into the `#user-results` target.
 On the server, build the hits with go-cqrs-lite `search/v4` (one `Spec`, one
