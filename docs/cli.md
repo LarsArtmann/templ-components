@@ -166,6 +166,8 @@ GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync
 # tc: wrote css/custom.css
 # tc: wrote css/templ-components-theme.css
 # tc: wrote css/safelist.css
+# tc: wrote css/appshell-classes.txt
+# tc css: add this line to your Tailwind entry (the classes of github.com/larsartmann/go-appkit/appshell): @source "./appshell-classes.txt";
 # tc css: css/app.css does not reach every library file yet; add these lines to it:
 #   @source "./templ-components-classes.txt";
 #   @import "./templ-components.css";
@@ -174,8 +176,27 @@ GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync
 `go get` updates the Go code only. Re-run the sync after every library bump.
 Each written file carries a first-line stamp naming the version it came from,
 so the next sync refreshes it without asking. A differing copy WITHOUT a
-stamp may hold your own rules and is kept: move those rules to a stylesheet of
-your own, then re-run with `--force`.
+stamp may hold rules or classes of your own, a library file and a companion
+copy alike: the sync refuses it, stops before anything is written and names
+the file. Move those to a file of your own, then re-run with `--force`.
+
+A companion module renders templ-components and ships classes of its own,
+so those classes have to reach your Tailwind build as well. When `go.mod`
+requires a companion (today only `github.com/larsartmann/go-appkit/appshell`,
+whose `appshell-classes.txt` ships from v0.1.1), sync copies the inventory
+beside the entry too, stamped with the companion's module path and version,
+and prints the `@source` line the entry still needs. A required version older
+than v0.1.1 ships no inventory: nothing is copied and sync names the `go get`
+that upgrades. `tc init` cannot scaffold a foreign module's file: it runs
+before a `go.mod` requires anything, so the first copy comes from
+`tc css sync`.
+
+You need the Go tool on PATH for this copy, not for the library files: the
+sync runs it inside your module to find the companion's directory, and gives
+up after 30 seconds when the tool does not answer (a stalled module proxy or
+sum database). When the module tree carries no inventory although `go.mod`
+pins a version that ships it (a local `replace` onto a checkout), nothing is
+copied and sync names the vendored layout as the way out.
 
 When `go mod vendor` runs before Tailwind, skip this command: the vendor tree
 already carries the library, and two native lines reach it:
@@ -209,6 +230,44 @@ GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css check
 #   [pass] a Tailwind entry scans the library sources (../vendor/github.com/larsartmann/templ-components)
 #   [pass] a Tailwind entry imports the library stylesheet
 # result: 1 check(s) FAILED; see the fix hints above
+```
+
+When `go.mod` requires a companion, the check also verifies that your entry
+reaches its classes, with one report line per companion. In the synced layout
+it fails on a missing copy, a drifted copy (one that carries no `tc css`
+stamp, or a stamp for another version), and an entry that does not scan the
+copy. Drifted means the stamp, not the body: the check reads the stamp (module
+and version) and never runs the Go tool, while `tc css sync` compares the body
+and rewrites a copy it wrote. The synced layout also fails when `go.mod` pins
+the companion below the version that ships its inventory; the vendored layout
+is not affected, because there the module tree carries the classes. In the
+vendored layout the copy plays no part: the check fails on an entry that does
+not scan the companion's vendor directory. Scanning only that
+directory satisfies the companion leg alone: the library legs still report
+the missing library scan. Besides the two layouts, an entry that scans the
+library's own tree passes wherever it lives: a directory whose `go.mod` names
+the library module (a module-cache path, for example) counts, with no version
+check:
+
+```bash
+tc css check
+# go.mod pins the companion below the version that ships its inventory:
+#   [FAIL] go.mod pins github.com/larsartmann/go-appkit/appshell at v0.1.0, which ships no appshell-classes.txt
+#          fix: upgrade to v0.1.1: earlier versions ship no class inventory, so these classes cannot reach Tailwind (go get github.com/larsartmann/go-appkit/appshell@v0.1.1)
+# a missing copy:
+#   [FAIL] appshell-classes.txt (/home/you/app/css/appshell-classes.txt) present
+#          fix: GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync
+# a drifted copy, two forms:
+#   [FAIL] appshell-classes.txt (/home/you/app/css/appshell-classes.txt) carries no tc css stamp
+#          fix: if it holds classes of your own, move them to a file of your own; then run `GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync --force`
+#   [FAIL] appshell-classes.txt (/home/you/app/css/appshell-classes.txt) is stamped v0.1.0, but go.mod pins github.com/larsartmann/go-appkit/appshell v0.1.1
+#          fix: GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync
+# an unscanned copy:
+#   [FAIL] a Tailwind entry scans appshell-classes.txt (/home/you/app/css/appshell-classes.txt)
+#          fix: @source "./appshell-classes.txt";
+# vendored layout, an entry that does not scan the companion's vendor directory:
+#   [FAIL] a Tailwind entry scans github.com/larsartmann/go-appkit/appshell (vendored)
+#          fix: @source "../vendor/github.com/larsartmann/go-appkit/appshell";
 ```
 
 A missing stylesheet raises nothing on its own: the page just renders
