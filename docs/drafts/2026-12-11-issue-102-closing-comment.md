@@ -1,0 +1,1 @@
+Fixed — master is green again on 36f10b30 (#111). Two causes: the HTML validation gate rejected `display.SearchResults` (`aria-label` on a roleless div, now `role="region"`), and govulncheck was red on the runner's cached go1.27.4 (four stdlib CVEs fixed in 1.27.5; `setup-go` now runs with `check-latest`).

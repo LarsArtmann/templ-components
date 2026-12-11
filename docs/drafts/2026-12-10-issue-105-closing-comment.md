@@ -1,0 +1,1 @@
+Fixed in v1.29.0 (b43dbbb3): `layout/static/htmx.min.js` is 2.0.11 and `layout/htmx_bundle_test.go` pins the sha256 of the embedded bytes, the `version:` marker, and that the CDN bytes equal the embedded ones.
