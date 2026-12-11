@@ -169,8 +169,9 @@ func TestEmptyNonceStillRendersScripts(t *testing.T) {
 		"Combobox": utils.Render(t, forms.Combobox(forms.ComboboxProps{
 			Name: "c", Label: "C", Options: []forms.ComboboxOption{{Value: "a", Label: "A"}},
 		})),
-		"Toast": utils.Render(t, feedback.Toast(feedback.ToastProps{Type: feedback.FeedbackInfo, Message: "m"})),
-		"Form":  utils.Render(t, forms.Form(forms.FormProps{})),
+		"Toast":  utils.Render(t, feedback.Toast(feedback.ToastProps{Type: feedback.FeedbackInfo, Message: "m"})),
+		"Form":   utils.Render(t, forms.Form(forms.FormProps{})),
+		"Slider": utils.Render(t, forms.Slider(forms.SliderProps{Name: "vol"})),
 	}
 
 	for name, html := range mustContainScript {

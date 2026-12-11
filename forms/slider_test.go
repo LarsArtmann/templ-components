@@ -128,9 +128,9 @@ func TestSliderTrackFill(t *testing.T) {
 		utils.AssertContains(t, output, "data-tc-slider")
 	})
 
-	t.Run("slider uses singleton — no script emitted on first render", func(t *testing.T) {
+	t.Run("live-value sync script present and singleton-guarded", func(t *testing.T) {
 		t.Parallel()
-		utils.AssertNotContains(t, output, "tcSliderAttached")
-		utils.AssertNotContains(t, output, "--tc-slider-value")
+		utils.AssertContains(t, output, "tcSliderAttached")
+		utils.AssertContains(t, output, "--tc-slider-value")
 	})
 }

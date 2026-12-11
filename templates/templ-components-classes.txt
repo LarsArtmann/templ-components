@@ -4696,26 +4696,26 @@ func gridClass(cols GridCols) string {
 	return utils.Lookup(gridColsLookup, cols, gridColsLookup[GridColsDefault])
 }
 
-// gridAutoFitClass returns the responsive Tailwind class for an auto-fit
-// grid. The minimum column width is embedded as an arbitrary value in the
-// class literal so the class stays scanner-visible AND there is no runtime
-// style= attribute — keeping the output CSP-clean for style-src 'self' pages.
-// The minColWidth is supplied at render time via gridAutoFitClassWithMin
-// so consumers can override the 240px default (the rooms page uses 220px).
-func gridAutoFitClass(minColWidth string) string {
+// gridAutoFitClass returns the auto-fit/minmax template class. The minimum
+// column width is NOT concatenated into the class: a runtime-composed
+// arbitrary value is invisible to Tailwind's source scanner, so the utility
+// is never generated and every auto-fit grid silently collapses to a single
+// column. The class stays a complete literal and reads the width from the
+// --tc-grid-min custom property that gridAutoFitStyle sets.
+func gridAutoFitClass() string {
+	return "grid [grid-template-columns:repeat(auto-fit,minmax(var(--tc-grid-min),1fr))]"
+}
+
+// gridAutoFitStyle returns the inline custom-property declaration carrying the
+// minimum column width for an auto-fit grid, defaulting to 240px. It is the
+// runtime half of gridAutoFitClass (documented inline-style exemption, same
+// shape as the chart and heatmap width/height properties).
+func gridAutoFitStyle(minColWidth string) string {
 	if minColWidth == "" {
 		minColWidth = "240px"
 	}
 
-	return "grid [grid-template-columns:repeat(auto-fit,minmax(" + minColWidth + ",1fr))]"
-}
-
-// gridAutoFitStyle is a no-op: the minimum column width is now embedded
-// directly in the class string via gridAutoFitClass, so no runtime style=
-// attribute is needed. Kept for backward compatibility with callers that
-// expect this function to exist.
-func gridAutoFitStyle(minColWidth string) string {
-	return ""
+	return "--tc-grid-min:" + minColWidth
 }
 
 // gridContainerClass returns the container-query-based Tailwind class string
@@ -4804,7 +4804,8 @@ templ Grid(props GridProps) {
 		baseGrid := gridClass(cols)
 		gridStyle := ""
 		if cols == GridColsAutoFit {
-			baseGrid = gridAutoFitClass(props.MinColWidth)
+			baseGrid = gridAutoFitClass()
+			gridStyle = gridAutoFitStyle(props.MinColWidth)
 		} else if props.ContainerAware {
 			baseGrid = gridContainerClass(cols)
 		}
@@ -15486,10 +15487,7 @@ templ Slider(props SliderProps) {
 	// become its parent's last element child, and space-y parents grant the
 	// previously-last sibling a fresh margin-block-end (the wire-page +16px
 	// golden shift, 2026-11-03). A display:none first child renders no box.
-	// The context guard (utils.SliderSingleton) ensures at most one <script>
-	// tag per request, even when Slider is called many times — the JS itself
-	// also carries a window-level guard (window.tcSliderAttached).
-	@utils.SliderSingleton(ctx)
+	@utils.ScriptComponent(props.Nonce, tcSliderSyncJS, "slider fill sync")
 	<div class={ utils.Class("space-y-1", props.Class) } { props.Attrs... }>
 		if props.Label != "" {
 			<div class="flex items-center justify-between">
@@ -20635,21 +20633,11 @@ func ScanRTL(dir string) ([]Finding, error) {
 # ── utils/context.go ─────────────────────────────────────────────
 package utils
 
-import (
-	"context"
-	"io"
-
-	"github.com/a-h/templ"
-)
+import "context"
 
 // nonceKey is the unexported context key for the request-scoped CSP nonce.
 // Zero-size struct: collisions impossible across packages.
 type nonceKey struct{}
-
-// sliderKey is the unexported context key for the slider-singleton guard.
-// Zero-size struct. Prevents multiple <script> tags for the shared slider
-// sync logic (the JS guard is runtime-level; we need HTML-level dedup).
-type sliderKey struct{}
 
 // ContextWithNonce returns a child context carrying the request-scoped CSP
 // nonce. Call it once in middleware; every context-aware component resolves
@@ -20676,24 +20664,6 @@ func ResolveNonce(ctx context.Context, explicit string) string {
 	}
 
 	return NonceFromContext(ctx)
-}
-
-// SliderSingleton guards the shared slider-sync script: at most one <script>
-// tag renders per request, even when Slider is called many times. The guard
-// lives in context so concurrent requests (different contexts) are independent.
-//
-// The JS itself also carries a window-level guard (window.tcSliderAttached)
-// so the second render is purely cosmetic — but the CSP test (
-// TestSurfaces_NoInlineScripts) requires no nonce-less inline script, and a
-// bare <script> tag without src or nonce is a violation.
-func SliderSingleton(ctx context.Context) templ.Component {
-	if v, ok := ctx.Value(sliderKey{}).(bool); ok && v {
-		return templ.ComponentFunc(func(context.Context, io.Writer) error { return nil })
-	}
-
-	return templ.ComponentFunc(func(context.Context, io.Writer) error {
-		return nil
-	})
 }
 
 # ── utils/darkmode_scan.go ─────────────────────────────────────────────

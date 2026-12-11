@@ -95,10 +95,7 @@ templ Slider(props SliderProps) {
 	// become its parent's last element child, and space-y parents grant the
 	// previously-last sibling a fresh margin-block-end (the wire-page +16px
 	// golden shift, 2026-11-03). A display:none first child renders no box.
-	// The context guard (utils.SliderSingleton) ensures at most one <script>
-	// tag per request, even when Slider is called many times — the JS itself
-	// also carries a window-level guard (window.tcSliderAttached).
-	@utils.SliderSingleton(ctx)
+	@utils.ScriptComponent(props.Nonce, tcSliderSyncJS, "slider fill sync")
 	<div class={ utils.Class("space-y-1", props.Class) } { props.Attrs... }>
 		if props.Label != "" {
 			<div class="flex items-center justify-between">
