@@ -203,22 +203,22 @@ CSP-safe wrapper and the dark-mode bridge (ADR-0031, tier 2).
 
 #### `icons` — 102 icons + 14 functions
 
-| Function                                          | One-liner                                                      |
-| ------------------------------------------------- | -------------------------------------------------------------- |
-| `Icon(name, class)`                               | Inline SVG icon by name (101 path icons + Spinner)             |
-| `IconRTL(name, class)`                            | Direction-mirrored variant for RTL layouts                     |
-| `IconWithStrokeWidth(name, class, strokeWidth)`   | Same, custom stroke width (default 1.5)                        |
-| `IconPathData(name) []string`                     | Raw path data for custom SVG wrapper                           |
-| `IconPathJS(name) string`                         | Path data formatted for JS injection                           |
-| `Render(icon CustomIcon, class)`                  | Render a consumer-provided icon (arbitrary viewBox/paths/fill) |
-| `AnimatedIcon(name, class)`                       | Icon with hover animation (default per-icon)                   |
-| `AnimatedIconWithAnimation(name, anim, class)`    | Icon with explicit animation preset                            |
-| `AnimatedIconRTL(name, class)`                    | Hover-animated icon, RTL-mirrored                              |
-| `AnimatedIconWithAnimationRTL(name, anim, class)` | Hover animation with explicit preset, RTL-mirrored             |
-| `DefaultAnimation(name) Animation`                | Get default animation for an icon                              |
-| `AllAnimations() []Animation`                     | All 11 animation presets, sorted                               |
-| `AllIconNames() []Name`                           | Every icon name, derived from the path map                     |
-| `NameIsValid(v Name) bool`                        | Whether a name resolves to a path                              |
+| Function                                          | One-liner                                                                        |
+| ------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `Icon(name, class)`                               | Inline SVG icon by name (101 path icons + Spinner)                               |
+| `IconRTL(name, class)`                            | Direction-mirrored variant for RTL layouts                                       |
+| `IconWithStrokeWidth(name, class, strokeWidth)`   | Same, custom stroke width (default 1.5)                                          |
+| `IconPathData(name) []string`                     | Raw path data for custom SVG wrapper                                             |
+| `IconPathJS(name) string`                         | Path data formatted for JS injection                                             |
+| `Render(icon CustomIcon, class)`                  | Render a consumer-provided icon (arbitrary viewBox/paths/fill)                   |
+| `AnimatedIcon(name, class)`                       | Icon with hover animation (default per-icon)                                     |
+| `AnimatedIconWithAnimation(name, anim, class)`    | Icon with explicit animation preset                                              |
+| `AnimatedIconRTL(name, class)`                    | Hover-animated icon, RTL-mirrored                                                |
+| `AnimatedIconWithAnimationRTL(name, anim, class)` | Hover animation with explicit preset, RTL-mirrored                               |
+| `DefaultAnimation(name) Animation`                | Get default animation for an icon                                                |
+| `AllAnimations() []Animation`                     | All 11 animation presets, sorted                                                 |
+| `AllIconNames() []Name`                           | One canonical name per icon, sorted; alias names are valid inputs but not listed |
+| `NameIsValid(v Name) bool`                        | Whether a name draws a defined icon (path entry, alias, or Spinner)              |
 
 #### `utils` — shared types + helpers
 

@@ -20,6 +20,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   (`[--tc-grid-min:<width>]` in `Class`). The emitted class changed, so
   rebuild your CSS after bumping.
 
+### Fixed
+
+- **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,
+  `icons.ArrowPath` and `icons.Bars3` render like any other icon, but a
+  validator built on `NameIsValid` rejected them as unknown: the predicate
+  read only the path table, not the alias table that rendering resolves
+  first. It now accepts exactly the names `Icon` renders as something other
+  than the Question fallback, and a test walks every exported `Name` constant
+  to keep it that way. `AllIconNames` is unchanged and still lists one
+  canonical name per icon (the icon count is derived from it); its doc now
+  says that alias names are valid inputs without being listed.
+
 ## [1.29.0] — 2026-12-09
 
 ### Added
