@@ -88,19 +88,23 @@ func gridClass(cols GridCols) string {
 // column width is NOT concatenated into the class: a runtime-composed
 // arbitrary value is invisible to Tailwind's source scanner, so the utility
 // is never generated and every auto-fit grid silently collapses to a single
-// column. The class stays a complete literal and reads the width from the
-// --tc-grid-min custom property that gridAutoFitStyle sets.
+// column (#61). The class stays one complete literal. It reads the width
+// from the --tc-grid-min custom property and falls back to the 240px default
+// inside the class itself, so only a consumer-set MinColWidth needs the
+// runtime half, gridAutoFitStyle.
 func gridAutoFitClass() string {
-	return "grid [grid-template-columns:repeat(auto-fit,minmax(var(--tc-grid-min),1fr))]"
+	return "grid [grid-template-columns:repeat(auto-fit,minmax(var(--tc-grid-min,240px),1fr))]"
 }
 
-// gridAutoFitStyle returns the inline custom-property declaration carrying the
-// minimum column width for an auto-fit grid, defaulting to 240px. It is the
-// runtime half of gridAutoFitClass (documented inline-style exemption, same
-// shape as the chart and heatmap width/height properties).
+// gridAutoFitStyle returns the inline custom-property declaration carrying a
+// consumer-set MinColWidth, or "" for the default width. It is the runtime
+// half of gridAutoFitClass and a documented inline-style exemption (same
+// shape as the chart and heatmap width/height properties): a style-src policy
+// without 'unsafe-inline' drops the attribute, and the grid then falls back to
+// the default instead of collapsing.
 func gridAutoFitStyle(minColWidth string) string {
 	if minColWidth == "" {
-		minColWidth = "240px"
+		return ""
 	}
 
 	return "--tc-grid-min:" + minColWidth
@@ -140,9 +144,14 @@ type GridProps struct {
 	ContainerAware bool
 	// MinColWidth sets the minimum column width for auto-fit grids. Used only
 	// when Cols is GridColsAutoFit. Include units ("190px", "12rem"); empty
-	// means 240px. The value travels as the --tc-grid-min custom property so
-	// the emitted class stays a literal Tailwind can see — never hand-compose
-	// an arbitrary class from a prop, the scanner will not generate it.
+	// means 240px, the fallback inside the emitted class: a default auto-fit
+	// grid carries no style attribute and works under a strict style-src
+	// policy. A set value travels as the --tc-grid-min custom property in an
+	// inline style attribute, which a policy without 'unsafe-inline' drops
+	// (the grid then falls back to 240px); such a consumer passes the width as
+	// a literal class of its own instead, Class: "[--tc-grid-min:<width>]".
+	// Never hand-compose an arbitrary class from a prop, the scanner will not
+	// generate it.
 	// Ignored for fixed column counts. When Cols is GridColsAutoFit,
 	// ContainerAware is ignored (auto-fit already responds to container
 	// width via CSS minmax).
@@ -310,7 +319,7 @@ func gridInner(props GridProps, gridClasses, gridStyle string) templ.Component {
 				var templ_7745c5c3_Var5 string
 				templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression(props.ID).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `display/grid.templ`, Line: 212, Col: 16}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `display/grid.templ`, Line: 221, Col: 16}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 				if templ_7745c5c3_Err != nil {
@@ -351,7 +360,7 @@ func gridInner(props GridProps, gridClasses, gridStyle string) templ.Component {
 				var templ_7745c5c3_Var8 string
 				templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.SanitizeStyleAttributeValues(gridStyle)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `display/grid.templ`, Line: 216, Col: 20}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `display/grid.templ`, Line: 225, Col: 20}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var8))
 				if templ_7745c5c3_Err != nil {
@@ -370,7 +379,7 @@ func gridInner(props GridProps, gridClasses, gridStyle string) templ.Component {
 				var templ_7745c5c3_Var9 string
 				templ_7745c5c3_Var9, templ_7745c5c3_Err = templruntime.NewAttributeExpression(props.AriaLabel).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `display/grid.templ`, Line: 219, Col: 31}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `display/grid.templ`, Line: 228, Col: 31}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var9)
 				if templ_7745c5c3_Err != nil {

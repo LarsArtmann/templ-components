@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **A default `display.Grid` in auto-fit mode no longer emits a `style`
+  attribute.** The one literal class now carries the 240px default as the
+  fallback of its custom property (`minmax(var(--tc-grid-min,240px),1fr)`), so
+  a grid without `MinColWidth` renders no `style=` at all and keeps its
+  column width under a strict `style-src` policy. A consumer-set
+  `MinColWidth` still travels as the `--tc-grid-min` custom property on the
+  documented inline-style attribute; where a policy drops that attribute the
+  grid now falls back to 240px instead of collapsing to one column. Such a
+  consumer can pass the width as a literal class of its own instead
+  (`[--tc-grid-min:<width>]` in `Class`). The emitted class changed, so
+  rebuild your CSS after bumping.
+
 ## [1.29.0] — 2026-12-09
 
 ### Added
