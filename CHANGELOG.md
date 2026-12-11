@@ -53,6 +53,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The demo stylesheet no longer picks up classes from the `cmd/` CLI
+  tree.** The demo compile scans every `.go` file in the repo by design
+  (component class lookup maps live in Go source), so the new `tc css`
+  test fixtures leaked their `min-h-48` canary into
+  `examples/demo/static/app.css`. The scan now excludes `cmd/**/*.go`.
+
 - **`tc css check` let a sibling module's vendored directory satisfy the
   library leg.** Every directory of a vendor tree reads the same
   `vendor/modules.txt`, so the old test counted any directory inside a

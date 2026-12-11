@@ -14,6 +14,13 @@
 @source "../../**/*.templ";
 @source "../../**/*.go";
 
+/*
+ * The cmd/ tree is the tc CLI, not a component surface: its Go sources and
+ * test fixtures must not feed the demo stylesheet (the tc css companion's
+ * min-h-48 test canary leaked into app.css through the repo-wide .go scan).
+ */
+@source not "../../cmd/**/*.go";
+
 /* Class-based dark mode — required for ThemeScript/ThemeToggle */
 @custom-variant dark (&:where(.dark, .dark *));
 
