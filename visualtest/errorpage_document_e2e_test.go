@@ -64,6 +64,8 @@ func TestErrorDocumentsAreStyledUnderNonceCSP(t *testing.T) {
 
 	// Computed colors come back as oklch() strings on current Chromium, so the
 	// check resolves them through a 1x1 canvas to sRGB.
+	const titleSize = `getComputedStyle(document.querySelector('h1')).fontSize`
+
 	const canvasPixel = `(() => {
 		const canvas = document.createElement('canvas');
 		canvas.width = canvas.height = 1;
@@ -102,17 +104,24 @@ func TestErrorDocumentsAreStyledUnderNonceCSP(t *testing.T) {
 
 			if err := chromedp.Do(ctx,
 				pollText(canvasPixel, &pixel, chromedp.WithPollingTimeout(5*time.Second)),
-				pollText(`getComputedStyle(document.querySelector('h1')).fontSize`, &title, chromedp.WithPollingTimeout(5*time.Second)),
+				pollText(titleSize, &title, chromedp.WithPollingTimeout(5*time.Second)),
 			); err != nil {
 				t.Fatalf("visualtest[error-document]: read computed styles: %v", err)
 			}
 
 			if tt.scheme == "light" && pixel != tt.wantMain {
-				t.Errorf("visualtest[error-document]: main background is srgb(%s) in the light scheme, want srgb(%s)", pixel, tt.wantMain)
+				t.Errorf(
+					"visualtest[error-document]: main background is srgb(%s) in the light scheme, want srgb(%s)",
+					pixel,
+					tt.wantMain,
+				)
 			}
 
 			if tt.scheme == "dark" && !isNearBlack(pixel) {
-				t.Errorf("visualtest[error-document]: main background is srgb(%s) in the dark scheme, want a near-black", pixel)
+				t.Errorf(
+					"visualtest[error-document]: main background is srgb(%s) in the dark scheme, want a near-black",
+					pixel,
+				)
 			}
 
 			if title != "30px" {
@@ -140,7 +149,10 @@ func TestErrorDocumentsAreStyledUnderNonceCSP(t *testing.T) {
 		// color-scheme is set by the stylesheet's base layer only; the policy
 		// allows the element through its nonce and nothing else.
 		stylesheetApplied := `getComputedStyle(document.documentElement).colorScheme === 'light dark'`
-		if err := chromedp.Do(ctx, pollTrue(stylesheetApplied, chromedp.WithPollingTimeout(5*time.Second))); err != nil {
+		if err := chromedp.Do(
+			ctx,
+			pollTrue(stylesheetApplied, chromedp.WithPollingTimeout(5*time.Second)),
+		); err != nil {
 			t.Fatalf("visualtest[error-document]: the shell stylesheet did not apply under the nonce policy: %v", err)
 		}
 	})
@@ -155,7 +167,12 @@ func TestErrorDocumentServerIsHonest(t *testing.T) {
 	server := errorDocumentServer(t)
 
 	for _, path := range []string{"/404", "/error"} {
-		resp, err := server.Client().Get(server.URL + path)
+		request, err := http.NewRequestWithContext(t.Context(), http.MethodGet, server.URL+path, nil)
+		if err != nil {
+			t.Fatalf("build GET %s: %v", path, err)
+		}
+
+		resp, err := server.Client().Do(request)
 		if err != nil {
 			t.Fatalf("GET %s: %v", path, err)
 		}
@@ -175,7 +192,7 @@ func TestErrorDocumentServerIsHonest(t *testing.T) {
 
 // isNearBlack reports whether an "r,g,b" string is a dark sRGB color.
 func isNearBlack(pixel string) bool {
-	for _, channel := range strings.Split(pixel, ",") {
+	for channel := range strings.SplitSeq(pixel, ",") {
 		value, err := strconv.Atoi(strings.TrimSpace(channel))
 		if err != nil || value > 80 {
 			return false
