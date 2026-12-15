@@ -16985,10 +16985,10 @@ import (
 	"context"
 	"embed"
 	"fmt"
-	"html"
 	"io"
 
 	"github.com/a-h/templ"
+	"github.com/larsartmann/templ-components/utils"
 )
 
 //go:embed static/htmx.min.js
@@ -17026,10 +17026,7 @@ const HTMXNone = "none"
 // empty nonce omits the attribute entirely (nonce="" is rejected by
 // strict-CSP pages — the omit-empty rule, see utils.ScriptAttrs).
 func htmxSelfHostComponent(nonce string) templ.Component {
-	nonceAttr := ""
-	if nonce != "" {
-		nonceAttr = fmt.Sprintf(" nonce=\"%s\"", html.EscapeString(nonce))
-	}
+	nonceAttr := utils.NonceAttribute(nonce)
 
 	return templ.ComponentFunc(func(_ context.Context, w io.Writer) error {
 		_, err := fmt.Fprintf(w, `<script%s>%s</script>`, nonceAttr, htmxSource)
@@ -22132,6 +22129,18 @@ func indexScriptOpenTag(body string) int {
 	return -1
 }
 
+// NonceAttribute returns the nonce attribute of a raw HTML tag, with its
+// leading space, or an empty string when the nonce is empty. Writers that
+// build a script or style element as text use it to keep the omit-empty rule
+// (an empty nonce="" is rejected by strict CSP policies) in one place.
+func NonceAttribute(nonce string) string {
+	if nonce == "" {
+		return ""
+	}
+
+	return ` nonce="` + html.EscapeString(nonce) + `"`
+}
+
 # ── utils/search_matcher.go ─────────────────────────────────────────────
 package utils
 
@@ -26337,12 +26346,7 @@ func renderDocumentShell(ctx context.Context, title, lang, nonce string, content
 // there is a nonce, because an empty value is rejected by strict CSP policies
 // and its absence leaves 'unsafe-inline' style policies working.
 func shellStyleTag(nonce string) string {
-	attr := ""
-	if nonce != "" {
-		attr = fmt.Sprintf(` nonce="%s"`, html.EscapeString(nonce))
-	}
-
-	return fmt.Sprintf("<style%s>%s</style>", attr, shellStylesheet)
+	return "<style" + utils.NonceAttribute(nonce) + ">" + shellStylesheet + "</style>"
 }
 
 // setNoIndexHeader marks the response as non-indexable. Every HTML response

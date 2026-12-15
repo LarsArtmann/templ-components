@@ -47,6 +47,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce
+  attribute code shared by the errorpage document shell and the inline htmx
+  writer is extracted into `utils.NonceAttribute`; two other flagged groups
+  are accepted and recorded in ADR-0009. Same pinned analyzer binary.
+
 - **A default `display.Grid` in auto-fit mode no longer emits a `style`
   attribute.** The one literal class now carries the 240px default as the
   fallback of its custom property (`minmax(var(--tc-grid-min,240px),1fr)`), so
@@ -210,7 +215,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   code is byte-identical apart from its `// templ: version:` header. Consumers
   on templ v0.3.1100 keep compiling; the pin only floors what the module
   proxy resolves.
-- **Clone-gate baseline re-recorded at 143 groups at t=1.** The legal pages
+- **Clone-gate baseline re-recorded at 143 accepted clone groups (threshold 1).** The legal pages
   and the search pair surfaced 11 groups; 3 were real duplication and were
   removed (shared results tail, one compact field-label sub-template, single
   nil guard), 8 are one-line template fragments and signature tails accepted

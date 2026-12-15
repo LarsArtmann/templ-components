@@ -366,12 +366,7 @@ func renderDocumentShell(ctx context.Context, title, lang, nonce string, content
 // there is a nonce, because an empty value is rejected by strict CSP policies
 // and its absence leaves 'unsafe-inline' style policies working.
 func shellStyleTag(nonce string) string {
-	attr := ""
-	if nonce != "" {
-		attr = fmt.Sprintf(` nonce="%s"`, html.EscapeString(nonce))
-	}
-
-	return fmt.Sprintf("<style%s>%s</style>", attr, shellStylesheet)
+	return "<style" + utils.NonceAttribute(nonce) + ">" + shellStylesheet + "</style>"
 }
 
 // setNoIndexHeader marks the response as non-indexable. Every HTML response

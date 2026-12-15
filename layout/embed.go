@@ -4,10 +4,10 @@ import (
 	"context"
 	"embed"
 	"fmt"
-	"html"
 	"io"
 
 	"github.com/a-h/templ"
+	"github.com/larsartmann/templ-components/utils"
 )
 
 //go:embed static/htmx.min.js
@@ -45,10 +45,7 @@ const HTMXNone = "none"
 // empty nonce omits the attribute entirely (nonce="" is rejected by
 // strict-CSP pages — the omit-empty rule, see utils.ScriptAttrs).
 func htmxSelfHostComponent(nonce string) templ.Component {
-	nonceAttr := ""
-	if nonce != "" {
-		nonceAttr = fmt.Sprintf(" nonce=\"%s\"", html.EscapeString(nonce))
-	}
+	nonceAttr := utils.NonceAttribute(nonce)
 
 	return templ.ComponentFunc(func(_ context.Context, w io.Writer) error {
 		_, err := fmt.Fprintf(w, `<script%s>%s</script>`, nonceAttr, htmxSource)

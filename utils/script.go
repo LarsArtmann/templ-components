@@ -240,3 +240,15 @@ func indexScriptOpenTag(body string) int {
 
 	return -1
 }
+
+// NonceAttribute returns the nonce attribute of a raw HTML tag, with its
+// leading space, or an empty string when the nonce is empty. Writers that
+// build a script or style element as text use it to keep the omit-empty rule
+// (an empty nonce="" is rejected by strict CSP policies) in one place.
+func NonceAttribute(nonce string) string {
+	if nonce == "" {
+		return ""
+	}
+
+	return ` nonce="` + html.EscapeString(nonce) + `"`
+}
