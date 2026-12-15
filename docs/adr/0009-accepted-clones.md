@@ -767,10 +767,11 @@ The merged tip validates against the same pinned binary at **145 groups,
 ## Consequences
 
 - The canonical check is `art-dupl check -c .art-dupl.json -t 1 --type-aware`
-  — it fails ONLY on clones not in the accepted baseline (currently 144
-  groups at t=1, per the 2026-12-01 re-record with the same fork
-  detector `v0.9.1-0.20261017225421-93432fd910fb`; the 2026-11-06 merged
-  re-record was 145 groups, the 2026-10-23 full re-take 150 groups). The
+  — it fails ONLY on clones not in the accepted baseline (currently 145
+  groups at t=1, per the 2026-12-15 union re-record with the same fork
+  detector `v0.9.1-0.20261017225421-93432fd910fb`; earlier records: 144
+  groups at the #114 nonce re-record, 143 at the 2026-12-01 re-record, 145
+  at the 2026-11-06 merged re-record, 150 at the 2026-10-23 full re-take). The
   analyzer-generation
   change made the prior 124 hashes incomparable (check reported every
   current group as new), so the re-record re-took the whole set AFTER the

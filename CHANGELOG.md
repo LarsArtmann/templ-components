@@ -90,10 +90,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce
-  attribute code shared by the errorpage document shell and the inline htmx
-  writer is extracted into `utils.NonceAttribute`; two other flagged groups
-  are accepted and recorded in ADR-0009. Same pinned analyzer binary.
+- **Clone-gate baseline re-recorded at 145 groups at t=1.** The nonce
+  attribute re-record's 144 plus the companion check's accepted vendor walk
+  (ADR-0009). The nonce attribute code shared by the errorpage document shell
+  and the inline htmx writer is extracted into `utils.NonceAttribute`; two
+  other flagged groups are accepted and recorded in ADR-0009. Same pinned
+  analyzer binary.
 
 - **A default `display.Grid` in auto-fit mode no longer emits a `style`
   attribute.** The one literal class now carries the 240px default as the
