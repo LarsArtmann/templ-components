@@ -169,7 +169,7 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 
 | Component          | Signature                                      | One-liner                                                                                                                                                                                                      |
 | ------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SDKScript`        | `SDKScript(props SDKScriptProps)`              | Datastar runtime injection — versioned CDN, inline via `Src: SelfHost`, CSP nonce                                                                                                                              |
+| `SDKScript`        | `SDKScript(props SDKScriptProps)`              | Datastar runtime injection — versioned CDN, inline via `Src: datastar.SelfHost` (the pinned bundle constant, the Datastar counterpart of `layout.HTMXSelfHost`), CSP nonce                                     |
 | `LiveRegion`       | `LiveRegion(props LiveRegionProps)`            | SSE-powered live region — `data-init` auto-connect, `RetryMode` self-healing, `LivePoliteness`, busy cue                                                                                                       |
 | `PolledRegion`     | `PolledRegion(props PolledRegionProps)`        | Interval-polling region (Datastar twin of htmx's) — `data-on-interval__duration.<n>`, m/h normalized to seconds, empty URL inert, timestamp, NO leading flag                                                   |
 | `Indicator`        | `Indicator(props IndicatorProps)`              | Loading indicator driven by a Datastar indicator signal                                                                                                                                                        |
@@ -222,19 +222,21 @@ CSP-safe wrapper and the dark-mode bridge (ADR-0031, tier 2).
 
 #### `utils` — shared types + helpers
 
-| Function                                   | One-liner                                                        |
-| ------------------------------------------ | ---------------------------------------------------------------- |
-| `BaseProps`                                | Embed in every props struct — ID, Class, Attrs, AriaLabel, Nonce |
-| `ComponentProps`                           | Interface: `GetBaseProps()` / `SetBaseProps()`                   |
-| `Class(classes ...string)`                 | Tailwind class merge (tailwind-merge-go, mutex-protected)        |
-| `Lookup(m, key, fallback)`                 | Map lookup with fallback for style variants                      |
-| `Ternary(cond, a, b)`                      | Functional ternary for templ expressions                         |
-| `Coalesce(values ...T)`                    | First non-zero value: override-or-default in one call            |
-| `EnsureID(prefix, id)`                     | Auto-generate DOM-safe IDs (crypto/rand)                         |
-| `ScriptAttrs(nonce)`                       | Script attrs with the omit-empty nonce rule (never `nonce=""`)   |
-| `ScriptComponent(nonce, script, errLabel)` | The canonical CSP-safe inline-script writer for custom scripts   |
-| `ModuleScriptComponent`                    | Its `<script type="module">` twin (ES modules), same contract    |
-| `Version`                                  | Library version string (matches CHANGELOG)                       |
+| Function                                   | One-liner                                                           |
+| ------------------------------------------ | ------------------------------------------------------------------- |
+| `BaseProps`                                | Embed in every props struct — ID, Class, Attrs, AriaLabel, Nonce    |
+| `ComponentProps`                           | Interface: `GetBaseProps()` / `SetBaseProps()`                      |
+| `Class(classes ...string)`                 | Tailwind class merge (tailwind-merge-go, mutex-protected)           |
+| `Lookup(m, key, fallback)`                 | Map lookup with fallback for style variants                         |
+| `Ternary(cond, a, b)`                      | Functional ternary for templ expressions                            |
+| `Coalesce(values ...T)`                    | First non-zero value: override-or-default in one call               |
+| `EnsureID(prefix, id)`                     | Auto-generate DOM-safe IDs (crypto/rand)                            |
+| `ScriptAttrs(nonce)`                       | Script attrs with the omit-empty nonce rule (never `nonce=""`)      |
+| `ScriptComponent(nonce, script, errLabel)` | The canonical CSP-safe inline-script writer for custom scripts      |
+| `ModuleScriptComponent`                    | Its `<script type="module">` twin (ES modules), same contract       |
+| `InlineNonce(ctx, explicit)`               | The one nonce resolver: prop first, then request context, then none |
+| `NonceAttribute(nonce)`                    | For raw-text script/style tags: `nonce="…"` or empty (omit)         |
+| `Version`                                  | Library version string (matches CHANGELOG)                          |
 
 Sibling helper packages: `utils/svg` (`FillIcon`, `SpinnerSVG`, shared path constants),
 `utils/tone` (canonical `Tone`/`Hue` color language), `utils/cdn` (pinned runtime URLs),
