@@ -61,3 +61,93 @@ func TestPackageDepsCoverPackageFiles(t *testing.T) {
 		}
 	}
 }
+
+// TestPackageDepsCoverEmbedInputs keeps the --list-deps listing buildable by
+// hand: every //go:embed input of a listed .go file must be listed too, or a
+// consumer that copies the listed files fails with "pattern ...: no matching
+// files found" (errorpage/embed.go embeds static/shell.css, found
+// 2026-12-15). layout is left out on purpose: its embed.go inputs
+// (static/htmx.min.js, styles/*.css) are not listed either, a pre-existing
+// gap outside this test.
+func TestPackageDepsCoverEmbedInputs(t *testing.T) {
+	t.Parallel()
+
+	cases := []struct {
+		pkg    string
+		embeds string
+	}{
+		{pkg: pkgErrorpage, embeds: "embed.go"},
+	}
+
+	for _, tcase := range cases {
+		t.Run(tcase.pkg, func(t *testing.T) {
+			t.Parallel()
+
+			listed := make(map[string]bool)
+			for _, dep := range packageDeps[tcase.pkg] {
+				listed[dep] = true
+			}
+
+			if !listed[tcase.embeds] {
+				t.Fatalf("packageDeps[%q] does not list %s", tcase.pkg, tcase.embeds)
+			}
+
+			for _, input := range embedInputs(t, tcase.pkg, tcase.embeds) {
+				if !listed[input] {
+					t.Errorf(
+						"packageDeps[%q] lists %s but not its //go:embed input %q: a hand copy of the listed files fails to build",
+						tcase.pkg,
+						tcase.embeds,
+						input,
+					)
+				}
+			}
+		})
+	}
+}
+
+// embedInputs returns the package-relative paths named by the //go:embed
+// directives in <pkg>/<file>, glob patterns expanded.
+func embedInputs(t *testing.T, pkg, file string) []string {
+	t.Helper()
+
+	pkgDir := filepath.Join("..", "..", pkg)
+
+	content, err := os.ReadFile(filepath.Join(pkgDir, file))
+	if err != nil {
+		t.Fatalf("read %s/%s: %v", pkg, file, err)
+	}
+
+	var inputs []string
+
+	for _, line := range strings.Split(string(content), "\n") {
+		pattern, ok := strings.CutPrefix(line, "//go:embed ")
+		if !ok {
+			continue
+		}
+
+		matches, err := filepath.Glob(filepath.Join(pkgDir, strings.TrimSpace(pattern)))
+		if err != nil {
+			t.Fatalf("expand %s/%s embed pattern %q: %v", pkg, file, pattern, err)
+		}
+
+		if len(matches) == 0 {
+			t.Fatalf("%s/%s embeds %q but nothing matches it", pkg, file, pattern)
+		}
+
+		for _, match := range matches {
+			rel, err := filepath.Rel(pkgDir, match)
+			if err != nil {
+				t.Fatalf("rel path of %s: %v", match, err)
+			}
+
+			inputs = append(inputs, filepath.ToSlash(rel))
+		}
+	}
+
+	if len(inputs) == 0 {
+		t.Fatalf("%s/%s has no //go:embed input: drop it from the test table", pkg, file)
+	}
+
+	return inputs
+}

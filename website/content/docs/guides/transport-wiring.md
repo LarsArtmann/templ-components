@@ -64,6 +64,18 @@ mux.Handle("/api/items", wire.Handler(wire.PatchTarget{
 
 `wire.IsDatastar(r)` / `wire.IsHTMX(r)` are available for custom branching.
 
+## Self-Hosting the Datastar Runtime
+
+`datastar.SDKScript` loads the runtime from a CDN by default. Pass the `datastar.SelfHost` sentinel as `Src` and the pinned runtime bundle renders inline as a `<script type="module">`, with no `src` URL:
+
+```templ
+@datastar.SDKScript(datastar.SDKScriptProps{
+    Src: datastar.SelfHost, Nonce: nonce,
+})
+```
+
+It is the Datastar twin of `layout.HTMXSelfHost`: no CDN host is needed in `script-src`, no request leaves the page, and `Nonce` lets the inline module pass a nonce-based CSP (an empty nonce omits the attribute, as for every inline script). `Version` must be empty or the pinned version, because the inline bytes are that build; any other value is a render error, never a silently different runtime.
+
 ## Scope Boundaries
 
 The contract covers the dialects' **common subset** only (ADR-0036). Transport-specific machinery stays in its module: polling (`htmx.PolledRegion`), out-of-band swaps (`htmx.SwapOOB`), confirm dialogs (`htmx.ConfirmDelete`), loading indicators (`htmx.InlineLoadingOverlay`, `datastar.Indicator`), and SSE streams (`datastar.LiveRegion`).

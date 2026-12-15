@@ -191,7 +191,9 @@ var packageImports = map[string][]string{
 }
 
 // packageDeps lists the non-test, non-generated, non-types .go files in each
-// package. These are the sibling files that 'tc add' does NOT copy but that the
+// package plus the non-Go files they embed: a //go:embed input must ship
+// with its .go file, or the consumer's build fails with "no matching files
+// found". These are the sibling files that 'tc add' does NOT copy but that the
 // .templ source references (class lookups, enums, shared helpers, etc.).
 // Use 'tc add <component> --list-deps' to print them.
 var packageDeps = map[string][]string{
@@ -233,7 +235,7 @@ var packageDeps = map[string][]string{
 
 	pkgErrorpage: {
 		"constructors.go", "embed.go", "fromerror.go", "handler.go",
-		"notfound404_types.go", "styles.go",
+		"notfound404_types.go", "static/shell.css", "styles.go",
 	},
 	pkgRecipes: {
 		"dashboard_types.go", "legal_pages.go", "legal_pages_types.go",
@@ -282,7 +284,7 @@ Usage:
   tc ls                     Print every component, grouped by package.
   tc add <component>        Copy <component>.templ (and _types.go if present) to ./components/.
   tc add <component> --out DIR   Copy to a custom directory.
-  tc add <component> --list-deps List sibling .go files the component depends on.
+  tc add <component> --list-deps List sibling files the component depends on.
   tc version                Print the library version.
   tc doctor [--css PATH]    Diagnose consumer-integration traps (Tailwind @source,
                             GOEXPERIMENT, templ pin, committed *_templ.go, hooks);
@@ -383,7 +385,7 @@ func cmdAdd(r *registry, args []string) {
 	if listDeps {
 		deps := packageDeps[pkg]
 		sort.Strings(deps)
-		fmt.Fprintf(os.Stdout, "# sibling .go files in package '%s' needed by '%s':\n", pkg, name)
+		fmt.Fprintf(os.Stdout, "# sibling files in package '%s' needed by '%s':\n", pkg, name)
 		for _, dep := range deps {
 			fmt.Fprintf(os.Stdout, "  %s/%s\n", pkg, dep)
 		}
