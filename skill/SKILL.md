@@ -125,7 +125,9 @@ module supplies the CSP-safe wrapper plus the dark-mode bridge (ADR-0031, tier 2
 
 `BaseProps` (embed in every props struct), `ComponentProps`, `Class` (tailwind-merge),
 `Lookup`, `Ternary`, `Coalesce` (first non-zero value), `EnsureID`, `ScriptAttrs`,
-`ScriptComponent`, `ModuleScriptComponent` (its `<script type="module">` twin), `Version`.
+`ScriptComponent`, `ModuleScriptComponent` (its `<script type="module">` twin), `InlineNonce`
+(nonce resolution: explicit prop, then request context, then empty), `NonceAttribute`
+(for raw-text `<script>`/`<style>` tags, same omit-empty rule), `Version`.
 Sub-packages: `utils/format` (`Bytes`, `CompactDuration`, `ClockDuration`, `Percent`,
 `StringOrDash`, `CompactCount`), `utils/wire` (transport-agnostic wiring, ADR-0036),
 `utils/svg`, `utils/tone`, `utils/cdn`, `utils/golden`.
