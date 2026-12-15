@@ -921,3 +921,14 @@ the one above. Gate green (`Found total 0`). The same session's
 `badgeContent` extraction (dot + label rendered from one source line) and the
 `statCardInteractiveClass` helper removed duplication outright, which is why
 the accepted set shrank rather than grew.
+
+**DONE 2026-12-15 (the tc css companion's vendor walk):** the gate flagged ONE
+new group — `cmd/tc/css.go:1021-1028` vs `cmd/tc/css_companion_check.go:212-223`,
+the walk-up-to-vendor loop the companion commands share with the library's own
+module lookup: same depth guard and root break, different answers (the library
+leg reads `modules.txt` inside the vendor directory, the companion check returns
+the vendor directory itself to scan). An extraction would couple the sync and
+check commands' internals for a six-line loop shape whose return values
+legitimately differ. ACCEPT. The re-record against the SAME pinned binary
+(`v0.9.1-0.20261017225421-93432fd910fb`, `/tmp/art-dupl-fork` from
+`scripts/pinned-art-dupl.sh`) took **144 groups**. Gate green (`Found total 0`).
