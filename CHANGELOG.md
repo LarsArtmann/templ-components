@@ -51,6 +51,73 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   - `tc init` does not scaffold it: it runs before a `go.mod` requires
     anything.
 
+- **Standalone error documents carry their own stylesheet.** `ErrorHandler`
+  with `HTMLShell: true` and `WriteNotFound404Document` wrote a complete HTML
+  document with no CSS in it, so the page a server actually emitted for an
+  unhandled route or a failed dependency was unstyled (issue #106). The
+  `errorpage` module now embeds a compiled stylesheet and writes it into the
+  document head: default palette, light or dark by the OS color scheme,
+  about 41 KB before compression. Nothing to configure. The nonce follows the
+  omit-empty rule and the ADR-0047 context precedence, and the module's own
+  scripts (`goBackScript`, `copyCodeScript`) resolve it the same way now, so
+  a handler that relies on a context nonce gets a styled page with working
+  scripts. Fragments rendered in a consumer shell are unchanged (ADR-0052).
+- **`utils.InlineNonce`.** The one nonce resolver for a script or style
+  element written into a page: explicit value, then request context, then
+  none. The inline-script writers use it; document-shell writers should too.
+- **`datastar.SelfHost`: the pinned Datastar runtime, rendered inline.**
+  `SDKScriptProps{Src: datastar.SelfHost}` writes the pinned bundle (the
+  bytes of `go-datastar/static`, the build the default CDN URL names) as a
+  `<script type="module">` instead of loading a URL, so a page needs no CDN
+  host in `script-src` and no request leaves it; the counterpart of
+  `layout.HTMXSelfHost`. The nonce follows the omit-empty rule and the
+  ADR-0047 context precedence. `Version` must be empty or the pinned
+  version: any other value is a render error rather than a silently
+  different runtime. The CDN default and a `Src` URL are unchanged.
+- **`utils.ModuleScriptComponent`.** The canonical inline-script writer for
+  ES modules: the same tag, nonce rule and refusals as `ScriptComponent`,
+  as `<script type="module">`.
+- **Both inline-script writers refuse two more bodies the verbatim wrap
+  cannot hold.** A `</script` close tag in any letter case (the match was
+  lowercase-only before, so an upper-case tag inside a bundled script broke
+  out of the element), and an HTML comment opener followed by a `<script`
+  tag: that pair puts the HTML tokenizer in a state where the element's own
+  close tag no longer closes it, and the rest of the page lands inside the
+  script. The second refusal is `utils.ErrScriptCommentOpener`; write the
+  opener as `<\!--` or drop it. Every verdict was replayed through headless
+  Chromium; a body that renders today and did not break its element still
+  renders.
+
+### Changed
+
+- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce
+  attribute code shared by the errorpage document shell and the inline htmx
+  writer is extracted into `utils.NonceAttribute`; two other flagged groups
+  are accepted and recorded in ADR-0009. Same pinned analyzer binary.
+
+- **A default `display.Grid` in auto-fit mode no longer emits a `style`
+  attribute.** The one literal class now carries the 240px default as the
+  fallback of its custom property (`minmax(var(--tc-grid-min,240px),1fr)`), so
+  a grid without `MinColWidth` renders no `style=` at all and keeps its
+  column width under a strict `style-src` policy. A consumer-set
+  `MinColWidth` still travels as the `--tc-grid-min` custom property on the
+  documented inline-style attribute; where a policy drops that attribute the
+  grid now falls back to 240px instead of collapsing to one column. Such a
+  consumer can pass the width as a literal class of its own instead
+  (`[--tc-grid-min:<width>]` in `Class`). The emitted class changed, so
+  rebuild your CSS after bumping.
+
+### Fixed
+
+- **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,
+  `icons.ArrowPath` and `icons.Bars3` render like any other icon, but a
+  validator built on `NameIsValid` rejected them as unknown: the predicate
+  read only the path table, not the alias table that rendering resolves
+  first. It now accepts exactly the names `Icon` renders as something other
+  than the Question fallback, and a test walks every exported `Name` constant
+  to keep it that way. `AllIconNames` is unchanged and still lists one
+  canonical name per icon (the icon count is derived from it); its doc now
+  says that alias names are valid inputs without being listed.
 ### Fixed
 
 - **The demo stylesheet no longer picks up classes from the `cmd/` CLI
@@ -207,7 +274,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   code is byte-identical apart from its `// templ: version:` header. Consumers
   on templ v0.3.1100 keep compiling; the pin only floors what the module
   proxy resolves.
-- **Clone-gate baseline re-recorded at 143 groups at t=1.** The legal pages
+- **Clone-gate baseline re-recorded at 143 accepted clone groups (threshold 1).** The legal pages
   and the search pair surfaced 11 groups; 3 were real duplication and were
   removed (shared results tail, one compact field-label sub-template, single
   nil guard), 8 are one-line template fragments and signature tails accepted

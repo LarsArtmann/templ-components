@@ -5,6 +5,8 @@ import (
 	"context"
 	"strings"
 	"testing"
+
+	"github.com/a-h/templ"
 )
 
 // TestScriptComponentContextNonce is the ADR-0047 pilot proof: the canonical
@@ -78,4 +80,48 @@ func TestScriptComponentContextNonce(t *testing.T) {
 			t.Errorf("script body must still render: %s", got)
 		}
 	})
+}
+
+// TestInlineNoncePrecedence pins the one resolver every inline element uses:
+// the explicit value wins, either context source fills an empty one, and a
+// templ context nonce is not shadowed by an empty utils context nonce.
+func TestInlineNoncePrecedence(t *testing.T) {
+	t.Parallel()
+
+	templNonce := templ.WithNonce(context.Background(), "templ-nonce")
+	utilsNonce := ContextWithNonce(context.Background(), "utils-nonce")
+	bothNonces := ContextWithNonce(templNonce, "utils-nonce")
+
+	tests := []struct {
+		name     string
+		ctx      func() context.Context
+		explicit string
+		want     string
+	}{
+		{"explicit wins over every context", func() context.Context { return bothNonces }, "prop-nonce", "prop-nonce"},
+		{
+			"utils context fills an empty explicit value",
+			func() context.Context { return utilsNonce },
+			"",
+			"utils-nonce",
+		},
+		{
+			"templ context fills an empty explicit value",
+			func() context.Context { return templNonce },
+			"",
+			"templ-nonce",
+		},
+		{"utils context wins over templ context", func() context.Context { return bothNonces }, "", "utils-nonce"},
+		{"both empty is the omit-empty case", context.Background, "", ""},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			if got := InlineNonce(tt.ctx(), tt.explicit); got != tt.want {
+				t.Errorf("InlineNonce = %q, want %q", got, tt.want)
+			}
+		})
+	}
 }

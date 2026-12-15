@@ -74,12 +74,19 @@ done
 #                                listbox) — a static golden cannot contain
 #                                them; CI's runtime vnu.jar no longer emits
 #                                this check, the nixpkgs checker still does
+#   input...missing aria-checked  the nixpkgs checker (html5validator 0.4.2,
+#                                2026-12-15) demands aria-checked on the Toggle's
+#                                 role="switch" checkbox; CI's vnu.jar does not, and a
+#                                native checkbox exposes its state. Fix-forward: TODO 521
+#                                autocorrect...not allowed    the same checker dropped autocorrect from
+#                                <input>; CI's vnu.jar still accepts it.
+#                                Fix-forward: TODO 521
 #
 # Every quoted token matches BOTH straight (") and curly (“”) quotes: vnu's
 # message quoting changed across releases, and CI downloads vnu.jar at
 # runtime while local html5validator bundles an older checker — one list
 # must serve both snapshots.
-IGNORE_RE='Attribute ["“]hx-[a-z-]+["”] not allowed|["“]data-\*["”] attribute names|["“](popover|popovertarget|popovertargetaction|closedby|fetchpriority|enterkeyhint|interestfor)["”] not allowed|Element ["“]search["”] not allowed|Attribute ["“]media["”] not allowed on element ["“]meta["”]|Element ["“]svg["”] not allowed as child of element ["“]summary["”]|Element ["“]style["”] not allowed as child of element ["“]body["”]|must only have selectors that match its parent and elements after its parent|not allowed outside an ["“]@scope["”] rule in a ["“]style["”] element in ["“]body["”]|CSS: Parse Error|["“]background-color["”]: Invalid RGB function|Stray (start|end) tag ["“](button|selectedcontent)["”]|["“]aria-controls["”] attribute must point to'
+IGNORE_RE='Attribute ["“]hx-[a-z-]+["”] not allowed|["“]data-\*["”] attribute names|["“](popover|popovertarget|popovertargetaction|closedby|fetchpriority|enterkeyhint|interestfor)["”] not allowed|Element ["“]search["”] not allowed|Attribute ["“]media["”] not allowed on element ["“]meta["”]|Element ["“]svg["”] not allowed as child of element ["“]summary["”]|Element ["“]style["”] not allowed as child of element ["“]body["”]|must only have selectors that match its parent and elements after its parent|not allowed outside an ["“]@scope["”] rule in a ["“]style["”] element in ["“]body["”]|CSS: Parse Error|["“]background-color["”]: Invalid RGB function|Stray (start|end) tag ["“](button|selectedcontent)["”]|["“]aria-controls["”] attribute must point to|Element ["“]input["”] is missing required attribute ["“]aria-checked["”]|Attribute ["“]autocorrect["”] not allowed on element ["“]input["”]'
 
 # Validator invocation: html5validator (nixpkgs local) or a direct vnu.jar
 # via VNU_JAR (CI downloads the jar — no pip/PEP-668 involved). Output

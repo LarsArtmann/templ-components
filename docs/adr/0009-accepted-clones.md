@@ -767,7 +767,7 @@ The merged tip validates against the same pinned binary at **145 groups,
 ## Consequences
 
 - The canonical check is `art-dupl check -c .art-dupl.json -t 1 --type-aware`
-  — it fails ONLY on clones not in the accepted baseline (currently 143
+  — it fails ONLY on clones not in the accepted baseline (currently 144
   groups at t=1, per the 2026-12-01 re-record with the same fork
   detector `v0.9.1-0.20261017225421-93432fd910fb`; the 2026-11-06 merged
   re-record was 145 groups, the 2026-10-23 full re-take 150 groups). The
@@ -932,3 +932,18 @@ check commands' internals for a six-line loop shape whose return values
 legitimately differ. ACCEPT. The re-record against the SAME pinned binary
 (`v0.9.1-0.20261017225421-93432fd910fb`, `/tmp/art-dupl-fork` from
 `scripts/pinned-art-dupl.sh`) took **144 groups**. Gate green (`Found total 0`).
+After the #114 merge the union re-record took **145 groups**; gate green
+(`Found total 0`).
+
+**DONE 2026-12-15 (release-prep re-record, #106/#107/#108):** the blocking
+gate flagged 3 groups on the integration PR (#114). (1) The nonce attribute
+builders of `errorpage.shellStyleTag` and `layout.htmxSelfHostComponent`:
+EXTRACT, not accepted: both call `utils.NonceAttribute(nonce)` now, the
+omit-empty rule in one place. (2) `errorpage/shared.templ` `goBackScript` vs
+`copyCodeScript`: the two singleton scripts were already an accepted pair
+(see Context); their hash moved when both took `utils.InlineNonce(ctx,
+nonce)` (ADR-0047 adoption). ACCEPT. (3) `icons/animation.go` vs
+`icons/icon_names.go`, the three-line alias map lookup both run before
+resolving an icon name (#107): one lookup, two callers in different files.
+ACCEPT. Re-recorded with the SAME pinned binary
+(`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (143 + 2 accepted - 1 extracted).

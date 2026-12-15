@@ -13,3 +13,4 @@
 templates/app.css templates/styles.css
 templates/templ-components-theme.css templates/templ-components-theme.out.css
 examples/demo/demo.css examples/demo/static/app.css
+errorpage/shell.css errorpage/static/shell.css

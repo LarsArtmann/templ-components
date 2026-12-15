@@ -30,8 +30,22 @@ script:
 }
 ```
 
-Self-hosting via [go-datastar/static](https://pkg.go.dev/github.com/larsartmann/go-datastar/static)
-(zero-dependency module — its go.mod requires nothing):
+Self-hosting keeps the runtime off a CDN host. Two forms:
+
+**Inline, no wiring** — `datastar.SelfHost` renders the pinned bundle as an
+inline `<script type="module">` (the counterpart of `layout.HTMXSelfHost`).
+The 33 KB ride every HTML response, so serve the page with compression:
+
+```go
+@datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost, Nonce: nonce})
+```
+
+`Version` must be empty or the pinned one: the inline bytes are that build,
+and any other value is a render error (`datastar.ErrSelfHostVersionMismatch`).
+
+**Served from your own origin, cacheable** — point `SDKScript` at a route
+that serves [go-datastar/static](https://pkg.go.dev/github.com/larsartmann/go-datastar/static)
+(zero-dependency module, its go.mod requires nothing):
 
 ```bash
 go get github.com/larsartmann/go-datastar/static
@@ -48,8 +62,9 @@ mux.Handle("GET /datastar.js", http.HandlerFunc(func(w http.ResponseWriter, r *h
 @datastar.SDKScript(datastar.SDKScriptProps{Src: "/datastar.js"})
 ```
 
-The version pinned by `datastar.DatastarVersion1_0_2` is derived from
-`static.Version`, so the CDN URL and the embedded bundle can never drift.
+The version pinned by `datastar.DatastarVersion1_0_4` is derived from
+`static.Version`, so the CDN URL, the inline bundle and the one you serve
+can never drift.
 
 ---
 

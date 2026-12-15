@@ -283,7 +283,8 @@ therefore upstream Rocket out of scope).
 This library ships a `datastar` package whose components wire the Datastar
 runtime into templ pages — zero new Go dependencies:
 
-- **`datastar.SDKScript`** — injects the Datastar ES module (CDN or self-hosted, CSP-nonce-safe)
+- **`datastar.SDKScript`** — injects the Datastar ES module (versioned CDN, or the pinned
+  bundle inline via `Src: datastar.SelfHost`; CSP-nonce-safe)
 - **`datastar.LiveRegion`** — SSE-powered region (replaces `htmx.PolledRegion` for real-time push)
 - **`datastar.Indicator`** — loading indicator driven by Datastar indicator signals
 - **`datastar.SignalChip` / `datastar.SignalChipGroup`** — toggle buttons that

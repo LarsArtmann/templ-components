@@ -124,10 +124,11 @@ module supplies the CSP-safe wrapper plus the dark-mode bridge (ADR-0031, tier 2
 #### `utils` — shared helpers
 
 `BaseProps` (embed in every props struct), `ComponentProps`, `Class` (tailwind-merge),
-`Lookup`, `Ternary`, `Coalesce` (first non-zero value), `EnsureID`, `ScriptAttrs`, `ScriptComponent`, `Version`. Sub-packages:
-`utils/format` (`Bytes`, `CompactDuration`, `ClockDuration`, `Percent`, `StringOrDash`,
-`CompactCount`), `utils/wire` (transport-agnostic wiring, ADR-0036), `utils/svg`,
-`utils/tone`, `utils/cdn`, `utils/golden`.
+`Lookup`, `Ternary`, `Coalesce` (first non-zero value), `EnsureID`, `ScriptAttrs`,
+`ScriptComponent`, `ModuleScriptComponent` (its `<script type="module">` twin), `Version`.
+Sub-packages: `utils/format` (`Bytes`, `CompactDuration`, `ClockDuration`, `Percent`,
+`StringOrDash`, `CompactCount`), `utils/wire` (transport-agnostic wiring, ADR-0036),
+`utils/svg`, `utils/tone`, `utils/cdn`, `utils/golden`.
 
 ## Consumer essentials
 
@@ -155,12 +156,15 @@ module supplies the CSP-safe wrapper plus the dark-mode bridge (ADR-0031, tier 2
 - One `wire.Action` drives HTMX or Datastar. Datastar patch target/mode come ONLY from
   response headers (`wire.Handler`); `Action.Target`/`Swap` render for htmx only. Under
   Datastar, form submission sets `ContentTypeForm` so the form's fields serialize.
-- Inline scripts render through `utils.ScriptComponent`; external scripts through
-  `layout.Script`. An empty nonce omits the attribute (never `nonce=""`).
-- `utils.ScriptComponent` REFUSES a script body carrying a literal `</script>`
-  (render-time error naming the errLabel, since v1.27.2 — the verbatim wrap
-  would break out of the element, the v1.27.0 toast class). Carry a close tag
-  inside a JS string as the escape form `<\/script>`.
+- Inline scripts render through `utils.ScriptComponent`; ES modules through
+  `utils.ModuleScriptComponent`; external scripts through `layout.Script`. An empty
+  nonce omits the attribute (never `nonce=""`).
+- Both inline writers REFUSE, at render time (error naming the errLabel), a body that
+  carries a `</script` in ANY letter case (since v1.27.2: the verbatim wrap would
+  break out of the element) and a body whose `<!--` opener is followed by a `<script`
+  tag with no `-->` after it (since v1.30.0: the HTML tokenizer then treats the
+  writer's own close tag as commented out). Escape forms inside JS strings:
+  `<\/script>` and `<\!--`.
 - The styling half arrives through the consumer's Tailwind build. The library is
   vendor-complete: after `go mod vendor`, two native lines reach it
   (`@source "../vendor/github.com/larsartmann/templ-components";` and `@import`

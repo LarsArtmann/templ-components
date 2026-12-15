@@ -39,6 +39,9 @@ func TestNoEmptyNonceAttribute(t *testing.T) {
 		html string
 	}{
 		{"DatastarSDKScript", utils.Render(t, datastar.SDKScript(datastar.SDKScriptProps{}))},
+		{"DatastarSDKScriptSelfHost", utils.Render(t, datastar.SDKScript(datastar.SDKScriptProps{
+			Src: datastar.SelfHost,
+		}))},
 		{"Accordion", utils.Render(t, display.Accordion(display.AccordionProps{
 			Items: []display.AccordionItem{{ID: "a1", Title: "A"}},
 		}))},

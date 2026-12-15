@@ -1,0 +1,49 @@
+/*
+ * Styles the standalone error documents this module writes itself:
+ * ErrorHandler with HTMLShell and WriteNotFound404Document. Tailwind compiles
+ * this entry to static/shell.css, and embed.go inlines that file into the
+ * document shell, because that page has no consumer Tailwind build to reach.
+ *
+ * It is not a delivery path for the library's CSS (ADR-0045 section 3,
+ * ADR-0052): error page fragments rendered inside a consumer shell keep
+ * taking their styles from the consumer's own build.
+ *
+ * Recompile after any class change in the scanned sources, and commit both:
+ *
+ *   tailwindcss -i errorpage/shell.css -o errorpage/static/shell.css --minify
+ *
+ * scripts/release.sh does the same for every target listed in
+ * scripts/compiled-css-targets.txt, and TestShellStylesheetIsFresh compares
+ * the committed file with a fresh compile wherever tailwindcss is on PATH.
+ */
+
+/* source(none) turns off directory auto-detection, so the scan set is the
+ * same from every working directory. */
+@import "tailwindcss" source(none);
+
+/* Everything the error pages render: their templates, the class lookup maps
+ * in their Go sources (styles.go), and the icons package for the SVG sizing
+ * classes. Paths are relative to this file. */
+@source "./**/*.templ";
+@source "./*.go";
+@source "../icons/*.templ";
+@source "../icons/*.go";
+
+/* No theme script runs in the document shell, so the dark variant follows
+ * the OS color scheme instead of a class. The at-rule form compiles to a
+ * plain nested media query; the selector shorthand is not valid CSS. */
+@custom-variant dark {
+  @media (prefers-color-scheme: dark) {
+    &:where(&) {
+      @slot;
+    }
+  }
+}
+
+/* Form controls, scrollbars and the canvas follow the same scheme as the
+ * dark: utilities above. */
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+}

@@ -169,7 +169,7 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 
 | Component          | Signature                                      | One-liner                                                                                                                                                                                                      |
 | ------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SDKScript`        | `SDKScript(props SDKScriptProps)`              | Datastar runtime injection — versioned CDN, self-hostable via `Src`, CSP nonce                                                                                                                                 |
+| `SDKScript`        | `SDKScript(props SDKScriptProps)`              | Datastar runtime injection — versioned CDN, inline via `Src: SelfHost`, CSP nonce                                                                                                                              |
 | `LiveRegion`       | `LiveRegion(props LiveRegionProps)`            | SSE-powered live region — `data-init` auto-connect, `RetryMode` self-healing, `LivePoliteness`, busy cue                                                                                                       |
 | `PolledRegion`     | `PolledRegion(props PolledRegionProps)`        | Interval-polling region (Datastar twin of htmx's) — `data-on-interval__duration.<n>`, m/h normalized to seconds, empty URL inert, timestamp, NO leading flag                                                   |
 | `Indicator`        | `Indicator(props IndicatorProps)`              | Loading indicator driven by a Datastar indicator signal                                                                                                                                                        |
@@ -186,7 +186,7 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 | `NotFound404`                  | `NotFound404(props NotFound404Props)` | Dedicated 404 page — hero numeral, search, links, configurable `LinksTitle`                                                                                                                                                           |
 | `ErrorDetail`                  | `ErrorDetail(props ErrorDetailProps)` | Inline error card — `Variant` picks Tinted (default) or Neutral accent-bar shell                                                                                                                                                      |
 | `ErrorAlert`                   | `ErrorAlert(props ErrorAlertProps)`   | Family-aware alert                                                                                                                                                                                                                    |
-| `ErrorHandler`                 | `ErrorHandler(err, cfg) http.Handler` | go-error-family aware HTTP handler                                                                                                                                                                                                    |
+| `ErrorHandler`                 | `ErrorHandler(err, cfg) http.Handler` | go-error-family aware HTTP handler; `HTMLShell` documents carry their own stylesheet (ADR-0052)                                                                                                                                       |
 | `WriteError`                   | `WriteError(w, r, err, nonce)`        | One-call error page from any handler                                                                                                                                                                                                  |
 | `FromError`                    | `FromError(err) ErrorPageProps`       | Extract family/title/code/why/fix/trace/status from error; prefers `Public()` user-safe message, derives family title when none set                                                                                                   |
 | `NotFound` ... `InternalError` | 6 constructors                        | Pre-built error page props by HTTP family                                                                                                                                                                                             |
@@ -203,22 +203,22 @@ CSP-safe wrapper and the dark-mode bridge (ADR-0031, tier 2).
 
 #### `icons` — 102 icons + 14 functions
 
-| Function                                          | One-liner                                                      |
-| ------------------------------------------------- | -------------------------------------------------------------- |
-| `Icon(name, class)`                               | Inline SVG icon by name (101 path icons + Spinner)             |
-| `IconRTL(name, class)`                            | Direction-mirrored variant for RTL layouts                     |
-| `IconWithStrokeWidth(name, class, strokeWidth)`   | Same, custom stroke width (default 1.5)                        |
-| `IconPathData(name) []string`                     | Raw path data for custom SVG wrapper                           |
-| `IconPathJS(name) string`                         | Path data formatted for JS injection                           |
-| `Render(icon CustomIcon, class)`                  | Render a consumer-provided icon (arbitrary viewBox/paths/fill) |
-| `AnimatedIcon(name, class)`                       | Icon with hover animation (default per-icon)                   |
-| `AnimatedIconWithAnimation(name, anim, class)`    | Icon with explicit animation preset                            |
-| `AnimatedIconRTL(name, class)`                    | Hover-animated icon, RTL-mirrored                              |
-| `AnimatedIconWithAnimationRTL(name, anim, class)` | Hover animation with explicit preset, RTL-mirrored             |
-| `DefaultAnimation(name) Animation`                | Get default animation for an icon                              |
-| `AllAnimations() []Animation`                     | All 11 animation presets, sorted                               |
-| `AllIconNames() []Name`                           | Every icon name, derived from the path map                     |
-| `NameIsValid(v Name) bool`                        | Whether a name resolves to a path                              |
+| Function                                          | One-liner                                                                        |
+| ------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `Icon(name, class)`                               | Inline SVG icon by name (101 path icons + Spinner)                               |
+| `IconRTL(name, class)`                            | Direction-mirrored variant for RTL layouts                                       |
+| `IconWithStrokeWidth(name, class, strokeWidth)`   | Same, custom stroke width (default 1.5)                                          |
+| `IconPathData(name) []string`                     | Raw path data for custom SVG wrapper                                             |
+| `IconPathJS(name) string`                         | Path data formatted for JS injection                                             |
+| `Render(icon CustomIcon, class)`                  | Render a consumer-provided icon (arbitrary viewBox/paths/fill)                   |
+| `AnimatedIcon(name, class)`                       | Icon with hover animation (default per-icon)                                     |
+| `AnimatedIconWithAnimation(name, anim, class)`    | Icon with explicit animation preset                                              |
+| `AnimatedIconRTL(name, class)`                    | Hover-animated icon, RTL-mirrored                                                |
+| `AnimatedIconWithAnimationRTL(name, anim, class)` | Hover animation with explicit preset, RTL-mirrored                               |
+| `DefaultAnimation(name) Animation`                | Get default animation for an icon                                                |
+| `AllAnimations() []Animation`                     | All 11 animation presets, sorted                                                 |
+| `AllIconNames() []Name`                           | One canonical name per icon, sorted; alias names are valid inputs but not listed |
+| `NameIsValid(v Name) bool`                        | Whether a name draws a defined icon (path entry, alias, or Spinner)              |
 
 #### `utils` — shared types + helpers
 
@@ -233,6 +233,7 @@ CSP-safe wrapper and the dark-mode bridge (ADR-0031, tier 2).
 | `EnsureID(prefix, id)`                     | Auto-generate DOM-safe IDs (crypto/rand)                         |
 | `ScriptAttrs(nonce)`                       | Script attrs with the omit-empty nonce rule (never `nonce=""`)   |
 | `ScriptComponent(nonce, script, errLabel)` | The canonical CSP-safe inline-script writer for custom scripts   |
+| `ModuleScriptComponent`                    | Its `<script type="module">` twin (ES modules), same contract    |
 | `Version`                                  | Library version string (matches CHANGELOG)                       |
 
 Sibling helper packages: `utils/svg` (`FillIcon`, `SpinnerSVG`, shared path constants),

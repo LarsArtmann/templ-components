@@ -218,7 +218,7 @@ Scope note: `Action.Target` renders only for htmx; Datastar targeting is respons
 | Component     | Status           | Description              | Key Features                                                                                                                                                                                                                                                                                                             |
 | ------------- | ---------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `ErrorPage`   | FULLY_FUNCTIONAL | Full-page error view     | Neutral card with family accent bar, status/code/family chips, bold title, What/Why/Fix/WayOut, secondary ghost action (`SecondaryWayOut`), typed `WayOutAction` bundle, `MaxWidth` (`ErrorMaxWidth`: LG/XL/2XL/4XL, XL default), context, cause chain, timestamp + trace footer, action, `<main>` landmark (WCAG 2.4.1) |
-| `NotFound404` | FULLY_FUNCTIONAL | Dedicated 404 page       | Gradient numeral hero, search form with submit button, quick-links grid (configurable `LinksTitle`), `WriteNotFound404` fragment + `WriteNotFound404Document` standalone writer (noindex meta + header), go-home/go-back (every label overridable), `<main>` landmark                                                    |
+| `NotFound404` | FULLY_FUNCTIONAL | Dedicated 404 page       | Gradient numeral hero, search form with submit button, quick-links grid (configurable `LinksTitle`), `WriteNotFound404` fragment + `WriteNotFound404Document` standalone writer (noindex meta + header, carries its own stylesheet), go-home/go-back (every label overridable), `<main>` landmark                        |
 | `ErrorDetail` | FULLY_FUNCTIONAL | Inline error detail card | Code badge, family badge, context table, cause chain, suggested fix, `Variant` (`ErrorDetailVariant`: Tinted default / Neutral accent-bar shell)                                                                                                                                                                         |
 | `ErrorAlert`  | FULLY_FUNCTIONAL | Family-aware alert       | 6 distinct color schemes, dismiss, fix suggestion, family badge                                                                                                                                                                                                                                                          |
 
@@ -240,17 +240,17 @@ Scope note: `Action.Target` renders only for htmx; Datastar targeting is respons
 
 ### HTTP Handler
 
-|                      | Function                       | Signature                                  | Purpose |
-| -------------------- | ------------------------------ | ------------------------------------------ | ------- |
-| `ErrorHandler`       | `(err, cfg) http.Handler`      | Serves error page with correct HTTP status |         |
-| `WriteError`         | `(w, r, err, nonce)`           | Convenience wrapper for ErrorHandler       |         |
-| `WriteErrorPage`     | `(w, r, status, props, nonce)` | Renders pre-configured ErrorPageProps      |         |
-| `NotFound`           | `() ErrorPageProps`            | Pre-built 404 (Rejection)                  |         |
-| `Forbidden`          | `() ErrorPageProps`            | Pre-built 403 (Rejection)                  |         |
-| `BadRequest`         | `(msg) ErrorPageProps`         | Pre-built 400 (Rejection)                  |         |
-| `Conflict`           | `(msg) ErrorPageProps`         | Pre-built 409 (Conflict)                   |         |
-| `ServiceUnavailable` | `() ErrorPageProps`            | Pre-built 503 (Transient)                  |         |
-| `InternalError`      | `() ErrorPageProps`            | Pre-built 500 (Infrastructure)             |         |
+|                      | Function                       | Signature                                                                                               | Purpose |
+| -------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------- | ------- |
+| `ErrorHandler`       | `(err, cfg) http.Handler`      | Serves error page with correct HTTP status; `HTMLShell` documents carry their own stylesheet (ADR-0052) |         |
+| `WriteError`         | `(w, r, err, nonce)`           | Convenience wrapper for ErrorHandler                                                                    |         |
+| `WriteErrorPage`     | `(w, r, status, props, nonce)` | Renders pre-configured ErrorPageProps                                                                   |         |
+| `NotFound`           | `() ErrorPageProps`            | Pre-built 404 (Rejection)                                                                               |         |
+| `Forbidden`          | `() ErrorPageProps`            | Pre-built 403 (Rejection)                                                                               |         |
+| `BadRequest`         | `(msg) ErrorPageProps`         | Pre-built 400 (Rejection)                                                                               |         |
+| `Conflict`           | `(msg) ErrorPageProps`         | Pre-built 409 (Conflict)                                                                                |         |
+| `ServiceUnavailable` | `() ErrorPageProps`            | Pre-built 503 (Transient)                                                                               |         |
+| `InternalError`      | `() ErrorPageProps`            | Pre-built 500 (Infrastructure)                                                                          |         |
 
 ### Family Visual Mapping
 
@@ -413,7 +413,7 @@ Opt-in Datastar integration. Does NOT import the Datastar SDK — consumer adds 
 
 | Component          | Status           | Description                | Key Features                                                                                                                                                                                                                               |
 | ------------------ | ---------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `SDKScript`        | FULLY_FUNCTIONAL | Datastar runtime injection | Configurable version + CDN host, `<link rel="preconnect">` to CDN origin, self-hostable via `Src`, CSP nonce                                                                                                                               |
+| `SDKScript`        | FULLY_FUNCTIONAL | Datastar runtime injection | Configurable version + CDN host, `<link rel="preconnect">`, inline runtime via `Src: SelfHost`, CSP nonce                                                                                                                                  |
 | `LiveRegion`       | FULLY_FUNCTIONAL | SSE-powered live region    | `data-init` + `@get()` auto-connect, `RetryMode` enum (Auto/Always/Error/Never — `RetryAlways` self-heals across server restarts), empty URL degrades to plain container, `LivePoliteness` enum (Polite/Assertive), `aria-live` for a11y   |
 | `Indicator`        | FULLY_FUNCTIONAL | Datastar loading indicator | Signal-based show/hide, empty signal degrades to hidden, motion-reduce, custom spinner fallback                                                                                                                                            |
 | `PolledRegion`     | FULLY_FUNCTIONAL | Interval polling region    | `data-on-interval__duration.<n>` (bundle-verified grammar), m/h intervals normalized to seconds (runtime would parse them as ms), empty URL inert, `LivePoliteness`, timestamp footer, NO leading flag (would loop under outer self-patch) |

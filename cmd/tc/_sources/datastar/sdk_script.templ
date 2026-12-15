@@ -9,7 +9,11 @@ package datastar
 //
 //	@datastar.SDKScript(datastar.DefaultSDKScriptProps())
 //
-// Self-hosting:
+// Pinned bundle inline, no CDN:
+//
+//	@datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost, Nonce: nonce})
+//
+// A copy you serve yourself:
 //
 //	@datastar.SDKScript(datastar.SDKScriptProps{Src: "/static/datastar.js", Nonce: nonce})
 templ SDKScript(props SDKScriptProps) {
@@ -22,7 +26,9 @@ templ SDKScript(props SDKScriptProps) {
 	if origin != "" {
 		<link rel="preconnect" href={ origin } crossorigin/>
 	}
-	if props.Nonce != "" {
+	if props.Src == SelfHost {
+		@selfHostScriptComponent(props)
+	} else if props.Nonce != "" {
 		<script type="module" nonce={ props.Nonce } src={ scriptSrc(props) }></script>
 	} else {
 		<script type="module" src={ scriptSrc(props) }></script>

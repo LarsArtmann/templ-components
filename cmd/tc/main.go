@@ -232,7 +232,7 @@ var packageDeps = map[string][]string{
 	},
 
 	pkgErrorpage: {
-		"constructors.go", "fromerror.go", "handler.go",
+		"constructors.go", "embed.go", "fromerror.go", "handler.go",
 		"notfound404_types.go", "styles.go",
 	},
 	pkgRecipes: {
