@@ -1,1 +1,1 @@
-<div id="results" data-tc-search-results data-tc-search-empty="false" data-tc-search-state="unavailable" class="flex flex-col gap-2" aria-label="Search results"><p role="alert" class="dark:text-red-400 text-red-700 text-sm">Search is temporarily unavailable.</p></div>
+<div id="results" data-tc-search-results data-tc-search-empty="false" data-tc-search-state="unavailable" class="flex flex-col gap-2" role="region" aria-label="Search results"><p role="alert" class="dark:text-red-400 text-red-700 text-sm">Search is temporarily unavailable.</p></div>
