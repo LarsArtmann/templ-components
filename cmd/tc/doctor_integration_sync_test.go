@@ -53,19 +53,20 @@ func TestNonceConsumerIntegrationSync(t *testing.T) {
 	// runtime emitters the doctor reaches through their component wrapper,
 	// and positional-arg components covered in docs/nonce-consumers.md prose.
 	exceptions := map[string]string{
-		"DatastarSDKScript":  "runtime loader; consumers reach it via components/layout.templ (docs prose)",
-		"EChartsSDKScript":   "runtime loader twin of the scanned echarts.EChart",
-		"ViewTransitions":    "config script without a Nonce prop (htmx global setting)",
-		"SSEErrorHandling":   "datastar module twin of the scanned htmx.GlobalErrorHandling",
-		"DatastarLiveRegion": "datastar module; documented in docs/nonce-consumers.md prose",
-		"MobileMenu":         "positional-arg component; documented prose exception (see nonceConsumers comment)",
-		"ErrorAlert":         "renders via the scanned errorpage script path",
-		"Script":             "external-script helper; nonce optional by design (src= needs no nonce)",
-		"BaseSelfHostedHTMX": "layout.Base whole-page rendering (ThemeScript + self-host htmx inside)",
-		"TagsInput":          "",
-		"PolledRegionEager":  "",
-		"TableWithRowHref":   "",
-		"KanbanBoardWired":   "",
+		"DatastarSDKScript":         "runtime loader; consumers reach it via components/layout.templ (docs prose)",
+		"DatastarSDKScriptSelfHost": "inline variant of the DatastarSDKScript runtime loader exception",
+		"EChartsSDKScript":          "runtime loader twin of the scanned echarts.EChart",
+		"ViewTransitions":           "config script without a Nonce prop (htmx global setting)",
+		"SSEErrorHandling":          "datastar module twin of the scanned htmx.GlobalErrorHandling",
+		"DatastarLiveRegion":        "datastar module; documented in docs/nonce-consumers.md prose",
+		"MobileMenu":                "positional-arg component; documented prose exception (see nonceConsumers comment)",
+		"ErrorAlert":                "renders via the scanned errorpage script path",
+		"Script":                    "external-script helper; nonce optional by design (src= needs no nonce)",
+		"BaseSelfHostedHTMX":        "layout.Base whole-page rendering (ThemeScript + self-host htmx inside)",
+		"TagsInput":                 "",
+		"PolledRegionEager":         "",
+		"TableWithRowHref":          "",
+		"KanbanBoardWired":          "",
 	}
 
 	for _, name := range integrationNames {

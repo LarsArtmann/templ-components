@@ -116,8 +116,9 @@ const (
 	ArrowTrendingUp       Name = "arrow-trending-up"
 )
 
-// allIconNames returns all icon names, auto-generated from iconPathData + Spinner.
-// This eliminates the need to manually maintain a separate list.
+// allIconNames returns the canonical name of every icon, auto-generated from
+// iconPathData + Spinner: one name per icon. This eliminates the need to
+// manually maintain a separate list.
 func allIconNames() []Name {
 	names := make([]Name, 0, len(iconPathData)+1)
 	for name := range iconPathData {
@@ -132,16 +133,30 @@ func allIconNames() []Name {
 	return names
 }
 
-// AllIconNames returns all available icon names, sorted alphabetically.
-// Useful for icon galleries, demos, and documentation.
+// AllIconNames returns one canonical name per icon, sorted alphabetically, so
+// a gallery, an icon picker, or a count never lists the same icon twice; the
+// documented icon count is derived from it.
+//
+// Alias constants are valid inputs everywhere an icon name is accepted but are
+// not listed separately, because each draws an icon that is already in the
+// list: HandThumbUp draws ThumbUp, ArrowPath draws Refresh, Bars3 draws Menu.
+// To check a name that comes from outside the code (config, user input), use
+// NameIsValid rather than membership in this list.
 func AllIconNames() []Name {
 	return allIconNames()
 }
 
-// NameIsValid reports whether v is one of the defined icon names.
+// NameIsValid reports whether v draws one of the defined icons: a path entry,
+// an alias of one (HandThumbUp, ArrowPath, Bars3), or the special Spinner. It
+// accepts exactly the names Icon renders as something other than the Question
+// fallback, so it is the predicate for names that come from outside the code.
 func NameIsValid(v Name) bool {
-	if v == Spinner {
+	if specialIcons[v] {
 		return true
+	}
+
+	if alias, ok := iconAliases[v]; ok {
+		v = alias
 	}
 
 	_, ok := iconPathData[v]

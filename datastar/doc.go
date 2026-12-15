@@ -19,11 +19,23 @@
 //
 //	go get github.com/larsartmann/go-datastar
 //
-// # Self-hosting the Datastar runtime
+// # Loading the Datastar runtime
 //
-// By default, SDKScript loads the runtime from the jsDelivr CDN. For
-// self-hosting, use [github.com/larsartmann/go-datastar/static] (zero
-// dependencies — its go.mod requires nothing):
+// By default, SDKScript loads the runtime from the jsDelivr CDN. Two
+// self-hosting forms keep every request on your own origin:
+//
+// Inline, with zero wiring: [SelfHost] renders the pinned bundle (the bytes
+// of github.com/larsartmann/go-datastar/static, the build the default CDN
+// URL names) as an inline <script type="module">, the counterpart of
+// layout.HTMXSelfHost. The 33 KB ride every HTML response, so pick it for
+// pages served with compression or where no CDN host may appear in
+// script-src:
+//
+//	@datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost, Nonce: nonce})
+//
+// Served from your own origin, cacheable: point SDKScript at a route that
+// serves [github.com/larsartmann/go-datastar/static] (zero dependencies, its
+// go.mod requires nothing):
 //
 //	mux.Handle("GET /datastar.js", http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 //	    w.Header().Set("Content-Type", "text/javascript; charset=utf-8")

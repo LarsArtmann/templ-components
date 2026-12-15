@@ -359,6 +359,16 @@ DEFAULT mode; the runtime ships an opt-in CSP mode at this very pin.**
   render). One without the other is broken: script without flag → eval
   attempt → CSP violation; flag without nonced script → the runtime itself is
   blocked by CSP.
+- **Inline runtime (`SDKScriptProps{Src: SelfHost}`):** the pinned bundle is
+  written as `<script type="module">` through `utils.ModuleScriptComponent`,
+  so the tag takes the same nonce (prop, else context) and no CDN host is
+  needed in `script-src`. The bundle carries no `</script`, no `<!--` and no
+  read of its own script position (fetch URLs resolve against
+  `document.baseURI`), so the inline copy runs exactly as the external one;
+  `TestPinnedBundleIsInlineSafe` pins those three properties. `Version` must
+  be empty or the pinned one (`ErrSelfHostVersionMismatch`). `'unsafe-eval'`
+  is still required: the inline position does not change how expressions
+  compile.
 
 ## Verified present, unmodeled (v1.0.3 pin)
 

@@ -4700,19 +4700,23 @@ func gridClass(cols GridCols) string {
 // column width is NOT concatenated into the class: a runtime-composed
 // arbitrary value is invisible to Tailwind's source scanner, so the utility
 // is never generated and every auto-fit grid silently collapses to a single
-// column. The class stays a complete literal and reads the width from the
-// --tc-grid-min custom property that gridAutoFitStyle sets.
+// column (#61). The class stays one complete literal. It reads the width
+// from the --tc-grid-min custom property and falls back to the 240px default
+// inside the class itself, so only a consumer-set MinColWidth needs the
+// runtime half, gridAutoFitStyle.
 func gridAutoFitClass() string {
-	return "grid [grid-template-columns:repeat(auto-fit,minmax(var(--tc-grid-min),1fr))]"
+	return "grid [grid-template-columns:repeat(auto-fit,minmax(var(--tc-grid-min,240px),1fr))]"
 }
 
-// gridAutoFitStyle returns the inline custom-property declaration carrying the
-// minimum column width for an auto-fit grid, defaulting to 240px. It is the
-// runtime half of gridAutoFitClass (documented inline-style exemption, same
-// shape as the chart and heatmap width/height properties).
+// gridAutoFitStyle returns the inline custom-property declaration carrying a
+// consumer-set MinColWidth, or "" for the default width. It is the runtime
+// half of gridAutoFitClass and a documented inline-style exemption (same
+// shape as the chart and heatmap width/height properties): a style-src policy
+// without 'unsafe-inline' drops the attribute, and the grid then falls back to
+// the default instead of collapsing.
 func gridAutoFitStyle(minColWidth string) string {
 	if minColWidth == "" {
-		minColWidth = "240px"
+		return ""
 	}
 
 	return "--tc-grid-min:" + minColWidth
@@ -4752,9 +4756,14 @@ type GridProps struct {
 	ContainerAware bool
 	// MinColWidth sets the minimum column width for auto-fit grids. Used only
 	// when Cols is GridColsAutoFit. Include units ("190px", "12rem"); empty
-	// means 240px. The value travels as the --tc-grid-min custom property so
-	// the emitted class stays a literal Tailwind can see — never hand-compose
-	// an arbitrary class from a prop, the scanner will not generate it.
+	// means 240px, the fallback inside the emitted class: a default auto-fit
+	// grid carries no style attribute and works under a strict style-src
+	// policy. A set value travels as the --tc-grid-min custom property in an
+	// inline style attribute, which a policy without 'unsafe-inline' drops
+	// (the grid then falls back to 240px); such a consumer passes the width as
+	// a literal class of its own instead, Class: "[--tc-grid-min:<width>]".
+	// Never hand-compose an arbitrary class from a prop, the scanner will not
+	// generate it.
 	// Ignored for fixed column counts. When Cols is GridColsAutoFit,
 	// ContainerAware is ignored (auto-fit already responds to container
 	// width via CSS minmax).
@@ -16976,10 +16985,10 @@ import (
 	"context"
 	"embed"
 	"fmt"
-	"html"
 	"io"
 
 	"github.com/a-h/templ"
+	"github.com/larsartmann/templ-components/utils"
 )
 
 //go:embed static/htmx.min.js
@@ -17017,10 +17026,7 @@ const HTMXNone = "none"
 // empty nonce omits the attribute entirely (nonce="" is rejected by
 // strict-CSP pages — the omit-empty rule, see utils.ScriptAttrs).
 func htmxSelfHostComponent(nonce string) templ.Component {
-	nonceAttr := ""
-	if nonce != "" {
-		nonceAttr = fmt.Sprintf(" nonce=\"%s\"", html.EscapeString(nonce))
-	}
+	nonceAttr := utils.NonceAttribute(nonce)
 
 	return templ.ComponentFunc(func(_ context.Context, w io.Writer) error {
 		_, err := fmt.Fprintf(w, `<script%s>%s</script>`, nonceAttr, htmxSource)
@@ -21893,13 +21899,24 @@ import (
 	"github.com/a-h/templ"
 )
 
-// ErrScriptCloseTag reports a script body carrying a literal `</script>`:
-// ScriptComponent wraps content verbatim, so the close tag would break out
-// of the element (the v1.27.0 toast class). Callers carrying a close tag
-// inside a JS string write the escape form `<\/script>` instead.
+// ErrScriptCloseTag reports a script body carrying a literal `</script` in any
+// letter case: the inline-script writers wrap content verbatim, so the close
+// tag would break out of the element (the v1.27.0 toast class). Callers
+// carrying a close tag inside a JS string write the escape form `<\/script>`
+// instead.
 var ErrScriptCloseTag = errors.New(
 	"script content carries a literal </script> — the verbatim wrap would break out of the element; " +
 		"write the escape form <\\/script> instead",
+)
+
+// ErrScriptCommentOpener reports a script body whose HTML comment opener
+// (`<!--`) is followed by a `<script` tag: from there the HTML tokenizer
+// treats the element's own close tag as commented out, so the writer's close
+// tag is swallowed together with the rest of the page. Callers write the
+// opener as the JS escape form `<\!--` or drop it.
+var ErrScriptCommentOpener = errors.New(
+	"script content carries an HTML comment opener (<!--) followed by <script — the element's close tag " +
+		"would stop closing it; write the opener as the JS escape form <\\!-- or drop it",
 )
 
 // ScriptAttrs returns the nonce attribute for an inline <script> (or
@@ -21921,6 +21938,21 @@ func ScriptAttrs(nonce string) templ.Attributes {
 	return templ.Attributes{"nonce": nonce}
 }
 
+// InlineNonce resolves the nonce for a script or style element written into
+// the page, under the ADR-0047 precedence: an explicit value always wins; a
+// request context fills an empty one (both context sources, utils.ContextWithNonce
+// and templ's own WithNonce); both empty returns "" and the caller omits the
+// attribute. The script writers resolve through it, and so does any element a
+// library document shell writes beside them, so a page's scripts and its
+// stylesheet never disagree about the nonce.
+func InlineNonce(ctx context.Context, explicit string) string {
+	if resolved := ResolveNonce(ctx, explicit); resolved != "" {
+		return resolved
+	}
+
+	return templ.GetNonce(ctx)
+}
+
 // ScriptComponent renders a CSP-safe `<script>` tag wrapping the given JS
 // verbatim — THE canonical writer for component singleton scripts. New
 // script-emitting components MUST use it instead of hand-rolling an
@@ -21937,28 +21969,176 @@ func ScriptAttrs(nonce string) templ.Attributes {
 // fallback feedback.Alert shipped before #493); both empty renders NO nonce
 // attribute. Resolution happens per render (inside the ComponentFunc), so
 // one component value is safe across requests with different context nonces.
+//
+// A body the verbatim wrap could not contain is refused at render time with
+// ErrScriptCloseTag or ErrScriptCommentOpener.
 func ScriptComponent(nonce, script, errLabel string) templ.Component {
+	return inlineScriptComponent(false, nonce, script, errLabel)
+}
+
+// ModuleScriptComponent is ScriptComponent for an ES module: it renders the
+// same CSP-safe tag as `<script type="module">`, so a bundle that relies on
+// module semantics (top-level export, strict mode, deferred execution) runs
+// in place exactly as it would from a src URL. Same omit-empty nonce rule, same
+// nonce precedence, same refusals as ScriptComponent.
+func ModuleScriptComponent(nonce, script, errLabel string) templ.Component {
+	return inlineScriptComponent(true, nonce, script, errLabel)
+}
+
+// inlineScriptComponent renders a CSP-safe <script> tag, as type="module"
+// when module is true, wrapping the given JS verbatim.
+func inlineScriptComponent(module bool, nonce, script, errLabel string) templ.Component {
 	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
-		if strings.Contains(script, "</script>") {
-			return fmt.Errorf("%s: %w", errLabel, ErrScriptCloseTag)
+		if err := checkScriptBody(script); err != nil {
+			return fmt.Errorf("%s: %w", errLabel, err)
 		}
 
-		resolved := ResolveNonce(ctx, nonce)
-		if resolved == "" {
-			resolved = templ.GetNonce(ctx)
-		}
+		resolved := InlineNonce(ctx, nonce)
 
 		nonceAttr := ""
 		if resolved != "" {
 			nonceAttr = fmt.Sprintf(" nonce=\"%s\"", html.EscapeString(resolved))
 		}
 
-		if _, err := fmt.Fprintf(w, "<script%s>\n%s</script>\n", nonceAttr, script); err != nil {
+		typeAttr := ""
+		if module {
+			typeAttr = " type=\"module\""
+		}
+
+		if _, err := fmt.Fprintf(w, "<script%s%s>\n%s</script>\n", typeAttr, nonceAttr, script); err != nil {
 			return fmt.Errorf("write %s: %w", errLabel, err)
 		}
 
 		return nil
 	})
+}
+
+// checkScriptBody refuses a script body the verbatim wrap cannot hold: one
+// that breaks out of the element, or one that makes the writer's own close
+// tag stop closing it. It returns ErrScriptCloseTag or ErrScriptCommentOpener.
+func checkScriptBody(script string) error {
+	lower := strings.ToLower(script)
+
+	// The HTML tokenizer closes a script element on "</script" in any
+	// letter case, so the refusal has to be case-insensitive too.
+	if strings.Contains(lower, "</script") {
+		return ErrScriptCloseTag
+	}
+
+	if scriptHidesCloseTag(lower) {
+		return ErrScriptCommentOpener
+	}
+
+	return nil
+}
+
+// scriptHidesCloseTag reports whether a script body leaves the HTML tokenizer
+// in its "script data double escaped" state. A `<!--` moves the tokenizer into
+// an escaped state and a following `<script` tag into the double-escaped one,
+// where a `</script>` only returns to the escaped state instead of closing
+// the element: the writer's own close tag would be swallowed together with
+// the rest of the page. A `-->` returns to the plain script data state (an
+// escaped state also leaves it on `--!>`), and in the plain state both
+// tokens are inert. lower is the lower-cased body and carries no `</script`,
+// which checkScriptBody refuses first.
+func scriptHidesCloseTag(lower string) bool {
+	const (
+		commentOpen  = "<!--"
+		commentClose = "-->"
+	)
+
+	rest := lower
+	for {
+		opener := strings.Index(rest, commentOpen)
+		if opener < 0 {
+			return false
+		}
+
+		rest = rest[opener+len(commentOpen):]
+
+		for {
+			escapedEnd := indexEscapedEnd(rest)
+			nestedOpen := indexScriptOpenTag(rest)
+
+			if nestedOpen >= 0 && (escapedEnd < 0 || nestedOpen < escapedEnd) {
+				// Double-escaped: only a later "-->" returns to plain script
+				// data before the writer's close tag.
+				return !strings.Contains(rest[nestedOpen:], commentClose)
+			}
+
+			if escapedEnd < 0 {
+				return false
+			}
+
+			rest = rest[escapedEnd:]
+
+			break
+		}
+	}
+}
+
+// indexEscapedEnd returns the offset just past the first token that returns
+// the HTML tokenizer from its escaped state to plain script data, "-->" or
+// "--!>", or -1 when body carries neither.
+func indexEscapedEnd(body string) int {
+	for offset := 0; ; {
+		found := strings.Index(body[offset:], "--")
+		if found < 0 {
+			return -1
+		}
+
+		offset += found
+
+		after := offset + 2
+		if after < len(body) && body[after] == '!' {
+			after++
+		}
+
+		if after < len(body) && body[after] == '>' {
+			return after + 1
+		}
+
+		offset += 2
+	}
+}
+
+// indexScriptOpenTag returns the offset of the first `<script` token that the
+// HTML tokenizer treats as a tag name, which means a tag name of exactly
+// "script": the name ends at whitespace, "/" or ">". A `<script` that runs
+// up to the end of body is text, because the writer's "<" of the close tag
+// follows it.
+func indexScriptOpenTag(body string) int {
+	const open = "<script"
+
+	for offset := 0; offset < len(body); {
+		found := strings.Index(body[offset:], open)
+		if found < 0 {
+			return -1
+		}
+
+		offset += found
+
+		after := offset + len(open)
+		if after < len(body) && strings.ContainsRune(" \t\n\f\r/>", rune(body[after])) {
+			return offset
+		}
+
+		offset = after
+	}
+
+	return -1
+}
+
+// NonceAttribute returns the nonce attribute of a raw HTML tag, with its
+// leading space, or an empty string when the nonce is empty. Writers that
+// build a script or style element as text use it to keep the omit-empty rule
+// (an empty nonce="" is rejected by strict CSP policies) in one place.
+func NonceAttribute(nonce string) string {
+	if nonce == "" {
+		return ""
+	}
+
+	return ` nonce="` + html.EscapeString(nonce) + `"`
 }
 
 # ── utils/search_matcher.go ─────────────────────────────────────────────
@@ -24977,8 +25157,9 @@ const (
 	ArrowTrendingUp       Name = "arrow-trending-up"
 )
 
-// allIconNames returns all icon names, auto-generated from iconPathData + Spinner.
-// This eliminates the need to manually maintain a separate list.
+// allIconNames returns the canonical name of every icon, auto-generated from
+// iconPathData + Spinner: one name per icon. This eliminates the need to
+// manually maintain a separate list.
 func allIconNames() []Name {
 	names := make([]Name, 0, len(iconPathData)+1)
 	for name := range iconPathData {
@@ -24993,16 +25174,30 @@ func allIconNames() []Name {
 	return names
 }
 
-// AllIconNames returns all available icon names, sorted alphabetically.
-// Useful for icon galleries, demos, and documentation.
+// AllIconNames returns one canonical name per icon, sorted alphabetically, so
+// a gallery, an icon picker, or a count never lists the same icon twice; the
+// documented icon count is derived from it.
+//
+// Alias constants are valid inputs everywhere an icon name is accepted but are
+// not listed separately, because each draws an icon that is already in the
+// list: HandThumbUp draws ThumbUp, ArrowPath draws Refresh, Bars3 draws Menu.
+// To check a name that comes from outside the code (config, user input), use
+// NameIsValid rather than membership in this list.
 func AllIconNames() []Name {
 	return allIconNames()
 }
 
-// NameIsValid reports whether v is one of the defined icon names.
+// NameIsValid reports whether v draws one of the defined icons: a path entry,
+// an alias of one (HandThumbUp, ArrowPath, Bars3), or the special Spinner. It
+// accepts exactly the names Icon renders as something other than the Question
+// fallback, so it is the predicate for names that come from outside the code.
 func NameIsValid(v Name) bool {
-	if v == Spinner {
+	if specialIcons[v] {
 		return true
+	}
+
+	if alias, ok := iconAliases[v]; ok {
+		v = alias
 	}
 
 	_, ok := iconPathData[v]
@@ -25417,6 +25612,20 @@ func InternalError() ErrorPageProps {
 // reject legitimate consumer codes.
 package errorpage
 
+# ── errorpage/embed.go ─────────────────────────────────────────────
+package errorpage
+
+import _ "embed"
+
+// shellStylesheet is the compiled stylesheet of the standalone error
+// document: the Tailwind output of shell.css, tracked as static/shell.css.
+// renderDocumentShell writes it into the document head, so the page is
+// styled without reaching for a consumer stylesheet. shell.css names the
+// recompile command for a class change in the scanned sources.
+//
+//go:embed static/shell.css
+var shellStylesheet string
+
 # ── errorpage/erroralert.templ ─────────────────────────────────────────────
 package errorpage
 
@@ -25783,6 +25992,7 @@ import (
 	"net/http"
 
 	"github.com/a-h/templ"
+	"github.com/larsartmann/templ-components/utils"
 )
 
 // ErrorHandlerConfig controls how ErrorHandler renders errors.
@@ -25795,9 +26005,10 @@ type ErrorHandlerConfig struct {
 	// replace the derived props. When nil, the original derived props are used.
 	Override func(err error, props ErrorPageProps) *ErrorPageProps
 
-	// HTMLShell wraps the error page in a minimal HTML document with
-	// DOCTYPE, html, head, title, and body tags. Use when the error page
-	// is served as a standalone HTTP response (not embedded in an existing layout).
+	// HTMLShell wraps the error page in a standalone HTML document with
+	// DOCTYPE, html, head, title, and body tags, styled by the module's own
+	// embedded stylesheet. Use when the error page is served as a standalone
+	// HTTP response (not embedded in an existing layout).
 	HTMLShell bool
 
 	// JSON renders a JSON error response instead of HTML.
@@ -25983,12 +26194,17 @@ func WriteNotFound404(w http.ResponseWriter, r *http.Request, props NotFound404P
 	writeBody(w, http.StatusNotFound, buf)
 }
 
-// WriteNotFound404Document writes the NotFound404 page wrapped in a minimal
-// standalone HTML document (DOCTYPE, html lang, head with title and a noindex
-// robots meta) with a 404 status code. Use it when nothing else renders the
-// surrounding document — the ErrorHandler HTMLShell equivalent for the
-// dedicated 404 page. Consumers with a layout component keep using
-// WriteNotFound404 and render the fragment inside their own shell.
+// WriteNotFound404Document writes the NotFound404 page wrapped in a standalone
+// HTML document (DOCTYPE, html lang, head with title and a noindex robots meta)
+// with a 404 status code. Use it when nothing else renders the surrounding
+// document — the ErrorHandler HTMLShell equivalent for the dedicated 404 page.
+// Consumers with a layout component keep using WriteNotFound404 and render the
+// fragment inside their own shell.
+//
+// The document carries its own stylesheet (the default palette, light or dark
+// by the OS color scheme), so it renders styled without a consumer CSS build.
+// nonce, when set, is written on that style element as well as on the page's
+// scripts, so a nonce-based style-src policy passes it.
 //
 // lang sets the <html lang="..."> attribute and defaults to "en" when empty.
 // The response carries X-Robots-Tag: noindex.
@@ -26012,6 +26228,7 @@ func WriteNotFound404Document(w http.ResponseWriter, r *http.Request, props NotF
 		r.Context(),
 		title,
 		lang,
+		props.Nonce,
 		NotFound404(props), //nolint:contextcheck // templ render chain, intentional passthrough
 	)
 	if renderErr != nil {
@@ -26070,7 +26287,7 @@ func renderToBuffer(ctx context.Context, comp templ.Component) ([]byte, error) {
 // writing to the ResponseWriter.
 func renderShellToBuffer(ctx context.Context, title, lang string, props ErrorPageProps) ([]byte, error) {
 	buf, err := renderDocumentShell(
-		ctx, title, lang,
+		ctx, title, lang, props.Nonce,
 		ErrorPage(props), //nolint:contextcheck // templ render chain, intentional passthrough
 	)
 	if err != nil {
@@ -26080,18 +26297,25 @@ func renderShellToBuffer(ctx context.Context, title, lang string, props ErrorPag
 	return buf, nil
 }
 
-// renderDocumentShell wraps content in a minimal standalone HTML document
-// (DOCTYPE, html lang, head with charset/viewport/title, body) and renders
-// it fully to a byte slice. Every document this module serves is an error or
-// 404 response, so the noindex robots meta is unconditional — an indexable
-// error page is an impossible-want (defense against soft-404
+// renderDocumentShell wraps content in a standalone HTML document (DOCTYPE,
+// html lang, head with charset/viewport/title, the shell stylesheet, body) and
+// renders it fully to a byte slice. Every document this module serves is an
+// error or 404 response, so the noindex robots meta is unconditional — an
+// indexable error page is an impossible-want (defense against soft-404
 // misconfigurations that serve error markup under a 2xx status).
-func renderDocumentShell(ctx context.Context, title, lang string, content templ.Component) ([]byte, error) {
+//
+// nonce is the document's explicit nonce; it is resolved under the ADR-0047
+// precedence (a request context fills an empty one) so the style element and
+// the page's scripts carry the same value.
+func renderDocumentShell(ctx context.Context, title, lang, nonce string, content templ.Component) ([]byte, error) {
+	style := shellStyleTag(utils.InlineNonce(ctx, nonce))
+
 	shell := templ.ComponentFunc(func(_ context.Context, bw io.Writer) error {
 		prologue := fmt.Sprintf(
-			`<!DOCTYPE html><html lang="%s"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>%s</title></head><body>`,
+			`<!DOCTYPE html><html lang="%s"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>%s</title>%s</head><body>`,
 			html.EscapeString(lang),
 			html.EscapeString(title),
+			style,
 		)
 		if _, err := io.WriteString(bw, prologue); err != nil {
 			return fmt.Errorf("write document shell prologue: %w", err)
@@ -26115,6 +26339,14 @@ func renderDocumentShell(ctx context.Context, title, lang string, content templ.
 	}
 
 	return buf.Bytes(), nil
+}
+
+// shellStyleTag returns the style element that carries the shell stylesheet.
+// The nonce attribute follows the omit-empty rule: it is written only when
+// there is a nonce, because an empty value is rejected by strict CSP policies
+// and its absence leaves 'unsafe-inline' style policies working.
+func shellStyleTag(nonce string) string {
+	return "<style" + utils.NonceAttribute(nonce) + ">" + shellStylesheet + "</style>"
 }
 
 // setNoIndexHeader marks the response as non-indexable. Every HTML response
@@ -26570,8 +26802,12 @@ templ diagnosticSection(fix string, context []ContextPair, causes []CauseItem, c
 // Stays in errorpage until a second package needs history.back() — then
 // promote to utils, following the DismissButton precedent (utils/dismiss.templ
 // was promoted only when both feedback and errorpage needed the same markup).
+//
+// The nonce resolves under the ADR-0047 precedence (an explicit nonce wins, a
+// request context fills an empty one), like the scripts of the standalone
+// document shell: a handler that relies on a context nonce gets working scripts.
 templ goBackScript(nonce string) {
-	<script { utils.ScriptAttrs(nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 		if (!window.tcGoBackAttached) {
 			window.tcGoBackAttached = true;
 			document.addEventListener('click', function(e) {
@@ -26588,9 +26824,9 @@ templ goBackScript(nonce string) {
 // is re-expressed here with identical [data-tc-copy] semantics; on a page
 // that already carries display.CopyButton the guard makes whichever script
 // loads first serve both (accepted clone per ADR-0009, module-boundary
-// required).
+// required). The nonce resolves under the ADR-0047 precedence, like goBackScript.
 templ copyCodeScript(nonce string) {
-	<script { utils.ScriptAttrs(nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 		if (!window.tcCopyAttached) {
 			window.tcCopyAttached = true;
 			document.addEventListener('click', function(e) {
@@ -28520,11 +28756,23 @@ func requestCancellationValue(c RequestCancellation) RequestCancellation {
 //
 //	go get github.com/larsartmann/go-datastar
 //
-// # Self-hosting the Datastar runtime
+// # Loading the Datastar runtime
 //
-// By default, SDKScript loads the runtime from the jsDelivr CDN. For
-// self-hosting, use [github.com/larsartmann/go-datastar/static] (zero
-// dependencies — its go.mod requires nothing):
+// By default, SDKScript loads the runtime from the jsDelivr CDN. Two
+// self-hosting forms keep every request on your own origin:
+//
+// Inline, with zero wiring: [SelfHost] renders the pinned bundle (the bytes
+// of github.com/larsartmann/go-datastar/static, the build the default CDN
+// URL names) as an inline <script type="module">, the counterpart of
+// layout.HTMXSelfHost. The 33 KB ride every HTML response, so pick it for
+// pages served with compression or where no CDN host may appear in
+// script-src:
+//
+//	@datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost, Nonce: nonce})
+//
+// Served from your own origin, cacheable: point SDKScript at a route that
+// serves [github.com/larsartmann/go-datastar/static] (zero dependencies, its
+// go.mod requires nothing):
 //
 //	mux.Handle("GET /datastar.js", http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 //	    w.Header().Set("Content-Type", "text/javascript; charset=utf-8")
@@ -29378,26 +29626,60 @@ func retryModeValue(v RetryMode) RetryMode {
 # ── datastar/sdk_script.go ─────────────────────────────────────────────
 package datastar
 
-import "github.com/larsartmann/templ-components/utils"
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+
+	"github.com/a-h/templ"
+	"github.com/larsartmann/go-datastar/static"
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// ErrSelfHostVersionMismatch reports an SDKScript that asks for the pinned
+// bundle inline (Src SelfHost) together with a Version the bundle is not.
+var ErrSelfHostVersionMismatch = errors.New(
+	"SDKScript with Src SelfHost cannot serve another Version than the pinned bundle",
+)
+
+// SelfHost is the sentinel value for SDKScriptProps.Src that renders the
+// pinned runtime bundle inline instead of loading it from a URL: the bytes of
+// github.com/larsartmann/go-datastar/static, the build the default CDN URL
+// names, in a <script type="module">. No CDN host is needed in script-src and
+// no request leaves the page. It is the counterpart of layout.HTMXSelfHost.
+//
+//	@datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost, Nonce: nonce})
+//
+// Version must be empty or the pinned version ([DatastarVersion1_0_4]): the
+// inline bytes cannot be any other build, and rendering fails rather than
+// serving a runtime the consumer did not ask for.
+const SelfHost = "self"
 
 // SDKScriptProps configures injection of the Datastar runtime <script> tag.
 // Include this once per page in your layout, alongside or instead of the HTMX
 // script. Datastar loads as an ES module (deferred by default).
 //
 //	@datastar.SDKScript(datastar.DefaultSDKScriptProps())
+//
+// Pinned bundle inline, no CDN:
+//
+//	@datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost})
 type SDKScriptProps struct {
 	utils.BaseProps
 
 	// Version pins the Datastar runtime version. Defaults to DatastarVersion1_0_4.
-	// Set to "" to use the default.
+	// Set to "" to use the default. With Src SelfHost only the pinned version is
+	// accepted: the inline bundle is that build.
 	Version DatastarVersion
 
 	// CDN overrides the CDN base URL. Defaults to the jsDelivr GitHub CDN.
 	// Consumers can point this at their own origin or pnpm mirror.
 	CDN string
 
-	// Src overrides the full script URL — use for self-hosting.
-	// When set, Version and CDN are ignored.
+	// Src overrides the full script URL — use for self-hosting a copy you
+	// serve yourself. When set, Version and CDN are ignored. The sentinel
+	// SelfHost renders the pinned bundle inline instead of loading a URL.
 	Src string
 }
 
@@ -29419,6 +29701,27 @@ func scriptSrc(props SDKScriptProps) string {
 	return datastarScriptURL(props.Version, props.CDN)
 }
 
+// selfHostScriptComponent renders the pinned runtime bundle inline through the
+// canonical module-script writer, so the nonce follows the omit-empty rule and
+// the ADR-0047 precedence. Version must be empty or the pinned version: the
+// inline bytes cannot be any other build, and a silent mismatch would run a
+// runtime the consumer did not ask for.
+func selfHostScriptComponent(props SDKScriptProps) templ.Component {
+	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		if props.Version != "" && props.Version != defaultDatastarVersion {
+			return fmt.Errorf(
+				"%w: Version %q requested, bundle is %s — clear Version or set it to the pinned version",
+				ErrSelfHostVersionMismatch,
+				props.Version,
+				defaultDatastarVersion,
+			)
+		}
+
+		return utils.ModuleScriptComponent(props.Nonce, string(static.Bytes()), "datastar self-hosted runtime").
+			Render(ctx, w)
+	})
+}
+
 # ── datastar/sdk_script.templ ─────────────────────────────────────────────
 package datastar
 
@@ -29431,7 +29734,11 @@ package datastar
 //
 //	@datastar.SDKScript(datastar.DefaultSDKScriptProps())
 //
-// Self-hosting:
+// Pinned bundle inline, no CDN:
+//
+//	@datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost, Nonce: nonce})
+//
+// A copy you serve yourself:
 //
 //	@datastar.SDKScript(datastar.SDKScriptProps{Src: "/static/datastar.js", Nonce: nonce})
 templ SDKScript(props SDKScriptProps) {
@@ -29444,7 +29751,9 @@ templ SDKScript(props SDKScriptProps) {
 	if origin != "" {
 		<link rel="preconnect" href={ origin } crossorigin/>
 	}
-	if props.Nonce != "" {
+	if props.Src == SelfHost {
+		@selfHostScriptComponent(props)
+	} else if props.Nonce != "" {
 		<script type="module" nonce={ props.Nonce } src={ scriptSrc(props) }></script>
 	} else {
 		<script type="module" src={ scriptSrc(props) }></script>

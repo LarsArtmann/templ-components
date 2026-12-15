@@ -13,8 +13,8 @@ func TestGridAutoFitWithMinColWidth(t *testing.T) {
 		Cols:        GridColsAutoFit,
 		MinColWidth: "190px",
 	}))
-	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min),1fr)")
-	utils.AssertContains(t, output, "--tc-grid-min:190px")
+	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min,240px),1fr)")
+	utils.AssertContains(t, output, `style="--tc-grid-min:190px;"`)
 }
 
 func TestGridAutoFitDefaultMinWidth(t *testing.T) {
@@ -22,8 +22,9 @@ func TestGridAutoFitDefaultMinWidth(t *testing.T) {
 	output := utils.Render(t, Grid(GridProps{
 		Cols: GridColsAutoFit,
 	}))
-	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min),1fr)")
-	utils.AssertContains(t, output, "--tc-grid-min:240px")
+	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min,240px),1fr)")
+	utils.AssertNotContains(t, output, "style=")
+	utils.AssertNotContains(t, output, "--tc-grid-min:")
 }
 
 func TestGridAutoFitWithGap(t *testing.T) {
@@ -33,7 +34,7 @@ func TestGridAutoFitWithGap(t *testing.T) {
 		MinColWidth: "12rem",
 		Gap:         GridGapLG,
 	}))
-	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min),1fr)", "gap-6")
+	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min,240px),1fr)", "gap-6")
 	utils.AssertContains(t, output, "--tc-grid-min:12rem")
 }
 
@@ -59,7 +60,7 @@ func TestGridAutoFitTakesPrecedenceOverContainerAware(t *testing.T) {
 		MinColWidth:    "190px",
 		ContainerAware: true,
 	}))
-	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min),1fr)")
+	utils.AssertContainsAll(t, output, "auto-fit", "minmax(var(--tc-grid-min,240px),1fr)")
 	utils.AssertContains(t, output, "--tc-grid-min:190px")
 	utils.AssertNotContains(t, output, "@sm:grid-cols")
 	utils.AssertNotContains(t, output, "@lg:grid-cols")
@@ -127,7 +128,11 @@ func TestGridAutoFitClassIsScannerVisible(t *testing.T) {
 	t.Run("class literal references the custom property", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, Grid(GridProps{Cols: GridColsAutoFit, MinColWidth: "190px"}))
-		utils.AssertContains(t, output, "[grid-template-columns:repeat(auto-fit,minmax(var(--tc-grid-min),1fr))]")
+		utils.AssertContains(
+			t,
+			output,
+			"[grid-template-columns:repeat(auto-fit,minmax(var(--tc-grid-min,240px),1fr))]",
+		)
 		utils.AssertNotContains(t, output, "minmax(190px")
 	})
 
@@ -135,5 +140,15 @@ func TestGridAutoFitClassIsScannerVisible(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, Grid(GridProps{Cols: GridCols3}))
 		utils.AssertNotContains(t, output, "--tc-grid-min")
+	})
+
+	t.Run("a consumer literal class sets the width without a style attribute", func(t *testing.T) {
+		t.Parallel()
+
+		scannerInvisibleWidthClass := "[--tc-grid-min:" + "220px]"
+		output := utils.Render(t, Grid(GridProps{Cols: GridColsAutoFit, Class: scannerInvisibleWidthClass}))
+		utils.AssertContains(t, output, scannerInvisibleWidthClass)
+		utils.AssertContains(t, output, "minmax(var(--tc-grid-min,240px),1fr)")
+		utils.AssertNotContains(t, output, "style=")
 	})
 }

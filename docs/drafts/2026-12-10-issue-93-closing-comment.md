@@ -1,0 +1,1 @@
+Fixed in v1.29.0 (b43dbbb3): `CardProps.SubtitleClass`, `PageHeaderProps.SubtitleClass`, `SectionHeadingProps.SubTitleClass` and `EmptyStateProps.DescriptionClass` merge after the muted classes, and `display.MutedTextClass` is exported (`display/shared.go:21`). Zero value renders byte-identically; `display/muted_text_test.go` pins the override.
