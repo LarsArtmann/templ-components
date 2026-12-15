@@ -120,7 +120,7 @@ func embedInputs(t *testing.T, pkg, file string) []string {
 
 	var inputs []string
 
-	for _, line := range strings.Split(string(content), "\n") {
+	for line := range strings.SplitSeq(string(content), "\n") {
 		pattern, ok := strings.CutPrefix(line, "//go:embed ")
 		if !ok {
 			continue
