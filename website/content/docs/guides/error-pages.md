@@ -52,6 +52,27 @@ The composition path is the supported answer for domain chrome — it is not a
 divergence from the wrapper. The wrapper intentionally assumes "a Go error and
 nothing else"; everything domain-specific belongs in the props you own.
 
+## Standalone documents carry their stylesheet
+
+When nothing else can render a page shell (the layout's own dependencies
+failed, or a route has no page to sit in), two helpers write a complete HTML
+document for you: `ErrorHandler` with `HTMLShell: true`, and
+`WriteNotFound404Document`. Both embed a compiled stylesheet and write it
+into the document head as `<style>`:
+
+```go
+mux.Handle("GET /payments/declined", errorpage.ErrorHandler(err,
+    errorpage.ErrorHandlerConfig{HTMLShell: true, Nonce: cspNonce()}))
+```
+
+No consumer CSS build is needed for these documents, and nothing to
+configure. They use the default palette; dark mode follows the OS color
+scheme (`prefers-color-scheme`), because no theme script runs in the shell.
+For an error page that must carry your app's theme, keep rendering the
+fragment inside your own layout. The `<style>` nonce follows the same
+omit-empty rule as the page's scripts, so a nonce-based `style-src` policy
+passes it.
+
 ## Families
 
 Every error resolves to one of six families, which drives the color, icon,

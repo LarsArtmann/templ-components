@@ -5,9 +5,10 @@ description: Release history and breaking changes.
 
 All notable changes are documented in the [GitHub releases](https://github.com/larsartmann/templ-components/releases) and in the [CHANGELOG.md](https://github.com/larsartmann/templ-components/blob/master/CHANGELOG.md) file in the repository.
 
-## Current Version
+## v1.30.0
 
-**v0.17.0** — pre-release. APIs may change without notice.
+- **`datastar.SelfHost`: the pinned Datastar runtime, rendered inline.** `datastar.SDKScriptProps{Src: datastar.SelfHost}` writes the pinned runtime bundle as a `<script type="module">` instead of loading a CDN URL, so a page needs no CDN host in `script-src` and no request leaves it; the `Nonce` prop satisfies a nonce-based CSP. The Datastar twin of `layout.HTMXSelfHost`. Details: [Transport Wiring](/guides/transport-wiring).
+- **Standalone error documents carry their own stylesheet.** `errorpage.ErrorHandler` with `HTMLShell: true` and `errorpage.WriteNotFound404Document` embed a compiled stylesheet and write it into the document head: the default palette, light or dark by the OS color scheme, no consumer CSS build needed. Details: [Error Pages](/guides/error-pages).
 
 ## Recent Highlights
 
