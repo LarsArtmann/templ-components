@@ -67,6 +67,21 @@ func TestSearchResultsRendersEveryState(t *testing.T) {
 	}
 }
 
+func TestSearchResultsIsANamedRegion(t *testing.T) {
+	t.Parallel()
+
+	defaultLabel := utils.Render(t, SearchResults(SearchResultsProps{
+		Query: "inv", Count: 2, Items: searchRenderTestItems,
+	}))
+	utils.AssertContains(t, defaultLabel, `role="region" aria-label="Search results"`)
+
+	customLabel := utils.Render(t, SearchResults(SearchResultsProps{
+		Query: "inv", Count: 2, Items: searchRenderTestItems, AriaLabel: "User results",
+	}))
+	utils.AssertContains(t, customLabel, `role="region" aria-label="User results"`)
+	utils.AssertNotContains(t, customLabel, `aria-label="Search results"`)
+}
+
 func TestGoldenSweepSearchResults(t *testing.T) {
 	t.Parallel()
 

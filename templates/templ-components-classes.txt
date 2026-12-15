@@ -8359,6 +8359,7 @@ templ SearchResults(props SearchResultsProps) {
 		data-tc-search-empty={ utils.Ternary(state == searchResultsEmpty, "true", "false") }
 		data-tc-search-state={ string(state) }
 		class={ utils.Class("flex flex-col gap-2", props.Class) }
+		role="region"
 		aria-label={ utils.Coalesce(props.AriaLabel, "Search results") }
 		{ props.Attrs... }
 	>

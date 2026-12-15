@@ -213,7 +213,14 @@ jobs:
 
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
+          # The go.mod directive is bare ("go 1.27"), so without check-latest
+          # the action reuses whatever 1.27.x patch the runner image caches
+          # and a stdlib security fix never reaches the govulncheck gate
+          # below (2026-12-10: four CVEs fixed in go1.27.5, runner cached
+          # 1.27.4, every run red). check-latest resolves the newest published
+          # patch from the version manifest instead.
           go-version-file: go.mod
+          check-latest: true
 
       - name: Install templ
         run: go install github.com/a-h/templ/cmd/templ@v0.3.1118
