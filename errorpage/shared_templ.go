@@ -1139,6 +1139,10 @@ func diagnosticSection(fix string, context []ContextPair, causes []CauseItem, co
 // Stays in errorpage until a second package needs history.back() — then
 // promote to utils, following the DismissButton precedent (utils/dismiss.templ
 // was promoted only when both feedback and errorpage needed the same markup).
+//
+// The nonce resolves under the ADR-0047 precedence (an explicit nonce wins, a
+// request context fills an empty one), like the scripts of the standalone
+// document shell: a handler that relies on a context nonce gets working scripts.
 func goBackScript(nonce string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -1164,7 +1168,7 @@ func goBackScript(nonce string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(nonce))
+			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(utils.InlineNonce(ctx, nonce)))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1193,7 +1197,7 @@ func goBackScript(nonce string) templ.Component {
 // is re-expressed here with identical [data-tc-copy] semantics; on a page
 // that already carries display.CopyButton the guard makes whichever script
 // loads first serve both (accepted clone per ADR-0009, module-boundary
-// required).
+// required). The nonce resolves under the ADR-0047 precedence, like goBackScript.
 func copyCodeScript(nonce string) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
@@ -1219,7 +1223,7 @@ func copyCodeScript(nonce string) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(nonce))
+			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(utils.InlineNonce(ctx, nonce)))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -1267,7 +1271,7 @@ func actionLinkBody(text string) templ.Component {
 		var templ_7745c5c3_Var56 string
 		templ_7745c5c3_Var56, templ_7745c5c3_Err = templ.JoinStringErrs(text)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `shared.templ`, Line: 243, Col: 13}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `shared.templ`, Line: 247, Col: 13}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var56))
 		if templ_7745c5c3_Err != nil {

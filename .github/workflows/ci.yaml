@@ -376,8 +376,8 @@ jobs:
             coverage.out
             reports/coverage-library.txt
 
-  # CSS freshness check: recompile demo CSS via Nix-provided Tailwind and diff
-  # against the committed file. Catches stale CSS that shipped in v1.7.0
+  # CSS freshness check: recompile the compiled CSS targets via Nix-provided Tailwind
+  # and diff against the committed files. Catches stale CSS that shipped in v1.7.0
   # (missing bg-amber-50 class). Runs in the Nix lane so the Tailwind binary
   # matches the one used locally via `nix run .#css`.
   css:
@@ -398,6 +398,19 @@ jobs:
             exit 1
           fi
           echo "CSS is fresh."
+      # The stylesheet the standalone error documents embed (ADR-0052). No
+      # consumer build recompiles it, so this lane is its only freshness gate
+      # between releases.
+      - name: Recompile the errorpage shell stylesheet and diff against committed
+        run: |
+          cp errorpage/static/shell.css /tmp/committed-shell.css
+          nix develop -c tailwindcss --input errorpage/shell.css --output errorpage/static/shell.css --minify
+          if ! diff -q /tmp/committed-shell.css errorpage/static/shell.css; then
+            echo "::error::Committed errorpage/static/shell.css is stale. Recompile with: tailwindcss -i errorpage/shell.css -o errorpage/static/shell.css --minify"
+            diff /tmp/committed-shell.css errorpage/static/shell.css | head -30
+            exit 1
+          fi
+          echo "errorpage shell CSS is fresh."
 
   # Visual regression tests — HARD GATE. Runs via Nix so the Chromium binary
   # matches the one used to generate the committed golden PNGs (same nixpkgs

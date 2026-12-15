@@ -50,6 +50,21 @@ func ScriptAttrs(nonce string) templ.Attributes {
 	return templ.Attributes{"nonce": nonce}
 }
 
+// InlineNonce resolves the nonce for a script or style element written into
+// the page, under the ADR-0047 precedence: an explicit value always wins; a
+// request context fills an empty one (both context sources, utils.ContextWithNonce
+// and templ's own WithNonce); both empty returns "" and the caller omits the
+// attribute. The script writers resolve through it, and so does any element a
+// library document shell writes beside them, so a page's scripts and its
+// stylesheet never disagree about the nonce.
+func InlineNonce(ctx context.Context, explicit string) string {
+	if resolved := ResolveNonce(ctx, explicit); resolved != "" {
+		return resolved
+	}
+
+	return templ.GetNonce(ctx)
+}
+
 // ScriptComponent renders a CSP-safe `<script>` tag wrapping the given JS
 // verbatim — THE canonical writer for component singleton scripts. New
 // script-emitting components MUST use it instead of hand-rolling an
@@ -90,10 +105,7 @@ func inlineScriptComponent(module bool, nonce, script, errLabel string) templ.Co
 			return fmt.Errorf("%s: %w", errLabel, err)
 		}
 
-		resolved := ResolveNonce(ctx, nonce)
-		if resolved == "" {
-			resolved = templ.GetNonce(ctx)
-		}
+		resolved := InlineNonce(ctx, nonce)
 
 		nonceAttr := ""
 		if resolved != "" {

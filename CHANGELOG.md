@@ -8,6 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Standalone error documents carry their own stylesheet.** `ErrorHandler`
+  with `HTMLShell: true` and `WriteNotFound404Document` wrote a complete HTML
+  document with no CSS in it, so the page a server actually emitted for an
+  unhandled route or a failed dependency was unstyled (issue #106). The
+  `errorpage` module now embeds a compiled stylesheet and writes it into the
+  document head: default palette, light or dark by the OS color scheme,
+  about 41 KB before compression. Nothing to configure. The nonce follows the
+  omit-empty rule and the ADR-0047 context precedence, and the module's own
+  scripts (`goBackScript`, `copyCodeScript`) resolve it the same way now, so
+  a handler that relies on a context nonce gets a styled page with working
+  scripts. Fragments rendered in a consumer shell are unchanged (ADR-0052).
+- **`utils.InlineNonce`.** The one nonce resolver for a script or style
+  element written into a page: explicit value, then request context, then
+  none. The inline-script writers use it; document-shell writers should too.
 - **`datastar.SelfHost`: the pinned Datastar runtime, rendered inline.**
   `SDKScriptProps{Src: datastar.SelfHost}` writes the pinned bundle (the
   bytes of `go-datastar/static`, the build the default CDN URL names) as a

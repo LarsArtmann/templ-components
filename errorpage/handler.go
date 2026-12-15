@@ -12,6 +12,7 @@ import (
 	"net/http"
 
 	"github.com/a-h/templ"
+	"github.com/larsartmann/templ-components/utils"
 )
 
 // ErrorHandlerConfig controls how ErrorHandler renders errors.
@@ -24,9 +25,10 @@ type ErrorHandlerConfig struct {
 	// replace the derived props. When nil, the original derived props are used.
 	Override func(err error, props ErrorPageProps) *ErrorPageProps
 
-	// HTMLShell wraps the error page in a minimal HTML document with
-	// DOCTYPE, html, head, title, and body tags. Use when the error page
-	// is served as a standalone HTTP response (not embedded in an existing layout).
+	// HTMLShell wraps the error page in a standalone HTML document with
+	// DOCTYPE, html, head, title, and body tags, styled by the module's own
+	// embedded stylesheet. Use when the error page is served as a standalone
+	// HTTP response (not embedded in an existing layout).
 	HTMLShell bool
 
 	// JSON renders a JSON error response instead of HTML.
@@ -212,12 +214,17 @@ func WriteNotFound404(w http.ResponseWriter, r *http.Request, props NotFound404P
 	writeBody(w, http.StatusNotFound, buf)
 }
 
-// WriteNotFound404Document writes the NotFound404 page wrapped in a minimal
-// standalone HTML document (DOCTYPE, html lang, head with title and a noindex
-// robots meta) with a 404 status code. Use it when nothing else renders the
-// surrounding document — the ErrorHandler HTMLShell equivalent for the
-// dedicated 404 page. Consumers with a layout component keep using
-// WriteNotFound404 and render the fragment inside their own shell.
+// WriteNotFound404Document writes the NotFound404 page wrapped in a standalone
+// HTML document (DOCTYPE, html lang, head with title and a noindex robots meta)
+// with a 404 status code. Use it when nothing else renders the surrounding
+// document — the ErrorHandler HTMLShell equivalent for the dedicated 404 page.
+// Consumers with a layout component keep using WriteNotFound404 and render the
+// fragment inside their own shell.
+//
+// The document carries its own stylesheet (the default palette, light or dark
+// by the OS color scheme), so it renders styled without a consumer CSS build.
+// nonce, when set, is written on that style element as well as on the page's
+// scripts, so a nonce-based style-src policy passes it.
 //
 // lang sets the <html lang="..."> attribute and defaults to "en" when empty.
 // The response carries X-Robots-Tag: noindex.
@@ -241,6 +248,7 @@ func WriteNotFound404Document(w http.ResponseWriter, r *http.Request, props NotF
 		r.Context(),
 		title,
 		lang,
+		props.Nonce,
 		NotFound404(props), //nolint:contextcheck // templ render chain, intentional passthrough
 	)
 	if renderErr != nil {
@@ -299,7 +307,7 @@ func renderToBuffer(ctx context.Context, comp templ.Component) ([]byte, error) {
 // writing to the ResponseWriter.
 func renderShellToBuffer(ctx context.Context, title, lang string, props ErrorPageProps) ([]byte, error) {
 	buf, err := renderDocumentShell(
-		ctx, title, lang,
+		ctx, title, lang, props.Nonce,
 		ErrorPage(props), //nolint:contextcheck // templ render chain, intentional passthrough
 	)
 	if err != nil {
@@ -309,18 +317,25 @@ func renderShellToBuffer(ctx context.Context, title, lang string, props ErrorPag
 	return buf, nil
 }
 
-// renderDocumentShell wraps content in a minimal standalone HTML document
-// (DOCTYPE, html lang, head with charset/viewport/title, body) and renders
-// it fully to a byte slice. Every document this module serves is an error or
-// 404 response, so the noindex robots meta is unconditional — an indexable
-// error page is an impossible-want (defense against soft-404
+// renderDocumentShell wraps content in a standalone HTML document (DOCTYPE,
+// html lang, head with charset/viewport/title, the shell stylesheet, body) and
+// renders it fully to a byte slice. Every document this module serves is an
+// error or 404 response, so the noindex robots meta is unconditional — an
+// indexable error page is an impossible-want (defense against soft-404
 // misconfigurations that serve error markup under a 2xx status).
-func renderDocumentShell(ctx context.Context, title, lang string, content templ.Component) ([]byte, error) {
+//
+// nonce is the document's explicit nonce; it is resolved under the ADR-0047
+// precedence (a request context fills an empty one) so the style element and
+// the page's scripts carry the same value.
+func renderDocumentShell(ctx context.Context, title, lang, nonce string, content templ.Component) ([]byte, error) {
+	style := shellStyleTag(utils.InlineNonce(ctx, nonce))
+
 	shell := templ.ComponentFunc(func(_ context.Context, bw io.Writer) error {
 		prologue := fmt.Sprintf(
-			`<!DOCTYPE html><html lang="%s"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>%s</title></head><body>`,
+			`<!DOCTYPE html><html lang="%s"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex"><title>%s</title>%s</head><body>`,
 			html.EscapeString(lang),
 			html.EscapeString(title),
+			style,
 		)
 		if _, err := io.WriteString(bw, prologue); err != nil {
 			return fmt.Errorf("write document shell prologue: %w", err)
@@ -344,6 +359,19 @@ func renderDocumentShell(ctx context.Context, title, lang string, content templ.
 	}
 
 	return buf.Bytes(), nil
+}
+
+// shellStyleTag returns the style element that carries the shell stylesheet.
+// The nonce attribute follows the omit-empty rule: it is written only when
+// there is a nonce, because an empty value is rejected by strict CSP policies
+// and its absence leaves 'unsafe-inline' style policies working.
+func shellStyleTag(nonce string) string {
+	attr := ""
+	if nonce != "" {
+		attr = fmt.Sprintf(` nonce="%s"`, html.EscapeString(nonce))
+	}
+
+	return fmt.Sprintf("<style%s>%s</style>", attr, shellStylesheet)
 }
 
 // setNoIndexHeader marks the response as non-indexable. Every HTML response

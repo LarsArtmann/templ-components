@@ -150,9 +150,10 @@ func TestGoldenSweepErrorDetail(t *testing.T) {
 
 // TestGoldenHandlerHTMLShell pins the ErrorHandler HTMLShell document path —
 // the wire format a consumer's http.Server actually emits when configured
-// with HTMLShell: true (full <!doctype html> document, lang, title, embedded
-// error page). The timestamp is pinned via Override so the golden is
-// deterministic.
+// with HTMLShell: true (full <!doctype html> document, lang, title, the shell
+// stylesheet, embedded error page). The stylesheet body is elided to a marker
+// (elideShellStylesheet), and the timestamp is pinned via Override so the
+// golden is deterministic.
 func TestGoldenHandlerHTMLShell(t *testing.T) {
 	t.Parallel()
 
@@ -173,14 +174,14 @@ func TestGoldenHandlerHTMLShell(t *testing.T) {
 	handler.ServeHTTP(rec, httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/test", nil))
 
 	golden.AssertSnapshots(t, []golden.Snapshot{
-		{Name: "handler_htmlshell", HTML: rec.Body.String()},
+		{Name: "handler_htmlshell", HTML: elideShellStylesheet(rec.Body.String())},
 	})
 }
 
 // TestGoldenNotFound404Document pins the WriteNotFound404Document wire format —
 // the standalone document a consumer's http.Server emits for an unhandled
-// route: DOCTYPE, lang, noindex robots meta, title, embedded 404 page, and the
-// nonce'd go-back script.
+// route: DOCTYPE, lang, noindex robots meta, title, the shell stylesheet
+// (body elided), the embedded 404 page, and the nonce'd go-back script.
 func TestGoldenNotFound404Document(t *testing.T) {
 	t.Parallel()
 
@@ -189,7 +190,7 @@ func TestGoldenNotFound404Document(t *testing.T) {
 	WriteNotFound404Document(w, r, DefaultNotFound404Props(), "test-nonce", "en")
 
 	golden.AssertSnapshots(t, []golden.Snapshot{
-		{Name: "notfound404_document", HTML: w.Body.String()},
+		{Name: "notfound404_document", HTML: elideShellStylesheet(w.Body.String())},
 	})
 }
 

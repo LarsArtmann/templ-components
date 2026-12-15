@@ -193,8 +193,12 @@ templ diagnosticSection(fix string, context []ContextPair, causes []CauseItem, c
 // Stays in errorpage until a second package needs history.back() — then
 // promote to utils, following the DismissButton precedent (utils/dismiss.templ
 // was promoted only when both feedback and errorpage needed the same markup).
+//
+// The nonce resolves under the ADR-0047 precedence (an explicit nonce wins, a
+// request context fills an empty one), like the scripts of the standalone
+// document shell: a handler that relies on a context nonce gets working scripts.
 templ goBackScript(nonce string) {
-	<script { utils.ScriptAttrs(nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 		if (!window.tcGoBackAttached) {
 			window.tcGoBackAttached = true;
 			document.addEventListener('click', function(e) {
@@ -211,9 +215,9 @@ templ goBackScript(nonce string) {
 // is re-expressed here with identical [data-tc-copy] semantics; on a page
 // that already carries display.CopyButton the guard makes whichever script
 // loads first serve both (accepted clone per ADR-0009, module-boundary
-// required).
+// required). The nonce resolves under the ADR-0047 precedence, like goBackScript.
 templ copyCodeScript(nonce string) {
-	<script { utils.ScriptAttrs(nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 		if (!window.tcCopyAttached) {
 			window.tcCopyAttached = true;
 			document.addEventListener('click', function(e) {

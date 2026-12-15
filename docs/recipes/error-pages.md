@@ -129,8 +129,16 @@ user sees why it failed in both the interaction loop and the navigation.
 
 Some layouts need request-scoped data (session, pageData, nav state) that an
 error path may not have — or must not trust (the failure might BE that
-data). The `dashboardui` pattern (provenance: cqrs-htmx) renders the library
-card inside a **minimal document** that loads only the stylesheets:
+data). Two shells answer that:
+
+- **The library's own standalone documents** (`ErrorHandler` with
+  `HTMLShell: true`, `WriteNotFound404Document`) carry their own stylesheet
+  since v1.30.0: the default palette, light or dark by the OS color scheme.
+  They are styled with no consumer CSS build. Use them when the app's own
+  theme does not matter on that page, or when nothing else can render.
+- **A themed shell of your own**, for an error page that must look like the
+  app: the `dashboardui` pattern (provenance: cqrs-htmx) renders the library
+  card inside a **minimal document** that loads only the stylesheets:
 
 ```templ
 templ errorShell(title, basePath, nonce string, inner templ.Component) {

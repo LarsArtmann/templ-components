@@ -218,7 +218,7 @@ Scope note: `Action.Target` renders only for htmx; Datastar targeting is respons
 | Component     | Status           | Description              | Key Features                                                                                                                                                                                                                                                                                                             |
 | ------------- | ---------------- | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | `ErrorPage`   | FULLY_FUNCTIONAL | Full-page error view     | Neutral card with family accent bar, status/code/family chips, bold title, What/Why/Fix/WayOut, secondary ghost action (`SecondaryWayOut`), typed `WayOutAction` bundle, `MaxWidth` (`ErrorMaxWidth`: LG/XL/2XL/4XL, XL default), context, cause chain, timestamp + trace footer, action, `<main>` landmark (WCAG 2.4.1) |
-| `NotFound404` | FULLY_FUNCTIONAL | Dedicated 404 page       | Gradient numeral hero, search form with submit button, quick-links grid (configurable `LinksTitle`), `WriteNotFound404` fragment + `WriteNotFound404Document` standalone writer (noindex meta + header), go-home/go-back (every label overridable), `<main>` landmark                                                    |
+| `NotFound404` | FULLY_FUNCTIONAL | Dedicated 404 page       | Gradient numeral hero, search form with submit button, quick-links grid (configurable `LinksTitle`), `WriteNotFound404` fragment + `WriteNotFound404Document` standalone writer (noindex meta + header, carries its own stylesheet), go-home/go-back (every label overridable), `<main>` landmark                        |
 | `ErrorDetail` | FULLY_FUNCTIONAL | Inline error detail card | Code badge, family badge, context table, cause chain, suggested fix, `Variant` (`ErrorDetailVariant`: Tinted default / Neutral accent-bar shell)                                                                                                                                                                         |
 | `ErrorAlert`  | FULLY_FUNCTIONAL | Family-aware alert       | 6 distinct color schemes, dismiss, fix suggestion, family badge                                                                                                                                                                                                                                                          |
 
@@ -240,17 +240,17 @@ Scope note: `Action.Target` renders only for htmx; Datastar targeting is respons
 
 ### HTTP Handler
 
-|                      | Function                       | Signature                                  | Purpose |
-| -------------------- | ------------------------------ | ------------------------------------------ | ------- |
-| `ErrorHandler`       | `(err, cfg) http.Handler`      | Serves error page with correct HTTP status |         |
-| `WriteError`         | `(w, r, err, nonce)`           | Convenience wrapper for ErrorHandler       |         |
-| `WriteErrorPage`     | `(w, r, status, props, nonce)` | Renders pre-configured ErrorPageProps      |         |
-| `NotFound`           | `() ErrorPageProps`            | Pre-built 404 (Rejection)                  |         |
-| `Forbidden`          | `() ErrorPageProps`            | Pre-built 403 (Rejection)                  |         |
-| `BadRequest`         | `(msg) ErrorPageProps`         | Pre-built 400 (Rejection)                  |         |
-| `Conflict`           | `(msg) ErrorPageProps`         | Pre-built 409 (Conflict)                   |         |
-| `ServiceUnavailable` | `() ErrorPageProps`            | Pre-built 503 (Transient)                  |         |
-| `InternalError`      | `() ErrorPageProps`            | Pre-built 500 (Infrastructure)             |         |
+|                      | Function                       | Signature                                                                                               | Purpose |
+| -------------------- | ------------------------------ | ------------------------------------------------------------------------------------------------------- | ------- |
+| `ErrorHandler`       | `(err, cfg) http.Handler`      | Serves error page with correct HTTP status; `HTMLShell` documents carry their own stylesheet (ADR-0052) |         |
+| `WriteError`         | `(w, r, err, nonce)`           | Convenience wrapper for ErrorHandler                                                                    |         |
+| `WriteErrorPage`     | `(w, r, status, props, nonce)` | Renders pre-configured ErrorPageProps                                                                   |         |
+| `NotFound`           | `() ErrorPageProps`            | Pre-built 404 (Rejection)                                                                               |         |
+| `Forbidden`          | `() ErrorPageProps`            | Pre-built 403 (Rejection)                                                                               |         |
+| `BadRequest`         | `(msg) ErrorPageProps`         | Pre-built 400 (Rejection)                                                                               |         |
+| `Conflict`           | `(msg) ErrorPageProps`         | Pre-built 409 (Conflict)                                                                                |         |
+| `ServiceUnavailable` | `() ErrorPageProps`            | Pre-built 503 (Transient)                                                                               |         |
+| `InternalError`      | `() ErrorPageProps`            | Pre-built 500 (Infrastructure)                                                                          |         |
 
 ### Family Visual Mapping
 

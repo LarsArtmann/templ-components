@@ -260,6 +260,15 @@ if [ "$RUN_CSS" = "1" ]; then
 		exit 1
 	fi
 	echo "CSS is fresh."
+	step "CSS Freshness, errorpage shell stylesheet (recompile + diff, ADR-0052)"
+	cp errorpage/static/shell.css /tmp/committed-shell.css
+	nix develop -c tailwindcss --input errorpage/shell.css --output errorpage/static/shell.css --minify
+	if ! diff -q /tmp/committed-shell.css errorpage/static/shell.css >/dev/null; then
+		echo "ERROR: Committed errorpage/static/shell.css is stale. Recompile with: tailwindcss -i errorpage/shell.css -o errorpage/static/shell.css --minify" >&2
+		diff /tmp/committed-shell.css errorpage/static/shell.css | head -30 >&2
+		exit 1
+	fi
+	echo "errorpage shell CSS is fresh."
 fi
 
 if [ "$RUN_VISUAL" = "1" ]; then
