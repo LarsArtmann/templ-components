@@ -169,7 +169,7 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 
 | Component          | Signature                                      | One-liner                                                                                                                                                                                                      |
 | ------------------ | ---------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SDKScript`        | `SDKScript(props SDKScriptProps)`              | Datastar runtime injection — versioned CDN, self-hostable via `Src`, CSP nonce                                                                                                                                 |
+| `SDKScript`        | `SDKScript(props SDKScriptProps)`              | Datastar runtime injection — versioned CDN, inline via `Src: SelfHost`, CSP nonce                                                                                                                              |
 | `LiveRegion`       | `LiveRegion(props LiveRegionProps)`            | SSE-powered live region — `data-init` auto-connect, `RetryMode` self-healing, `LivePoliteness`, busy cue                                                                                                       |
 | `PolledRegion`     | `PolledRegion(props PolledRegionProps)`        | Interval-polling region (Datastar twin of htmx's) — `data-on-interval__duration.<n>`, m/h normalized to seconds, empty URL inert, timestamp, NO leading flag                                                   |
 | `Indicator`        | `Indicator(props IndicatorProps)`              | Loading indicator driven by a Datastar indicator signal                                                                                                                                                        |
@@ -233,6 +233,7 @@ CSP-safe wrapper and the dark-mode bridge (ADR-0031, tier 2).
 | `EnsureID(prefix, id)`                     | Auto-generate DOM-safe IDs (crypto/rand)                         |
 | `ScriptAttrs(nonce)`                       | Script attrs with the omit-empty nonce rule (never `nonce=""`)   |
 | `ScriptComponent(nonce, script, errLabel)` | The canonical CSP-safe inline-script writer for custom scripts   |
+| `ModuleScriptComponent`                    | Its `<script type="module">` twin (ES modules), same contract    |
 | `Version`                                  | Library version string (matches CHANGELOG)                       |
 
 Sibling helper packages: `utils/svg` (`FillIcon`, `SpinnerSVG`, shared path constants),

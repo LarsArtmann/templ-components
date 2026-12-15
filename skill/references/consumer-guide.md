@@ -70,7 +70,9 @@ props.CSSPath = ""     // suppress <link rel="stylesheet" href="/app.css">
 ```
 
 Self-hosting and pure-Datastar pages: `props.HTMXCDN = "https://unpkg.com"`, or
-`props.HTMXSrc = layout.HTMXNone` for no htmx runtime at all.
+`props.HTMXSrc = layout.HTMXNone` for no htmx runtime at all. For a Datastar page
+without a CDN host, `datastar.SDKScript(datastar.SDKScriptProps{Src: datastar.SelfHost,
+Nonce: nonce})` renders the pinned runtime inline.
 
 ### CSP-safe script tags
 
@@ -81,10 +83,13 @@ Use `layout.Script` for external scripts; the nonce can never be forgotten:
 ```
 
 Inline component scripts MUST render through `utils.ScriptComponent(nonce, script, errLabel)`
-— it owns the omit-empty nonce rule, nonce escaping, and error wrapping. The rule: an empty
+(ES modules: `utils.ModuleScriptComponent`, the same contract with `type="module"`) —
+it owns the omit-empty nonce rule, nonce escaping, and error wrapping. The rule: an empty
 nonce renders NO nonce attribute, never `nonce=""` (strict-CSP browsers reject the empty
 value, silently killing the feature). A component's singleton script ALWAYS renders — never
 skip the whole `<script>` when the nonce is empty, or non-CSP consumers get no JS.
+Both writers refuse a body carrying a `</script` in any letter case, or an `<!--`
+opener followed by a `<script` tag with no `-->` after it (render-time error).
 templ's `<script>` context sanitizes interpolation, so JS with braces/template literals must
 go through the ComponentFunc writer, not a templ `<script>` block.
 

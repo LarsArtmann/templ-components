@@ -36,6 +36,10 @@ func TestAllInlineScriptsHaveNonce(t *testing.T) {
 		{"DatastarSDKScript", utils.Render(t, datastar.SDKScript(datastar.SDKScriptProps{
 			Nonce: testNonce,
 		}))},
+		{"DatastarSDKScriptSelfHost", utils.Render(t, datastar.SDKScript(datastar.SDKScriptProps{
+			Src:   datastar.SelfHost,
+			Nonce: testNonce,
+		}))},
 		{"Accordion", utils.Render(t, display.Accordion(display.AccordionProps{
 			Nonce: testNonce,
 			Items: []display.AccordionItem{{ID: "a1", Title: "A"}},

@@ -6,6 +6,31 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **`datastar.SelfHost`: the pinned Datastar runtime, rendered inline.**
+  `SDKScriptProps{Src: datastar.SelfHost}` writes the pinned bundle (the
+  bytes of `go-datastar/static`, the build the default CDN URL names) as a
+  `<script type="module">` instead of loading a URL, so a page needs no CDN
+  host in `script-src` and no request leaves it; the counterpart of
+  `layout.HTMXSelfHost`. The nonce follows the omit-empty rule and the
+  ADR-0047 context precedence. `Version` must be empty or the pinned
+  version: any other value is a render error rather than a silently
+  different runtime. The CDN default and a `Src` URL are unchanged.
+- **`utils.ModuleScriptComponent`.** The canonical inline-script writer for
+  ES modules: the same tag, nonce rule and refusals as `ScriptComponent`,
+  as `<script type="module">`.
+- **Both inline-script writers refuse two more bodies the verbatim wrap
+  cannot hold.** A `</script` close tag in any letter case (the match was
+  lowercase-only before, so an upper-case tag inside a bundled script broke
+  out of the element), and an HTML comment opener followed by a `<script`
+  tag: that pair puts the HTML tokenizer in a state where the element's own
+  close tag no longer closes it, and the rest of the page lands inside the
+  script. The second refusal is `utils.ErrScriptCommentOpener`; write the
+  opener as `<\!--` or drop it. Every verdict was replayed through headless
+  Chromium; a body that renders today and did not break its element still
+  renders.
+
 ### Changed
 
 - **A default `display.Grid` in auto-fit mode no longer emits a `style`
