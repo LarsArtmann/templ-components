@@ -55,6 +55,9 @@ const (
 	// the main module), so a project with a vendor/ directory cannot run it in
 	// the default vendor mode.
 	syncCommand = "GOFLAGS=-mod=mod go run " + libraryModulePath + "/cmd/tc css sync"
+	// vendorDirName is the vendor directory `go mod vendor` creates, matched by
+	// the vendor tree checks of `tc css` and the discovery walk of `tc doctor`.
+	vendorDirName = "vendor"
 )
 
 // libraryPinModules are the modules whose go.mod version identifies the
@@ -172,6 +175,10 @@ func cssUsage() {
   and the safelist into the directory of your Tailwind entry (or DIR), stamped
   with the library version, then prints the lines that entry still needs.
   check verifies either layout and exits 1 on any finding, so CI can gate on it.
+  When go.mod requires a companion module (today
+  github.com/larsartmann/go-appkit/appshell, from v0.1.1), sync also copies
+  its class inventory beside the entry. check fails when an entry does not
+  reach it (the synced copy, or the companion's vendor directory).
 
 Run tc at the version go.mod pins (this form also works in vendored projects):
   `+syncCommand)
@@ -237,6 +244,16 @@ func cssSync(root string, opts cssOptions, out io.Writer) error {
 		return err
 	}
 
+	var companions companionPlan
+
+	// Scaffolding (`tc init`) skips companions: it runs before a go.mod requires anything.
+	// Planning here, before the first write, keeps a refusal from leaving half a sync behind.
+	if !opts.scaffold {
+		if companions, err = planCompanionFiles(root, directory, opts.force); err != nil {
+			return err
+		}
+	}
+
 	if err := os.MkdirAll(directory, 0o750); err != nil {
 		return fmt.Errorf("create dir: %w", err)
 	}
@@ -254,6 +271,10 @@ func cssSync(root string, opts cssOptions, out io.Writer) error {
 		}
 
 		fmt.Fprintf(out, "tc: %s %s%s\n", action.verb, action.target, note)
+	}
+
+	if err := performCompanionPlan(companions, entries, out); err != nil {
+		return err
 	}
 
 	hintWiring(out, entries, directory)
@@ -375,6 +396,7 @@ func cssCheck(root string, opts cssOptions, out io.Writer) int {
 	}
 
 	failures += checkWiring(out, entries, directory, wiring)
+	failures += checkCompanions(root, entries, directory, wiring, out)
 
 	return finishCSSCheck(out, failures)
 }
@@ -653,7 +675,7 @@ func vendoredLibraryRelative(entryDirectory string) string {
 	directory := entryDirectory
 
 	for range goModSearchDepth {
-		candidate := filepath.Join(directory, "vendor", libraryModulePath)
+		candidate := filepath.Join(directory, vendorDirName, libraryModulePath)
 		if isLibraryDirectory(candidate) {
 			relative, err := filepath.Rel(entryDirectory, candidate)
 			if err == nil {
@@ -966,6 +988,10 @@ func lexicalReference(stylesheet, target string) string {
 // checkout (its go.mod names the library module) or a vendored copy (the
 // enclosing vendor/modules.txt lists it). Directory names alone would do:
 // consumers have `layout/` and `utils/` directories of their own.
+// A vendored copy must also lie in the library's own vendor directory: every
+// directory of a vendor tree reads the same modules.txt, so a sibling module's
+// vendored directory must not satisfy the library leg; the companion leg
+// reports it.
 func isLibraryDirectory(path string) bool {
 	info, err := os.Stat(path)
 	if err != nil || !info.IsDir() {
@@ -981,7 +1007,7 @@ func isLibraryDirectory(path string) bool {
 		}
 	}
 
-	return len(vendoredVersions(path)) > 0
+	return isVendoredLibraryPath(path) && len(vendoredVersions(path)) > 0
 }
 
 // vendoredVersions are the library versions vendor/modules.txt records for a
@@ -990,7 +1016,7 @@ func vendoredVersions(path string) []string {
 	directory := path
 
 	for range goModSearchDepth {
-		if filepath.Base(directory) == "vendor" {
+		if filepath.Base(directory) == vendorDirName {
 			return moduleVersions(filepath.Join(directory, "modules.txt"))
 		}
 

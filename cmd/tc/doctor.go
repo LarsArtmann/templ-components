@@ -178,7 +178,7 @@ func discoverCSSEntry(root string) (string, bool) {
 // the depth bound (measured relative to the walk root).
 func cssDirPruned(root, path, name string) bool {
 	switch {
-	case name == ".git" || name == "node_modules" || name == "dist" || name == "vendor":
+	case name == ".git" || name == "node_modules" || name == "dist" || name == vendorDirName:
 		return true
 	case strings.HasPrefix(name, ".") && name != ".":
 		return true

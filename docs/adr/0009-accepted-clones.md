@@ -767,10 +767,11 @@ The merged tip validates against the same pinned binary at **145 groups,
 ## Consequences
 
 - The canonical check is `art-dupl check -c .art-dupl.json -t 1 --type-aware`
-  — it fails ONLY on clones not in the accepted baseline (currently 144
-  groups at t=1, per the 2026-12-01 re-record with the same fork
-  detector `v0.9.1-0.20261017225421-93432fd910fb`; the 2026-11-06 merged
-  re-record was 145 groups, the 2026-10-23 full re-take 150 groups). The
+  — it fails ONLY on clones not in the accepted baseline (currently 145
+  groups at t=1, per the 2026-12-15 union re-record with the same fork
+  detector `v0.9.1-0.20261017225421-93432fd910fb`; earlier records: 144
+  groups at the #114 nonce re-record, 143 at the 2026-12-01 re-record, 145
+  at the 2026-11-06 merged re-record, 150 at the 2026-10-23 full re-take). The
   analyzer-generation
   change made the prior 124 hashes incomparable (check reported every
   current group as new), so the re-record re-took the whole set AFTER the
@@ -921,6 +922,19 @@ the one above. Gate green (`Found total 0`). The same session's
 `badgeContent` extraction (dot + label rendered from one source line) and the
 `statCardInteractiveClass` helper removed duplication outright, which is why
 the accepted set shrank rather than grew.
+
+**DONE 2026-12-15 (the tc css companion's vendor walk):** the gate flagged ONE
+new group — `cmd/tc/css.go:1021-1028` vs `cmd/tc/css_companion_check.go:212-223`,
+the walk-up-to-vendor loop the companion commands share with the library's own
+module lookup: same depth guard and root break, different answers (the library
+leg reads `modules.txt` inside the vendor directory, the companion check returns
+the vendor directory itself to scan). An extraction would couple the sync and
+check commands' internals for a six-line loop shape whose return values
+legitimately differ. ACCEPT. The re-record against the SAME pinned binary
+(`v0.9.1-0.20261017225421-93432fd910fb`, `/tmp/art-dupl-fork` from
+`scripts/pinned-art-dupl.sh`) took **144 groups**. Gate green (`Found total 0`).
+After the #114 merge the union re-record took **145 groups**; gate green
+(`Found total 0`).
 
 **DONE 2026-12-15 (release-prep re-record, #106/#107/#108):** the blocking
 gate flagged 3 groups on the integration PR (#114). (1) The nonce attribute

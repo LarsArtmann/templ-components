@@ -8,6 +8,49 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Companion class inventories in `tc css sync` and `tc css check`.** A
+  second library's utility classes now reach the consumer's Tailwind build
+  under the same delivery and gate as the library's own (ADR-0050), and a
+  missing or stale copy fails the gate instead of a page rendering unstyled.
+  When a consumer's `go.mod` requires a companion module (today
+  `github.com/larsartmann/go-appkit/appshell`, shipping
+  `appshell-classes.txt` from its v0.1.1), both commands treat its inventory
+  like the library's own files:
+  - `tc css sync` resolves the module in the consumer's own module graph
+    (`go list -m`, so a local replacement is followed), copies the inventory
+    beside the Tailwind entry with a stamp naming module and version, and
+    prints the `@source` line the entry still needs.
+  - The lookup needs the Go tool on PATH at or above the version that ships
+    the inventory: without it the sync fails with `tc needs the Go tool on
+    PATH because it resolves companion modules inside your module` and writes
+    nothing. A Go tool that does not answer within 30 seconds (a stalled
+    module proxy or sum database) is given up on instead of hanging, and the
+    error says to check both and re-run.
+  - Every action is planned before the first write. A target that exists,
+    differs from the inventory and carries no `tc css` stamp may hold classes
+    of the consumer's own, so the sync refuses it: it writes nothing, the
+    library files included, and the error names the file and says to move
+    those classes to a file of their own and re-run with `--force`.
+  - A copy `tc css sync` wrote itself is rewritten when it differs from the
+    inventory, with a line naming the version it was stamped with; a copy
+    that already is what the run would write is kept.
+  - A companion pinned below the version that ships its inventory copies
+    nothing: the synced-layout check and the sync name the `go get` that
+    upgrades it. A companion pinned at or above that version whose module
+    tree carries no inventory file (a `replace` onto a local checkout, for
+    example) copies nothing either, and the sync names the vendored layout as
+    the way out (`go mod vendor`, then an `@source` line for the module's
+    vendor directory).
+  - `tc css check` fails in the synced layout on a copy that is missing,
+    whose stamp is absent or names another version than `go.mod` pins, or
+    that no entry scans, and in the vendored layout on an entry that does not
+    scan the companion's vendor directory (there the version plays no part).
+    It verifies a companion copy by its stamp, the module, the version and
+    the scan, never by the body, and never runs the Go tool; the library's
+    own synced files are compared body for body instead.
+  - `tc init` does not scaffold it: it runs before a `go.mod` requires
+    anything.
+
 - **Standalone error documents carry their own stylesheet.** `ErrorHandler`
   with `HTMLShell: true` and `WriteNotFound404Document` wrote a complete HTML
   document with no CSS in it, so the page a server actually emitted for an
@@ -47,10 +90,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce
-  attribute code shared by the errorpage document shell and the inline htmx
-  writer is extracted into `utils.NonceAttribute`; two other flagged groups
-  are accepted and recorded in ADR-0009. Same pinned analyzer binary.
+- **Clone-gate baseline re-recorded at 145 groups at t=1.** The nonce
+  attribute re-record's 144 plus the companion check's accepted vendor walk
+  (ADR-0009). The nonce attribute code shared by the errorpage document shell
+  and the inline htmx writer is extracted into `utils.NonceAttribute`; two
+  other flagged groups are accepted and recorded in ADR-0009. Same pinned
+  analyzer binary.
 
 - **A default `display.Grid` in auto-fit mode no longer emits a `style`
   attribute.** The one literal class now carries the 240px default as the
@@ -76,6 +121,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   canonical name per icon (the icon count is derived from it); its doc now
   says that alias names are valid inputs without being listed.
 ### Fixed
+
+- **The demo stylesheet no longer picks up classes from the `cmd/` CLI
+  tree.** The demo compile scans every `.go` file in the repo by design
+  (component class lookup maps live in Go source), so the new `tc css`
+  test fixtures leaked their `min-h-48` canary into
+  `examples/demo/static/app.css`. The scan now excludes `cmd/**/*.go`.
+
+- **`tc css check` let a sibling module's vendored directory satisfy the
+  library leg.** Every directory of a vendor tree reads the same
+  `vendor/modules.txt`, so the old test counted any directory inside a
+  vendor tree as the library's whenever `modules.txt` recorded the library:
+  an entry that scanned only, say, the vendored `go-appkit/appshell` passed
+  the library leg without scanning any library code. The scanned directory
+  must now lie in the library's own vendor directory
+  (`vendor/github.com/larsartmann/templ-components/`), and the library leg
+  reports the missing scan.
 
 - **`display.SearchResults` is a named landmark.** Its root element now
   carries `role="region"` next to the `aria-label` it always rendered.
