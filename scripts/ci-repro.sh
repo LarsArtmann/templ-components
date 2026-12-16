@@ -344,11 +344,12 @@ if [ "$RUN_VULN" = "1" ]; then
 	)
 fi
 
-# ADVISORY lane (never fails the run): the art-dupl clone gate is binary-pinned
-# (fork at ~/projects/art-dupl — see docs/adr/0009-accepted-clones.md), so a
-# bare "exit 1" here could be version skew, not real clones. Running it beside
-# every verdict makes drift visible without blocking the ritual.
-step "art-dupl clone gate (ADVISORY — reported beside the verdict, never fails the run)"
+# BLOCKING lane (mirrors CI's blocking clone-gate job): the art-dupl clone
+# gate is binary-pinned (fork at ~/projects/art-dupl — see
+# docs/adr/0009-accepted-clones.md), so a failed auto-build skips LOUD rather
+# than failing on version skew. With a pinned binary, new clone groups FAIL
+# the run, like every other blocking lane.
+step "art-dupl clone gate (BLOCKING — new clones outside baseline fail the run)"
 DUPL_PIN="$(sed -n 's/^PINNED_REV="\([^"]*\)".*/\1/p' scripts/pinned-art-dupl.sh 2>/dev/null || true)"
 DUPL_RECORDED="$(sed -n 's/.*"recordedAt": "\([^"]*\)".*/\1/p' .art-dupl-baseline.json 2>/dev/null || true)"
 echo "baseline recordedAt: ${DUPL_RECORDED:-UNKNOWN} (pinned rev: ${DUPL_PIN:-UNKNOWN})"
@@ -386,6 +387,7 @@ if [ -z "$DUPL_BIN" ]; then
 	fi
 fi
 
+DUPL_FAIL=0
 if [ -z "$DUPL_BIN" ]; then
 	DUPL_VER="dupl-skip"
 	echo "SKIP: no art-dupl binary at the pinned rev — the clone gate did NOT run (build via scripts/pinned-art-dupl.sh; see docs/adr/0009-accepted-clones.md)"
@@ -397,10 +399,11 @@ else
 	DUPL_EXIT=$?
 	set -e
 	printf '%s\n' "$DUPL_OUT" | tail -3
-	if [ "$DUPL_EXIT" -eq 0 ]; then
-		echo "art-dupl: GREEN — 0 clone groups outside baseline"
+	if [ "$DUPL_EXIT" -ne 0 ] || printf '%s\n' "$DUPL_OUT" | grep -q 'Found total [1-9]'; then
+		echo "art-dupl: FAIL (exit $DUPL_EXIT) — new clone groups outside baseline; extract, or accept and re-record per ADR-0009"
+		DUPL_FAIL=1
 	else
-		echo "art-dupl: ADVISORY-FAIL (exit $DUPL_EXIT) — new clone groups outside baseline; classify per ADR-0009 (extract or accept+rebaseline)"
+		echo "art-dupl: GREEN — 0 clone groups outside baseline"
 	fi
 fi
 
@@ -436,6 +439,12 @@ if [ "$RUN_FLAKE" = "1" ]; then
 	else
 		echo "SKIP: nix not on PATH — flake checks did NOT run (TODO: rerun with nix)" >&2
 	fi
+fi
+
+if [ "$DUPL_FAIL" -ne 0 ]; then
+	echo ""
+	echo "VERDICT: FAIL (exit 1) — art-dupl clone gate found new clones outside baseline (see above)."
+	exit 1
 fi
 
 echo ""
