@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "threshold": 1,
-  "recordedAt": "2026-12-15T15:31:06.302053787Z",
+  "recordedAt": "2026-12-16T06:37:48.369504259Z",
   "entries": [
     {
       "hash": "010cfc6e2efdb4d0",
@@ -150,10 +150,10 @@
       "files": [
         "forms/toggle.templ",
         "navigation/pagination.templ",
+        "visualtest/calendar_nav_e2e_test.go",
         "utils/utils_test.go",
         "utils/utils_test.go",
         "utils/version_train_test.go",
-        "visualtest/demo_kanban_http_test.go",
         "visualtest/kanban_e2e_test.go",
         "errorpage/handler_buffer_test.go",
         "utils/coverage_baseline_test.go",
@@ -193,14 +193,6 @@
       "tokens": 6
     },
     {
-      "hash": "21b46a678d833ba4",
-      "files": [
-        "display/tabs.templ",
-        "forms/combobox.templ"
-      ],
-      "tokens": 2
-    },
-    {
       "hash": "221055e3c5acbda9",
       "files": [
         "display/kanban.templ",
@@ -218,6 +210,14 @@
         "layout/split.templ"
       ],
       "tokens": 10
+    },
+    {
+      "hash": "27df6503d7ff9e6d",
+      "files": [
+        "display/tabs.templ",
+        "forms/combobox.templ"
+      ],
+      "tokens": 2
     },
     {
       "hash": "29fa14553913c22f",
@@ -452,10 +452,11 @@
         "visualtest/print_test.go",
         "utils/css_var_integrity_test.go",
         "visualtest/wire_forms_pack_e2e_test.go",
-        "utils/tone/doc_sync_test.go",
         "internal/contract/conventions_test.go",
-        "visualtest/kanban_e2e_test.go",
+        "cmd/tc/doctor_integration_sync_test.go",
         "utils/wire/invariants_test.go",
+        "utils/tone/doc_sync_test.go",
+        "visualtest/wire_forms_pack_e2e_test.go",
         "visualtest/kanban_e2e_test.go",
         "visualtest/wire_forms_pack_e2e_test.go",
         "visualtest/wire_forms_pack_e2e_test.go",
@@ -499,7 +500,7 @@
         "forms/rating_test.go",
         "display/golden_sweep_pie_chart_test.go"
       ],
-      "tokens": 102
+      "tokens": 104
     },
     {
       "hash": "4bf17f1ebe07500e",
@@ -886,10 +887,11 @@
     {
       "hash": "7b00326e54ca69ec",
       "files": [
+        "navigation/mobile_menu.templ",
         "errorpage/shared.templ",
         "errorpage/shared.templ"
       ],
-      "tokens": 2
+      "tokens": 3
     },
     {
       "hash": "7d95b72d9aa52ea4",
@@ -1195,64 +1197,64 @@
       "files": [
         "datastar/sse_error_handling.templ",
         "display/avatar.templ",
-        "display/copy_button.templ",
+        "display/context_menu.templ",
+        "display/count_badge.templ",
         "display/definition_list.templ",
         "display/definition_grid.templ",
         "display/date_range.templ",
         "display/empty_state.templ",
         "display/eyebrow.templ",
-        "display/grid.templ",
         "display/dropdown.templ",
-        "display/list_note.templ",
-        "display/loading_dialog.templ",
+        "display/copy_button.templ",
         "display/image.templ",
+        "display/loading_dialog.templ",
         "display/page_header.templ",
-        "display/badge.templ",
         "display/popover.templ",
-        "display/context_menu.templ",
         "display/relative_time.templ",
-        "display/scrollback.templ",
-        "display/count_badge.templ",
-        "display/table_data.templ",
-        "display/tooltip.templ",
         "display/section_heading.templ",
+        "display/grid.templ",
+        "display/badge.templ",
+        "display/tooltip.templ",
         "display/kanban.templ",
-        "display/tabs.templ",
-        "display/table.templ",
-        "feedback/circular_progress.templ",
+        "display/list_note.templ",
         "feedback/alert.templ",
+        "feedback/circular_progress.templ",
         "feedback/progressbar.templ",
-        "feedback/step_indicator.templ",
-        "feedback/toast.templ",
-        "forms/dirty_guard.templ",
-        "forms/calendar.templ",
-        "feedback/loading.templ",
+        "forms/combobox.templ",
+        "display/scrollback.templ",
         "forms/date_picker.templ",
+        "forms/dirty_guard.templ",
         "forms/file_input.templ",
+        "display/table_data.templ",
+        "forms/input_group.templ",
+        "display/table.templ",
+        "display/tabs.templ",
+        "forms/input.templ",
+        "forms/textarea.templ",
+        "forms/toggle.templ",
+        "forms/validation.templ",
+        "forms/slider.templ",
+        "htmx/helpers.templ",
+        "htmx/error_handling.templ",
+        "feedback/loading.templ",
+        "icons/custom_icon.templ",
         "forms/filter_input.templ",
         "forms/filter_dropdown.templ",
-        "forms/form.templ",
-        "forms/input_group.templ",
-        "forms/combobox.templ",
-        "forms/select.templ",
         "forms/rating.templ",
-        "forms/slider.templ",
-        "forms/textarea.templ",
-        "forms/validation.templ",
-        "forms/toggle.templ",
-        "forms/tags_input.templ",
-        "forms/input.templ",
-        "htmx/error_handling.templ",
-        "htmx/helpers.templ",
-        "icons/custom_icon.templ",
-        "navigation/breadcrumbs.templ",
+        "forms/calendar.templ",
+        "forms/form.templ",
         "navigation/end_of_list.templ",
         "navigation/loadmore.templ",
         "navigation/nav.templ",
+        "navigation/breadcrumbs.templ",
+        "feedback/toast.templ",
         "navigation/sidebar_nav.templ",
         "utils/marked_text.templ",
-        "website/internal/pages/base.templ",
-        "website/internal/pages/sections.templ"
+        "forms/select.templ",
+        "feedback/step_indicator.templ",
+        "forms/tags_input.templ",
+        "website/internal/pages/sections.templ",
+        "website/internal/pages/base.templ"
       ],
       "tokens": 60
     },
@@ -1820,6 +1822,7 @@
         "display/bdd_test.go",
         "datastar/attributes_test.go",
         "icons/icon_names_test.go",
+        "integration/nonce_omit_empty_test.go",
         "forms/modern_standards_test.go",
         "visualtest/appshell_visual_test.go",
         "visualtest/appshell_visual_test.go",
@@ -2117,6 +2120,7 @@
         "navigation/coverage_boost2_test.go",
         "display/golden_sweep_test.go",
         "visualtest/visual_test.go",
+        "integration/nonce_omit_empty_test.go",
         "datastar/signal_chip_bdd_test.go",
         "display/search_results_render_test.go",
         "navigation/bdd_test.go",
@@ -2265,7 +2269,6 @@
         "forms/new_components_bdd_test.go",
         "errorpage/subtemplate_test.go",
         "display/coverage_test.go",
-        "integration/nonce_omit_empty_test.go",
         "datastar/actions_test.go",
         "htmx/regression_test.go",
         "htmx/regression_test.go",
@@ -2275,6 +2278,7 @@
         "errorpage/coverage_push_test.go",
         "errorpage/handler_buffer_test.go",
         "feedback/snapshot_test.go",
+        "cmd/tc/deps_coverage_test.go",
         "display/kanban_a11y_test.go",
         "layout/snapshot_test.go",
         "forms/search_input_render_test.go",
@@ -2921,7 +2925,6 @@
         "errorpage/a11y_test.go",
         "display/coverage_test.go",
         "htmx/view_transitions_write_error_test.go",
-        "integration/nonce_omit_empty_test.go",
         "feedback/edge_cases_test.go",
         "display/golden_sweep_line_chart_test.go",
         "forms/edge_cases_test.go",
@@ -3007,6 +3010,7 @@
         "errorpage/variants_test.go",
         "display/bdd_new_test.go",
         "utils/class_inventory_freshness_test.go",
+        "integration/nonce_context_test.go",
         "datastar/signal_chip_test.go",
         "visualtest/compare_test.go",
         "errorpage/handler_buffer_test.go",
@@ -3856,6 +3860,7 @@
         "visualtest/harness_test.go",
         "display/kanban_a11y_test.go",
         "display/kanban_pending_test.go",
+        "cmd/tc/deps_coverage_test.go",
         "utils/tone/doc_sync_test.go",
         "utils/release_script_test.go",
         "utils/version_train_test.go",
@@ -3998,7 +4003,6 @@
         "visualtest/command_palette_e2e_test.go",
         "display/table.templ",
         "display/data_state.templ",
-        "forms/form.templ",
         "display/card.templ",
         "display/grid.templ",
         "forms/input_group.templ",
@@ -4086,7 +4090,7 @@
         "utils/wire/triggers_test.go",
         "internal/contract/props_id_test.go"
       ],
-      "tokens": 2676
+      "tokens": 2678
     },
     {
       "hash": "c76b7815eab9810c",
@@ -4133,9 +4137,9 @@
       "files": [
         "display/data_state.templ",
         "display/hover_card.templ",
-        "layout/appshell.templ",
         "layout/split.templ",
         "website/internal/pages/landing.templ",
+        "layout/appshell.templ",
         "website/internal/pages/docs.templ"
       ],
       "tokens": 6

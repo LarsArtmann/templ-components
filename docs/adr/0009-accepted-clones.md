@@ -934,3 +934,14 @@ nonce)` (ADR-0047 adoption). ACCEPT. (3) `icons/animation.go` vs
 resolving an icon name (#107): one lookup, two callers in different files.
 ACCEPT. Re-recorded with the SAME pinned binary
 (`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (143 + 2 accepted - 1 extracted).
+
+**DONE 2026-12-15 (TODO 520 nonce sweep):** the blocking gate flagged ONE
+new group on PR #118 — `display/tabs.templ:207-244` vs
+`forms/combobox.templ:134-291`: the `tcTabsAttached` and `tcComboboxAttached`
+singleton scripts, a pre-existing accepted twin pair (the singleton-script
+class of entry 21) whose hash moved when both opening lines became
+`utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))` (ADR-0047
+adoption). ACCEPT. Re-recorded with the SAME pinned binary
+(`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (144 - 1 stale hash
+of the same pair + 1 accepted; the count did not move). Gate green
+(`Found total 0`).
