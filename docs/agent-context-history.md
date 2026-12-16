@@ -578,3 +578,60 @@ names one feature on a branch with a dirty multi-owner tree is a claim to
 VERIFY against `git show --stat`, never to trust; (3) "regenerated
 artifacts" in a mixed commit are unverified by definition — regenerate, do
 not merge.
+
+## 2026-12-15 and 2026-12-16: merge-and-release session (PRs #114 to #123, v1.30.0 cut locally)
+
+- **PR #115 merged while its Lint lane was red.** The merge command ran in a background
+  shell after `gh pr checks --watch` without testing the watch's exit status, so a failing
+  lane was indistinguishable from a passing one (fixed by PR #116). Rule: every
+  `gh pr merge` must be gated on the exit status of `gh pr checks <n> --watch` (or
+  `mergeStateStatus`), never on a timer.
+- **The local clone gate was advisory while CI's copy is blocking.** `scripts/ci-repro.sh`
+  printed `VERDICT: PASS` beside `art-dupl: ADVISORY-FAIL`, so PR #114 and PR #118 went red
+  on CI after a local pass. PR #122 fixed it (the lane fails the run now). Rule: a local
+  lane that mirrors a blocking CI job must block locally too.
+- **The pre-commit hook stalled under load and its repair steps rewrote committed
+  artifacts.** The BuildFlow hook died several times with load average 120 to 330 on 32
+  cores ("test-compile was killed", "lost to starvation"); twice the repair corrupted
+  content: the tailwind-build step un-minified the staged
+  `errorpage/static/shell.css` (the TODO #125 recurrence) and the mirror repair wrote a
+  stale copy over `cmd/tc/_sources/display/search_results.templ`. Rule: after any commit
+  that stages a compiled CSS or a mirror file, read the committed bytes
+  (`git show HEAD:<file> | wc -l`) before pushing; a hook that fails for load reasons may
+  be bypassed with `--no-verify` only after the identical tree passed the same guards in a
+  previous run, and the bypass must be named in the report.
+- **The release cut raced the auto-commit daemon.** `scripts/release.sh` refuses to run
+  without a `.tq/daemon-pause` lease file because the daemon sweeps in-flight version
+  bumps. Rule: `touch .tq/daemon-pause` before the cut, remove the file after, and never
+  run the cut while other work is merging into master.
+- **The release was cut three times in one session.** Cuts came from `ea10bac4`, then a
+  rebased variant, then again from `2d150cfc` after PRs #116 to #120 landed, because PRs
+  kept merging after each cut; local tags had to be deleted and recreated each time, safe
+  only because nothing was pushed. Rule: cut the release LAST, after the final merge, and
+  push right after the cut; do not merge between cut and push.
+- **TODO 521 was written on an inverted premise.** It claimed the nixpkgs `html5validator`
+  was newer than CI's vnu.jar and demanded `aria-checked` on the Toggle; a subagent
+  stopped, downloaded CI's exact jar and showed the opposite (html5validator 0.4.2 bundles
+  vnu 20.6.30 from 2020; CI's jar rejects `aria-checked` on a checkbox). Fixed by PR #119
+  (one pinned jar, version in `scripts/vnu-version.txt`) and PR #120 (ignore list pruned
+  from 21 classes to 3). Rule: before changing markup to satisfy a validator, run BOTH
+  validators on the same corpus and compare.
+- **Toolchain skew between the dev shell and CI hit the cut.** The dev shell's `go_1_27`
+  was 1.27.4 while CI's vuln gate ran 1.27.5 (TODO 522 tracks the nixpkgs move). Rule: cut
+  with `GOTOOLCHAIN=go1.27.5` (release checklist step 7a2).
+- **Subagents on z.ai hit the 5-hour usage limit twice mid-task.** `agent_send` to the same
+  subagent resumed it with its context intact; the worktree was either untouched or held
+  partial edits. Rule: the resume message must state the current `git status --short` of
+  the worktree.
+- **Count claims are guarded by tests, and new ones must be too.** `TestDocsCountDrift`
+  holds AGENTS.md's "N accepted groups", the ADR-0009 "currently N" phrase and exactly ONE
+  `N groups at t=1` match in CHANGELOG.md to the parsed `.art-dupl-baseline.json`; a
+  re-record that moves an accepted pair's hash keeps the count (144 after PR #118). The
+  HTML ignore class count is guarded since PR #123
+  (`TestHTMLIgnoreClassCountMatchesDocs`). Rule: any count quoted in docs needs a guard
+  test pinned to its source of truth.
+- **Verified facts about the tool shell that bit this session.** `xargs` and `rm -f` are
+  blocked (use `trash`), `PIPESTATUS` is unavailable (a piped `tail` masks exit codes),
+  `/tmp` is wiped, and a commit that only stages files without `git add` commits nothing
+  (the PR step then fails with "no pull requests found"). Rule: do not build shell logic on
+  blocked tools, masked exit codes, `/tmp` persistence, or staging without `git add`.
