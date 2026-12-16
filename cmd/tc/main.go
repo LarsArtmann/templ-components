@@ -216,6 +216,9 @@ var packageDeps = map[string][]string{
 	pkgLayout: {
 		"appshell_types.go", "container_types.go",
 		"datastar_nonce.go", "embed.go", "sri.go", "split_types.go", "stack_types.go",
+		"static/htmx.min.js",
+		"styles/custom.css", "styles/safelist.css",
+		"styles/templ-components-theme.css", "styles/templ-components.css",
 	},
 
 	pkgNav: {"nav_menu_id.go"},
