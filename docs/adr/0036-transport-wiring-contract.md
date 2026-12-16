@@ -28,7 +28,9 @@ Two accepted ADRs constrain the answer:
 - [ADR-0033](0033-web-components-rejection.md) permanently rejected the Web
   Components technology stack (Custom Elements, Shadow DOM, DSD) for the
   library, while carving out a "narrow exception" for a future opt-in wrapper
-  project driven by concrete consumer demand.
+  project driven by concrete consumer demand. (2026-12-16: the owner note in
+  ADR-0033 turned the rejection into a ranking; Shadow DOM stays rejected,
+  light-DOM custom elements are the fallback of last resort, ADR-0037.)
 
 The request conflates three axes that must be separated before any of it makes
 sense:

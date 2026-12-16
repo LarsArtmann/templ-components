@@ -409,7 +409,11 @@ Enables **scoped CSS per component** without JavaScript:
 </my-card>
 ```
 
-**Relevance:** **Permanently rejected.** See [ADR-0033](../adr/0033-web-components-rejection.md).
+**Relevance:** **Permanently rejected for Shadow DOM (DSD included).** See
+[ADR-0033](../adr/0033-web-components-rejection.md); since 2026-12-16 ADR-0033
+also ranks light-DOM custom elements last on a behaviour ladder (native tag or
+CSS first, then the transport's attributes, custom element as fallback,
+ADR-0037).
 Shadow DOM breaks the Tailwind utility-class theming model (classes cannot
 cross the shadow boundary), and the distribution problem Web Components solve
 (packaging/distributing JS-enhanced components) does not exist for a Go-source
@@ -418,7 +422,9 @@ APIs (`<dialog>`, Popover API, `<details>`, scroll-snap, container queries).
 
 > **Update (2026-08-10):** This section previously said "better suited for a
 > 'scoped components' opt-in mode in v2.0+." That conclusion has been
-> overturned — Web Components (including DSD) are permanently rejected.
+> overturned — Web Components (including DSD) are permanently rejected. The
+> 2026-12-16 owner note in ADR-0033 keeps the Shadow DOM rejection and ranks
+> light-DOM custom elements last on a behaviour ladder (ADR-0037).
 
 ---
 
