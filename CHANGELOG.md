@@ -47,10 +47,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
-- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce
-  attribute code shared by the errorpage document shell and the inline htmx
-  writer is extracted into `utils.NonceAttribute`; two other flagged groups
-  are accepted and recorded in ADR-0009. Same pinned analyzer binary.
+- **Clone-gate baseline re-recorded at 144 accepted clone groups (threshold
+  1).** The nonce attribute code shared by the errorpage document shell and
+  the inline htmx writer is extracted into `utils.NonceAttribute`; two other
+  flagged groups are accepted and recorded in ADR-0009. Same pinned analyzer
+  binary.
 
 - **A default `display.Grid` in auto-fit mode no longer emits a `style`
   attribute.** The one literal class now carries the 240px default as the
@@ -75,6 +76,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   (middleware, a document shell such as `errorpage.ErrorHandler`) no longer
   ships a script without one, which a nonce CSP rejects. Renders without a
   context nonce are byte-identical.
+
+- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce sweep
+  above moved the hash of an already accepted twin pair, the singleton
+  scripts of `display.Tabs` and `forms.Combobox` (ADR-0009). The count did
+  not move: the pair's stale hash left the baseline as the accepted one
+  joined. Same pinned analyzer binary.
 
 ### Fixed
 
