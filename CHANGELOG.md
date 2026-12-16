@@ -63,6 +63,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   consumer can pass the width as a literal class of its own instead
   (`[--tc-grid-min:<width>]` in `Class`). The emitted class changed, so
   rebuild your CSS after bumping.
+- **HTML validation gate runs one pinned vnu.jar locally and in CI.** The
+  local gate ran nixpkgs' html5validator, which bundles a 2020 build of the
+  Nu Html Checker (vnu 20.6.30), while CI downloaded the current one, so the
+  two gates judged the same markup by opposite rules: the old build demanded
+  `aria-checked` on the `role="switch"` checkbox of `forms.Toggle` and
+  rejected `autocorrect` on `<input>`, the current build forbids the first
+  and accepts the second. Both gates now run the same build, pinned by
+  version in `scripts/vnu-version.txt`: `scripts/check-html-valid.sh`
+  downloads the jar once to `~/.cache/tc/`, refuses any jar that reports a
+  different version (a `VNU_JAR` override included) and explains the fix
+  when upstream moves on. It needs `java` on PATH (`nix shell
+  nixpkgs#jdk`). The two ignore classes that papered over the skew are gone;
+  component markup is unchanged. Re-triaging the older ignore classes
+  against the pinned build is still open (TODO_LIST #521).
 
 ### Fixed
 
