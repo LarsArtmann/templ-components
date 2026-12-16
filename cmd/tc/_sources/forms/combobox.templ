@@ -131,7 +131,7 @@ templ Combobox(props ComboboxProps) {
 		</div>
 	}
 	@utils.SearchMatcherScript(props.Nonce)
-	<script { utils.ScriptAttrs(props.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))... }>
 		if (!window.tcComboboxAttached) {
 			window.tcComboboxAttached = true;
 			function tcClearComboSelection(opts, input) {

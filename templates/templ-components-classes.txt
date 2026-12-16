@@ -10571,7 +10571,7 @@ templ Tabs(props TabsProps) {
 			}
 		}
 		if clientSide {
-			<script { utils.ScriptAttrs(props.Nonce)... }>
+			<script { utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))... }>
 				if (!window.tcTabsAttached) {
 					window.tcTabsAttached = true;
 					document.addEventListener('click', function(e) {
@@ -12398,7 +12398,7 @@ templ Combobox(props ComboboxProps) {
 		</div>
 	}
 	@utils.SearchMatcherScript(props.Nonce)
-	<script { utils.ScriptAttrs(props.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))... }>
 		if (!window.tcComboboxAttached) {
 			window.tcComboboxAttached = true;
 			function tcClearComboSelection(opts, input) {
@@ -17083,7 +17083,7 @@ import "github.com/larsartmann/templ-components/utils"
 //	@layout.Script(nonce, "/static/app.js", templ.Attributes{"defer": true})
 //	@layout.Script(nonce, "/static/tailwind.min.js", templ.Attributes{"type": "module"})
 templ Script(nonce string, src string, attrs templ.Attributes) {
-	<script src={ src } { utils.ScriptAttrs(nonce)... } { attrs... }></script>
+	<script src={ src } { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... } { attrs... }></script>
 }
 
 # ── layout/split.templ ─────────────────────────────────────────────
@@ -18165,7 +18165,7 @@ templ MobileMenu(links []NavLinkProps, currentPath string, nonce string, menuID 
 				}
 			</div>
 		</div>
-		<script { utils.ScriptAttrs(nonce)... }>
+		<script { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 			if (!window.tcMobileMenuAttached) {
 				window.tcMobileMenuAttached = true;
 				function tcMobileMenuSet(menu, btn, open) {
@@ -27538,7 +27538,7 @@ import "github.com/larsartmann/templ-components/utils"
 //
 //	@echarts.SDKScript(echarts.DefaultSDKScriptProps())
 templ SDKScript(props SDKScriptProps) {
-	<script src={ scriptSrc(props) } { utils.ScriptAttrs(props.Nonce)... } if props.ID != "" {
+	<script src={ scriptSrc(props) } { utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))... } if props.ID != "" {
 	id={ props.ID }
 } { props.Attrs... }></script>
 }
@@ -27761,7 +27761,7 @@ func (c *ErrorHandlingConfig) normalize() {
 templ GlobalErrorHandling(cfg ErrorHandlingConfig) {
 	{{ cfg.normalize() }}
 	<div id="tc-error-announcer" aria-live="polite" class="sr-only"></div>
-	<script { utils.ScriptAttrs(cfg.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, cfg.Nonce))... }>
 		(function() {
 			'use strict';
 
@@ -28340,7 +28340,7 @@ templ PolledRegion(props PolledRegionProps) {
 //     endpoint also un-busies the region and leaves the initial content
 //     readable).
 templ polledRegionBusyScript(nonce string) {
-	<script { polledRegionBusyScriptAttrs(nonce)... }>
+	<script { polledRegionBusyScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 		(function() {
 			'use strict';
 			if (window.tcPolledBusyAttached) return;
@@ -29242,7 +29242,7 @@ templ LiveRegion(props LiveRegionProps) {
 // clear the busy state too so the static region content stays readable
 // (the global SSEErrorHandling handler announces the failure itself).
 templ liveRegionBusyScript(nonce string) {
-	<script { liveRegionBusyScriptAttrs(nonce)... }>
+	<script { liveRegionBusyScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 			(function() {
 				'use strict';
 				if (window.tcLiveBusyAttached) return;
@@ -30213,7 +30213,7 @@ func (c *SSEErrorHandlingConfig) normalize() {
 templ SSEErrorHandling(cfg SSEErrorHandlingConfig) {
 	{{ cfg.normalize() }}
 	<div id="tc-datastar-announcer" aria-live="polite" class="sr-only"></div>
-	<script { utils.ScriptAttrs(cfg.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, cfg.Nonce))... }>
 		(function() {
 			'use strict';
 			var DURATION = {{ cfg.DurationMS }};

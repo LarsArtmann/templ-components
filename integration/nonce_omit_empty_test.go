@@ -98,7 +98,7 @@ func TestNoEmptyNonceAttribute(t *testing.T) {
 		}))},
 		{"SSEErrorHandling", utils.Render(t, datastar.SSEErrorHandling(datastar.SSEErrorHandlingConfig{}))},
 		{"DatastarLiveRegion", utils.Render(t, datastar.LiveRegion(datastar.LiveRegionProps{
-			URL: "/api/stream",
+			URL: "/api/stream", AutoStart: true,
 		}))},
 		{"DirtyGuard", utils.Render(t, forms.DirtyGuard(forms.DirtyGuardProps{}))},
 		{"Combobox", utils.Render(t, forms.Combobox(forms.ComboboxProps{
@@ -175,6 +175,18 @@ func TestEmptyNonceStillRendersScripts(t *testing.T) {
 		"Toast":  utils.Render(t, feedback.Toast(feedback.ToastProps{Type: feedback.FeedbackInfo, Message: "m"})),
 		"Form":   utils.Render(t, forms.Form(forms.FormProps{})),
 		"Slider": utils.Render(t, forms.Slider(forms.SliderProps{Name: "vol"})),
+		"Tabs": utils.Render(
+			t,
+			display.Tabs(display.TabsProps{Tabs: []display.Tab{{ID: "t1", Label: "Tab1"}}, ClientSide: true}),
+		),
+		"PolledRegionEager": utils.Render(
+			t,
+			htmx.PolledRegion(htmx.PolledRegionProps{URL: "/stats", Every: "10s", Eager: true}),
+		),
+		"DatastarLiveRegion": utils.Render(
+			t,
+			datastar.LiveRegion(datastar.LiveRegionProps{URL: "/api/stream", AutoStart: true}),
+		),
 	}
 
 	for name, html := range mustContainScript {

@@ -78,7 +78,7 @@ templ LiveRegion(props LiveRegionProps) {
 // clear the busy state too so the static region content stays readable
 // (the global SSEErrorHandling handler announces the failure itself).
 templ liveRegionBusyScript(nonce string) {
-	<script { liveRegionBusyScriptAttrs(nonce)... }>
+	<script { liveRegionBusyScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 			(function() {
 				'use strict';
 				if (window.tcLiveBusyAttached) return;
