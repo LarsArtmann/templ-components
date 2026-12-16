@@ -730,3 +730,21 @@ not merge.
   frequency 7 to 8), and item 36 of the 2026-09-17 audit report lost its only quorum line;
   the sentence was reworded. Re-run the battery after the LAST wording change of an entry,
   and read an UNHARVESTED line with `docs-freshness . --explain-item '<words of the item>'`.
+
+## 2026-12-23 — golangci-lint 2.16.0 in CI and the dev shell: a third nixpkgs pin (§gclpin)
+
+- **Why a separate pin.** The lockstep guard blocks every dev-shell commit while the
+  workflows' `go install` pin and the dev shell's linter differ, and the dev shell took
+  its linter from the toolchain input. Upstream released 2.16.0 on 2026-12-15; the
+  toolchain input (nixpkgs of 2026-12-06) still shipped 2.15.0, and moving it to a
+  revision with 2.16.0 would also have moved playwright-driver (1.64.1 to 1.65.2, pinned
+  to the npm playwright-core pin), fontconfig and govulncheck. PR #124 therefore sat as
+  a draft for a week. The dev shell now takes its linter from `nixpkgs-golangci`, as the
+  visual suite takes Chromium from `nixpkgs-chromium`.
+- **How a linter release lands now.** Point the `nixpkgs-golangci` rev at a nixpkgs
+  commit that ships the version, run `nix flake lock`, change both workflow pins, run
+  `nix run .#lint` and `scripts/check-lint-config.sh`, all in ONE commit. The toolchain
+  input stays put; its bump remains a deliberate event.
+- **Fold it back when it stops insulating.** Once the toolchain input's revision ships
+  the same linter, the pin can return to it (the `nixpkgs-go` fold of 2026-09-09 is the
+  model).
