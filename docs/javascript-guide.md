@@ -382,13 +382,15 @@ Client-side: `const config = JSON.parse(document.getElementById('page-config').t
 [x] Use templ.WithNonce() middleware to inject nonce via context
 [x] External scripts use layout.Script(nonce, src, attrs)
 [ ] CSP header includes: script-src 'nonce-<random>'
-[ ] If using Alpine.js hx-on:click: add 'unsafe-hashes' or 'unsafe-inline'
+[ ] If using Alpine.js: add 'unsafe-hashes' or 'unsafe-inline'
+[ ] If using htmx hx-on:click: add 'unsafe-eval' (htmx compiles the attribute with the Function constructor)
 ```
 
-> **CSP gotcha:** Even with nonces, inline `onclick` / `hx-on:click` attributes
-> require `'unsafe-hashes'` in your CSP. This is a browser limitation, not a templ
-> issue. Avoid inline handlers entirely if your CSP is strict — use event delegation
-> (Pattern 1) or `addEventListener` via IIFE scripts.
+> **CSP gotcha:** Even with nonces, inline `onclick` attributes require `'unsafe-hashes'` in your
+> CSP. This is a browser limitation, not a templ issue. htmx's `hx-on:click` is different: htmx
+> compiles it with the `Function` constructor, so it needs `'unsafe-eval'` instead. Avoid inline
+> handlers entirely if your CSP is strict — use event delegation (Pattern 1) or `addEventListener`
+> via IIFE scripts.
 
 > **Which components need the nonce?** Every inline-script component is
 > inventoried in [docs/nonce-consumers.md](./nonce-consumers.md), and
