@@ -6,7 +6,14 @@
 
 ## Status
 
-Accepted
+Accepted.
+
+Owner note (2026-12-16): the rejection is a ranking. Native (modern) HTML comes
+first; before any custom element, review whether the page's transport already does it in HTML
+(`hx-*` or Datastar `data-*` attributes); a light-DOM custom element is an acceptable fallback when
+neither can express a behaviour. Shadow DOM's rejection is unchanged. Vehicle for the fallback:
+[ADR-0037](0037-light-dom-web-components-module.md); first review:
+`docs/research/componentjs-analysis.md` §5–6.
 
 ## Context
 
