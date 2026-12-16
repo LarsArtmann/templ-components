@@ -60,9 +60,10 @@
           # Go toolchain from nixpkgs (folded from the former nixpkgs-go
           # input, 2026-09-09 — identical locked rev at fold time); the
           # security fixes GO-2026-5972/6089/6090 are in this rev.
-          # golangci-lint rides the same input: its version matches the CI
-          # pin (.github/workflows/ci.yaml), so local `nix run .#lint` and
-          # CI run the same scanner.
+          # golangci-lint rides the same input; scripts/check-lint-config.sh
+          # asserts it equals the CI pin (.github/workflows/ci.yaml), so local
+          # `nix run .#lint` and CI run the same scanner (a skew blocks commits
+          # until the nixpkgs input ships the CI-pinned version).
           goToolchain = inputs'.nixpkgs.legacyPackages.go_1_27;
           golangciLint = inputs'.nixpkgs.legacyPackages.golangci-lint;
 
