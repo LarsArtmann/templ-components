@@ -64,7 +64,7 @@ templ MobileMenu(links []NavLinkProps, currentPath string, nonce string, menuID 
 				}
 			</div>
 		</div>
-		<script { utils.ScriptAttrs(nonce)... }>
+		<script { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 			if (!window.tcMobileMenuAttached) {
 				window.tcMobileMenuAttached = true;
 				function tcMobileMenuSet(menu, btn, open) {

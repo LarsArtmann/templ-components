@@ -50,7 +50,7 @@ func (c *ErrorHandlingConfig) normalize() {
 templ GlobalErrorHandling(cfg ErrorHandlingConfig) {
 	{{ cfg.normalize() }}
 	<div id="tc-error-announcer" aria-live="polite" class="sr-only"></div>
-	<script { utils.ScriptAttrs(cfg.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, cfg.Nonce))... }>
 		(function() {
 			'use strict';
 

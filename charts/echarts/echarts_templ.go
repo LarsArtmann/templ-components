@@ -53,7 +53,7 @@ func SDKScript(props SDKScriptProps) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(props.Nonce))
+			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce)))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

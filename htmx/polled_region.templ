@@ -159,7 +159,7 @@ templ PolledRegion(props PolledRegionProps) {
 //     endpoint also un-busies the region and leaves the initial content
 //     readable).
 templ polledRegionBusyScript(nonce string) {
-	<script { polledRegionBusyScriptAttrs(nonce)... }>
+	<script { polledRegionBusyScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 		(function() {
 			'use strict';
 			if (window.tcPolledBusyAttached) return;

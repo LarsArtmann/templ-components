@@ -64,6 +64,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   (`[--tc-grid-min:<width>]` in `Class`). The emitted class changed, so
   rebuild your CSS after bumping.
 
+- **Inline scripts resolve the nonce from the request context.** The nine
+  remaining emitters that read the nonce prop alone (`navigation.MobileMenu`,
+  `layout.Script`, `htmx.GlobalErrorHandling`, the eager `htmx.PolledRegion`
+  busy script, `forms.Combobox`, `display.Tabs`, the `datastar.LiveRegion`
+  busy script, `datastar.SSEErrorHandling`, `echarts.SDKScript`) now resolve
+  it like every `utils.ScriptComponent` writer (ADR-0047): an explicit prop
+  wins, a nonce in the request context fills an empty one, and with neither
+  the attribute is still omitted. A page that keeps its nonce in the context
+  (middleware, a document shell such as `errorpage.ErrorHandler`) no longer
+  ships a script without one, which a nonce CSP rejects. Renders without a
+  context nonce are byte-identical.
+
 ### Fixed
 
 - **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,

@@ -204,7 +204,7 @@ templ Tabs(props TabsProps) {
 			}
 		}
 		if clientSide {
-			<script { utils.ScriptAttrs(props.Nonce)... }>
+			<script { utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))... }>
 				if (!window.tcTabsAttached) {
 					window.tcTabsAttached = true;
 					document.addEventListener('click', function(e) {
