@@ -17,6 +17,17 @@
     # To update: change the rev below to a nixpkgs commit with the desired
     # Chromium, run `nix flake lock`, then `nix run .#visual -- -update`.
     nixpkgs-chromium.url = "github:NixOS/nixpkgs/148bab9c1c3c53136ecb44a6ea356a0ed5b39b06";
+    # Separate nixpkgs pin for golangci-lint (2026-12-22). The workflows
+    # install the pinned upstream release the day it ships, while the
+    # toolchain input moves deliberately and lags: a skew between the two
+    # blocks every dev-shell commit (scripts/check-lint-config.sh), and
+    # moving the whole toolchain input for a linter release also turns over
+    # playwright-driver, fontconfig and the rest of the shell. The dev shell
+    # takes its linter from the rev below, which must ship the version the
+    # workflows pin. To update: point the rev at a nixpkgs commit that ships
+    # the new version, run `nix flake lock`, and change both workflow pins in
+    # the same commit.
+    nixpkgs-golangci.url = "github:NixOS/nixpkgs/23bf3288d87fd6d46b0f2ef6e7050b770839f5d6";
     flake-parts = {
       url = "github:hercules-ci/flake-parts";
       inputs.nixpkgs-lib.follows = "nixpkgs";
@@ -60,11 +71,12 @@
           # Go toolchain from nixpkgs (folded from the former nixpkgs-go
           # input, 2026-09-09 — identical locked rev at fold time); the
           # security fixes GO-2026-5972/6089/6090 are in this rev.
-          # golangci-lint rides the same input: its version matches the CI
-          # pin (.github/workflows/ci.yaml), so local `nix run .#lint` and
-          # CI run the same scanner.
           goToolchain = inputs'.nixpkgs.legacyPackages.go_1_27;
-          golangciLint = inputs'.nixpkgs.legacyPackages.golangci-lint;
+          # golangci-lint comes from its own pin (see the input comment). Its
+          # version must equal the one the workflows install; scripts/check-
+          # lint-config.sh asserts it, so local `nix run .#lint` and CI run
+          # the same scanner.
+          golangciLint = inputs'.nixpkgs-golangci.legacyPackages.golangci-lint;
 
           # templ GENERATOR: built from the true upstream v0.3.1118 tag (the
           # latest release; moved here from v0.3.1100 on 2026-12-01 as ONE event

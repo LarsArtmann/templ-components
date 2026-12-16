@@ -70,11 +70,12 @@ if [ -n "$VIOLATIONS" ] || [ -n "$IRETURN_BLOCK" ]; then
 fi
 
 # golangci-lint VERSION lockstep (TODO #443): CI installs one pinned version
-# (ci.yaml) while the dev shell ships nixpkgs' — a skew means the local gate
-# can demand more (or less) than CI enforces. Skew is not a code bug: fix is
-# a dedicated pin-bump commit (workflow + flake input in lockstep), never a
-# release cargo. Loud skip when no binary is on PATH (pre-commit may run
-# before the dev shell is entered).
+# (ci.yaml) while the dev shell ships the linter of the `nixpkgs-golangci` pin
+# in flake.nix — a skew means the local gate can demand more (or less) than
+# CI enforces. Skew is not a code bug: fix is a dedicated pin-bump commit
+# (both workflow pins + that input rev in lockstep), never a release cargo.
+# Loud skip when no binary is on PATH (pre-commit may run before the dev
+# shell is entered).
 CI_GCL_REV="$(sed -n 's|.*golangci-lint/v2/cmd/golangci-lint@\(v[0-9.]*\).*|\1|p' .github/workflows/ci.yaml | head -1)"
 if [ -z "$CI_GCL_REV" ]; then
 	echo "WARN: could not parse the golangci-lint pin from ci.yaml — lockstep unchecked" >&2
@@ -89,7 +90,7 @@ fi
 WEBSITE_GCL_REV="$(sed -n 's|.*golangci-lint/v2/cmd/golangci-lint@\(v[0-9.]*\).*|\1|p' .github/workflows/website.yml 2>/dev/null | head -1)"
 if [ -n "$WEBSITE_GCL_REV" ] && [ "$WEBSITE_GCL_REV" != "$CI_GCL_REV" ]; then
 	echo "BLOCKED: golangci-lint pin drift — ci.yaml pins $CI_GCL_REV, website.yml pins $WEBSITE_GCL_REV." >&2
-	echo "  Align both workflow pins in ONE commit, together with the dev shell (flake nixpkgs input)." >&2
+	echo "  Align both workflow pins in ONE commit, together with the dev shell (the nixpkgs-golangci input rev in flake.nix)." >&2
 	exit 1
 fi
 
@@ -110,7 +111,7 @@ fi
 if [ "$LOCAL_GCL_VER" != "$CI_GCL_VER" ]; then
 	echo "BLOCKED: golangci-lint version skew — CI pins $CI_GCL_REV, local is $LOCAL_GCL_VER." >&2
 	echo "  Fix the CODE so both versions pass, then align the pins in ONE dedicated" >&2
-	echo "  commit (ci.yaml install rev + flake nixpkgs input together — never release cargo)." >&2
+	echo "  commit (both workflow pins + the nixpkgs-golangci input rev together — never release cargo)." >&2
 	echo "  History: TODO #443 / AGENTS lint-skew note (2026-10-23)." >&2
 	exit 1
 fi

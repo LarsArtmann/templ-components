@@ -41,6 +41,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   lane on any table cell with an odd number of backticks, the shape a split
   row leaves behind. The history is in `docs/agent-context-history.md`
   (§annotategreen).
+- **CI and the dev shell lint with golangci-lint v2.16.0.** Both workflows install
+  v2.16.0, and the dev shell takes its linter from its own nixpkgs pin
+  (`nixpkgs-golangci`), the way the visual suite takes Chromium from
+  `nixpkgs-chromium`: the toolchain input stays where it is, and the guard
+  that blocks a local commit while the dev shell and CI run different
+  scanners holds again. All nine modules lint clean with no code change.
 
 ### Fixed
 
@@ -77,6 +83,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **4 struck section footers left with them.** Each `Next free ID` note of a harvested
   section is history since the file footer took over the next free id; they are listed below.
 
+- TODO_LIST purge (2026-12-23): 687 — DONE 2026-12-22 — the tree passes both scanners: CI and both workflows install v2.16.0, and the dev shell takes its linter from the new `nixpkgs-golangci` flake input (`nix run .#lint`: 0 issues in every module; the pre-commit lockstep guard reports the pins aligned). Rebased onto master and un-drafted with the commit that carries this row out, because finishing that pull request is this row's work.
 - TODO_LIST purge (2026-12-22): 683 — DONE 2026-12-22 — the gate reports 0 findings over 433 files and 12,024 struck items: 144 list items and five table rows carry a marker that keeps the original note ("struck as recorded, not re-verified 2026-12-22"), 69 spacing sites in 67 lines were reworded, the 29 uniform-strike rows were rebuilt or reworded (seven had lost their form, four had been split by a formatter at pipes inside code spans, 18 were well-formed rows the gate splits at escaped pipes), and the six hash and path claims were corrected. Branch `docs/annotate-gate-green`.
 - TODO_LIST purge (2026-12-21): `templ.guide` listing submission — DONE 2026-10-23 — **a-h/templ#1447 is MERGED** (`gh pr view 1447 --repo a-h/templ`: state MERGED, "docs: add templ-components to component libraries"). The `## templ-components` section ships on templ.guide.
 - TODO_LIST purge (2026-12-21): Cut the next release — STALE 2026-10-15 — premise shipped: v1.21.0, v1.22.0, and v1.23.0 are all cut and published (git tags + module proxy; `check-tag-compiles.sh v1.23.0` green: every import path compiles for consumers). The row's "next: v1.21.0 after the PR chain" instruction is three releases behind. Re-file a fresh release row when the next window opens with the CURRENT [Unreleased] payload.

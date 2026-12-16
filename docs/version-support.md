@@ -24,8 +24,8 @@ is the contract.
 5. **Every toolchain pin moves in the SAME commit** (the go-1.27 sweep
    missed half of these on the first pass): `go.work` + ALL module
    `go.mod` directives (identical spelling — mixed forms break workspace
-   builds), the flake `nixpkgs-go` pin, the golangci-lint pin (verify it
-   supports the new Go — ≤ v2.13.2 panics on 1.27), CI `go-version` (or
+   builds), the flake `nixpkgs` pin and the `nixpkgs-golangci` rev (verify the
+   linter supports the new Go — ≤ v2.13.2 panics on 1.27), CI `go-version` (or
    `go-version-file: go.mod`), and the demo Dockerfile `golang:` image.
 6. **Regenerate BOTH golden families**: HTML goldens
    (`go test ./pkg/... -update`) and the website's page goldens
