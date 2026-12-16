@@ -83,6 +83,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   attribute is prohibited on generic elements), which is what turned the
   W3C HTML validation gate red on master; screen readers also get a
   "Search results" region they can jump to by landmark. No visual change.
+- **The CSP checklist names the right directive for `hx-on:click`.**
+  `docs/javascript-guide.md` told htmx users to add `'unsafe-hashes'` or
+  `'unsafe-inline'` for `hx-on:click`. htmx compiles that attribute with the
+  `Function` constructor (read from the pinned 2.0.11 bundle), so it needs
+  `'unsafe-eval'`; the hash source covers native inline handlers such as
+  `onclick` only. Following the old line weakened a nonce CSP without making
+  `hx-on` work.
 
 ## [1.29.0] — 2026-12-09
 
