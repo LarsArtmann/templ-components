@@ -451,6 +451,25 @@ tokens below are the provable ones (all in `TestPinnedRuntimeBundleContract`):
   first. A key-less `data-signals` object is evaluated and merged into the
   signal store at init, which is how a server-rendered component seeds its
   initial state (`datastar.SignalChip`).
+- **In an expression the element is `el`, the event `evt`, the signals `$`**
+  (headless-Chromium probe of the pinned bundle, 2026-12-16; parameters read
+  from the bundle). `$el` is not the element: it reads as a signal named `el`
+  and fails at run time with `$.el.closest is not a function`.
+- **Attributes activate on arrival** (same probe): an element inserted with
+  `innerHTML` after the runtime was ready got its `data-init`, `data-on:click`,
+  per-element `data-on:scroll` and `data-text` applied with no page code.
+- **A throwing expression is fail-stop** (same probe): one that throws during
+  the initial walk leaves every later element of the document, and every later
+  patch, unactivated; one that throws inside a patch is contained to that
+  patch (a later patch still activates).
+- **A listener is attached when the runtime processes the element, not when
+  the parser reads it** (same probe): an `error` that fires before the runtime
+  is ready never reaches `data-on:error`, so an arrival-time event needs a
+  `data-init` check as well. A plain `data-on:error` fallback re-runs on the
+  fallback's own failure; `data-on:error__once` bounds it.
+- **The `#name` ref spelling failed to compile** in a `data-text` value
+  expression (same probe); the signal form (`data-on:input` plus
+  `data-text="$signal"`) works.
 - Pinned structurally by `datastar.TestPinnedRuntimeSignalChipContract` and
   browser-proven by `visualtest.TestDatastarSignalChipBrowser`, which also
   proves the dash spelling stays dead.
