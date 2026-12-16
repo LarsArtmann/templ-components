@@ -1,6 +1,6 @@
 # Docs-Health Status Index — `docs/status/`
 
-**Updated:** 2026-11-04 | **Maintainer ritual:** docs-health AUDIT (see the 2026-11-04 corpus
+**Updated:** 2026-12-16 | **Maintainer ritual:** docs-health AUDIT (see the 2026-11-04 corpus
 close-out sweep + self-review reports for method and gates).
 
 This directory holds point-in-time session status reports. Historical value, not living docs.
@@ -9,19 +9,14 @@ This directory holds point-in-time session status reports. Historical value, not
 
 | Path                                                                  | Contents                                                                                                                                                      |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `2026-10-*.md`, `2026-11-*.md`                                        | Open-era reports (Oct/Nov 2026) — not yet swept; newest first                                                                                                 |
-| 5 named 2026-09 files                                                 | Kept-open reports with genuinely-open rows (see below)                                                                                                        |
+| `2026-10-*.md`, `2026-11-*.md`, `2026-12-*.md`                        | Live reports (122 files; oldest `2026-10-01`, newest `2026-12-16`) — not yet swept or archived; newest first                                                  |
 | `2026-11-04_03-27_docs-health-corpus-close-out-sweep.md`              | 2026-0* corpus close-out sweep report + 204-file archive manifest + postmortem                                                                                |
 | `2026-11-04_03-35_docs-health-corpus-sweep-status-and-self-review.md` | Sweep self-review: done/partial/gaps, defect list, next-50                                                                                                    |
-| `archived/` (204 files)                                               | Fully-annotated reports — every numbered/table row carries an inline verdict. Closed history; links inside are quoted as written (lychee-excluded by policy). |
+| `archived/` (213 report files + `ARCHIVE-MANIFEST.md`)                | Fully-annotated reports — every numbered/table row carries an inline verdict. Closed history; links inside are quoted as written (lychee-excluded by policy). |
 
-## Kept-open reports (do not archive until their rows resolve)
+## Kept-open reports
 
-- `2026-09-17_17-28_sidebar-light-mode-session-status.md` — dedicated `/navigation` demo route + goldens ask; nav-sidebar light eyeball; adaptive-brand guard idea.
-- `2026-09-17_18-48_wire-action-design-review-session-status.md` — debounce-without-event htmx invariant test + keep-or-fix decision.
-- `2026-09-17_20-00_card-sharp-default-squircle-opt-in-status.md` — squircle browser-proof gap (b1–b6) + follow-ups, two owner gates.
-- `2026-09-18_07-08_kanban-followthrough-verification-hardening-status.md` — LoadingButton flake fix beyond diagnosis.
-- `2026-09-23_15-56_prerender-drift-flake-fix.md` — prerender routes-table single-sourcing, calendar month pin, flake-stress mode, RelativeTime pinning evaluation, prerender-safe marker convention.
+None as of 2026-12-16 — the five kept-open 2026-09 reports were archived by the cadence ritual (their open rows are routed into `TODO_LIST.md` / `ROADMAP.md`; see `archived/ARCHIVE-MANIFEST.md`).
 
 ## Convention
 

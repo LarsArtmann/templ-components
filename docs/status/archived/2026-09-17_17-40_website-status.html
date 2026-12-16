@@ -858,6 +858,18 @@
             <div class="tri"></div>
           </div>
           <div class="hero-badge">Status Report</div>
+          <blockquote id="live-remainder">
+            **Live remainder:** archived 2026-12-16 by the cadence ritual (oldest batch). Every open row was
+            resolved inline (struck = done; "→ routed" = owned by a living-doc row). Live remainder:
+            TODO_LIST.md rows #444 (live deploy / Deploy-job 403), #232 (daemon commit gate, owner
+            decision), #236 (errorpage demo presentation), the "Website status HTML residue" row #524 under
+            "Harvested 2026-12-16", and the ROADMAP.md section "Website &amp; docs ideas" (rows: .#website
+            flake app, Lighthouse CI, Firebase preview channel, RSS/Atom feed, Richer JSON-LD, 404 search
+            wiring, Mobile docs navigation, Search UX polish, siteshots as CI, CSP violation telemetry, TOC
+            scroll-spy + active states, Newsletter copy clarity). HTML twin: verdicts are &lt;s&gt; strikes
+            + "resolution" notes (no markdown strike grammar).
+          </blockquote>
+
           <h1>Website: templcomponents.lars.software</h1>
           <p class="hero-subtitle">
             Point-in-time snapshot of the Go SSG website module, its CI/deploy
@@ -1024,7 +1036,7 @@
         <h2 id="partial"><span class="num">02</span>Partially Done</h2>
 
         <div class="card card-warning">
-          <h4>1. Green CI run on the fixed state — pending</h4>
+          <h4><s>1. Green CI run on the fixed state — pending</s></h4>
           <p>
             The fix commits (go.mod tidy, content fixes, errorpage final
             state) are on master via daemon commits, and everything is
@@ -1033,6 +1045,7 @@
             report) re-fires it. Watch
             <code>gh run list --workflow website.yml</code>.
           </p>
+          <p class="resolution"><em class="resolution">✅ done 2026-12-16 — the Build Website job is green on master pushes; only the Deploy job is red (Top 25 row 2)</em></p>
         </div>
 
         <div class="card card-warning">
@@ -1043,10 +1056,11 @@
             library that ships 60. One green Website run fixes it
             automatically.
           </p>
+          <p class="resolution"><em class="resolution">→ routed 2026-12-16 — TODO_LIST "Blocked", the "Website Deploy to Firebase Hosting fails" row (#444) — the stale count is gone at the source (site derives <code>build.CountStats</code>); the live deploy is that row's</em></p>
         </div>
 
         <div class="card card-warning">
-          <h4>3. Website tests are still NOT enforced in CI</h4>
+          <h4><s>3. Website tests are still NOT enforced in CI</s></h4>
           <p>
             <code>website.yml</code> compiles (<code>go build ./...</code>)
             but has no <code>go test</code> step — the 13-test suite including
@@ -1055,19 +1069,21 @@
             reason the suite would have localized instantly) is more
             evidence. Highest-leverage one-line CI fix available.
           </p>
+          <p class="resolution"><em class="resolution">✅ done 2026-12-16 — TODO_LIST #241 struck done: <code>website.yml</code> runs <code>go test ./...</code></em></p>
         </div>
 
         <div class="card card-warning">
-          <h4>4. HTML validation still <code>continue-on-error: true</code></h4>
+          <h4><s>4. HTML validation still <code>continue-on-error: true</code></s></h4>
           <p>
             The Node <code>html-validate</code> CI step can fail without
             failing the build. The 09-13 report flagged the decision (keep /
             Go validator / make blocking); still undecided.
           </p>
+          <p class="resolution"><em class="resolution">✅ done 2026-12-16 — TODO_LIST #241 struck done: html-validate is blocking in <code>website.yml</code> (no continue-on-error)</em></p>
         </div>
 
         <div class="card card-warning">
-          <h4>5. The golden fixture is still a hand-typed count</h4>
+          <h4><s>5. The golden fixture is still a hand-typed count</s></h4>
           <p>
             <code>goldenStats</code> in <code>golden_test.go</code> pins
             deterministic numbers for rendering (123/105/60/7). The drift
@@ -1077,6 +1093,7 @@
             completely. Minor: fixture drift now fails loudly at
             golden-update time, not silently.
           </p>
+          <p class="resolution"><em class="resolution">✅ done 2026-12-16 — <code>goldenStats</code> derives from <code>build.CountStats</code> (<code>website/internal/pages/golden_test.go:15-21</code>)</em></p>
         </div>
 
         <!-- Not Started -->
@@ -1090,18 +1107,18 @@
             <tr><th>#</th><th>Item</th><th>Note</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td>Go OG-image generator (per-page PNGs)</td><td>static <code>public/og/*</code> still in use</td></tr>
-            <tr><td>2</td><td><code>nix run .#website</code> flake app</td><td>build.sh exists, flake wrapper missing</td></tr>
-            <tr><td>3</td><td>Lighthouse CI / performance budgets</td><td>—</td></tr>
-            <tr><td>4</td><td>Firebase preview-channel deploy workflow</td><td>credential-gated; cleanUrls live-verify still open</td></tr>
-            <tr><td>5</td><td>RSS/Atom feed for the changelog</td><td>—</td></tr>
-            <tr><td>6</td><td>Docs JSON-LD (BreadcrumbList/TechArticle)</td><td>only landing has SoftwareApplication</td></tr>
-            <tr><td>7</td><td>NotFound404 SearchAction wiring</td><td>form present, not connected to search</td></tr>
-            <tr><td>8</td><td>Mobile docs navigation</td><td>sidebar hidden below <code>lg</code></td></tr>
-            <tr><td>9</td><td>Search UX polish</td><td>Ctrl+K, result count, fuzzy, mobile browser check</td></tr>
-            <tr><td>10</td><td>siteshots as CI/regression step</td><td>manual-only today</td></tr>
-            <tr><td>11</td><td>CSP report-uri/report-to telemetry</td><td>violations currently invisible</td></tr>
-            <tr><td>12</td><td>Kanban consumer guide page (TODO #222)</td><td>site has zero kanban docs</td></tr>
+            <tr><td><s>1</s></td><td><s>Go OG-image generator (per-page PNGs)</s></td><td><s>static <code>public/og/*</code> still in use</s> <em class="resolution">✅ done 2026-12-16 — ogshot generator shipped 2026-09-19 (<code>website/public/og/*.png</code> per page; smoke in the 2026-09-23 13:25 report)</em></td></tr>
+            <tr><td>2</td><td><code>nix run .#website</code> flake app</td><td>build.sh exists, flake wrapper missing <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the ".#website flake app" row (still no website app in <code>flake.nix</code>)</em></td></tr>
+            <tr><td>3</td><td>Lighthouse CI / performance budgets</td><td>— <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Lighthouse CI" row</em></td></tr>
+            <tr><td>4</td><td>Firebase preview-channel deploy workflow</td><td>credential-gated; cleanUrls live-verify still open <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Firebase preview channel" row</em></td></tr>
+            <tr><td>5</td><td>RSS/Atom feed for the changelog</td><td>— <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "RSS/Atom feed" row</em></td></tr>
+            <tr><td>6</td><td>Docs JSON-LD (BreadcrumbList/TechArticle)</td><td>only landing has SoftwareApplication <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Richer JSON-LD" row</em></td></tr>
+            <tr><td>7</td><td>NotFound404 SearchAction wiring</td><td>form present, not connected to search <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "404 search wiring" row</em></td></tr>
+            <tr><td>8</td><td>Mobile docs navigation</td><td>sidebar hidden below <code>lg</code> <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Mobile docs navigation" row</em></td></tr>
+            <tr><td>9</td><td>Search UX polish</td><td>Ctrl+K, result count, fuzzy, mobile browser check <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Search UX polish" row</em></td></tr>
+            <tr><td>10</td><td>siteshots as CI/regression step</td><td>manual-only today <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "siteshots as CI" row</em></td></tr>
+            <tr><td>11</td><td>CSP report-uri/report-to telemetry</td><td>violations currently invisible <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "CSP violation telemetry" row</em></td></tr>
+            <tr><td><s>12</s></td><td><s>Kanban consumer guide page (TODO #222)</s></td><td><s>site has zero kanban docs</s> <em class="resolution">✅ done 2026-12-16 — TODO_LIST #222 struck done: <code>website/content/docs/guides/kanban-board.md</code> shipped</em></td></tr>
           </tbody>
         </table>
 
@@ -1192,31 +1209,31 @@
             <tr><th>#</th><th>Impact</th><th>Task</th></tr>
           </thead>
           <tbody>
-            <tr><td>1</td><td><span class="badge badge-critical">Blocking</span></td><td>Verify next Website run goes green on the fixed tree (fix commits + errorpage final state)</td></tr>
-            <tr><td>2</td><td><span class="badge badge-critical">Blocking</span></td><td>Confirm the deploy ships "60 typed enums" live (auto-follows #1)</td></tr>
-            <tr><td>3</td><td><span class="badge badge-high">High</span></td><td>Add <code>go test ./...</code> step to <code>website.yml</code> — enforce the integrity suite</td></tr>
-            <tr><td>4</td><td><span class="badge badge-high">High</span></td><td>Owner decision: daemon commit gate (build per module before auto-commit; TODO #126 family)</td></tr>
-            <tr><td>5</td><td><span class="badge badge-high">High</span></td><td>Make <code>html-validate</code> blocking or replace with a Go validator; delete the Node step</td></tr>
-            <tr><td>6</td><td><span class="badge badge-high">High</span></td><td>CSP <code>report-uri</code>/<code>report-to</code> telemetry — violations currently fail silently</td></tr>
-            <tr><td>7</td><td><span class="badge badge-high">High</span></td><td>Post-deploy smoke in CI: hit site URL + demo <code>/health</code> after deploy</td></tr>
-            <tr><td>8</td><td><span class="badge badge-medium">Med</span></td><td>Firebase preview-channel deploy; verify cleanUrls + CSP header delivery live</td></tr>
-            <tr><td>9</td><td><span class="badge badge-medium">Med</span></td><td>Wire <code>scripts/ci-repro.sh</code> website step to run website tests (CI parity)</td></tr>
-            <tr><td>10</td><td><span class="badge badge-medium">Med</span></td><td>siteshots → flake app + CI step with persisted goldens (site pixel regression)</td></tr>
-            <tr><td>11</td><td><span class="badge badge-medium">Med</span></td><td>Mobile docs navigation: expose sidebar in the mobile menu panel</td></tr>
-            <tr><td>12</td><td><span class="badge badge-medium">Med</span></td><td>Search: <code>/</code>+<code>Ctrl+K</code> focus, result count, no-results suggestions</td></tr>
-            <tr><td>13</td><td><span class="badge badge-medium">Med</span></td><td>Search: fuzzy/typo tolerance, mobile-viewport browser proof, debounce/prefetch</td></tr>
-            <tr><td>14</td><td><span class="badge badge-medium">Med</span></td><td><code>nix run .#website</code> flake app wrapping <code>build.sh</code></td></tr>
-            <tr><td>15</td><td><span class="badge badge-medium">Med</span></td><td>Go OG-image generator per page; retire static <code>public/og/*</code></td></tr>
-            <tr><td>16</td><td><span class="badge badge-low">Nice</span></td><td>Docs BreadcrumbList/TechArticle JSON-LD + <code>rel=prev/next</code></td></tr>
-            <tr><td>17</td><td><span class="badge badge-low">Nice</span></td><td>RSS/Atom feed for the changelog</td></tr>
-            <tr><td>18</td><td><span class="badge badge-low">Nice</span></td><td>TOC scroll-spy + header "Docs" active state</td></tr>
-            <tr><td>19</td><td><span class="badge badge-low">Nice</span></td><td>Wire NotFound404's SearchAction to the site search (or remove the form)</td></tr>
-            <tr><td>20</td><td><span class="badge badge-low">Nice</span></td><td>Lighthouse CI + performance budgets</td></tr>
-            <tr><td>21</td><td><span class="badge badge-low">Nice</span></td><td>Newsletter form validation feedback (buttondown embed is bare)</td></tr>
-            <tr><td>22</td><td><span class="badge badge-low">Nice</span></td><td>Kanban consumer guide page (TODO #222) — seed from the recipe</td></tr>
-            <tr><td>23</td><td><span class="badge badge-low">Nice</span></td><td>Compute golden-test fixture from <code>build.CountStats</code> instead of hand-typed literals</td></tr>
-            <tr><td>24</td><td><span class="badge badge-low">Nice</span></td><td>Errorpage demo nested-<code>&lt;main&gt;</code> presentation (owner decision, from the 15:27 report)</td></tr>
-            <tr><td>25</td><td><span class="badge badge-low">Nice</span></td><td>ErrorAlert orchestration demo variant + visual golden (15:27 report item b2)</td></tr>
+            <tr><td><s>1</s></td><td><s><span class="badge badge-critical">Blocking</span></s></td><td><s>Verify next Website run goes green on the fixed tree (fix commits + errorpage final state)</s> <em class="resolution">✅ done 2026-12-16 — the Build Website job is green on master pushes; only the Deploy job is red (row 2)</em></td></tr>
+            <tr><td>2</td><td><span class="badge badge-critical">Blocking</span></td><td>Confirm the deploy ships "60 typed enums" live (auto-follows #1) <em class="resolution">→ routed 2026-12-16 — TODO_LIST "Blocked", the "Website Deploy to Firebase Hosting fails" row (#444) — the stale count is gone at the source (site derives <code>build.CountStats</code>); the live deploy is that row's</em></td></tr>
+            <tr><td><s>3</s></td><td><s><span class="badge badge-high">High</span></s></td><td><s>Add <code>go test ./...</code> step to <code>website.yml</code> — enforce the integrity suite</s> <em class="resolution">✅ done 2026-12-16 — TODO_LIST #241 struck done: <code>website.yml</code> runs <code>go test ./...</code></em></td></tr>
+            <tr><td>4</td><td><span class="badge badge-high">High</span></td><td>Owner decision: daemon commit gate (build per module before auto-commit; TODO #126 family) <em class="resolution">→ routed 2026-12-16 — TODO_LIST "Blocked", the "BuildFlow daemon commit-gate" row (#232, owner decision; #126 family)</em></td></tr>
+            <tr><td><s>5</s></td><td><s><span class="badge badge-high">High</span></s></td><td><s>Make <code>html-validate</code> blocking or replace with a Go validator; delete the Node step</s> <em class="resolution">✅ done 2026-12-16 — TODO_LIST #241 struck done: html-validate is blocking in <code>website.yml</code> (no continue-on-error)</em></td></tr>
+            <tr><td>6</td><td><span class="badge badge-high">High</span></td><td>CSP <code>report-uri</code>/<code>report-to</code> telemetry — violations currently fail silently <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "CSP violation telemetry" row</em></td></tr>
+            <tr><td><s>7</s></td><td><s><span class="badge badge-high">High</span></s></td><td><s>Post-deploy smoke in CI: hit site URL + demo <code>/health</code> after deploy</s> <em class="resolution">✅ done 2026-12-16 — TODO_LIST #241 struck done: post-deploy smoke step (site URL + demo <code>/health</code>)</em></td></tr>
+            <tr><td>8</td><td><span class="badge badge-medium">Med</span></td><td>Firebase preview-channel deploy; verify cleanUrls + CSP header delivery live <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Firebase preview channel" row</em></td></tr>
+            <tr><td><s>9</s></td><td><s><span class="badge badge-medium">Med</span></s></td><td><s>Wire <code>scripts/ci-repro.sh</code> website step to run website tests (CI parity)</s> <em class="resolution">✅ done 2026-12-16 — TODO_LIST #241 struck done: <code>ci-repro.sh --website</code> lane</em></td></tr>
+            <tr><td>10</td><td><span class="badge badge-medium">Med</span></td><td>siteshots → flake app + CI step with persisted goldens (site pixel regression) <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "siteshots as CI" row</em></td></tr>
+            <tr><td>11</td><td><span class="badge badge-medium">Med</span></td><td>Mobile docs navigation: expose sidebar in the mobile menu panel <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Mobile docs navigation" row</em></td></tr>
+            <tr><td>12</td><td><span class="badge badge-medium">Med</span></td><td>Search: <code>/</code>+<code>Ctrl+K</code> focus, result count, no-results suggestions <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Search UX polish" row</em></td></tr>
+            <tr><td>13</td><td><span class="badge badge-medium">Med</span></td><td>Search: fuzzy/typo tolerance, mobile-viewport browser proof, debounce/prefetch <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Search UX polish" row</em></td></tr>
+            <tr><td>14</td><td><span class="badge badge-medium">Med</span></td><td><code>nix run .#website</code> flake app wrapping <code>build.sh</code> <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the ".#website flake app" row (still no website app in <code>flake.nix</code>)</em></td></tr>
+            <tr><td><s>15</s></td><td><s><span class="badge badge-medium">Med</span></s></td><td><s>Go OG-image generator per page; retire static <code>public/og/*</code></s> <em class="resolution">✅ done 2026-12-16 — ogshot generator shipped 2026-09-19 (<code>website/public/og/*.png</code> per page)</em></td></tr>
+            <tr><td>16</td><td><span class="badge badge-low">Nice</span></td><td>Docs BreadcrumbList/TechArticle JSON-LD + <code>rel=prev/next</code> <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Richer JSON-LD" row</em></td></tr>
+            <tr><td>17</td><td><span class="badge badge-low">Nice</span></td><td>RSS/Atom feed for the changelog <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "RSS/Atom feed" row</em></td></tr>
+            <tr><td>18</td><td><span class="badge badge-low">Nice</span></td><td>TOC scroll-spy + header "Docs" active state <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "TOC scroll-spy + active states" row</em></td></tr>
+            <tr><td>19</td><td><span class="badge badge-low">Nice</span></td><td>Wire NotFound404's SearchAction to the site search (or remove the form) <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "404 search wiring" row</em></td></tr>
+            <tr><td>20</td><td><span class="badge badge-low">Nice</span></td><td>Lighthouse CI + performance budgets <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Lighthouse CI" row</em></td></tr>
+            <tr><td>21</td><td><span class="badge badge-low">Nice</span></td><td>Newsletter form validation feedback (buttondown embed is bare) <em class="resolution">→ routed 2026-12-16 — ROADMAP "Website &amp; docs ideas", the "Newsletter copy clarity" row</em></td></tr>
+            <tr><td><s>22</s></td><td><s><span class="badge badge-low">Nice</span></s></td><td><s>Kanban consumer guide page (TODO #222) — seed from the recipe</s> <em class="resolution">✅ done 2026-12-16 — TODO_LIST #222 struck done: <code>website/content/docs/guides/kanban-board.md</code> shipped</em></td></tr>
+            <tr><td><s>23</s></td><td><s><span class="badge badge-low">Nice</span></s></td><td><s>Compute golden-test fixture from <code>build.CountStats</code> instead of hand-typed literals</s> <em class="resolution">✅ done 2026-12-16 — <code>goldenStats</code> derives from <code>build.CountStats</code> (<code>website/internal/pages/golden_test.go:15-21</code>)</em></td></tr>
+            <tr><td>24</td><td><span class="badge badge-low">Nice</span></td><td>Errorpage demo nested-<code>&lt;main&gt;</code> presentation (owner decision, from the 15:27 report) <em class="resolution">→ routed 2026-12-16 — TODO_LIST "Blocked", the "Errorpage demo presentation" row (#236, owner gate)</em></td></tr>
+            <tr><td>25</td><td><span class="badge badge-low">Nice</span></td><td>ErrorAlert orchestration demo variant + visual golden (15:27 report item b2) <em class="resolution">→ routed 2026-12-16 — demo variant shipped (<code>examples/demo/errorpage_demo.templ:39</code>, <code>FamilyOrchestration</code>); the orchestration-only visual golden has no owner — TODO_LIST "Harvested 2026-12-16", the "Website status HTML residue" row</em></td></tr>
           </tbody>
         </table>
 
@@ -1237,6 +1254,7 @@
             (design + implementation plan) next, or keep working around the
             daemon session-by-session?</strong>
           </p>
+          <p class="resolution"><em class="resolution">→ routed 2026-12-16 — TODO_LIST "Blocked", the "BuildFlow daemon commit-gate" row (#232, owner decision; #126 family)</em></p>
         </div>
 
         <footer class="footer">
