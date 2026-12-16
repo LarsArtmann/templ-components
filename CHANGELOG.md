@@ -75,9 +75,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   downloads the jar once to `~/.cache/tc/`, refuses any jar that reports a
   different version (a `VNU_JAR` override included) and explains the fix
   when upstream moves on. It needs `java` on PATH (`nix shell
-  nixpkgs#jdk`). The two ignore classes that papered over the skew are gone;
-  component markup is unchanged. Re-triaging the older ignore classes
-  against the pinned build is still open (TODO_LIST #521).
+  nixpkgs#jdk`). The two ignore classes that papered over the skew are gone,
+  and the list is re-triaged against the pinned build: only the `hx-*`,
+  `interestfor` and `@scope` body-style rules still match, so the gate reports
+  3 documented ignore classes instead of 21. Component markup is unchanged.
 
 - **Inline scripts resolve the nonce from the request context.** The nine
   remaining emitters that read the nonce prop alone (`navigation.MobileMenu`,

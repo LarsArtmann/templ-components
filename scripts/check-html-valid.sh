@@ -45,41 +45,21 @@ done
 
 # Ignored error classes (regex). The checker's --ignore does plain substring
 # matching, so filtering happens here with real regexes. Every pattern is a
-# DOCUMENTED validator-staleness or framework-dialect class:
+# DOCUMENTED validator-staleness or framework-dialect class.
+# Rule: an arm stays only while it has hits under the pinned build (zero hits = prune).
 #   hx-[a-z-]+" not allowed      htmx dialect attributes — not in any spec by design
-#   "data-\*"...NCNames          Datastar's data-on:click colon syntax — deliberate
-#   popover|popovertarget        vnu predates the Popover API (Baseline 2024)
-#   closedby                     vnu predates the closedby attribute on <dialog>
-#   interestfor|popovertargetaction  vnu predates Interest Invokers / popover hide actions
-#                                (Chrome 134 / Firefox 141; <dialog> light dismiss)
-#   fetchpriority|enterkeyhint   vnu staleness — standard attributes
-#   Element "search" not allowed vnu predates the <search> element (Baseline 2023)
-#   svg...as child of summary    spec disagreement; browsers+a11y treat svg in
-#                                summary as phrasing content (every accordion chevron)
-#   style...child of body        ViewTransitions emits a style fragment position
-#   view-transition selector     vnu's body-style scoping rule treats
-#     scope (must only have...)  ::view-transition-old/new(root) as matching
-#                                the root element "before the parent" — but
+#   interestfor...not allowed    vnu predates Interest Invokers (Chrome 134 /
+#                                Firefox 141)
+#   not allowed outside @scope   ViewTransitions emits a body style fragment;
+#     rule (style in body)       vnu's body-style scoping rule treats
+#                                ::view-transition-old/new(root) as matching
+#                                the root element "before the parent", but
 #                                view-transition pseudos are not DOM nodes;
 #                                the selectors are legal anywhere
-#   CSS: Parse Error             vnu's CSS parser predates @view-transition
-#   Invalid RGB function         vnu's CSS parser predates CSS Color 4 rgb(a b c / d)
-#   Stray (start|end) tag        vnu's tree builder predates the customizable
-#     (button|selectedcontent)   <select> (button + selectedcontent inside select)
-#   media not allowed on meta    vnu predates WHATWG's theme-color media support:
-#                                the spec explicitly permits media on
-#                                meta[name=theme-color] ("The media attribute may
-#                                be used to describe the context in which the
-#                                provided color should be used")
-#   aria-controls...same document  widgets reference targets their script
-#                                creates on first open (command palette
-#                                listbox) — a static golden cannot contain
-#                                them; older checker builds emitted this
-#                                check, the pinned build does not (0 hits)
 #
 # Every quoted token matches BOTH straight (") and curly (“”) quotes: vnu's
 # message quoting changed across releases, and the pinned build moves again.
-IGNORE_RE='Attribute ["“]hx-[a-z-]+["”] not allowed|["“]data-\*["”] attribute names|["“](popover|popovertarget|popovertargetaction|closedby|fetchpriority|enterkeyhint|interestfor)["”] not allowed|Element ["“]search["”] not allowed|Attribute ["“]media["”] not allowed on element ["“]meta["”]|Element ["“]svg["”] not allowed as child of element ["“]summary["”]|Element ["“]style["”] not allowed as child of element ["“]body["”]|must only have selectors that match its parent and elements after its parent|not allowed outside an ["“]@scope["”] rule in a ["“]style["”] element in ["“]body["”]|CSS: Parse Error|["“]background-color["”]: Invalid RGB function|Stray (start|end) tag ["“](button|selectedcontent)["”]|["“]aria-controls["”] attribute must point to'
+IGNORE_RE='Attribute ["“]hx-[a-z-]+["”] not allowed|["“]interestfor["”] not allowed|not allowed outside an ["“]@scope["”] rule in a ["“]style["”] element in ["“]body["”]'
 
 # Checker pin. The validator project publishes ONE moving "latest" release
 # (versioned releases stopped at 20.6.30; the tags after it carry no assets),
