@@ -9,7 +9,7 @@
 # reason. When the pin moves, re-triage the ignore list in the same commit
 # (docs/testing/html-validation-ritual.md).
 #
-# Usage (java must be on PATH; `nix shell nixpkgs#jdk` provides it):
+# Usage (the script re-runs itself under `nix shell` when java is missing):
 #   bash scripts/check-html-valid.sh                         # downloads the pinned jar once
 #   VNU_JAR=/path/to/vnu.jar bash scripts/check-html-valid.sh # explicit jar (CI); the pin still applies
 #
@@ -75,9 +75,18 @@ VNU_VERSION="$(tr -d '[:space:]' <scripts/vnu-version.txt)"
 VNU_URL="https://github.com/validator/validator/releases/latest/download/vnu.jar"
 PINNED_JAR="$HOME/.cache/tc/vnu-$VNU_VERSION.jar"
 
+if { ! command -v java >/dev/null 2>&1 || { [ -z "${VNU_JAR:-}" ] && [ ! -f "$PINNED_JAR" ] && ! command -v curl >/dev/null 2>&1; }; } &&
+	[ -z "${TC_HTML_GATE_WRAPPED:-}" ] && command -v nix >/dev/null 2>&1; then
+	echo "check-html-valid: java or curl missing, re-running under nix shell nixpkgs#jdk nixpkgs#curl" >&2
+	exec nix shell nixpkgs#jdk nixpkgs#curl -c env TC_HTML_GATE_WRAPPED=1 bash "$(cd "$(dirname "$0")" && pwd)/$(basename "$0")" "$@"
+fi
+
 if ! command -v java >/dev/null 2>&1; then
 	echo "ERROR: java is not on PATH; the HTML gate runs vnu.jar on the JVM." >&2
 	echo "  Run: nix shell nixpkgs#jdk -c bash scripts/check-html-valid.sh" >&2
+	if [ -n "${TC_HTML_GATE_WRAPPED:-}" ]; then
+		echo "the nix shell wrapper ran and the tool is still missing; is nixpkgs#jdk broken on this machine?" >&2
+	fi
 	exit 1
 fi
 
@@ -85,6 +94,9 @@ if [ -z "${VNU_JAR:-}" ] && [ ! -f "$PINNED_JAR" ]; then
 	if ! command -v curl >/dev/null 2>&1; then
 		echo "ERROR: curl is not on PATH; the pinned vnu.jar (version $VNU_VERSION) is not cached yet." >&2
 		echo "  Run: nix shell nixpkgs#jdk nixpkgs#curl -c bash scripts/check-html-valid.sh" >&2
+		if [ -n "${TC_HTML_GATE_WRAPPED:-}" ]; then
+			echo "the nix shell wrapper ran and the tool is still missing; is nixpkgs#jdk broken on this machine?" >&2
+		fi
 		exit 1
 	fi
 	mkdir -p "$(dirname "$PINNED_JAR")"
