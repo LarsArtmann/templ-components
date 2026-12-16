@@ -419,7 +419,10 @@ enforcement layer.
   `DefinitionGrid`, `Form`, `Pagination`, `SkeletonCardGrid`. ALL are opt-in at the struct
   literal level (zero value = viewport); `DefaultGridProps()`/`DefaultSplitProps()` set `true`.
   Do NOT expand to marginal candidates (ADR-0018, `docs/container-query-strategy.md`).
-- **Web Components / Shadow DOM are permanently rejected** (ADR-0033) — never re-evaluate.
+- **Web Components are last on the behaviour ladder** (ADR-0033, owner stance 2026-12-16): native
+  tag or CSS first, then the transport's own `hx-*`/`data-*` attributes; a light-DOM custom element
+  (ADR-0037) is an acceptable fallback only when neither can express the behaviour. Shadow DOM stays
+  rejected.
 - **`Card` shell is sharp** (`cardShellClass`, no `rounded-*`); restore rounding via `Class`.
   `SimpleCard` composes `Card`; `StatCard` uses the same shell.
 - **Muted text:** `MutedTextClass` (exported) + a margin, never a bespoke string. The four

@@ -14,6 +14,12 @@ module's scope only. Until then, **nothing here is built** and ADR-0033 stands
 in full: the consumer-side light-DOM recipe in `docs/transport-wiring.md` is
 the only supported path.
 
+**Owner stance (2026-12-16):** the bar moved from "rejected" to "fallback behind native HTML".
+Before this draft is ratified, the review the owner asked for has to show that neither a native tag
+or CSS nor the transport's own attributes expresses the behaviour. The first such review is
+`docs/research/componentjs-analysis.md` §6: none of the 29 local-behaviour scripts needs a custom
+element today.
+
 ## Context
 
 ADR-0033 permanently rejected the Web Components technology stack (Custom
