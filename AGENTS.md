@@ -156,7 +156,7 @@ This is a templ LIBRARY: the module proxy serves tagged source as-is and never r
 
 ## CI & Tooling Gotchas
 
-- **HTML validation gate:** `scripts/check-html-valid.sh` (W3C vnu; local html5validator or CI vnu.jar — ignore regexes match BOTH quote styles; prune the ignore list when nixpkgs vnu updates; the two snapshots disagree BOTH directions — a local-only flag may be a documented ignore, a CI-only catch is a real fix). Real rules fixed forward, not ignored: `aria-expanded` prohibited next to `popovertarget`; `aria-label` invalid on roleless generic elements.
+- **HTML validation gate:** `scripts/check-html-valid.sh` (W3C vnu; one pinned jar, `scripts/vnu-version.txt`, for local and CI). Real rules fixed forward, not ignored: `aria-expanded` prohibited next to `popovertarget`; `aria-label` invalid on roleless generic elements.
 - **Workflow-YAML edits:** local actionlint silently SKIPS its embedded shellcheck pass without a shellcheck binary on PATH — CI-parity check: `nix shell nixpkgs#actionlint nixpkgs#shellcheck -c actionlint`.
 - **`.gitignore`:** a blanket `build/` rule MUST carry `!website/internal/build/` — CI failing on a package your tree has with clean `git status` ⇒ check `git status --ignored`.
 - **Replace directives are machine-guarded:** `scripts/check-replace-directives.sh` pins the exact set per module (pre-commit Guard 5b + CI) — a daemon race that strips them after a release fails in <50ms (charts/echarts needs `../../utils` — nested one level deeper).

@@ -28,9 +28,9 @@
 #                                    # so run under `nix develop` or with the PATH workaround)
 #   scripts/ci-repro.sh --tidy       # run the tidy-probe (Tidy Probe workflow): GOWORK=off tidy
 #                                    # per module + fail on go.mod/go.sum drift (needs propagated tags)
-#   scripts/ci-repro.sh --html       # also run the W3C HTML validation gate (html5validator;
-#                                    # needs Nix: `nix shell nixpkgs#html5validator` is wrapped for you,
-#                                    # or set VNU_JAR like CI's html-validation job does)
+#   scripts/ci-repro.sh --html       # also run the W3C HTML validation gate (the pinned vnu.jar from
+#                                    # scripts/vnu-version.txt; needs java: `nix shell nixpkgs#jdk` is
+#                                    # wrapped for you, or set VNU_JAR like CI's html-validation job does)
 #   scripts/ci-repro.sh --flake      # also run `nix flake check` (needs Nix; loud skip when absent)
 #   scripts/ci-repro.sh --cold       # use a throwaway GOCACHE (simulates a cache-less runner;
 #                                    # module downloads still hit the local GOMODCACHE)
@@ -417,15 +417,13 @@ fi
 
 if [ "$RUN_HTML" = "1" ]; then
 	step "W3C HTML validation (golden corpus; mirrors ci.yaml's html-validation job)"
-	if [ -n "${VNU_JAR:-}" ]; then
-		scripts/check-html-valid.sh
-	elif command -v html5validator >/dev/null 2>&1; then
+	if command -v java >/dev/null 2>&1; then
 		scripts/check-html-valid.sh
 	elif command -v nix >/dev/null 2>&1; then
-		nix shell nixpkgs#html5validator -c scripts/check-html-valid.sh
+		nix shell nixpkgs#jdk nixpkgs#curl -c scripts/check-html-valid.sh
 	else
-		echo "ERROR: html5validator not found and Nix unavailable." >&2
-		echo "  Run under nix develop, or: nix shell nixpkgs#html5validator -c $0 --html" >&2
+		echo "ERROR: java not found and Nix unavailable (the gate runs the pinned vnu.jar)." >&2
+		echo "  Install a JDK (java on PATH) and re-run; the gate needs the JVM for vnu.jar" >&2
 		echo "  (loud skip would hide a broken page — this lane FAILS instead)" >&2
 		exit 1
 	fi

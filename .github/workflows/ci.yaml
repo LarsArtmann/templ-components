@@ -21,13 +21,16 @@ jobs:
   # W3C HTML validation over the golden corpus (M17/F075): catches invalid
   # markup that string-normalized goldens hide (found the Form action=""
   # bug and the Toggle div-in-label violation). Ignore classes live in the
-  # script. Local run: nix shell nixpkgs#html5validator -c scripts/check-html-valid.sh
-  # vnu.jar URL verified 2026-09-14 via the GitHub releases API: the vnu
-  # project deliberately maintains a MOVING tag named "latest" as its only
-  # production release ("no longer does major version-numbered releases"),
-  # so /releases/latest/download/vnu.jar is the canonical pin-by-design and
-  # snapshot advances here are wanted (they let us prune ignore classes —
-  # see TODO_LIST #216).
+  # script. Local run: nix shell nixpkgs#jdk -c scripts/check-html-valid.sh
+  # ONE pinned checker build for CI and local runs (TODO_LIST #521): the
+  # version lives in scripts/vnu-version.txt and the gate script refuses any
+  # jar that reports a different one. The vnu project deliberately maintains
+  # a MOVING tag named "latest" as its only production release ("no longer
+  # does major version-numbered releases"; verified 2026-12-15 via the GitHub
+  # releases API: tags after 20.6.30 carry no release assets), so the download
+  # URL cannot name the version. CI downloads "latest" and the script enforces
+  # the pin; advancing it is deliberate: re-triage the ignore list, then bump
+  # scripts/vnu-version.txt (TODO_LIST #216).
   # Blocking clone gate (#295 promoted 2026-10-30 after two consecutive
   # green advisory runs). The analyzer installs at the REV THE BASELINE WAS
   # RECORDED WITH (ADR-0009 tool-version pin; scripts/pinned-art-dupl.sh is
@@ -61,10 +64,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Fetch Nu Html Checker
+      - name: Fetch the pinned Nu Html Checker
         run: |
+          echo "pinned vnu: $(cat scripts/vnu-version.txt) (enforced by scripts/check-html-valid.sh)"
           curl -fsSLo /tmp/vnu.jar "https://github.com/validator/validator/releases/latest/download/vnu.jar"
-          java -version
+          java -jar /tmp/vnu.jar --version
       - name: Validate goldens
         env:
           VNU_JAR: /tmp/vnu.jar
