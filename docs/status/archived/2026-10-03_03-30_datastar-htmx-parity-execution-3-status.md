@@ -1,3 +1,13 @@
+> **Live remainder:** archived 2026-12-16 by the cadence ritual (oldest batch).
+> Every open row was resolved inline; the live remainder is owned by
+> TODO_LIST.md — the "Datastar–HTMX parity series residue" row #538 under
+> "Harvested 2026-12-16" (§d4, the owner-gated `Swap` naming alias) — and
+> ROADMAP.md "2026-09/10 report residue", the "Datastar–HTMX parity series
+> (2026-10-02/03)" row (§d3, `htmx.PolledRegion`). The §a execution tables, §b
+> discoveries and §c verification state are evidence and carry no verdict; the
+> §e bullets are closed (commit hygiene moot, CI green, post-release census
+> auto-derived).
+
 # Datastar ↔ HTMX Parity — Execution Session 3 Status (2026-10-03, ~03:30 CEST)
 
 **Master plan:** `docs/planning/2026-10-02_11-05_datastar-htmx-parity-master-plan.md`
@@ -120,20 +130,20 @@ demo runtime-loading + unsafe-eval lessons; wire bullet extended).
 
 ## d) Owner questions (carried + one new)
 
-1. **History policy (carried, UNANSWERED):** 12+ unpushed daemon snapshot
-   commits now mix sessions 1–3. Folding them via rebase is safe (unpushed)
-   but needs your explicit OK. Default: leave as-is, push linearly.
-2. **Release framing (carried, standing recommendation active):** ship the
-   targeting correction + new APIs as the next v1.x release with the loud
-   CHANGELOG entry already written. No in-repo consumer relied on the old
-   (never-worked) behavior.
-3. **htmx.PolledRegion (carried, standing recommendation):** stays
-   htmx-native; `datastar.PolledRegion` is its documented twin.
-4. **L1-11 (Swap naming — owner-gated) NOT executed:** the plan gates the
-   alias/rename decision on you. Current state: `Action.Swap` is htmx-side
-   only with godocs saying so everywhere; `PatchTarget.Mode` owns the
-   Datastar mode. If you want a different name (e.g. `ClientSwap`), say the
-   word and I'll do the rename across code/tests/docs in one pass.
+~~1. **History policy (carried, UNANSWERED):** 12+ unpushed daemon snapshot~~ done — moot — daemon snapshots are the accepted history (AGENTS.md single-writer protocol, #357)
+commits now mix sessions 1–3. Folding them via rebase is safe (unpushed)
+but needs your explicit OK. Default: leave as-is, push linearly.
+~~2. **Release framing (carried, standing recommendation active):** ship the~~ done — CHANGELOG `[Unreleased]` carries the targeting correction as the loud bugfix entry (this report a.4)
+targeting correction + new APIs as the next v1.x release with the loud
+CHANGELOG entry already written. No in-repo consumer relied on the old
+(never-worked) behavior.
+3. **htmx.PolledRegion (carried, standing recommendation):** stays **→ routed to ROADMAP 2026-09/10 report residue (harvested 2026-12-16 from the cadence archive batch), the "Datastar–HTMX parity series" row**
+htmx-native; `datastar.PolledRegion` is its documented twin.
+4. **L1-11 (Swap naming — owner-gated) NOT executed:** the plan gates the **→ routed to TODO_LIST Harvested 2026-12-16, the "Datastar–HTMX parity series residue" row (#538) (the Swap naming alias / L1-11 addendum, owner-gated)**
+alias/rename decision on you. Current state: `Action.Swap` is htmx-side
+only with godocs saying so everywhere; `PatchTarget.Mode` owns the
+Datastar mode. If you want a different name (e.g. `ClientSwap`), say the
+word and I'll do the rename across code/tests/docs in one pass.
 
 ## e) Remaining plan items
 

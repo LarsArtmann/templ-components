@@ -9,10 +9,10 @@ This directory holds point-in-time session status reports. Historical value, not
 
 | Path                                                                  | Contents                                                                                                                                                      |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `2026-10-*.md`, `2026-11-*.md`, `2026-12-*.md`                        | Live reports (122 files; oldest `2026-10-01`, newest `2026-12-16`) — not yet swept or archived; newest first                                                  |
+| `2026-10-*.md`, `2026-11-*.md`, `2026-12-*.md`                        | Live reports (112 files; oldest `2026-10-05`, newest `2026-12-16`) — not yet swept or archived; newest first                                                  |
 | `2026-11-04_03-27_docs-health-corpus-close-out-sweep.md`              | 2026-0* corpus close-out sweep report + 204-file archive manifest + postmortem                                                                                |
 | `2026-11-04_03-35_docs-health-corpus-sweep-status-and-self-review.md` | Sweep self-review: done/partial/gaps, defect list, next-50                                                                                                    |
-| `archived/` (213 report files + `ARCHIVE-MANIFEST.md`)                | Fully-annotated reports — every numbered/table row carries an inline verdict. Closed history; links inside are quoted as written (lychee-excluded by policy). |
+| `archived/` (223 report files + `ARCHIVE-MANIFEST.md`)                | Fully-annotated reports — every numbered/table row carries an inline verdict. Closed history; links inside are quoted as written (lychee-excluded by policy). |
 
 ## Kept-open reports
 
