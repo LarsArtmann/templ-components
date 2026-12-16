@@ -65,10 +65,9 @@ func TestPackageDepsCoverPackageFiles(t *testing.T) {
 // TestPackageDepsCoverEmbedInputs keeps the --list-deps listing buildable by
 // hand: every //go:embed input of a listed .go file must be listed too, or a
 // consumer that copies the listed files fails with "pattern ...: no matching
-// files found" (errorpage/embed.go embeds static/shell.css, found
-// 2026-12-15). layout is left out on purpose: its embed.go inputs
-// (static/htmx.min.js, styles/*.css) are not listed either, a pre-existing
-// gap outside this test.
+// files found" (errorpage/embed.go embeds static/shell.css and
+// layout/embed.go embeds static/htmx.min.js, styles/*.css, found
+// 2026-12-15). Glob patterns are compared after expansion to file names.
 func TestPackageDepsCoverEmbedInputs(t *testing.T) {
 	t.Parallel()
 
@@ -77,6 +76,7 @@ func TestPackageDepsCoverEmbedInputs(t *testing.T) {
 		embeds string
 	}{
 		{pkg: pkgErrorpage, embeds: "embed.go"},
+		{pkg: pkgLayout, embeds: "embed.go"},
 	}
 
 	for _, tcase := range cases {
