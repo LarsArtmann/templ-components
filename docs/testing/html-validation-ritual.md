@@ -1,57 +1,58 @@
 # HTML-Validation Ignore Re-Triage Ritual (#216)
 
 `scripts/check-html-valid.sh` validates the golden corpus with the Nu Html
-Checker (html5validator from nixpkgs). Its ignore list is DOCUMENTED debt
-against the validator's snapshot — the two snapshots (local nixpkgs vs CI
-vnu.jar) disagree in BOTH directions: a local-only flag may be a documented
-ignore, a CI-only catch is a real fix. This doc owns the re-triage ritual
-for the day a newer vnu lands.
+Checker (vnu.jar). Local runs and CI use the SAME build: the version is pinned
+in `scripts/vnu-version.txt` and the gate script refuses any jar that reports a
+different one. Its ignore list is DOCUMENTED debt against that one snapshot,
+and this doc owns the re-triage ritual for the day the pin moves.
 
 ## The ritual (on a validator bump)
 
-1. Run the raw report and attribute hits per ignore class:
+The validator project publishes only a moving `latest` release, so CI downloads
+it on every run while the pin holds the version. When upstream moves on, the
+gate goes red BY DESIGN (a pin mismatch naming both versions) until the pin is
+bumped. That red is the trigger for this ritual:
+
+1. Run the raw report with the NEW build and attribute hits per ignore class:
 
    ```bash
-   # Rebuild the corpus exactly like the script does, then keep the raw log:
+   # Fetch the build CI now resolves, rebuild the corpus exactly like the
+   # script does, then keep the raw log:
+   curl -fsSLo /tmp/vnu-new.jar https://github.com/validator/validator/releases/latest/download/vnu.jar
+   java -jar /tmp/vnu-new.jar --version
    WORK=$(mktemp -d)   # ... (see scripts/check-html-valid.sh corpus loop)
-   nix shell nixpkgs#html5validator -c html5validator --root "$WORK" --log INFO > /tmp/vnu-report.txt
+   find "$WORK" -name '*.html' -print0 | xargs -0 java -jar /tmp/vnu-new.jar > /tmp/vnu-report.txt 2>&1
 
-   # Per-class hit counts: split IGNORE_RE on top-level '|' arms (compound
-   # groups like (popover|popovertarget|...) are ONE arm — split the source
-   # line by hand, not mechanically) and grep -cE each against the report.
+   # Per-class hit counts: split IGNORE_RE on top-level '|' arms and
+   # grep -cE each against the report.
    ```
 
-2. **Zero-hit classes → prune** from `IGNORE_RE` (an ignore that matches
+2. Bump `scripts/vnu-version.txt` to the version the new jar reports (the pin
+   mismatch message names it). The next local gate run downloads the new
+   build; the old jar under `~/.cache/tc/` can be deleted.
+3. **Zero-hit classes → prune** from `IGNORE_RE` (an ignore that matches
    nothing is noise; the class either left the corpus or the validator
-   caught up). Prune in the SAME commit as the validator bump.
-3. **New unignored errors → real fixes** (fix forward, never grow the list
+   caught up). Prune in the SAME commit as the pin bump.
+4. **New unignored errors → real fixes** (fix forward, never grow the list
    for a real spec violation) or a NEW documented class when it is
    validator staleness (state the reason inline, like the existing arms).
-4. Update the per-class table below with the new counts and the vnu
+5. Update the per-class table below with the new counts and the vnu
    version/date.
-5. The CI lane (vnu.jar) is authoritative: green locally is not enough —
-   read the CI job, and remember a CI-only catch means the LOCAL snapshot
-   is behind (fix the code, not the ignore list).
+6. Run the gate: `bash scripts/check-html-valid.sh` must end with
+   `HTML validation clean: N golden files, M documented ignore classes.`
+   Local and CI report the same thing because they run the same jar.
 
-## Per-class ledger (2026-10-17, html5validator 0.4.2 / current nixpkgs vnu)
+## Per-class ledger (2026-12-16, vnu 26.12.12 / pinned)
 
-Raw errors: 204 over 335 goldens; ALL absorbed by the 18 arms (gate green).
+Raw errors: 130 over 371 goldens; ALL absorbed by the 3 arms (gate green).
 
-| Arm (abbreviated)                                                   | Hits today                     | Verdict                                                                                                          |
-| ------------------------------------------------------------------- | ------------------------------ | ---------------------------------------------------------------------------------------------------------------- |
-| `hx-*` attribute not allowed                                        | 105                            | KEEP — htmx dialect, validator lag                                                                               |
-| `data-*` attribute names                                            | 18                             | KEEP — Datastar dialect                                                                                          |
-| `(popover\|popovertarget\|fetchpriority\|enterkeyhint)` not allowed | 2+3                            | KEEP — popovertarget/fetchpriority are real HTML now; enterkeyhint: 0 hits, prunable at the next bump if still 0 |
-| `Element search not allowed`                                        | 5                              | KEEP — `<search>` is real HTML, validator lag                                                                    |
-| `media on meta`                                                     | 10                             | KEEP — theme media queries                                                                                       |
-| `svg in summary`                                                    | 5                              | KEEP                                                                                                             |
-| `style in body`                                                     | 2                              | KEEP                                                                                                             |
-| `selectors that match its parent` (@scope)                          | 0                              | PRUNE CANDIDATE at next bump (nothing matches today)                                                             |
-| `outside @scope rule`                                               | 0                              | PRUNE CANDIDATE at next bump                                                                                     |
-| `CSS: Parse Error`                                                  | 8                              | KEEP — modern CSS (color-mix etc.)                                                                               |
-| `background-color: Invalid RGB function`                            | 32                             | KEEP — oklch/color-mix                                                                                           |
-| `Stray (start\|end) tag (button\|selectedcontent)`                  | 7 (aria-controls arm separate) | KEEP — selectedcontent: 0 hits, prunable if still 0                                                              |
-| `aria-controls must point to`                                       | 7                              | KEEP — golden fragments lack their targets by construction                                                       |
+| Arm (abbreviated)                                   | Hits today | Verdict                                                     |
+| --------------------------------------------------- | ---------- | ----------------------------------------------------------- |
+| `hx-*` attribute not allowed                        | 121        | KEEP, htmx dialect, validator lag                           |
+| `interestfor` not allowed                           | 3          | KEEP, Interest Invokers (Chrome 134 / Firefox 141), vnu lag |
+| `outside an @scope rule in a style element in body` | 6          | KEEP, view-transition pseudos in a body style fragment      |
 
-Decision rule for prune candidates: prune only in the same commit as a
-validator BUMP (the bump may resurrect a class), never on a quiet snapshot.
+Decision rule for prune candidates: an arm stays only while it has hits under
+the pinned build. The 2026-12-16 bump from vnu 20.6.30 (the build the local
+gate ran before the pin, bundled by the nixpkgs html5validator) pruned the
+other 10 arms, all at 0 hits under 26.12.12.
