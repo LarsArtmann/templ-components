@@ -25,7 +25,9 @@ element today.
 ADR-0033 permanently rejected the Web Components technology stack (Custom
 Elements, Shadow DOM, DSD) for the library, while carving out a narrow
 exception: a future **opt-in wrapper project** driven by concrete consumer
-demand. Gate D1 asked whether to fire that exception now.
+demand. Gate D1 asked whether to fire that exception now. (2026-12-16: the
+owner note in ADR-0033 turned the rejection into a ranking; Shadow DOM stays
+rejected and the light-DOM fallback below is the last resort.)
 
 The demand test fails today: the only signal on record is the owner's original
 wire-SDK question, and ADR-0036 already answered its real content by
