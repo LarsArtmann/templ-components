@@ -110,6 +110,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   not move: the pair's stale hash left the baseline as the accepted one
   joined. Same pinned analyzer binary.
 
+### Removed
+
+- **CommandPalette no longer listens for an undocumented `open-restore` event**
+  on its dialog. Nothing in the library ever dispatched it and no document
+  mentioned it, so the listener was unreachable code. To open a palette from
+  your own script, click its `[data-tc-palette-open]` trigger or call
+  `showModal()` on the dialog.
+
 ### Fixed
 
 - **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,
