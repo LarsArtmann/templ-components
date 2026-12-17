@@ -8,6 +8,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **Singleton scripts re-activate on arrived content, on both transports.**
+  `utils.SingletonScriptComponent` is the writer for component singleton
+  scripts: it owns the page guard, the CSP nonce rules, and a shared
+  MutationObserver that replays registered rebinders over every element
+  subtree added to the page. Until now a script-bearing component that first
+  arrived inside a Datastar patch rendered but stayed inert: the patch
+  fragment carries no executable script and fires no htmx event, so nothing
+  bound it. Carousel, RelativeTime (AutoRefresh) and Tooltip (the
+  aria-describedby propagation) are migrated and drop their
+  htmx:afterSettle-only listeners; a contract ratchet pins the migrated set
+  and keeps the remaining htmx subscriptions to the two listed files.
+  New script-emitting components must use the writer (docs/javascript-guide).
 - **Standalone error documents carry their own stylesheet.** `ErrorHandler`
   with `HTMLShell: true` and `WriteNotFound404Document` wrote a complete HTML
   document with no CSS in it, so the page a server actually emitted for an
@@ -109,8 +121,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   to keep it that way. `AllIconNames` is unchanged and still lists one
   canonical name per icon (the icon count is derived from it); its doc now
   says that alias names are valid inputs without being listed.
-### Fixed
-
 - **`display.SearchResults` is a named landmark.** Its root element now
   carries `role="region"` next to the `aria-label` it always rendered.
   An `aria-label` on a `<div>` without a role is invalid HTML (the
@@ -123,7 +133,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `Function` constructor (read from the pinned 2.0.11 bundle), so it needs
   `'unsafe-eval'`; the hash source covers native inline handlers such as
   `onclick` only. Following the old line weakened a nonce CSP without making
-  `hx-on` work.
+  `hx-on` work. The Alpine clause is now separate and verified: the standard
+  Alpine build compiles expressions with `Function` declarations (also
+  `'unsafe-eval'`), and Alpine's official CSP build (`@alpinejs/csp`) is the
+  no-eval alternative with a restricted expression language. The guide also
+  gained the htmx fragment-script facts: a swapped-in script runs when your
+  handler stamps it with the page nonce, and `htmx.config.inlineScriptNonce`
+  must stay off (it hands the page nonce to every script in every response).
 
 ## [1.29.0] — 2026-12-09
 

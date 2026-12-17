@@ -1,13 +1,14 @@
 package display
 
-// carouselJS is the carousel's singleton script: click delegation for the
-// arrow buttons and dots, keyboard navigation (RTL-aware), and scrollend
-// (with a scroll+debounce fallback) dot sync. Extracted verbatim from the
-// former inline <script> block; rendered via utils.ScriptComponent so an
-// empty nonce OMITS the attribute (never nonce="") without dropping the
-// script for non-CSP consumers — the omit-empty rule (issues #7/#9/#24).
-const carouselJS = `			(function(){
-			if(window.tcCarouselAttached)return;window.tcCarouselAttached=true;
+// carouselJS is the carousel's singleton script BODY (for
+// utils.SingletonScriptComponent): click delegation for the arrow buttons and
+// dots, keyboard navigation (RTL-aware), and scrollend (with a
+// scroll+debounce fallback) dot sync. The writer owns the page guard, the
+// nonce rules (an empty nonce OMITS the attribute — issues #7/#9/#24) and the
+// arrival rebinder: tcBindTracks is idempotent per track (dataset guard), so
+// a carousel that first arrives inside a Datastar patch or an htmx swap gets
+// its tracks bound by the observer replay instead of only at page load.
+const carouselJS = `
 			var activeDot='h-2 w-2 rounded-full bg-accent-600 dark:bg-accent-500';
 			var idleDot='h-2 w-2 rounded-full bg-gray-400/60 dark:bg-gray-500/60';
 			function tcCarouselTrack(c){return c.querySelector('[data-tc-carousel-track]');}
@@ -61,5 +62,4 @@ const carouselJS = `			(function(){
 			});
 			}
 			tcBindTracks();
-			document.body.addEventListener('htmx:afterSettle',tcBindTracks);
-			})();`
+			__tcRebindRegister('Carousel',tcBindTracks);`

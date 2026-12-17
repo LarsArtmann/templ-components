@@ -125,7 +125,8 @@ module supplies the CSP-safe wrapper plus the dark-mode bridge (ADR-0031, tier 2
 
 `BaseProps` (embed in every props struct), `ComponentProps`, `Class` (tailwind-merge),
 `Lookup`, `Ternary`, `Coalesce` (first non-zero value), `EnsureID`, `ScriptAttrs`,
-`ScriptComponent`, `ModuleScriptComponent` (its `<script type="module">` twin), `InlineNonce`
+`ScriptComponent`, `ModuleScriptComponent` (its `<script type="module">` twin), `SingletonScriptComponent`
+(the writer for component singleton scripts: page guard + arrival rebinding), `InlineNonce`
 (nonce resolution: explicit prop, then request context, then empty), `NonceAttribute`
 (for raw-text `<script>`/`<style>` tags, same omit-empty rule), `Version`.
 Sub-packages: `utils/format` (`Bytes`, `CompactDuration`, `ClockDuration`, `Percent`,
@@ -409,6 +410,8 @@ enforcement layer.
   runtime (the scanner cannot see the token), and put peer-dependent classes on a SIBLING of
   `.peer` (`peer-checked:*:inset-s-N` for nested targets).
 - **CSP nonce:** every inline script renders through `utils.ScriptComponent` (omit-empty rule);
+  a component singleton script through `utils.SingletonScriptComponent` (page guard + arrival
+  rebinding; guard: `TestSingletonScriptsArriveThroughTheWriter`);
   external scripts through `layout.Script`. New script emitters join
   `integration.TestNoEmptyNonceAttribute` + `TestEmptyNonceStillRendersScripts`.
 - **RTL:** logical properties only (`ms-/me-/ps-/pe-/inset-s-*/inset-e-*/text-start/border-s-/border-e-`);
