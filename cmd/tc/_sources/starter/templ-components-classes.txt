@@ -1822,7 +1822,7 @@ templ Carousel(props CarouselProps) {
 			</div>
 		}
 		if props.Nonce != "" {
-		@utils.ScriptComponent(props.Nonce, carouselJS, "carousel script")
+		@utils.SingletonScriptComponent(props.Nonce, "Carousel", carouselJS, "carousel script")
 		}
 	</div>
 }
@@ -1830,14 +1830,15 @@ templ Carousel(props CarouselProps) {
 # ── display/carousel_go.go ─────────────────────────────────────────────
 package display
 
-// carouselJS is the carousel's singleton script: click delegation for the
-// arrow buttons and dots, keyboard navigation (RTL-aware), and scrollend
-// (with a scroll+debounce fallback) dot sync. Extracted verbatim from the
-// former inline <script> block; rendered via utils.ScriptComponent so an
-// empty nonce OMITS the attribute (never nonce="") without dropping the
-// script for non-CSP consumers — the omit-empty rule (issues #7/#9/#24).
-const carouselJS = `			(function(){
-			if(window.tcCarouselAttached)return;window.tcCarouselAttached=true;
+// carouselJS is the carousel's singleton script BODY (for
+// utils.SingletonScriptComponent): click delegation for the arrow buttons and
+// dots, keyboard navigation (RTL-aware), and scrollend (with a
+// scroll+debounce fallback) dot sync. The writer owns the page guard, the
+// nonce rules (an empty nonce OMITS the attribute — issues #7/#9/#24) and the
+// arrival rebinder: tcBindTracks is idempotent per track (dataset guard), so
+// a carousel that first arrives inside a Datastar patch or an htmx swap gets
+// its tracks bound by the observer replay instead of only at page load.
+const carouselJS = `
 			var activeDot='h-2 w-2 rounded-full bg-accent-600 dark:bg-accent-500';
 			var idleDot='h-2 w-2 rounded-full bg-gray-400/60 dark:bg-gray-500/60';
 			function tcCarouselTrack(c){return c.querySelector('[data-tc-carousel-track]');}
@@ -1891,8 +1892,7 @@ const carouselJS = `			(function(){
 			});
 			}
 			tcBindTracks();
-			document.body.addEventListener('htmx:afterSettle',tcBindTracks);
-			})();`
+			__tcRebindRegister('Carousel',tcBindTracks);`
 
 # ── display/chart_geometry.go ─────────────────────────────────────────────
 package display
@@ -3024,7 +3024,6 @@ func commandPaletteJS(id string) string {
 		"else if(e.key==='Enter'){if(active){e.preventDefault();active.click();}}});}" +
 		"document.querySelectorAll('[data-tc-palette-open]').forEach(function(b){" +
 		"b.addEventListener('click',function(){open();});});" +
-		"d.addEventListener('open-restore',function(){open();});" +
 		"})(" + escapedID + ");\n"
 }
 
@@ -7994,11 +7993,13 @@ type RelativeTimeProps struct {
 	// keeps the exact prior behavior.
 	EmptyText string
 	// AutoRefresh defaults to true — the component injects a singleton script
-	// that uses the native Intl.RelativeTimeFormat API to live-update the text
-	// every 30 seconds. Also listens to htmx:afterSettle so newly-swapped
-	// <time> elements are formatted immediately. This is progressive enhancement:
-	// the server-rendered text is correct without JS; the script just keeps it
-	// fresh. Set to false for static contexts (PDF, email, SEO-only).
+	// (through utils.SingletonScriptComponent) that uses the native
+	// Intl.RelativeTimeFormat API to live-update the text every 30 seconds.
+	// Newly-arrived <time> elements are formatted through the writer's
+	// rebinder registry (the MutationObserver covers htmx swaps AND Datastar
+	// patches). This is progressive enhancement: the server-rendered text is
+	// correct without JS; the script just keeps it fresh. Set to false for
+	// static contexts (PDF, email, SEO-only).
 	AutoRefresh bool
 }
 
@@ -8952,14 +8953,14 @@ func imageFallbackScriptComponent(nonce string) templ.Component {
 	return utils.ScriptComponent(nonce, imageFallbackJS(), "image fallback script")
 }
 
-// relativeTimeJS returns the singleton JavaScript for live-updating relative
-// timestamps. Uses the native Intl.RelativeTimeFormat API for localization.
-// Runs every 30 seconds via setInterval and also listens to htmx:afterSettle
-// so newly-swapped <time> elements are formatted immediately after HTMX
-// content swaps.
+// relativeTimeJS returns the singleton JavaScript body for live-updating
+// relative timestamps, for utils.SingletonScriptComponent. Uses the native
+// Intl.RelativeTimeFormat API for localization. Runs every 30 seconds via
+// setInterval; newly-arrived <time> elements are formatted through the
+// writer's rebinder registry (the MutationObserver covers htmx swaps AND
+// Datastar patches — the former htmx:afterSettle listener only covered htmx).
 func relativeTimeJS() string {
-	return `if(!window.tcRelativeTimeAttached){window.tcRelativeTimeAttached=true;` +
-		`function tcRelativeTimeFormat(el){` +
+	return `function tcRelativeTimeFormat(el){` +
 		`var diff=(new Date(el.getAttribute('datetime'))-Date.now())/1000;` +
 		`var abs=Math.abs(diff),val,unit;` +
 		`if(abs<60){val=0;unit='second'}` +
@@ -8975,16 +8976,17 @@ func relativeTimeJS() string {
 		`}` +
 		`tcRelativeTimeTick();` +
 		`setInterval(tcRelativeTimeTick,30000);` +
-		`document.body.addEventListener('htmx:afterSettle',tcRelativeTimeTick);` +
-		`}` +
+		`__tcRebindRegister('RelativeTime',tcRelativeTimeTick);` +
 		"\n"
 }
 
 // relativeTimeScriptComponent renders the relative-time auto-refresh JS.
-// Singleton — only the first RelativeTime with AutoRefresh=true on the page
-// injects executable code; subsequent instances skip via the guard flag.
+// Singleton via utils.SingletonScriptComponent: the writer owns the page
+// guard, the nonce rules and the arrival rebinder (a <time> that first
+// arrives inside a Datastar patch or an htmx swap is formatted by the
+// observer replay, not only at page load).
 func relativeTimeScriptComponent(nonce string) templ.Component {
-	return utils.ScriptComponent(nonce, relativeTimeJS(), "relative time script")
+	return utils.SingletonScriptComponent(nonce, "RelativeTime", relativeTimeJS(), "relative time script")
 }
 
 // tableRowHrefJS returns the singleton JavaScript for clickable table rows.
@@ -9125,16 +9127,18 @@ func popoverPositionScriptComponent(nonce string) templ.Component {
 	return utils.ScriptComponent(nonce, popoverPositionJS(), "popover position script")
 }
 
-// tooltipAriaJS returns the singleton JavaScript that propagates
-// aria-describedby from a [data-tc-tooltip] wrapper to its first focusable
-// descendant and allows Escape to dismiss an active tooltip while focus stays
-// on the trigger. A <div> is not focusable, so screen readers ignore
-// aria-describedby set on the wrapper; copying it to the focusable trigger
-// (button, link, input) restores the association. Runs on load and on
-// htmx:afterSettle for dynamically swapped content.
+// tooltipAriaJS returns the singleton JavaScript body (for
+// utils.SingletonScriptComponent) that propagates aria-describedby from a
+// [data-tc-tooltip] wrapper to its first focusable descendant and allows
+// Escape to dismiss an active tooltip while focus stays on the trigger. A
+// <div> is not focusable, so screen readers ignore aria-describedby set on
+// the wrapper; copying it to the focusable trigger (button, link, input)
+// restores the association. Runs on load; newly-arrived wrappers are handled
+// through the writer's rebinder registry (the MutationObserver covers htmx
+// swaps AND Datastar patches — the former htmx:afterSettle listener only
+// covered htmx). The propagation is idempotent (hasAttribute guard).
 func tooltipAriaJS() string {
-	return `if(!window.tcTooltipAriaAttached){window.tcTooltipAriaAttached=true;` +
-		`function tcTooltipAriaSync(){` +
+	return `function tcTooltipAriaSync(){` +
 		`document.querySelectorAll("[data-tc-tooltip]").forEach(function(wrap){` +
 		`var desc=wrap.getAttribute("aria-describedby");` +
 		`if(!desc)return;` +
@@ -9145,7 +9149,7 @@ func tooltipAriaJS() string {
 		`});` +
 		`}` +
 		`tcTooltipAriaSync();` +
-		`document.body.addEventListener("htmx:afterSettle",tcTooltipAriaSync);` +
+		`__tcRebindRegister('TooltipAria',tcTooltipAriaSync);` +
 		// Viewport clamp: a bubble wider than the space on its preferred side
 		// overflows the viewport (pure CSS has no flip). Shift the bubble
 		// back inside with a runtime margin-left nudge — the same class of
@@ -9188,14 +9192,14 @@ func tooltipAriaJS() string {
 		`document.addEventListener("focusin",function(e){` +
 		`tcTooltipShow(e);` +
 		`});` +
-		`}` +
 		"\n"
 }
 
 // tooltipAriaScriptComponent renders the tooltip aria-describedby
-// propagation JS. Singleton, injected by the first Tooltip on the page.
+// propagation JS. Singleton via utils.SingletonScriptComponent (page guard,
+// nonce rules, arrival rebinder).
 func tooltipAriaScriptComponent(nonce string) templ.Component {
-	return utils.ScriptComponent(nonce, tooltipAriaJS(), "tooltip aria script")
+	return utils.SingletonScriptComponent(nonce, "TooltipAria", tooltipAriaJS(), "tooltip aria script")
 }
 
 // menuKeyboardNavJS returns the singleton JavaScript implementing the WAI-ARIA
@@ -22140,6 +22144,123 @@ func NonceAttribute(nonce string) string {
 
 	return ` nonce="` + html.EscapeString(nonce) + `"`
 }
+
+# ── utils/script_singleton.go ─────────────────────────────────────────────
+package utils
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"strings"
+
+	"github.com/a-h/templ"
+)
+
+// ErrSingletonName is returned at render time by SingletonScriptComponent
+// when the name is not a plain JavaScript identifier: the name is spliced
+// into the page-guard flag (`window.tc<name>Attached`), so anything else
+// would emit broken or injected script.
+var ErrSingletonName = errors.New(
+	"singleton script name must be a JavaScript identifier (letters, digits, underscore; not starting with a digit)",
+)
+
+// SingletonScriptComponent renders a CSP-safe singleton `<script>` for the
+// component scripts that bind behaviour to elements (the `window.tc*Attached`
+// family), and owns the two halves a hand-rolled guard always grew wrong:
+//
+//   - the PAGE guard (render once per page, exactly the old
+//     `if(!window.tcXAttached)` flag, named after the `name` argument), and
+//   - the ARRIVAL contract: a shared `window.__tcRebind` registry plus ONE
+//     MutationObserver per page that replays every registered rebinder over
+//     each element subtree added to the document. This is what makes a
+//     script-bearing component work when it first arrives inside a transport
+//     patch — htmx swaps AND Datastar patches AND any other innerHTML —
+//     instead of only on `htmx:afterSettle` (the ComponentJS review §7.1/§7.4,
+//     rows 523/526: a Datastar fragment carries no executable scripts and
+//     fires no htmx events, so a patch-arrived script component was inert).
+//
+// The `body` argument is the component's own JS, verbatim, exactly like
+// ScriptComponent's — it keeps its own setup code and MUST register its
+// rebinder through the injected helper when it wants re-activation:
+//
+//	__tcRebindRegister("RelativeTime", tcRelativeTimeTick);
+//
+// A rebinder receives one argument, the added element subtree root, and must
+// be idempotent per element (guard each element with a dataset flag or use an
+// idempotent operation — formatting a <time> twice is fine, double-binding a
+// listener is not). Registration is optional: scripts that cannot express a
+// subtree rebinder simply do not call the helper and keep today's
+// page-load-only behaviour.
+//
+// The observer is installed lazily by the first singleton on the page and
+// swallows per-rebinder errors, so one broken rebinder cannot stop the others.
+// The nonce, refusal and error-label rules are ScriptComponent's (same
+// omit-empty nonce rendering, ErrScriptCloseTag / ErrScriptCommentOpener).
+func SingletonScriptComponent(nonce, name, body, errLabel string) templ.Component {
+	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		if !isJSIdentifier(name) {
+			return fmt.Errorf("%s: %w", errLabel, ErrSingletonName)
+		}
+
+		return ScriptComponent(nonce, singletonScriptJS(name, body), errLabel).Render(ctx, w)
+	})
+}
+
+// isJSIdentifier reports whether name is a plain ASCII JavaScript identifier
+// (a letter or underscore, then letters, digits or underscores). Reserved
+// words are not excluded: the name only ever appears inside `tc<name>Attached`.
+func isJSIdentifier(name string) bool {
+	if name == "" {
+		return false
+	}
+
+	for i, r := range name {
+		isDigit := r >= '0' && r <= '9'
+
+		switch {
+		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r == '_':
+		case isDigit && i > 0:
+		default:
+			return false
+		}
+	}
+
+	return true
+}
+
+// SingletonScriptJS returns the wrapped script body SingletonScriptComponent
+// renders, for tests and for callers that need the text (goldens, string
+// assertions).
+func SingletonScriptJS(name, body string) string {
+	return singletonScriptJS(name, body)
+}
+
+func singletonScriptJS(name, body string) string {
+	var b strings.Builder
+
+	b.WriteString("if(!window.tc" + name + "Attached){window.tc" + name + "Attached=true;")
+	b.WriteString(singletonsPreamble)
+	b.WriteString(body)
+	b.WriteString("}")
+
+	return b.String()
+}
+
+// singletonsPreamble installs the shared rebinder registry and the one
+// MutationObserver. Kept minified-adjacent: it is inlined into every
+// singleton script on the page, and only the FIRST one executes it (the page
+// guard wraps the whole block).
+const singletonsPreamble = `window.__tcRebindRegister=function(n,f){window.__tcRebind=window.__tcRebind||{};window.__tcRebind[n]=f;` +
+	`if(!window.__tcObserver){` +
+	`window.__tcObserver=new MutationObserver(function(muts){` +
+	`for(var i=0;i<muts.length;i++){var a=muts[i].addedNodes;` +
+	`for(var j=0;j<a.length;j++){var n=a[j];` +
+	`if(n.nodeType!==1)continue;` +
+	`for(var k in window.__tcRebind){try{window.__tcRebind[k](n);}catch(e){}}}}});` +
+	`window.__tcObserver.observe(document.documentElement,{childList:true,subtree:true});` +
+	`}};`
 
 # ── utils/search_matcher.go ─────────────────────────────────────────────
 package utils

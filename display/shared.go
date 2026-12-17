@@ -241,14 +241,14 @@ func imageFallbackScriptComponent(nonce string) templ.Component {
 	return utils.ScriptComponent(nonce, imageFallbackJS(), "image fallback script")
 }
 
-// relativeTimeJS returns the singleton JavaScript for live-updating relative
-// timestamps. Uses the native Intl.RelativeTimeFormat API for localization.
-// Runs every 30 seconds via setInterval and also listens to htmx:afterSettle
-// so newly-swapped <time> elements are formatted immediately after HTMX
-// content swaps.
+// relativeTimeJS returns the singleton JavaScript body for live-updating
+// relative timestamps, for utils.SingletonScriptComponent. Uses the native
+// Intl.RelativeTimeFormat API for localization. Runs every 30 seconds via
+// setInterval; newly-arrived <time> elements are formatted through the
+// writer's rebinder registry (the MutationObserver covers htmx swaps AND
+// Datastar patches — the former htmx:afterSettle listener only covered htmx).
 func relativeTimeJS() string {
-	return `if(!window.tcRelativeTimeAttached){window.tcRelativeTimeAttached=true;` +
-		`function tcRelativeTimeFormat(el){` +
+	return `function tcRelativeTimeFormat(el){` +
 		`var diff=(new Date(el.getAttribute('datetime'))-Date.now())/1000;` +
 		`var abs=Math.abs(diff),val,unit;` +
 		`if(abs<60){val=0;unit='second'}` +
@@ -264,16 +264,17 @@ func relativeTimeJS() string {
 		`}` +
 		`tcRelativeTimeTick();` +
 		`setInterval(tcRelativeTimeTick,30000);` +
-		`document.body.addEventListener('htmx:afterSettle',tcRelativeTimeTick);` +
-		`}` +
+		`__tcRebindRegister('RelativeTime',tcRelativeTimeTick);` +
 		"\n"
 }
 
 // relativeTimeScriptComponent renders the relative-time auto-refresh JS.
-// Singleton — only the first RelativeTime with AutoRefresh=true on the page
-// injects executable code; subsequent instances skip via the guard flag.
+// Singleton via utils.SingletonScriptComponent: the writer owns the page
+// guard, the nonce rules and the arrival rebinder (a <time> that first
+// arrives inside a Datastar patch or an htmx swap is formatted by the
+// observer replay, not only at page load).
 func relativeTimeScriptComponent(nonce string) templ.Component {
-	return utils.ScriptComponent(nonce, relativeTimeJS(), "relative time script")
+	return utils.SingletonScriptComponent(nonce, "RelativeTime", relativeTimeJS(), "relative time script")
 }
 
 // tableRowHrefJS returns the singleton JavaScript for clickable table rows.
@@ -414,16 +415,18 @@ func popoverPositionScriptComponent(nonce string) templ.Component {
 	return utils.ScriptComponent(nonce, popoverPositionJS(), "popover position script")
 }
 
-// tooltipAriaJS returns the singleton JavaScript that propagates
-// aria-describedby from a [data-tc-tooltip] wrapper to its first focusable
-// descendant and allows Escape to dismiss an active tooltip while focus stays
-// on the trigger. A <div> is not focusable, so screen readers ignore
-// aria-describedby set on the wrapper; copying it to the focusable trigger
-// (button, link, input) restores the association. Runs on load and on
-// htmx:afterSettle for dynamically swapped content.
+// tooltipAriaJS returns the singleton JavaScript body (for
+// utils.SingletonScriptComponent) that propagates aria-describedby from a
+// [data-tc-tooltip] wrapper to its first focusable descendant and allows
+// Escape to dismiss an active tooltip while focus stays on the trigger. A
+// <div> is not focusable, so screen readers ignore aria-describedby set on
+// the wrapper; copying it to the focusable trigger (button, link, input)
+// restores the association. Runs on load; newly-arrived wrappers are handled
+// through the writer's rebinder registry (the MutationObserver covers htmx
+// swaps AND Datastar patches — the former htmx:afterSettle listener only
+// covered htmx). The propagation is idempotent (hasAttribute guard).
 func tooltipAriaJS() string {
-	return `if(!window.tcTooltipAriaAttached){window.tcTooltipAriaAttached=true;` +
-		`function tcTooltipAriaSync(){` +
+	return `function tcTooltipAriaSync(){` +
 		`document.querySelectorAll("[data-tc-tooltip]").forEach(function(wrap){` +
 		`var desc=wrap.getAttribute("aria-describedby");` +
 		`if(!desc)return;` +
@@ -434,7 +437,7 @@ func tooltipAriaJS() string {
 		`});` +
 		`}` +
 		`tcTooltipAriaSync();` +
-		`document.body.addEventListener("htmx:afterSettle",tcTooltipAriaSync);` +
+		`__tcRebindRegister('TooltipAria',tcTooltipAriaSync);` +
 		// Viewport clamp: a bubble wider than the space on its preferred side
 		// overflows the viewport (pure CSS has no flip). Shift the bubble
 		// back inside with a runtime margin-left nudge — the same class of
@@ -477,14 +480,14 @@ func tooltipAriaJS() string {
 		`document.addEventListener("focusin",function(e){` +
 		`tcTooltipShow(e);` +
 		`});` +
-		`}` +
 		"\n"
 }
 
 // tooltipAriaScriptComponent renders the tooltip aria-describedby
-// propagation JS. Singleton, injected by the first Tooltip on the page.
+// propagation JS. Singleton via utils.SingletonScriptComponent (page guard,
+// nonce rules, arrival rebinder).
 func tooltipAriaScriptComponent(nonce string) templ.Component {
-	return utils.ScriptComponent(nonce, tooltipAriaJS(), "tooltip aria script")
+	return utils.SingletonScriptComponent(nonce, "TooltipAria", tooltipAriaJS(), "tooltip aria script")
 }
 
 // menuKeyboardNavJS returns the singleton JavaScript implementing the WAI-ARIA

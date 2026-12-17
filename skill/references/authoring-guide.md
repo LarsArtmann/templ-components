@@ -86,8 +86,12 @@ hand-maintain a second list. The icon counts in the docs regenerate via
 ### When interactivity needs JavaScript
 
 1. Native HTML first (`<details>`, `<form>`, `:target`/`:checked`). If yes, stop.
-2. One inline script through `utils.ScriptComponent`, guarded by a global singleton flag
-   (`window.tcXxxAttached`), event delegation on `document`, Escape/focus restore/click-outside.
+2. One singleton script through `utils.SingletonScriptComponent(nonce, name, body, errLabel)`:
+   the writer owns the page guard (`window.tc<name>Attached`) and the nonce rules, and the body
+   registers a rebinder (`__tcRebindRegister("<name>", fn)`) so the component ALSO binds when it
+   first arrives in an htmx swap or a Datastar patch (a rebinder gets the added element subtree
+   and must be idempotent per element). Event delegation on `document`, Escape/focus
+   restore/click-outside. A non-singleton inline script uses `utils.ScriptComponent`.
 3. Escape interpolated IDs with `strconv.Quote()` (see `validateDropdownID`).
 
 Full ladder: `docs/javascript-guide.md`; attachment rationale: ADR-0005.
