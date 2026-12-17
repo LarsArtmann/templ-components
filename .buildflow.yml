@@ -47,6 +47,15 @@ tool_options:
   go-version-auto-configure:
     respect_patch_floor: true
 
+exclude:
+  # Behaviour-probe evidence snapshots (2026-12-16, TODO_LIST #529): the
+  # committed bundle copies (datastar.js, htmx.min.js) are pinned minified
+  # artifacts — oxfmt exits 2 on them, and formatting would explode them;
+  # nothing imports these files, SHA256SUMS is their contract. The glob
+  # covers the whole dir: probe pages, results and run.sh are scenario-locked
+  # evidence, not a formatting surface (the dnsblockd app.min.css precedent).
+  - "docs/research/evidence/**"
+
 skip_steps:
   # go-version-auto-configure UNSKIPPED 2026-10-07: directives are
   # minor-form (go 1.27) everywhere after the lockstep bump, and gvac

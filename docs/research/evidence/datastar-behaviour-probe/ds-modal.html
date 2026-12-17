@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar probe: el.showModal() from an expression</title>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+
+<button id="s1" data-on:click="document.getElementById('d').showModal()">open</button>
+<dialog id="d">
+  <button id="s2" data-on:click="el.closest('dialog').close()">close</button>
+</dialog>
+
+<script type="module">
+const out = [];
+const log = (k, v) => out.push(k + '=' + v);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+try {
+  await sleep(300);
+  document.getElementById('s1').click();
+  await sleep(100);
+  const d = document.getElementById('d');
+  log('S1_SHOWMODAL_OPENS', String(d.open));
+  document.getElementById('s2').click();
+  await sleep(100);
+  log('S2_CLOSE_EXPRESSION', String(d.open));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

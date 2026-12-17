@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar 1.0.4 behaviour probe v2 (default eval mode)</title>
+<script type="module" src="datastar.js"></script>
+<style>
+  .dot-active { background: rgb(255, 0, 0); }
+</style>
+<script>
+  // Page-level helpers, the stand-in for the library's shared matcher / formatter scripts.
+  window.__probeClicks = 0;
+  window.__probeClick = () => { window.__probeClicks += 1; };
+  window.__fmtRel = (iso) => 'fmt(' + iso.slice(0, 10) + ')';
+  window.__match = (query, text) => text.toLowerCase().includes(query.toLowerCase());
+  window.__syncAria = (wrap) => {
+    const describedBy = wrap.getAttribute('aria-describedby');
+    const focusable = wrap.querySelector('button');
+    if (describedBy && focusable) focusable.setAttribute('aria-describedby', describedBy);
+  };
+  window.__throw = () => { throw new Error('probe-thrown'); };
+</script>
+</head>
+<body data-class:dark="$dark === true" data-signals="{dark: false}">
+<pre id="out">PENDING</pre>
+
+<!-- S1 image fallback -->
+<img id="s1" src="data:image/png;base64,AAAA" alt=""
+     data-tc-img-fallback="fallback-ok.png"
+     data-on:error="el.src = el.dataset.tcImgFallback">
+
+<!-- S2 dismiss -->
+<div id="s2wrap" role="alert">
+  <button id="s2btn" data-dismiss data-on:click="el.closest('[role=alert]').remove()">x</button>
+  <span id="s2txt">alert</span>
+</div>
+
+<!-- S5a carousel dot sync, direct Math call -->
+<div id="s5a" data-signals="{idx: 0}" style="width:100px">
+  <div id="s5atrack" style="overflow-x:auto;width:100px;display:flex"
+       data-on:scroll__debounce.100ms="$idx = Math.round(el.scrollLeft / el.offsetWidth)">
+    <div style="flex:0 0 100px;height:10px">a</div>
+    <div style="flex:0 0 100px;height:10px">b</div>
+    <div style="flex:0 0 100px;height:10px">c</div>
+  </div>
+  <output id="s5aout" data-text="$idx">?</output>
+  <span id="s5adot1" data-class:dot-active="$idx === 1">d1</span>
+</div>
+
+<!-- S5b the same with the pipe form -->
+<div id="s5b" data-signals="{idx: 0}" style="width:100px">
+  <div id="s5btrack" style="overflow-x:auto;width:100px;display:flex"
+       data-on:scroll__debounce.100ms="$idx = el.scrollLeft / el.offsetWidth | Math.round()">
+    <div style="flex:0 0 100px;height:10px">a</div>
+    <div style="flex:0 0 100px;height:10px">b</div>
+    <div style="flex:0 0 100px;height:10px">c</div>
+  </div>
+  <output id="s5bout" data-text="$idx">?</output>
+</div>
+
+<!-- S6 tabs-like state -->
+<div id="s6" data-signals="{tab: 'a'}">
+  <button id="s6b" data-on:click="$tab = 'b'"
+          data-attr:aria-selected="$tab === 'b' ? 'true' : 'false'">tab b</button>
+  <div id="s6panel" data-show="$tab === 'b'" style="display:none">panel b</div>
+</div>
+
+<!-- S7 slider sync: signal form -->
+<div id="s7" data-signals="{val: '0'}">
+  <input id="s7in" type="range" min="0" max="10" value="3" data-on:input="$val = el.value">
+  <output id="s7out" data-text="$val">0</output>
+</div>
+
+<!-- S21 slider sync: ref form (no signal) -->
+<div id="s21">
+  <input id="s21in" type="range" min="0" max="10" value="3" data-ref="slider">
+  <output id="s21out" data-text="#slider.value">0</output>
+</div>
+
+<!-- S9 control: the dash spelling names an unknown plugin and must stay inert -->
+<div id="s9" data-on-click="window.__probeDash = 'ran'"><button id="s9btn">c</button></div>
+
+<!-- S11 page-level helper call from an expression -->
+<button id="s11" data-on:click="__probeClick()">helper</button>
+
+<!-- S17 free global reachability -->
+<button id="s17" data-on:click="$nav = typeof navigator">nav</button>
+<output id="s17out" data-text="$nav">?</output>
+
+<!-- S14 relative time: init + interval, both through a page-level helper -->
+<time id="s14" datetime="2026-12-10T10:00:00Z"
+      data-init="el.textContent = __fmtRel(el.getAttribute('datetime'))"
+      data-on-interval__duration.200ms="el.textContent = __fmtRel(el.getAttribute('datetime'))">raw</time>
+
+<!-- S15 tooltip aria sync through a helper on arrival (inside the arrived subtree below) -->
+
+<!-- S20 filter list: input signal + data-show through a helper -->
+<div id="s20" data-signals="{q: ''}">
+  <input id="s20in" data-on:input="$q = el.value">
+  <div id="s20alpha" data-text="alpha" data-show="__match($q, 'alpha')">alpha</div>
+  <div id="s20beta" data-text="beta" data-show="__match($q, 'beta')">beta</div>
+</div>
+
+<!-- S18 theme toggle: class on an ancestor -->
+<button id="s18" data-on:click="$dark = !$dark">theme</button>
+
+<script type="module">
+const out = [];
+const log = (key, value) => out.push(key + '=' + value);
+const fmtErr = (err) => {
+  const raw = String((err && err.message) || err);
+  const context = err && err.context;
+  const meta = raw.match(/metadata=([^\s]+)/);
+  let decoded = '';
+  if (meta) { try { decoded = decodeURIComponent(meta[1]); } catch (_) { decoded = meta[1]; } }
+  return raw.split('\n')[0] + (decoded ? ' ' + decoded : '') + (context ? ' ' + JSON.stringify(context) : '');
+};
+window.addEventListener('error', (e) => out.push('ERR ' + fmtErr(e.error || e.message)));
+window.addEventListener('unhandledrejection', (e) => out.push('REJ ' + fmtErr(e.reason)));
+document.addEventListener('securitypolicyviolation', (e) => out.push('CSP ' + e.violatedDirective + ' ' + e.blockedURI));
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const byId = (id) => document.getElementById(id);
+const text = (id) => { const n = byId(id); return n ? n.textContent.trim() : 'MISSING'; };
+
+try {
+  await sleep(300);
+
+  // S3: arrival AFTER the runtime initialised, inserted with innerHTML (patch semantics).
+  const host = document.createElement('div');
+  host.id = 's3host';
+  host.innerHTML =
+    '<div id="s3" data-signals="{clicked: \'no\', scrolled: \'no\'}">' +
+    '<div id="s3a" data-init="el.dataset.probe = \'ran\'"></div>' +
+    '<div id="s3tip" aria-describedby="s3desc" data-init="__syncAria(el)"><button id="s3btn2">focusable</button></div>' +
+    '<span id="s3desc" role="tooltip">tip</span>' +
+    '<button id="s3btn" data-on:click="$clicked = \'yes\'">go</button>' +
+    '<output id="s3cout" data-text="$clicked">?</output>' +
+    '<div id="s3scr" style="height:5px;overflow-y:auto" data-on:scroll="$scrolled = \'yes\'"><div style="height:50px">x</div></div>' +
+    '<output id="s3dout" data-text="$scrolled">?</output>' +
+    '</div>';
+  document.body.append(host);
+  await sleep(200);
+  log('S3A_INIT_DOM_ASSIGNMENT', byId('s3a').dataset.probe || 'none');
+  log('S3E_TOOLTIP_ARIA_ON_ARRIVAL', byId('s3btn2').getAttribute('aria-describedby') || 'none');
+  byId('s3btn').click();
+  await sleep(100);
+  log('S3C_CLICK_ON_ARRIVED', text('s3cout'));
+  let nativeScrollFired = false;
+  byId('s3scr').addEventListener('scroll', () => { nativeScrollFired = true; });
+  byId('s3scr').scrollTop = 10;
+  await sleep(200);
+  log('S3D_NATIVE_SCROLL_EVENT_FIRED', nativeScrollFired);
+  log('S3D_SCROLL_ON_ARRIVED', text('s3dout'));
+
+  // S2
+  byId('s2btn').click();
+  await sleep(100);
+  log('S2A_DISMISS_CLOSEST_REMOVE', byId('s2wrap') ? 'still-there' : 'removed');
+
+  // S5
+  let trackNative = false;
+  byId('s5atrack').addEventListener('scroll', () => { trackNative = true; });
+  byId('s5atrack').scrollLeft = 100;
+  byId('s5btrack').scrollLeft = 100;
+  await sleep(500);
+  log('S5_NATIVE_SCROLL_EVENT_FIRED', trackNative);
+  log('S5A_IDX_MATH_CALL', text('s5aout'));
+  log('S5A_DOT1_ACTIVE_CLASS', byId('s5adot1').classList.contains('dot-active'));
+  log('S5B_IDX_PIPE_FORM', text('s5bout'));
+
+  // S6
+  byId('s6b').click();
+  await sleep(100);
+  log('S6_ARIA_SELECTED', byId('s6b').getAttribute('aria-selected'));
+  log('S6_PANEL_DISPLAY', getComputedStyle(byId('s6panel')).display);
+
+  // S7 / S21
+  for (const id of ['s7in', 's21in']) {
+    const input = byId(id);
+    input.value = '7';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  await sleep(100);
+  log('S7_OUTPUT_TEXT_SIGNAL_FORM', text('s7out'));
+  log('S21_OUTPUT_TEXT_REF_FORM', text('s21out'));
+
+  // S9 control
+  byId('s9btn').click();
+  await sleep(100);
+  log('S9_DASH_SPELLING', window.__probeDash || 'none (inert)');
+
+  // S11 / S17
+  byId('s11').click();
+  byId('s17').click();
+  await sleep(100);
+  log('S11_PAGE_HELPER_CALLS', String(window.__probeClicks));
+  log('S17_FREE_GLOBAL_NAVIGATOR', text('s17out'));
+
+  // S14
+  log('S14_RELATIVE_TIME_TEXT', text('s14'));
+
+  // S20
+  const filter = byId('s20in');
+  filter.value = 'al';
+  filter.dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(100);
+  log('S20_ALPHA_DISPLAY', getComputedStyle(byId('s20alpha')).display);
+  log('S20_BETA_DISPLAY', getComputedStyle(byId('s20beta')).display);
+
+  // S18
+  byId('s18').click();
+  await sleep(100);
+  log('S18_BODY_HAS_DARK_CLASS', document.body.classList.contains('dark'));
+
+  // S1 (last: give the failed image decode time to raise `error`)
+  log('S1_IMG_SRC', byId('s1').getAttribute('src'));
+
+  // S26: does one throwing expression abort activation of its arrived siblings?
+  const host2 = document.createElement('div');
+  host2.id = 's26host';
+  host2.innerHTML =
+    '<div id="s26">' +
+    '<div id="s26a" data-init="__throw()"></div>' +
+    '<output id="s26out" data-text="\'sibling-text\'">?</output>' +
+    '</div>';
+  document.body.append(host2);
+  await sleep(200);
+  log('S26_SIBLING_AFTER_THROWING_EXPRESSION', text('s26out'));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

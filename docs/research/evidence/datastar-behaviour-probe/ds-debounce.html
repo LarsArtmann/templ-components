@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar probe: data-on:input__debounce.150ms timing</title>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+
+<div data-signals="{n: 0}">
+  <input id="i" data-on:input__debounce.150ms="$n = ($n || 0) + 1">
+  <output id="o" data-text="$n">?</output>
+</div>
+
+<script type="module">
+const out = [];
+const log = (k, v) => out.push(k + '=' + v);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const text = () => document.getElementById('o')?.textContent.trim() ?? 'MISSING';
+try {
+  await sleep(300);
+  const i = document.getElementById('i');
+  i.value = 'a';
+  i.dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(50);
+  log('S1_BEFORE_WINDOW', text());
+  await sleep(350);
+  log('S2_AFTER_WINDOW_ONE_EVENT', text());
+  i.value = 'b';
+  i.dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(50);
+  i.value = 'c';
+  i.dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(350);
+  log('S3_TWO_EVENTS_COLLAPSED', text());
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

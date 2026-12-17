@@ -1,0 +1,73 @@
+Datastar 1.0.4 + htmx 2.0.11 behaviour probe (2026-12-16)
+==========================================================
+
+Environment: headless Chromium 158.0.8127.36 (--dump-dom, --virtual-time-budget=4000,
+--allow-file-access-from-files), file:// pages, driver scripts append lines to <pre id="out">.
+Bundles: datastar.js sha256 727844adfc825ee651fb93c544a2a739986f9a21820a94524b35f0cac470cf91
+(go-datastar/static v0.8.0), htmx.min.js sha256 d6fdc75f204e6bdefa99b69bf1e6d4ac69b8a364f77929f45c13476b4000f717
+(layout/static). Run: bash run.sh <page> <out.dom.html>.
+
+ds-probe3.html (default eval mode, clean page)
+  READY_AT_MS=104, early image error at 8 ms -> data-on:error missed it (src unchanged)
+  arrival after runtime ready (innerHTML append): data-init (DOM assignment + helper call),
+    data-on:click, per-element data-on:scroll (synthetic event), data-text  -> all applied
+  late-arriving broken image: data-on:error set the fallback src
+  dismiss  data-on:click="el.closest('[role=alert]').remove()"              -> removed
+  dot sync Math.round(el.scrollLeft / el.offsetWidth) and pipe form          -> 1
+  page-level helper call from an expression (__probeClick())                 -> 1 call
+  typeof navigator in an expression                                          -> object
+  data-on:click + data-class:dark on <body>                                  -> class set
+  data-init + data-on-interval__duration.200ms through a helper              -> both ran
+  data-on:input + data-show="__match($q, ...)"                               -> filtered
+  native scroll events do not fire in this headless mode (synthetic used)
+
+ds-csp.html (html data-nonce, script-src 'nonce-...', no unsafe-eval)
+  arrival init, click -> signal -> text, dismiss, helper call, class toggle, late image
+  fallback: all worked, no script-src violation
+
+ds-abort.html / ds-abort2.html
+  throwing data-init at page load: later elements AND later patches stay unactivated
+  throwing expression inside a patch: siblings in that patch skipped, later patch activates
+
+ds-imgfix.html
+  data-init rescue (!el.naturalWidth && el.complete) && (el.src = fallback): broken image
+  rescued, valid image untouched (0 error events); __once bounds repeat errors
+
+ds-probe.html / ds-probe2.html (first attempts, kept)
+  $el is a signal: "$.el.closest is not a function"; the element is `el`
+  #slider.value in data-text: GenerateExpression (private-field syntax)
+  data-on-click (dash spelling) is inert
+
+hx-csp.html (htmx 2.0.11, script-src 'nonce-HX1')
+  init htmx:load target: ["BODY"]; after htmx.swap: ["BODY","hx1"] (inserted node only)
+  script with a stamped nonce in swapped content: ran
+  script without nonce: blocked (one script-src-elem violation)
+  htmx.config.inlineScriptNonce set: script without nonce ran
+Bundle read: hx-on:* compiles with new Function("event", code); script re-creation copies
+every attribute, then overrides the nonce when inlineScriptNonce is configured.
+
+Second probe pack (2026-12-16 late evening, run from the committed copy)
+-------------------------------------------------------------------------
+ds-intl.html     Intl.RelativeTimeFormat in data-init -> "6 days ago";
+                 Intl.NumberFormat('de') in data-on:click -> "1.234,5"
+ds-modal.html    document.getElementById('d').showModal() from data-on:click
+                 opens the dialog; el.closest('dialog').close() closes it
+ds-validity.html data-on:blur__capture fires on a dispatched blur; the validity
+                 bridge works with the clear-first idiom (setCustomValidity('')
+                 BEFORE re-evaluating). The naive one-liner latches: once a
+                 custom error is set, validity.valid stays false and the
+                 message never clears.
+ds-debounce.html data-on:input__debounce.150ms fires once after the window;
+                 two input events 50 ms apart collapse into one firing.
+ds-clip.html     navigator.clipboard exists on file:// (secure context); the
+                 writeText promise settles and the rejection branch sets the
+                 signal ("err:NotAllowedError" in headless - a permission
+                 denial of the harness, not an expression limit).
+
+Also learned while writing the visualtest fixture (2026-12-17):
+  - `this` is undefined inside expressions. The element is ONLY `el`: an
+    arrival data-init written as this.dataset.ran='y' threw
+    ("Cannot set properties of undefined") and fail-stopped the rest of the
+    injected fragment (siblings never activated).
+  - `$el.closest` as a property READ does not throw (the read yields
+    something falsy); only CALLING it throws "$.el.closest is not a function".

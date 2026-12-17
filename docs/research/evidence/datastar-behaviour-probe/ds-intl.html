@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar probe: Intl inside expressions</title>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+
+<time id="s1" datetime="2026-12-10T10:00:00Z"
+      data-init="el.textContent = new Intl.RelativeTimeFormat('en').format(-6, 'day')">raw</time>
+
+<button id="s2" data-on:click="$n = new Intl.NumberFormat('de').format(1234.5)">fmt</button>
+<output id="s2out" data-text="$n">?</output>
+
+<script type="module">
+const out = [];
+const log = (k, v) => out.push(k + '=' + v);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const text = (id) => document.getElementById(id)?.textContent.trim() ?? 'MISSING';
+try {
+  await sleep(300);
+  log('S1_INTL_INIT_RELTIME', text('s1'));
+  document.getElementById('s2').click();
+  await sleep(100);
+  log('S2_INTL_CLICK_NUMBERFORMAT', text('s2out'));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>
