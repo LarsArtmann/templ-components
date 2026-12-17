@@ -434,20 +434,28 @@ func popoverPositionScriptComponent(nonce string) templ.Component {
 // the wrapper; copying it to the focusable trigger (button, link, input)
 // restores the association. Runs on load; newly-arrived wrappers are handled
 // through the writer's rebinder registry, which hands the rebinder the
-// arrived subtree root (plus the wrapper around it when the trigger alone
-// arrives inside an existing tooltip), so an arrival costs only that subtree
-// (the MutationObserver covers htmx swaps AND Datastar patches — the former
-// htmx:afterSettle listener only covered htmx). The propagation is idempotent
-// (hasAttribute guard). The body keeps its own function scope: none of its
-// names is a page global.
+// arrived subtree root plus the tooltip wrappers around it, so an arrival
+// costs only that subtree (the MutationObserver covers htmx swaps AND
+// Datastar patches — the former htmx:afterSettle listener only covered
+// htmx). The wrappers around the root are processed first, outermost first:
+// a wrapper describes only a focusable that has no description yet, so that
+// order gives a button shared by nested tooltips the same description a
+// page load would (e2e: TestNestedTooltipArrivalKeepsPageLoadOrder). The
+// propagation is idempotent (hasAttribute guard). The body keeps its own
+// function scope: none of its names is a page global.
 func tooltipAriaJS() string {
 	return `(function(){` +
 		`function tcTooltipAriaSync(root){` +
 		`var scope=root||document;` +
 		`var wraps=scope.querySelectorAll?[].slice.call(scope.querySelectorAll("[data-tc-tooltip]")):[];` +
 		`if(scope.matches&&scope.matches("[data-tc-tooltip]")&&wraps.indexOf(scope)<0)wraps.unshift(scope);` +
-		`var outer=root&&root.closest?root.closest("[data-tc-tooltip]"):null;` +
-		`if(outer&&wraps.indexOf(outer)<0)wraps.push(outer);` +
+		// The wrappers around the arrived root go FIRST, outermost first: a
+		// wrapper claims its first focusable descendant only when that
+		// descendant has no description yet, so the order decides which
+		// wrapper wins a button shared by nested tooltips. Document order
+		// (ancestors before descendants) is the order a page load produces.
+		`for(var a=root&&root.parentElement?root.parentElement.closest("[data-tc-tooltip]"):null;a;a=a.parentElement?a.parentElement.closest("[data-tc-tooltip]"):null){` +
+		`if(wraps.indexOf(a)<0)wraps.unshift(a);}` +
 		`wraps.forEach(function(wrap){` +
 		`var desc=wrap.getAttribute("aria-describedby");` +
 		`if(!desc)return;` +

@@ -129,7 +129,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   with the trigger.** The hotkey showed the dialog directly: the first Enter
   had no active item to activate until something was typed, and a reopen
   kept the previous query in the input. The hotkey, the trigger and a
-  consumer's `tc-palette-open` event now run the same opener.
+  consumer's `tc-palette-open` event now run the same opener. The hotkey
+  opens a closed palette and leaves an open one alone, so pressing it again
+  while typing does not cost the query.
 - **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,
   `icons.ArrowPath` and `icons.Bars3` render like any other icon, but a
   validator built on `NameIsValid` rejected them as unknown: the predicate
