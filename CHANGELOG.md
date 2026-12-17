@@ -18,8 +18,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   bound it. Carousel, RelativeTime (AutoRefresh) and Tooltip (the
   aria-describedby propagation) are migrated and drop their
   htmx:afterSettle-only listeners; a contract ratchet pins the migrated set
-  and keeps the remaining htmx subscriptions to the two listed files.
-  New script-emitting components must use the writer (docs/javascript-guide).
+  and holds the remaining htmx subscriptions to a per-event baseline in the
+  two listed files. A rebinder is handed the root of the arrived subtree and
+  confines its work to it, so one large patch costs one pass per subtree,
+  not a document scan per arrived element. New script-emitting components
+  must use the writer (docs/javascript-guide).
 - **Standalone error documents carry their own stylesheet.** `ErrorHandler`
   with `HTMLShell: true` and `WriteNotFound404Document` wrote a complete HTML
   document with no CSS in it, so the page a server actually emitted for an
@@ -115,11 +118,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **CommandPalette no longer listens for an undocumented `open-restore` event**
   on its dialog. Nothing in the library ever dispatched it and no document
   mentioned it, so the listener was unreachable code. To open a palette from
-  your own script, click its `[data-tc-palette-open]` trigger or call
-  `showModal()` on the dialog.
+  your own script, click its `[data-tc-palette-open]` trigger or dispatch
+  `tc-palette-open` on the dialog; both run the palette's own opener, which
+  resets the query and selects the first item before the dialog shows. A
+  bare `showModal()` skips that reset and is not the palette's opener.
 
 ### Fixed
 
+- **A palette opened with its Cmd/Ctrl+K hotkey now starts like one opened
+  with the trigger.** The hotkey showed the dialog directly: the first Enter
+  had no active item to activate until something was typed, and a reopen
+  kept the previous query in the input. The hotkey, the trigger and a
+  consumer's `tc-palette-open` event now run the same opener.
 - **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,
   `icons.ArrowPath` and `icons.Bars3` render like any other icon, but a
   validator built on `NameIsValid` rejected them as unknown: the predicate

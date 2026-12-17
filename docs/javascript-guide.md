@@ -124,7 +124,12 @@ rebinders (`__tcRebindRegister(name, fn)`) over every element subtree added
 to the page — so a component that first arrives inside a Datastar patch or an
 htmx swap is bound too, not only at page load (Carousel, RelativeTime and
 Tooltip are migrated; the migrated set is ratcheted by
-`internal/contract.TestSingletonScriptsArriveThroughTheWriter`).
+`internal/contract.TestSingletonScriptsArriveThroughTheWriter`). Two rules of
+that contract: a rebinder receives the root of the arrived subtree and
+confines its work to it (a document-wide pass belongs to a timer or the
+initial call, never to the rebinder), and the body keeps its own function
+scope (`(function(){ … })();`) because it runs at script top level inside the
+page guard, where a `var` would become a page global.
 
 ---
 

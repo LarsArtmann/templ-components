@@ -84,6 +84,13 @@ func CommandPaletteSizeIsValid(s CommandPaletteSize) bool {
 // visible options. Filtering is plain substring matching on the item text;
 // all highlighting toggles data attributes styled by compiled Tailwind
 // variants so no class names are assembled at runtime.
+//
+// Every way of opening a palette goes through ONE opener, the `open()` of
+// its own script: it resets the query, re-runs the filter (so Enter has an
+// active item on the very first opening) and only then shows the dialog. The
+// trigger button calls it directly; the hotkey and any consumer script
+// dispatch `tc-palette-open` on the dialog. A bare dialog.showModal() skips
+// all of that and is not the palette's opener.
 func commandPaletteJS(id string) string {
 	guard := "window.tcPaletteAttached"
 	escapedID := strconv.Quote(id)
@@ -91,7 +98,7 @@ func commandPaletteJS(id string) string {
 	return "if(!" + guard + "){" + guard + "=true;" +
 		"document.addEventListener('keydown',function(e){" +
 		"if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();" +
-		"document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){if(!d.open)d.showModal();});}}" +
+		"document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){d.dispatchEvent(new Event('tc-palette-open'));});}}" +
 		",true);" +
 		"}" +
 		"(function(id){" +
@@ -137,6 +144,7 @@ func commandPaletteJS(id string) string {
 		"else if(e.key==='Enter'){if(active){e.preventDefault();active.click();}}});}" +
 		"document.querySelectorAll('[data-tc-palette-open]').forEach(function(b){" +
 		"b.addEventListener('click',function(){open();});});" +
+		"d.addEventListener('tc-palette-open',function(){open();});" +
 		"})(" + escapedID + ");\n"
 }
 

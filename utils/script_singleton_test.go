@@ -109,3 +109,17 @@ func TestSingletonScriptRefusesBadName(t *testing.T) {
 		}
 	}
 }
+
+// TestSingletonScriptSurvivesTrailingLineComment pins the wrapper's closing
+// brace on its own line: a body that ends in a line comment would otherwise
+// comment the brace out and leave a script that cannot execute (found by the
+// PR #129 review, 2026-12-17).
+func TestSingletonScriptSurvivesTrailingLineComment(t *testing.T) {
+	t.Parallel()
+
+	js := utils.SingletonScriptJS("Setup", "window.ready=true; // setup")
+
+	if !strings.HasSuffix(js, " // setup\n}") {
+		t.Errorf("the closing brace must follow the body on a new line, tail: %q", js[max(0, len(js)-24):])
+	}
+}
