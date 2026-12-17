@@ -244,11 +244,18 @@ func imageFallbackScriptComponent(nonce string) templ.Component {
 // relativeTimeJS returns the singleton JavaScript body for live-updating
 // relative timestamps, for utils.SingletonScriptComponent. Uses the native
 // Intl.RelativeTimeFormat API for localization. Runs every 30 seconds via
-// setInterval; newly-arrived <time> elements are formatted through the
-// writer's rebinder registry (the MutationObserver covers htmx swaps AND
-// Datastar patches — the former htmx:afterSettle listener only covered htmx).
+// setInterval (one document-wide pass per tick, one formatter per language);
+// newly-arrived <time> elements are formatted through the writer's rebinder
+// registry, which hands the rebinder the arrived subtree root so an arrival
+// costs only that subtree, never a document scan per arrived element (the
+// MutationObserver covers htmx swaps AND Datastar patches — the former
+// htmx:afterSettle listener only covered htmx). The body keeps its own
+// function scope: none of its names is a page global.
 func relativeTimeJS() string {
-	return `function tcRelativeTimeFormat(el){` +
+	return `(function(){` +
+		`var tcRTFLang=null,tcRTF=null;` +
+		`function tcRelativeTimeFormatter(){var lang=document.documentElement.lang||'en';if(lang!==tcRTFLang){tcRTFLang=lang;tcRTF=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});}return tcRTF;}` +
+		`function tcRelativeTimeFormat(el){` +
 		`var diff=(new Date(el.getAttribute('datetime'))-Date.now())/1000;` +
 		`var abs=Math.abs(diff),val,unit;` +
 		`if(abs<60){val=0;unit='second'}` +
@@ -257,14 +264,18 @@ func relativeTimeJS() string {
 		`else if(abs<604800){val=Math.round(diff/86400);unit='day'}` +
 		`else if(abs<2592000){val=Math.round(diff/604800);unit='week'}` +
 		`else{el.textContent=new Date(el.getAttribute('datetime')).toLocaleDateString();return}` +
-		`el.textContent=new Intl.RelativeTimeFormat(document.documentElement.lang||'en',{numeric:'auto'}).format(val,unit);` +
+		`el.textContent=tcRelativeTimeFormatter().format(val,unit);` +
 		`}` +
-		`function tcRelativeTimeTick(){` +
-		`document.querySelectorAll('time[data-tc-relative]').forEach(tcRelativeTimeFormat);` +
+		`function tcRelativeTimeTick(root){` +
+		`var scope=root||document;` +
+		`var times=scope.querySelectorAll?[].slice.call(scope.querySelectorAll('time[data-tc-relative]')):[];` +
+		`if(scope.matches&&scope.matches('time[data-tc-relative]')&&times.indexOf(scope)<0)times.unshift(scope);` +
+		`times.forEach(tcRelativeTimeFormat);` +
 		`}` +
 		`tcRelativeTimeTick();` +
 		`setInterval(tcRelativeTimeTick,30000);` +
 		`__tcRebindRegister('RelativeTime',tcRelativeTimeTick);` +
+		`})();` +
 		"\n"
 }
 
@@ -422,12 +433,22 @@ func popoverPositionScriptComponent(nonce string) templ.Component {
 // <div> is not focusable, so screen readers ignore aria-describedby set on
 // the wrapper; copying it to the focusable trigger (button, link, input)
 // restores the association. Runs on load; newly-arrived wrappers are handled
-// through the writer's rebinder registry (the MutationObserver covers htmx
-// swaps AND Datastar patches — the former htmx:afterSettle listener only
-// covered htmx). The propagation is idempotent (hasAttribute guard).
+// through the writer's rebinder registry, which hands the rebinder the
+// arrived subtree root (plus the wrapper around it when the trigger alone
+// arrives inside an existing tooltip), so an arrival costs only that subtree
+// (the MutationObserver covers htmx swaps AND Datastar patches — the former
+// htmx:afterSettle listener only covered htmx). The propagation is idempotent
+// (hasAttribute guard). The body keeps its own function scope: none of its
+// names is a page global.
 func tooltipAriaJS() string {
-	return `function tcTooltipAriaSync(){` +
-		`document.querySelectorAll("[data-tc-tooltip]").forEach(function(wrap){` +
+	return `(function(){` +
+		`function tcTooltipAriaSync(root){` +
+		`var scope=root||document;` +
+		`var wraps=scope.querySelectorAll?[].slice.call(scope.querySelectorAll("[data-tc-tooltip]")):[];` +
+		`if(scope.matches&&scope.matches("[data-tc-tooltip]")&&wraps.indexOf(scope)<0)wraps.unshift(scope);` +
+		`var outer=root&&root.closest?root.closest("[data-tc-tooltip]"):null;` +
+		`if(outer&&wraps.indexOf(outer)<0)wraps.push(outer);` +
+		`wraps.forEach(function(wrap){` +
 		`var desc=wrap.getAttribute("aria-describedby");` +
 		`if(!desc)return;` +
 		`var focusable=wrap.querySelector('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');` +
@@ -480,6 +501,7 @@ func tooltipAriaJS() string {
 		`document.addEventListener("focusin",function(e){` +
 		`tcTooltipShow(e);` +
 		`});` +
+		`})();` +
 		"\n"
 }
 

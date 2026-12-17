@@ -142,12 +142,20 @@ setTimeout(function(){r.carouselIdx=document.getElementById('carout').textConten
 },200);});`,
 			)
 	case "abort":
+		// The late subtree sits in a <template> (inert until cloned) and is
+		// inserted by plain page script on a timer, NOT through a datastar-ready
+		// hook: the throwing init is expected to stop the runtime before it ever
+		// dispatches datastar-ready, so a hook there never fires and "stayed
+		// unactivated" would hold only because nothing arrived (PR #129 review).
 		body = `<div id="boom" data-init="throw new Error('boom-init')"></div>` +
 			`<div id="good" data-init="el.dataset.ran='y'"></div>` +
-			`<div id="ph1">ph1</div>` +
-			`<button id="patch1" data-on:click="@get('/api/patch-clean-1')">p1</button>` +
-			inlineScript(strict, nonce, `document.addEventListener('datastar-ready',function(){
-setTimeout(function(){document.getElementById('patch1').click();},200);});`)
+			`<template id="late-tpl"><div id="good3" data-init="el.dataset.ran='y'">` +
+			`<button id="good3btn" data-on:click="document.getElementById('good3out').textContent='clicked'"></button>` +
+			`<span id="good3out"></span></div></template>` +
+			inlineScript(strict, nonce, `setTimeout(function(){`+
+				`document.body.appendChild(document.getElementById('late-tpl').content.cloneNode(true));`+
+				`setTimeout(function(){document.getElementById('good3btn').click();},200);`+
+				`},200);`)
 	case "patchabort":
 		body = `<div id="ph1">ph1</div><div id="ph2">ph2</div>` +
 			`<button id="patchbad" data-on:click="@get('/api/patch-bad')">pb</button>` +

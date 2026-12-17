@@ -113,7 +113,21 @@ func TestRelativeTimeJSLocaleContract(t *testing.T) {
 
 	js := relativeTimeJS()
 
-	utils.AssertContains(t, js, "new Intl.RelativeTimeFormat(document.documentElement.lang||'en'")
-	utils.AssertContains(t, js, "{numeric:'auto'}")
+	// One formatter per language, rebuilt only when the document language
+	// changes: a formatter per element per tick was the largest cost of a
+	// document-wide pass.
+	utils.AssertContains(t, js, "var lang=document.documentElement.lang||'en'")
+	utils.AssertContains(t, js, "tcRTF=new Intl.RelativeTimeFormat(lang,{numeric:'auto'})")
+	utils.AssertContains(t, js, "tcRelativeTimeFormatter().format(val,unit)")
 	utils.AssertContains(t, js, "toLocaleDateString()")
+
+	// The rebinder is handed the arrived subtree root and must confine its
+	// work to it; only the timer and the initial call run over the document.
+	utils.AssertContains(t, js, "function tcRelativeTimeTick(root){var scope=root||document;")
+	utils.AssertContains(
+		t,
+		js,
+		"scope.querySelectorAll?[].slice.call(scope.querySelectorAll('time[data-tc-relative]')):[]",
+	)
+	utils.AssertContains(t, js, "__tcRebindRegister('RelativeTime',tcRelativeTimeTick);")
 }

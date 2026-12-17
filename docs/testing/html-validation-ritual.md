@@ -42,7 +42,7 @@ bumped. That red is the trigger for this ritual:
    `HTML validation clean: N golden files, M documented ignore classes.`
    Local and CI report the same thing because they run the same jar.
 
-## Per-class ledger (2026-12-16, vnu 26.12.12 / pinned)
+## Per-class ledger (2026-12-17, vnu 26.12.17 / pinned)
 
 Raw errors: 130 over 371 goldens; ALL absorbed by the 3 arms (gate green).
 
@@ -56,3 +56,10 @@ Decision rule for prune candidates: an arm stays only while it has hits under
 the pinned build. The 2026-12-16 bump from vnu 20.6.30 (the build the local
 gate ran before the pin, bundled by the nixpkgs html5validator) pruned the
 other 10 arms, all at 0 hits under 26.12.12.
+
+Re-triaged on 2026-12-17 after the pin moved 26.12.12 → 26.12.17 (CI's HTML
+job downloads the latest release, so the old pin failed every pull request
+before it checked a file): 371 goldens, 130 raw errors, the same number as
+under 26.12.12 — 124 attribute errors (the `hx-*` and `interestfor` arms) and
+6 body-style rules — and the gate reports the same 3 ignore classes. No prune
+candidate, so only `scripts/vnu-version.txt` moved.
