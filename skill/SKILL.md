@@ -236,7 +236,7 @@ done
 (cd visualtest && GOWORK=off go test ./...)   # compile check; `nix run .#visual` for real runs
 
 # Pre-push CI reproduction (read the VERDICT line, then push immediately)
-scripts/ci-repro.sh --lint --css --website
+scripts/ci-repro.sh --lint --css --html --website
 ```
 
 `nix run .#test` runs `go test ./... -count=1 -race` from the repo root: fast and useful, but

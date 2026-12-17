@@ -31,8 +31,10 @@ for mod in utils icons errorpage charts/echarts datastar htmx; do (cd "$mod" && 
 # RITUAL (M03): never push on a "should be green" — run this at the exact commit about to be
 # pushed, read "VERDICT: PASS (exit 0)", then push IMMEDIATELY (the daemon races commits onto
 # master between verify and push — re-verify the new tip if `git status -sb` moved). A bare
-# "tests pass" is not a verdict; green must name its lanes.
-scripts/ci-repro.sh --lint --css --website
+# "tests pass" is not a verdict; green must name its lanes — `--html` included: CI's HTML job
+# downloads the LATEST Nu Html Checker, so the day upstream ships a release the pin
+# (`scripts/vnu-version.txt`) fails every PR (2026-12-17): re-triage, bump the pin, rerun.
+scripts/ci-repro.sh --lint --css --html --website
 
 # Library coverage — TWO numbers, never quote raw as "the library's coverage".
 # Figures are single-sourced in scripts/coverage-baseline.txt (regenerate with
