@@ -430,6 +430,14 @@ tokens below are the provable ones (all in `TestPinnedRuntimeBundleContract`):
   log line, no error event. `data-on-click="..."` therefore names an unknown
   plugin `on-click` and is inert markup (this exact spelling shipped in a
   consumer). The only correct spelling is `data-on:click`.
+- **`data-model` does not exist in the pinned runtime** (the string `model`
+  is absent from the 1.0.4 bundle; v1 renamed the plugin to `bind`). An
+  `<input data-model="q">` is inert markup under that silent-drop rule: the
+  signal never changes. The v1 spelling is `data-bind="q"` (or the keyed form
+  `data-bind:q`), proven in the browser on 2026-12-17 — the same input driven
+  through `data-bind` updates the signal and every `data-show`/`data-text`
+  expression that reads it (`visualtest/datastar_helpers_e2e_test.go`). Pre-v1
+  documentation and examples that say `data-model` are the trap.
 - **`data-class` takes an OBJECT of class names to booleans** (same audit):
   with no key the plugin evaluates the expression, iterates the result with
   `for...in`, and splits each key on whitespace; a truthy key adds its
