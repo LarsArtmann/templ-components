@@ -4,11 +4,14 @@ import (
 	"context"
 	"crypto/rand"
 	"encoding/hex"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"path/filepath"
 	"runtime"
+	"slices"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -101,8 +104,12 @@ func htmxNonceServer(t *testing.T, inlineConfigNonce bool) (*httptest.Server, *h
 					`<script id="unstamped">window.__unstampedListed=true;</script>` +
 					`<script id="loader" nonce="` + nonce + `">window.__fragLoaded=true;</script>`))
 		default:
+			// style-src allows inline styles on purpose: htmx injects its
+			// default indicator <style> without a nonce, and under
+			// `style-src 'self'` that unrelated violation would satisfy any
+			// "a violation was recorded" check.
 			w.Header().Set("Content-Security-Policy",
-				"default-src 'none'; script-src 'nonce-"+nonce+"' 'report-sample'; style-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
+				"default-src 'none'; script-src 'nonce-"+nonce+"' 'report-sample'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'")
 			w.Header().Set("Content-Type", "text/html; charset=utf-8")
 			_, _ = w.Write(page)
 		}
@@ -134,18 +141,30 @@ func TestHtmxFragmentScriptNonceCSP(t *testing.T) {
 	}
 
 	var (
-		stampedRan  string
-		fragLoaded  string
-		violations  string
-		loadTargets string
+		stampedRan     string
+		fragLoaded     string
+		unstampedRan   string
+		violationsJSON string
+		loadsJSON      string
 	)
 	if err := chromedp.Do(ctx,
 		evalExprInto(`String(window.__stampedRan === true)`, &stampedRan),
 		evalExprInto(`String(window.__fragLoaded === true)`, &fragLoaded),
-		evalExprInto(`JSON.stringify(window.__cspViolations)`, &violations),
-		evalExprInto(`JSON.stringify(window.__loads)`, &loadTargets),
+		evalExprInto(`String(window.__unstampedListed === true)`, &unstampedRan),
+		evalExprInto(`JSON.stringify(window.__cspViolations)`, &violationsJSON),
+		evalExprInto(`JSON.stringify(window.__loads)`, &loadsJSON),
 	); err != nil {
 		t.Fatalf("collect: %v", err)
+	}
+
+	var violations, loads []string
+
+	if err := json.Unmarshal([]byte(violationsJSON), &violations); err != nil {
+		t.Fatalf("decode CSP violations %q: %v", violationsJSON, err)
+	}
+
+	if err := json.Unmarshal([]byte(loadsJSON), &loads); err != nil {
+		t.Fatalf("decode htmx:load targets %q: %v", loadsJSON, err)
 	}
 
 	if hits.swap.Load() != 1 {
@@ -157,17 +176,34 @@ func TestHtmxFragmentScriptNonceCSP(t *testing.T) {
 	}
 
 	if fragLoaded != "true" {
-		t.Errorf("the stamped script inside the fragment did not run (fragment htmx:load listener dead)")
+		t.Errorf("a second stamped script in the same fragment must run as well (first stamped ran: %s)", stampedRan)
 	}
 
-	if loadTargets == "" || loadTargets == "null" {
-		t.Errorf("no htmx:load targets recorded: %s", loadTargets)
+	// The initial <body> event and the inserted fragment's own event are two
+	// different targets. A recorded `[]` used to pass the old "not empty"
+	// check, so a runtime that stopped dispatching htmx:load stayed green.
+	if !slices.Contains(loads, "BODY") {
+		t.Errorf("htmx:load must fire once for <body> at init, recorded targets: %v", loads)
 	}
 
-	if violations == "[]" {
+	if !slices.Contains(loads, "frag") {
+		t.Errorf("htmx:load must fire for the inserted fragment, recorded targets: %v", loads)
+	}
+
+	// Blocked means BOTH: the script did not run, and the browser reported a
+	// script-src violation for that script. The hazard arm of this file
+	// (inlineScriptNonce set) is the negative control: there the same script
+	// runs, so "did not run" below is a real distinction.
+	if unstampedRan == "true" {
+		t.Errorf("an unstamped inline script RAN under a nonce-only script-src")
+	}
+
+	if !slices.ContainsFunc(violations, func(v string) bool {
+		return strings.HasPrefix(v, "script-src") && strings.Contains(v, "__unstampedListed")
+	}) {
 		t.Errorf(
-			"expected the unstamped inline script to be BLOCKED (no script-src violation recorded: %s)",
-			violations,
+			"expected a script-src violation for the unstamped inline script, recorded: %v (ran: %s)",
+			violations, unstampedRan,
 		)
 	}
 }

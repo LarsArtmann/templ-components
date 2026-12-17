@@ -39,12 +39,26 @@ var ErrSingletonName = errors.New(
 //
 //	__tcRebindRegister("RelativeTime", tcRelativeTimeTick);
 //
-// A rebinder receives one argument, the added element subtree root, and must
-// be idempotent per element (guard each element with a dataset flag or use an
-// idempotent operation — formatting a <time> twice is fine, double-binding a
-// listener is not). Registration is optional: scripts that cannot express a
-// subtree rebinder simply do not call the helper and keep today's
-// page-load-only behaviour.
+// A rebinder receives one argument, the added element that is the root of an
+// arrived subtree, and must:
+//
+//   - confine its work to that root, its descendants and (when the root lands
+//     INSIDE an existing component) the component wrapper around it. It is
+//     called once per added element, so a document-wide rescan per call turns
+//     one large patch into added x live-element work; a document-wide pass
+//     belongs to a timer or the initial call, never to the rebinder, and
+//   - be idempotent per element (guard each element with a dataset flag or
+//     use an idempotent operation — formatting a <time> twice is fine,
+//     double-binding a listener is not).
+//
+// Registration is optional: scripts that cannot express a subtree rebinder
+// simply do not call the helper and keep today's page-load-only behaviour.
+//
+// The body runs at script top level, inside the page guard's `if` block: a
+// `var` or a function declaration in it becomes a page global. Wrap the body
+// in a function scope (`(function(){ ... })();`) unless a name is meant to be
+// public; the rebinder registry keeps a closure alive, so registering from
+// inside it is fine.
 //
 // The observer is installed lazily by the first singleton on the page and
 // swallows per-rebinder errors, so one broken rebinder cannot stop the others.
@@ -95,7 +109,10 @@ func singletonScriptJS(name, body string) string {
 	b.WriteString("if(!window.tc" + name + "Attached){window.tc" + name + "Attached=true;")
 	b.WriteString(singletonsPreamble)
 	b.WriteString(body)
-	b.WriteString("}")
+	// A newline before the closing brace: a body that ends in a line comment
+	// (`window.x = true; // setup`) would otherwise comment the brace out and
+	// leave a script that cannot execute.
+	b.WriteString("\n}")
 
 	return b.String()
 }

@@ -54,6 +54,16 @@ func TestLibraryCarouselArrivesThroughDatastarPatch(t *testing.T) {
 	step("navigate", chromedp.Navigate(srv.URL+"/"))
 	step("runtime-ready", pollTrue(`window.__dsReady === true`))
 	step("script-bound", pollTrue(`window.tcCarouselAttached === true`))
+	// The body keeps its own function scope: a leaked `var activeDot` would
+	// have collided with the consumer page's top-level `const activeDot` (a
+	// SyntaxError before any listener was installed) and would show up here.
+	step(
+		"no-page-globals",
+		pollTrue(
+			`typeof window.activeDot === 'undefined' && typeof window.idleDot === 'undefined'`+
+				` && typeof window.tcBindTracks === 'undefined' && typeof window.tcUpdateDots === 'undefined'`,
+		),
+	)
 	step("click-add", chromedp.Click("#add", chromedp.NodeVisible))
 	step("patch-arrived", pollTrue(`!!document.getElementById('arrived')`))
 	step("track-bound", pollTrue(`document.querySelector('#arrived [data-tc-carousel-track]').dataset.tcBound === '1'`))
@@ -150,7 +160,8 @@ func arrivalServer(t *testing.T, nonce string) *httptest.Server {
 		props.HeadContent = templ.ComponentFunc(func(_ context.Context, w io.Writer) error {
 			_, err := io.WriteString(
 				w,
-				`<script nonce="`+nonce+`">window.__cspViolations=[];document.addEventListener('securitypolicyviolation',function(e){window.__cspViolations.push(e.effectiveDirective);});`+
+				`<script nonce="`+nonce+`">const activeDot='consumer';const idleDot='consumer';`+
+					`window.__cspViolations=[];document.addEventListener('securitypolicyviolation',function(e){window.__cspViolations.push(e.effectiveDirective);});`+
 					`window.__dsReady=false;document.addEventListener('datastar-ready',function(){window.__dsReady=true;},{once:true});</script>`,
 			)
 

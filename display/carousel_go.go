@@ -5,10 +5,13 @@ package display
 // dots, keyboard navigation (RTL-aware), and scrollend (with a
 // scroll+debounce fallback) dot sync. The writer owns the page guard, the
 // nonce rules (an empty nonce OMITS the attribute — issues #7/#9/#24) and the
-// arrival rebinder: tcBindTracks is idempotent per track (dataset guard), so
-// a carousel that first arrives inside a Datastar patch or an htmx swap gets
-// its tracks bound by the observer replay instead of only at page load.
-const carouselJS = `
+// arrival rebinder: tcBindTracks binds only the tracks inside the subtree it
+// is handed (idempotent per track, dataset guard), so a carousel that first
+// arrives inside a Datastar patch or an htmx swap gets its tracks bound by the
+// observer replay instead of only at page load, and one large patch costs one
+// pass per arrived subtree, not one document scan per arrived element. The
+// body keeps its own function scope: none of its names is a page global.
+const carouselJS = `(function(){
 			var activeDot='h-2 w-2 rounded-full bg-accent-600 dark:bg-accent-500';
 			var idleDot='h-2 w-2 rounded-full bg-gray-400/60 dark:bg-gray-500/60';
 			function tcCarouselTrack(c){return c.querySelector('[data-tc-carousel-track]');}
@@ -51,8 +54,11 @@ const carouselJS = `
 			else if((!rtl&&e.key==='ArrowRight')||(rtl&&e.key==='ArrowLeft'))tcCarouselGo(c,idx+1);
 			else tcCarouselGo(c,idx-1);
 			});
-			function tcBindTracks(){
-			document.querySelectorAll('[data-tc-carousel-track]').forEach(function(track){
+			function tcBindTracks(root){
+			var scope=root||document;
+			var tracks=scope.querySelectorAll?[].slice.call(scope.querySelectorAll('[data-tc-carousel-track]')):[];
+			if(scope.matches&&scope.matches('[data-tc-carousel-track]')&&tracks.indexOf(scope)<0)tracks.unshift(scope);
+			tracks.forEach(function(track){
 			if(track.dataset.tcBound)return;track.dataset.tcBound='1';
 			if('onscrollend' in window){
 			track.addEventListener('scrollend',function(){tcUpdateDots(track);});
@@ -62,4 +68,5 @@ const carouselJS = `
 			});
 			}
 			tcBindTracks();
-			__tcRebindRegister('Carousel',tcBindTracks);`
+			__tcRebindRegister('Carousel',tcBindTracks);
+			})();`
