@@ -88,6 +88,26 @@ flowchart LR
 
 ## Comprehensive plan (30 to 100 minutes per task)
 
+## Execution status (2026-12-17)
+
+Branch `feat/behaviour-ladder-arrival` (rebuilt from `origin/master` in an isolated worktree;
+the old branch `fix/todo-521-lint-followup` stays where it was).
+
+| State                    | Milestones                                                                                                                                              |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| DONE                     | M1, M2, M3, M4, M5, M7, M8, M9, M10, M11, M13, M14, M15, M19, M20, M21, M12                                                                             |
+| DONE in part             | M17 (research index dated, status README stamped; the duplicate `### Fixed` heading was fixed on master before this plan ran)                           |
+| DONE                     | M18 (`scripts/runtime-probe.sh`, the sixth plan-authoring checklist item, the daemon data point recorded in the status reports)                         |
+| NOT RUN                  | M16 (Chromium-only proof; time-box it or record the waiver)                                                                                             |
+| PARTIAL                  | M22 (`open-restore` listener deleted, the §7.6 sleep ratchet shipped as `TestLiteralSleepRatchet`; only the `tc:<component>:<verb>` convention is open) |
+| OWNER-GATED, not started | M23 to M27 (`docs/research/behaviour-ladder-decisions.md` D1/D2)                                                                                        |
+
+M20 and M21 landed as one mechanism: `utils.SingletonScriptComponent` (page guard, nonce rules,
+one shared MutationObserver replaying registered rebinders), with Carousel, RelativeTime and
+Tooltip migrated and all three browser-proven on Datastar arrival (`visualtest/arrival_e2e_test.go`,
+`arrival_more_e2e_test.go`). M6 (`scripts/ci-repro.sh --lint --css --website` at the pushed tip)
+runs last.
+
 Sorted by importance, impact, effort, customer value. Effort S under 1 h, M 1 to 2 h.
 Value: C consumer sees it, K keeps the repo honest, I internal.
 
