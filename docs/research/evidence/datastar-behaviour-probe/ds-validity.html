@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar probe: blur__capture validity bridge</title>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+
+<input id="v" type="email" required value="bad"
+       data-on:blur__capture="el.setCustomValidity(''); if (!el.validity.valid) { el.setCustomValidity('not an email') }; document.getElementById('vout').textContent = 'valid:' + el.checkValidity() + ';msg:' + (el.validationMessage || 'none').slice(0, 40)">
+<output id="vout">?</output>
+
+<script type="module">
+const out = [];
+const log = (k, v) => out.push(k + '=' + v);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+try {
+  await sleep(300);
+  document.getElementById('v').dispatchEvent(new Event('blur'));
+  await sleep(100);
+  log('S1_BLUR_CAPTURE_INVALID', document.getElementById('vout')?.textContent.trim() ?? 'MISSING');
+  const v = document.getElementById('v');
+  v.value = 'ok@example.com';
+  v.dispatchEvent(new Event('blur'));
+  await sleep(100);
+  log('S2_BLUR_CAPTURE_VALID', document.getElementById('vout')?.textContent.trim() ?? 'MISSING');
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

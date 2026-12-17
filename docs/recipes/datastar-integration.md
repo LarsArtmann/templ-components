@@ -277,6 +277,17 @@ They work identically in HTMX and Datastar apps:
 Only the `htmx` package's 8 components are HTMX-specific. Replace them with
 their Datastar equivalents as shown above.
 
+**Script-bearing components need re-activation (known gap).** Components whose
+behaviour ships as a `<script>` (carousel, relative time, tooltip aria sync,
+image fallback, …) attach at page load. A fragment that arrives through a
+Datastar patch carries no executable scripts, so an instance that first
+appears inside a patch stays inert until its script re-arms (tracked in
+TODO_LIST #523/#524). Hand-written `data-*` attributes do not have this
+problem — attributes activate on arrival — but a throwing expression at page
+load is fail-stop: every later element of the document stays unactivated, so
+exercise each hand-written expression once before shipping it
+([runtime facts](../datastar-runtime-facts.md)).
+
 ---
 
 ## Coexistence: HTMX + Datastar on the same page

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar 1.0.4: image fallback forms (early error, once modifier, valid-image control)</title>
+<script>
+  window.__t0 = performance.now();
+  window.__errorCounts = {};
+  document.addEventListener('error', (e) => { const id = e.target.id || '?'; window.__errorCounts[id] = (window.__errorCounts[id] || 0) + 1; }, true);
+  document.addEventListener('datastar-ready', () => { window.__readyAt = Math.round(performance.now() - window.__t0); });
+</script>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+<img id="plainEarly" src="data:image/png;base64,AAAA" alt="" data-tc-img-fallback="plain-early.png"
+     data-on:error="el.src = el.dataset.tcImgFallback">
+<img id="rescuedEarly" src="data:image/png;base64,AAAA" alt="" data-tc-img-fallback="rescued-early.png"
+     data-on:error__once="el.src = el.dataset.tcImgFallback"
+     data-init="(!el.naturalWidth && el.complete) && (el.src = el.dataset.tcImgFallback)">
+<img id="valid" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" width="1" height="1"
+     data-tc-img-fallback="never.png"
+     data-on:error__once="el.src = el.dataset.tcImgFallback"
+     data-init="(!el.naturalWidth && el.complete) && (el.src = el.dataset.tcImgFallback)">
+<script type="module">
+const out = [];
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const byId = (id) => document.getElementById(id);
+window.addEventListener('error', (e) => out.push('ERR ' + String((e.error && e.error.message) || e.message).split('\n')[0]));
+try {
+  await sleep(300);
+  const host = document.createElement('div');
+  host.innerHTML = '<img id="lateOnce" src="data:image/png;base64,AAAA" alt="" data-tc-img-fallback="late-once.png" data-on:error__once="el.src = el.dataset.tcImgFallback">';
+  document.body.append(host);
+  await sleep(400);
+  out.push('READY_AT_MS=' + window.__readyAt);
+  for (const id of ['plainEarly', 'rescuedEarly', 'valid', 'lateOnce']) {
+    out.push(id + ': src=' + byId(id).getAttribute('src') + ' errorEvents=' + (window.__errorCounts[id] || 0));
+  }
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

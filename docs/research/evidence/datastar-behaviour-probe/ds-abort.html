@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar 1.0.4: does one throwing expression stop the rest?</title>
+<script>
+  window.__throw = () => { throw new Error('probe-thrown'); };
+</script>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+<div id="a" data-init="__throw()"></div>
+<output id="b" data-text="'b-activated'">?</output>
+<button id="bbtn" data-on:click="$b = 'clicked'">b</button>
+<output id="bout" data-text="$b">?</output>
+<script type="module">
+const out = [];
+const log = (key, value) => out.push(key + '=' + value);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const text = (id) => { const n = document.getElementById(id); return n ? n.textContent.trim() : 'MISSING'; };
+try {
+  await sleep(300);
+  document.getElementById('bbtn').click();
+  await sleep(100);
+  log('ABORT_B_TEXT_AFTER_THROWING_A', text('b'));
+  log('ABORT_B_CLICK_AFTER_THROWING_A', text('bout'));
+  const host = document.createElement('div');
+  host.innerHTML = '<output id="c" data-text="\'c-activated\'">?</output>';
+  document.body.append(host);
+  await sleep(200);
+  log('ABORT_C_LATE_ARRIVAL', text('c'));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

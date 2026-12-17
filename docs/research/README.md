@@ -17,7 +17,7 @@ corrections are the case study).
 
 ## Notes
 
-- [componentjs-analysis.md](componentjs-analysis.md) — what templ-components can learn from rse/componentjs, the owner's behaviour ladder, and the htmx/Datastar native-behaviour review.
+- [componentjs-analysis.md](componentjs-analysis.md) (2026-12-16/17) — what templ-components can learn from rse/componentjs, the owner's behaviour ladder, and the browser-probe evidence in [evidence/datastar-behaviour-probe/](evidence/datastar-behaviour-probe/) (nine + five probe pages, `run.sh`, `RESULTS.txt`, pinned bundle sha256s); verdict markers (`proven` = browser-proven, `candidate`, `⫱` = owner-gated) are defined in the note's own legend.nd the htmx/Datastar native-behaviour review.
 - [css-subgrid.md](css-subgrid.md) — CSS subgrid status and templ-components implications.
 - [datastar-integration-analysis.md](datastar-integration-analysis.md) — how templ-components could benefit from Datastar.
 - [direction-context-propagation.md](direction-context-propagation.md) — shadcn-templ's DirectionProvider pattern comparison (RTL).

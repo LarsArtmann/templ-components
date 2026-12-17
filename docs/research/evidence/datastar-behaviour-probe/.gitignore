@@ -1,0 +1,3 @@
+# Regenerable probe outputs: run.sh writes them beside the pages.
+*.dom.html
+*.dom.html.stderr

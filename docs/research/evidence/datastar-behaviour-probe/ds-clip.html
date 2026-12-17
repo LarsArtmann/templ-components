@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar probe: async APIs from expressions (clipboard)</title>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+
+<button id="s1" data-on:click="try { $r = 'has-api:' + (navigator.clipboard ? 'yes' : 'no') } catch (e) { $r = 'sync-throw:' + e.message }">api</button>
+<button id="s2"
+        data-on:click="navigator.clipboard.writeText('probe').then(() => { $w = 'ok' }, (e) => { $w = 'err:' + e.name })">copy</button>
+<output id="s1out" data-text="$r">?</output>
+<output id="s2out" data-text="$w">?</output>
+
+<script type="module">
+const out = [];
+const log = (k, v) => out.push(k + '=' + v);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const logs = [];
+const orig = console.error;
+console.error = (...a) => { logs.push(a.map(String).join(' ').slice(0, 120)); orig(...a); };
+try {
+  log('S0_IS_SECURE_CONTEXT', String(window.isSecureContext));
+  await sleep(300);
+  document.getElementById('s1').click();
+  await sleep(150);
+  log('S1_API_PRESENCE', document.getElementById('s1out')?.textContent.trim() ?? 'MISSING');
+  document.getElementById('s2').click();
+  await sleep(600);
+  log('S2_WRITE_RESULT', document.getElementById('s2out')?.textContent.trim() ?? 'MISSING');
+  log('S3_CONSOLE_ERRORS', String(logs.length));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

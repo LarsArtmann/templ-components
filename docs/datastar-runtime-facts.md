@@ -452,9 +452,15 @@ tokens below are the provable ones (all in `TestPinnedRuntimeBundleContract`):
   signal store at init, which is how a server-rendered component seeds its
   initial state (`datastar.SignalChip`).
 - **In an expression the element is `el`, the event `evt`, the signals `$`**
-  (headless-Chromium probe of the pinned bundle, 2026-12-16; parameters read
+  (headless-Chromium probe of the pinned bundle, 2026-12-16; probe pages,
+  `run.sh` and bundle checksums committed under
+  `docs/research/evidence/datastar-behaviour-probe/`; parameters read
   from the bundle). `$el` is not the element: it reads as a signal named `el`
-  and fails at run time with `$.el.closest is not a function`.
+  and fails at run time with `$.el.closest is not a function`. Property
+  READS on `$el` do not throw (only calls do). `this` is undefined inside
+  expressions: an arrival `data-init` written as `this.dataset.ran=…`
+  threw ("Cannot set properties of undefined") and fail-stopped the rest
+  of the injected fragment; the element is only ever `el`.
 - **Attributes activate on arrival** (same probe): an element inserted with
   `innerHTML` after the runtime was ready got its `data-init`, `data-on:click`,
   per-element `data-on:scroll` and `data-text` applied with no page code.

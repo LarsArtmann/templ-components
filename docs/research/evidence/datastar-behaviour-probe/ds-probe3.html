@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar 1.0.4 behaviour probe v3 (default eval mode, no failing expression)</title>
+<script>
+  window.__t0 = performance.now();
+  window.__errorsAt = [];
+  document.addEventListener('error', (e) => window.__errorsAt.push(e.target.id + '@' + Math.round(performance.now() - window.__t0)), true);
+  document.addEventListener('datastar-ready', () => { window.__readyAt = Math.round(performance.now() - window.__t0); });
+  window.__probeClicks = 0;
+  window.__probeClick = () => { window.__probeClicks += 1; };
+  window.__fmtRel = (iso) => 'fmt(' + iso.slice(0, 10) + ')';
+  window.__match = (query, text) => text.toLowerCase().includes(query.toLowerCase());
+  window.__syncAria = (wrap) => {
+    const describedBy = wrap.getAttribute('aria-describedby');
+    const focusable = wrap.querySelector('button');
+    if (describedBy && focusable) focusable.setAttribute('aria-describedby', describedBy);
+  };
+</script>
+<script type="module" src="datastar.js"></script>
+</head>
+<body data-class:dark="$dark === true" data-signals="{dark: false}">
+<pre id="out">PENDING</pre>
+
+<img id="s1early" src="data:image/png;base64,AAAA" alt="" data-tc-img-fallback="fallback-ok.png"
+     data-on:error="el.src = el.dataset.tcImgFallback">
+
+<div id="s2wrap" role="alert">
+  <button id="s2btn" data-on:click="el.closest('[role=alert]').remove()">x</button>
+</div>
+
+<div id="s5a" data-signals="{idx: 0}" style="width:100px">
+  <div id="s5atrack" style="overflow-x:auto;width:100px;display:flex"
+       data-on:scroll__debounce.100ms="$idx = Math.round(el.scrollLeft / el.offsetWidth)">
+    <div style="flex:0 0 100px;height:10px">a</div>
+    <div style="flex:0 0 100px;height:10px">b</div>
+  </div>
+  <output id="s5aout" data-text="$idx">?</output>
+</div>
+<div id="s5b" data-signals="{idx: 0}" style="width:100px">
+  <div id="s5btrack" style="overflow-x:auto;width:100px;display:flex"
+       data-on:scroll__debounce.100ms="$idx = el.scrollLeft / el.offsetWidth | Math.round()">
+    <div style="flex:0 0 100px;height:10px">a</div>
+    <div style="flex:0 0 100px;height:10px">b</div>
+  </div>
+  <output id="s5bout" data-text="$idx">?</output>
+</div>
+
+<button id="s11" data-on:click="__probeClick()">helper</button>
+<button id="s17" data-on:click="$nav = typeof navigator">nav</button>
+<output id="s17out" data-text="$nav">?</output>
+<button id="s18" data-on:click="$dark = !$dark">theme</button>
+
+<time id="s14" datetime="2026-12-10T10:00:00Z"
+      data-init="el.textContent = __fmtRel(el.getAttribute('datetime'))"
+      data-on-interval__duration.200ms="el.textContent = __fmtRel(el.getAttribute('datetime')) + '+'">raw</time>
+
+<div id="s20" data-signals="{q: ''}">
+  <input id="s20in" data-on:input="$q = el.value">
+  <div id="s20alpha" data-show="__match($q, 'alpha')">alpha</div>
+  <div id="s20beta" data-show="__match($q, 'beta')">beta</div>
+</div>
+
+<script type="module">
+const out = [];
+const log = (key, value) => out.push(key + '=' + value);
+const fmtErr = (err) => {
+  const raw = String((err && err.message) || err);
+  const meta = raw.match(/metadata=([^\s]+)/);
+  let decoded = '';
+  if (meta) { try { decoded = decodeURIComponent(meta[1]); } catch (_) { decoded = meta[1]; } }
+  return raw.split('\n')[0] + (decoded ? ' ' + decoded : '');
+};
+window.addEventListener('error', (e) => out.push('ERR ' + fmtErr(e.error || e.message)));
+document.addEventListener('securitypolicyviolation', (e) => out.push('CSP ' + e.violatedDirective));
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const byId = (id) => document.getElementById(id);
+const text = (id) => { const n = byId(id); return n ? n.textContent.trim() : 'MISSING'; };
+const shown = (id) => getComputedStyle(byId(id)).display !== 'none';
+
+try {
+  await sleep(300);
+  log('READY_AT_MS', String(window.__readyAt));
+  log('S1_EARLY_ERROR_EVENTS', JSON.stringify(window.__errorsAt));
+  log('S1_EARLY_IMG_SRC', byId('s1early').getAttribute('src'));
+
+  const host = document.createElement('div');
+  host.innerHTML = `
+    <div id="s3" data-signals="{clicked: 'no', scrolled: 'no'}">
+      <div id="s3a" data-init="el.dataset.probe = 'ran'"></div>
+      <div id="s3tip" aria-describedby="s3desc" data-init="__syncAria(el)"><button id="s3btn2">focusable</button></div>
+      <span id="s3desc" role="tooltip">tip</span>
+      <button id="s3btn" data-on:click="$clicked = 'yes'">go</button>
+      <output id="s3cout" data-text="$clicked">?</output>
+      <div id="s3scr" style="height:5px;overflow-y:auto" data-on:scroll="$scrolled = 'yes'"><div style="height:50px">x</div></div>
+      <output id="s3dout" data-text="$scrolled">?</output>
+      <img id="s1late" src="data:image/png;base64,AAAA" alt="" data-tc-img-fallback="late-ok.png"
+           data-on:error="el.src = el.dataset.tcImgFallback">
+    </div>`;
+  document.body.append(host);
+  await sleep(200);
+  log('S3A_INIT_DOM_ASSIGNMENT', byId('s3a').dataset.probe || 'none');
+  log('S3E_TOOLTIP_ARIA_ON_ARRIVAL', byId('s3btn2').getAttribute('aria-describedby') || 'none');
+  byId('s3btn').click();
+  await sleep(100);
+  log('S3C_CLICK_ON_ARRIVED', text('s3cout'));
+  byId('s3scr').dispatchEvent(new Event('scroll'));
+  await sleep(100);
+  log('S3D_SCROLL_LISTENER_ON_ARRIVED_SYNTHETIC', text('s3dout'));
+  log('S1_LATE_IMG_SRC', byId('s1late').getAttribute('src'));
+
+  byId('s2btn').click();
+  await sleep(100);
+  log('S2A_DISMISS_CLOSEST_REMOVE', byId('s2wrap') ? 'still-there' : 'removed');
+
+  byId('s5atrack').scrollLeft = 100;
+  byId('s5btrack').scrollLeft = 100;
+  byId('s5atrack').dispatchEvent(new Event('scroll'));
+  byId('s5btrack').dispatchEvent(new Event('scroll'));
+  await sleep(500);
+  log('S5A_IDX_MATH_CALL_SYNTHETIC_SCROLL', text('s5aout'));
+  log('S5B_IDX_PIPE_FORM_SYNTHETIC_SCROLL', text('s5bout'));
+
+  byId('s11').click();
+  byId('s17').click();
+  byId('s18').click();
+  await sleep(100);
+  log('S11_PAGE_HELPER_CALLS', String(window.__probeClicks));
+  log('S17_FREE_GLOBAL_NAVIGATOR', text('s17out'));
+  log('S18_BODY_HAS_DARK_CLASS', document.body.classList.contains('dark'));
+  log('S14_RELATIVE_TIME_TEXT', text('s14'));
+
+  const filter = byId('s20in');
+  filter.value = 'al';
+  filter.dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(100);
+  log('S20_ALPHA_SHOWN', shown('s20alpha'));
+  log('S20_BETA_SHOWN', shown('s20beta'));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

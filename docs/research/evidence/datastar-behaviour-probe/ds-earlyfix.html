@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar 1.0.4: init-time rescue for an image whose error fired before the runtime</title>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+<img id="early" src="data:image/png;base64,AAAA" alt="" data-tc-img-fallback="early-ok.png"
+     data-init="(!el.naturalWidth && el.complete) && (el.src = el.dataset.tcImgFallback)">
+<img id="ok" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" data-tc-img-fallback="never.png" width="1" height="1"
+     data-init="(!el.naturalWidth && el.complete) && (el.src = el.dataset.tcImgFallback)">
+<script type="module">
+const out = [];
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const byId = (id) => document.getElementById(id);
+window.addEventListener('error', (e) => out.push('ERR ' + String((e.error && e.error.message) || e.message).split('\n')[0]));
+try {
+  await sleep(400);
+  out.push('EARLY_BROKEN_IMG_SRC=' + byId('early').getAttribute('src'));
+  out.push('EARLY_VALID_IMG_SRC=' + byId('ok').getAttribute('src'));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>
