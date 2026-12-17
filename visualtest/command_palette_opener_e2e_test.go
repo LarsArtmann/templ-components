@@ -9,12 +9,18 @@ import (
 )
 
 // TestCommandPaletteEveryOpenerResetsAndSelectsE2E proves in a real browser
-// that every way of opening a palette runs the SAME opener. After a filtered
-// query was left behind, the trigger button, the Ctrl+K hotkey and a
-// consumer's `tc-palette-open` event on the dialog each reopen with an empty
-// query and the first option active, so Enter works on the very first opening.
-// Before the fix the hotkey called showModal() directly: no active item until
-// the user typed, and the previous query still in the input on reopen.
+// that every way of opening a palette runs the SAME opener. The seed leaves
+// a filter behind that only the LAST option matches ("Run job"), so a reopen
+// must do two things to look like a fresh opening: empty the input AND re-run
+// the filter, which unhides the other two options and moves the selection to
+// the first one. A handler that only cleared the input and showed the dialog
+// would keep the other options hidden and the selection on "Run job", so the
+// assertions require all three options visible and the first one selected.
+// The trigger button, the Ctrl+K hotkey and a consumer's `tc-palette-open`
+// event on the dialog each take that path. Before the fix the hotkey called
+// showModal() directly: no active item until the user typed, and the previous
+// query still in the input on reopen. The hotkey on an OPEN palette leaves it
+// alone: pressing Cmd/Ctrl+K again while typing must not cost the query.
 func TestCommandPaletteEveryOpenerResetsAndSelectsE2E(t *testing.T) {
 	if !browserConfigured() {
 		t.Skip("no browser (set CHROMEDP_CHROME_PATH)")
@@ -28,8 +34,20 @@ func TestCommandPaletteEveryOpenerResetsAndSelectsE2E(t *testing.T) {
 	tabCtx, tabCancel := context.WithTimeout(ctx, 120*time.Second)
 	defer tabCancel()
 
-	// seed opens the palette through its trigger, leaves a filtered query in
-	// the input and closes it again.
+	const (
+		seededJS = `document.getElementById('e2e-palette').open` +
+			` && document.getElementById('e2e-palette-input').value==='Run job'` +
+			` && document.getElementById('e2e-palette-item-2').getAttribute('aria-selected')==='true'` +
+			` && document.getElementById('e2e-palette-item-0').getAttribute('data-tc-palette-hidden')==='true'`
+		openedJS = `document.getElementById('e2e-palette').open` +
+			` && document.getElementById('e2e-palette-input').value===''` +
+			` && document.getElementById('e2e-palette-item-0').getAttribute('aria-selected')==='true'` +
+			` && document.getElementById('e2e-palette-item-1').getAttribute('data-tc-palette-hidden')==='false'` +
+			` && document.getElementById('e2e-palette-item-2').getAttribute('data-tc-palette-hidden')==='false'`
+	)
+
+	// seed opens the palette through its trigger, leaves the filter "Run job"
+	// behind (only the last option matches and is selected) and closes it.
 	seed := func(name string) {
 		t.Helper()
 
@@ -38,25 +56,25 @@ func TestCommandPaletteEveryOpenerResetsAndSelectsE2E(t *testing.T) {
 			chromedp.WaitVisible(chromedp.CSS("[data-tc-palette-open]")),
 			chromedp.Click(chromedp.CSS("[data-tc-palette-open]")),
 			pollTrue(`document.getElementById('e2e-palette').open`, pollFast()...),
-			chromedp.SendKeys(chromedp.CSS("#e2e-palette-input"), "target"),
-			pollTrue(`document.getElementById('e2e-palette-input').value==='target'`, pollFast()...),
+			chromedp.SendKeys(chromedp.CSS("#e2e-palette-input"), "Run job"),
+			pollTrue(seededJS, pollFast()...),
 			evalVoid(`document.getElementById('e2e-palette').close()`),
 		); err != nil {
-			t.Fatalf("%s: seed a filtered query: %v", name, err)
+			t.Fatalf("%s: seed a filter that only the last option matches: %v", name, err)
 		}
 	}
 
-	// assertOpened is the opener contract: shown, query reset, first option active.
+	// assertOpened is the opener contract: shown, query reset, filter re-run
+	// (all options visible), first option active.
 	assertOpened := func(name string) {
 		t.Helper()
 
-		if err := chromedp.Do(tabCtx,
-			pollTrue(
-				`document.getElementById('e2e-palette').open && document.getElementById('e2e-palette-input').value===''`+
-					` && document.getElementById('e2e-palette-item-0').getAttribute('aria-selected')==='true'`,
-				pollFast()...),
-		); err != nil {
-			t.Fatalf("%s: the opener must reset the query and select the first option: %v", name, err)
+		if err := chromedp.Do(tabCtx, pollTrue(openedJS, pollFast()...)); err != nil {
+			t.Fatalf(
+				"%s: the opener must reset the query, re-run the filter and select the first option: %v",
+				name,
+				err,
+			)
 		}
 	}
 
@@ -75,6 +93,28 @@ func TestCommandPaletteEveryOpenerResetsAndSelectsE2E(t *testing.T) {
 	}
 
 	assertOpened("hotkey")
+
+	// The palette is open with an empty query. Typing and pressing the hotkey
+	// again must leave the typed query and the selection untouched.
+	if err := chromedp.Do(
+		tabCtx,
+		chromedp.SendKeys(chromedp.CSS("#e2e-palette-input"), "target"),
+		pollTrue(
+			`document.getElementById('e2e-palette-input').value==='target'`+
+				` && document.getElementById('e2e-palette-item-0').getAttribute('aria-selected')==='true'`,
+			pollFast()...,
+		),
+		chromedp.KeyEvent("k", chromedp.KeyModifiers(chromedp.ModifierCtrl)),
+		pollTrue(
+			`document.getElementById('e2e-palette').open`+
+				` && document.getElementById('e2e-palette-input').value==='target'`+
+				` && document.getElementById('e2e-palette-item-0').getAttribute('aria-selected')==='true'`+
+				` && document.getElementById('e2e-palette-item-1').getAttribute('data-tc-palette-hidden')==='true'`,
+			pollFast()...,
+		),
+	); err != nil {
+		t.Fatalf("hotkey on an open palette must keep the query: %v", err)
+	}
 
 	seed("event")
 

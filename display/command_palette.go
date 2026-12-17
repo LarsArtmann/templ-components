@@ -90,7 +90,9 @@ func CommandPaletteSizeIsValid(s CommandPaletteSize) bool {
 // active item on the very first opening) and only then shows the dialog. The
 // trigger button calls it directly; the hotkey and any consumer script
 // dispatch `tc-palette-open` on the dialog. A bare dialog.showModal() skips
-// all of that and is not the palette's opener.
+// all of that and is not the palette's opener. The hotkey opens a closed
+// palette and leaves an open one alone: the opener resets the query, which a
+// user who presses Cmd/Ctrl+K again while typing must not lose.
 func commandPaletteJS(id string) string {
 	guard := "window.tcPaletteAttached"
 	escapedID := strconv.Quote(id)
@@ -98,7 +100,7 @@ func commandPaletteJS(id string) string {
 	return "if(!" + guard + "){" + guard + "=true;" +
 		"document.addEventListener('keydown',function(e){" +
 		"if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();" +
-		"document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){d.dispatchEvent(new Event('tc-palette-open'));});}}" +
+		"document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){if(!d.open)d.dispatchEvent(new Event('tc-palette-open'));});}}" +
 		",true);" +
 		"}" +
 		"(function(id){" +

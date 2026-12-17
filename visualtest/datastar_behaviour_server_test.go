@@ -142,20 +142,21 @@ setTimeout(function(){r.carouselIdx=document.getElementById('carout').textConten
 },200);});`,
 			)
 	case "abort":
-		// The late subtree sits in a <template> (inert until cloned) and is
-		// inserted by plain page script on a timer, NOT through a datastar-ready
-		// hook: the throwing init is expected to stop the runtime before it ever
-		// dispatches datastar-ready, so a hook there never fires and "stayed
-		// unactivated" would hold only because nothing arrived (PR #129 review).
-		body = `<div id="boom" data-init="throw new Error('boom-init')"></div>` +
+		// The init failure signals the page itself: `__boom()` marks the
+		// <html> element and THEN throws, so `data-boom` is the explicit
+		// record that the runtime's initial walk failed. The late subtree
+		// stays inert in a <template> until the TEST inserts it after that
+		// record. A page timer cannot do that: /datastar.js answers after
+		// behaviourRuntimeDelay, so a timer would insert the subtree before
+		// the runtime's first walk and exercise that walk, not an arrival
+		// after the failure (PR #129 and #130 reviews).
+		body = `<div id="boom" data-init="__boom()"></div>` +
 			`<div id="good" data-init="el.dataset.ran='y'"></div>` +
 			`<template id="late-tpl"><div id="good3" data-init="el.dataset.ran='y'">` +
 			`<button id="good3btn" data-on:click="document.getElementById('good3out').textContent='clicked'"></button>` +
 			`<span id="good3out"></span></div></template>` +
-			inlineScript(strict, nonce, `setTimeout(function(){`+
-				`document.body.appendChild(document.getElementById('late-tpl').content.cloneNode(true));`+
-				`setTimeout(function(){document.getElementById('good3btn').click();},200);`+
-				`},200);`)
+			inlineScript(strict, nonce,
+				`window.__boom=function(){document.documentElement.dataset.boom='y';throw new Error('boom-init');};`)
 	case "patchabort":
 		body = `<div id="ph1">ph1</div><div id="ph2">ph2</div>` +
 			`<button id="patchbad" data-on:click="@get('/api/patch-bad')">pb</button>` +
