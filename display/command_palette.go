@@ -137,7 +137,6 @@ func commandPaletteJS(id string) string {
 		"else if(e.key==='Enter'){if(active){e.preventDefault();active.click();}}});}" +
 		"document.querySelectorAll('[data-tc-palette-open]').forEach(function(b){" +
 		"b.addEventListener('click',function(){open();});});" +
-		"d.addEventListener('open-restore',function(){open();});" +
 		"})(" + escapedID + ");\n"
 }
 
