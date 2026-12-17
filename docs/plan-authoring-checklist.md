@@ -39,6 +39,13 @@ plan that adds components, fields, or demo endpoints answers these per item:
    classified at plan time (extract or accept+rebaseline per ADR-0009), never left
    for CI to discover. Added 2026-09-23 — the last open remainder of #291.
 
+6. **Runtime facts are re-runnable from the clone.**
+   A plan that leans on a browser fact of a pinned runtime (Datastar, htmx) points at a
+   probe page under `docs/research/evidence/` and re-runs it with
+   `scripts/runtime-probe.sh <page.html>` at plan time; a result that lives only in a
+   machine-local cache or a status report is not evidence. Added 2026-12-17 after the
+   behaviour-ladder review quoted nine facts from `~/.cache` that no clone could check.
+
 Plan skeleton convention: phases ordered by Pareto tiers (1% → 4% → 20% → remaining),
 medium tasks 30–100 min, micro-tasks ≤12 min, owner gates marked `⫱` and planned to the
 gate edge. `docs/planning/TEMPLATE.md` carries this checklist structurally — copy it for
