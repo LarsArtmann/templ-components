@@ -8,6 +8,15 @@ and append one result line each to a `<pre id="out">` block.
 
 ## Run
 
+From the repository root (any clone; resolves Chromium from the environment,
+from PATH, or from a Nix shell):
+
+```bash
+scripts/runtime-probe.sh ds-probe.html
+```
+
+From this directory, with your own Chromium:
+
 ```bash
 bash run.sh ds-probe.html out.dom.html
 ```
