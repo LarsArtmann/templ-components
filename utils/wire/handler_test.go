@@ -259,3 +259,74 @@ func TestHandlerUseViewTransitions(t *testing.T) {
 		})
 	}
 }
+
+// TestHandlerContentType pins the Content-Type contract of a wrapped handler.
+// The response is an HTML fragment, so Handler presets FragmentContentType
+// when the handler sets none, for every caller kind: Go would otherwise sniff
+// a fragment that starts with an element outside the HTML sniff list as
+// text/plain, which the pinned Datastar runtime drops without an error. A
+// handler that sets its own value keeps it.
+func TestHandlerContentType(t *testing.T) {
+	t.Parallel()
+
+	// <span> is not one of Go's HTML sniff signatures.
+	const sniffedBody = "<span>fragment</span>"
+
+	fragment := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		_, _ = io.WriteString(w, sniffedBody)
+	})
+
+	signals := http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"ok":true}`)
+	})
+
+	tests := []struct {
+		name         string
+		next         http.Handler
+		datastarCall bool
+		want         string
+	}{
+		{
+			name:         "datastar caller gets the fragment default",
+			next:         fragment,
+			datastarCall: true,
+			want:         FragmentContentType,
+		},
+		{name: "htmx caller gets the fragment default", next: fragment, want: FragmentContentType},
+		{name: "plain browser caller gets the fragment default", next: fragment, want: FragmentContentType},
+		{name: "a handler's own value wins", next: signals, datastarCall: true, want: "application/json"},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Parallel()
+
+			req := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/api/fragment", nil)
+			if tt.datastarCall {
+				req.Header.Set(HeaderDatastarRequest, "true")
+			}
+
+			rec := httptest.NewRecorder()
+			Handler(PatchTarget{Selector: "#out"}, tt.next).ServeHTTP(rec, req)
+
+			if got := rec.Result().Header.Get("Content-Type"); got != tt.want {
+				t.Errorf("Content-Type = %q, want %q", got, tt.want)
+			}
+		})
+	}
+}
+
+// TestFragmentWithoutContentTypeIsSniffedAsText is the premise of Handler's
+// Content-Type default: the same fragment written by an unwrapped handler
+// leaves Go as text/plain.
+func TestFragmentWithoutContentTypeIsSniffedAsText(t *testing.T) {
+	t.Parallel()
+
+	rec := httptest.NewRecorder()
+	_, _ = io.WriteString(rec, "<span>fragment</span>")
+
+	if got := rec.Result().Header.Get("Content-Type"); got != "text/plain; charset=utf-8" {
+		t.Errorf("Content-Type = %q, want the sniffed text/plain; charset=utf-8", got)
+	}
+}
