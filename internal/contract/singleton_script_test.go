@@ -32,7 +32,7 @@ func renderPlain(t *testing.T, c templ.Component) string {
 // to the table in TestSingletonScriptsArriveThroughTheWriter; the test fails
 // when the two disagree, so the set can grow but a deleted case cannot shrink
 // it silently.
-var migratedSingletonScripts = []string{"carousel", "relative time", "tooltip aria"}
+var migratedSingletonScripts = []string{"carousel", "command palette", "relative time", "tooltip aria"}
 
 // TestSingletonScriptsArriveThroughTheWriter pins the migrated singleton
 // scripts to utils.SingletonScriptComponent: the writer owns the page guard,
@@ -60,6 +60,17 @@ func TestSingletonScriptsArriveThroughTheWriter(t *testing.T) {
 			},
 			guard:    "if(!window.tcCarouselAttached){window.tcCarouselAttached=true;",
 			rebinder: "__tcRebindRegister('Carousel',",
+		},
+		{
+			name: "command palette",
+			output: func() string {
+				props := display.DefaultCommandPaletteProps()
+				props.Nonce = "n"
+
+				return renderPlain(t, display.CommandPalette(props))
+			},
+			guard:    "if(!window.tcPaletteAttached){window.tcPaletteAttached=true;",
+			rebinder: "__tcRebindRegister('Palette',",
 		},
 		{
 			name: "relative time",

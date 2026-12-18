@@ -19,8 +19,10 @@ import (
 
 // TestRelativeTimeAndTooltipArriveThroughDatastarPatch extends the carousel
 // arrival proof to the other two scripts on the singleton-script writer.
-// Both arrive inside one real SSE patch with NO nonce, so the fragment carries
-// no executable script: the RelativeTime live-updater must format the arrived
+// Both arrive inside one real SSE patch, rendered WITHOUT the page nonce. On
+// this page (no CSP) the fragment's scripts run, but the page guard keeps
+// their bodies from binding a second instance, so only the rebinder binds
+// what arrived: the RelativeTime live-updater must format the arrived
 // <time> elements (including a stale-text stand-in, the state a long-cached
 // fragment or a client-side morph leaves behind), and the Tooltip aria
 // propagation must copy aria-describedby onto the arrived trigger button.

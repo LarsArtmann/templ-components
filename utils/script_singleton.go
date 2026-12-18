@@ -30,8 +30,11 @@ var ErrSingletonName = errors.New(
 //     script-bearing component work when it first arrives inside a transport
 //     patch — htmx swaps AND Datastar patches AND any other innerHTML —
 //     instead of only on `htmx:afterSettle` (the ComponentJS review §7.1/§7.4,
-//     rows 523/526: a Datastar fragment carries no executable scripts and
-//     fires no htmx events, so a patch-arrived script component was inert).
+//     rows 523/526: an arrived instance's own script is not a reliable
+//     binder. Under the demo's nonce-only CSP a fragment script without the
+//     nonce never runs, a guarded body skips itself on every later instance,
+//     the Datastar morph modes run a fragment script twice, and a Datastar
+//     patch fires no htmx event).
 //
 // The `body` argument is the component's own JS, verbatim, exactly like
 // ScriptComponent's — it keeps its own setup code and MUST register its

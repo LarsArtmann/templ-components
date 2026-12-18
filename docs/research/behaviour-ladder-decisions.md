@@ -13,6 +13,15 @@ events. Three hooks only re-arm on `htmx:afterSettle` (carousel track
 binding, relative time, tooltip aria sync); the other singleton scripts only
 run at page load.
 
+> **Correction 2026-12-18.** The premise "fragments carry no executable
+> scripts" was wrong: the pinned runtime re-creates every script that arrives
+> (measured, `visualtest.TestDatastarFragmentScripts`). An arrived instance's
+> own script is still not a dependable binder (blocked without the nonce under
+> the demo's nonce-only CSP, skipped behind the page guard on every later
+> instance, run twice in the inner and outer modes) and a patch fires no htmx
+> event, so the decision stands. Current facts: `docs/datastar-runtime-facts.md`,
+> "Scripts inside patches execute".
+
 | Option                                    | What it is                                                                                                                    | Cost                                                                             |
 | ----------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | A. Page-level re-activator via one writer | `utils.ScriptComponent` gains the guard, the load run and a patch re-arm in ONE place; the 29 singleton scripts migrate to it | Largest refactor; must keep goldens stable or regenerate them in the same commit |

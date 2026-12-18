@@ -78,77 +78,117 @@ func CommandPaletteSizeIsValid(s CommandPaletteSize) bool {
 	return ok
 }
 
-// commandPaletteJS returns the singleton JavaScript for the palette: open
-// triggers (button + optional Cmd/Ctrl+K), client-side filtering with group
-// collapsing and an empty state, and arrow-key/Enter navigation over the
-// visible options. Filtering is plain substring matching on the item text;
-// all highlighting toggles data attributes styled by compiled Tailwind
-// variants so no class names are assembled at runtime.
+// commandPaletteJS returns the singleton script BODY of the palette for
+// utils.SingletonScriptComponent: open triggers (button + optional
+// Cmd/Ctrl+K), client-side filtering with group collapsing and an empty
+// state, and arrow-key/Enter navigation over the visible options. Filtering
+// is plain substring matching on the item text, or the shared client matcher
+// when the page loads it; all highlighting toggles data attributes styled by
+// compiled Tailwind variants so no class names are assembled at runtime.
 //
 // Every way of opening a palette goes through ONE opener, the `open()` of
-// its own script: it resets the query, re-runs the filter (so Enter has an
+// its own binding: it resets the query, re-runs the filter (so Enter has an
 // active item on the very first opening) and only then shows the dialog. The
 // trigger button calls it directly; the hotkey and any consumer script
 // dispatch `tc-palette-open` on the dialog. A bare dialog.showModal() skips
 // all of that and is not the palette's opener. The hotkey opens a closed
 // palette and leaves an open one alone: the opener resets the query, which a
 // user who presses Cmd/Ctrl+K again while typing must not lose.
-func commandPaletteJS(id string) string {
-	guard := "window.tcPaletteAttached"
-	escapedID := strconv.Quote(id)
-
-	return "if(!" + guard + "){" + guard + "=true;" +
-		"document.addEventListener('keydown',function(e){" +
-		"if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();" +
-		"document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){if(!d.open)d.dispatchEvent(new Event('tc-palette-open'));});}}" +
-		",true);" +
-		"}" +
-		"(function(id){" +
-		"var d=document.getElementById(id);if(!d)return;" +
-		dialogBackdropOutsideJS() +
-		"var input=d.querySelector('[data-tc-palette-input]');" +
-		"var empty=d.querySelector('[data-tc-palette-empty]');" +
-		"var active=null;" +
-		"function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))" +
-		".filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true';});}" +
-		"function groups(){return d.querySelectorAll('[data-tc-palette-group]');}" +
-		"function setActive(opt){if(active){active.removeAttribute('data-tc-palette-active');active.setAttribute('aria-selected','false');}" +
-		"active=opt;if(active){active.setAttribute('data-tc-palette-active','true');active.setAttribute('aria-selected','true');" +
-		"input.setAttribute('aria-activedescendant',active.id);" +
-		"active.scrollIntoView({block:'nearest'});}else{input.removeAttribute('aria-activedescendant');}}" +
-		"function applyFilter(){" +
-		"var q=(input.value||'').trim(),M=window.tcSearch,any=false;" +
-		"groups().forEach(function(g){" +
-		"var gAny=false;" +
-		"g.querySelectorAll('[data-tc-palette-item]').forEach(function(o){" +
-		"var hit=!q||(M?M.matches(q,[o.textContent]):o.textContent.toLowerCase().indexOf(q.toLowerCase())!==-1);" +
-		"o.setAttribute('data-tc-palette-hidden',hit?'false':'true');if(hit)gAny=true;});" +
-		"g.setAttribute('data-tc-palette-hidden',gAny?'false':'true');if(gAny)any=true;});" +
-		"if(empty)empty.setAttribute('data-tc-palette-hidden',any?'true':'false');" +
-		"setActive(options()[0]||null);}" +
-		"function open(){" +
-		"if(input){input.value='';}applyFilter();if(d&&!d.open)d.showModal();" +
-		"if(input)input.focus();}" +
-		"d.addEventListener('click',function(e){" +
-		"var opt=e.target.closest('[data-tc-palette-item]');" +
-		"if(opt){d.close();return;}" +
-		"if(e.target.closest('[data-tc-close]'))d.close();});" +
-		backdropDismissJS("d") +
-		"if(input){input.addEventListener('input',applyFilter);" +
-		"input.addEventListener('keydown',function(e){" +
-		// IME composition: Enter commits the composition, it must not activate
-		// the highlighted result (Modern Web Guidance: ime-safe-enter-submit).
-		"if(e.isComposing||e.keyCode===229)return;" +
-		"var opts=options();" +
-		"if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();" +
-		"if(!opts.length)return;var i=opts.indexOf(active);" +
-		"setActive(opts[e.key==='ArrowDown'?(i+1)%opts.length:(i-1+opts.length)%opts.length]);}" +
-		"else if(e.key==='Enter'){if(active){e.preventDefault();active.click();}}});}" +
-		"document.querySelectorAll('[data-tc-palette-open]').forEach(function(b){" +
-		"b.addEventListener('click',function(){open();});});" +
-		"d.addEventListener('tc-palette-open',function(){open();});" +
-		"})(" + escapedID + ");\n"
+//
+// The writer owns the page guard, the nonce rules (an empty nonce OMITS the
+// attribute) and the arrival rebinder. tcBindPalettes binds the palettes and
+// the open triggers inside the subtree it is handed, so a palette that first
+// arrives inside a Datastar patch or an htmx swap opens by trigger and by
+// hotkey and navigates like one present at page load. A second instance's
+// own script cannot do that: the page guard keeps its body from running, and
+// under the demo's nonce-only CSP a fragment script without the nonce never
+// runs at all. Every listener sits on the dialog; the input, the empty state
+// options are looked up when an event is handled, so a patch that morphs the
+// palette's children in place keeps the palette working; the binding is
+// guarded by a property on the dialog itself, which a morph that rewrites
+// attributes cannot strip. A trigger opens every bound palette on the page,
+// as it did when each palette bound every trigger itself. Enter is ignored
+// while an IME composition is in progress: it commits the composition and
+// must not activate the highlighted result (Modern Web Guidance,
+// ime-safe-enter-submit). The body keeps its own function scope: none of its
+// names is a page global.
+func commandPaletteJS() string {
+	return `(function(){
+	` + dialogBackdropOutsideJS() + `
+	function tcBindPalette(d){
+	if(d.__tcPaletteOpen)return;
+	var active=null;
+	function input(){return d.querySelector('[data-tc-palette-input]');}
+	function empty(){return d.querySelector('[data-tc-palette-empty]');}
+	function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))
+	.filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true';});}
+	function groups(){return d.querySelectorAll('[data-tc-palette-group]');}
+	function setActive(opt){
+	if(active){active.removeAttribute('data-tc-palette-active');active.setAttribute('aria-selected','false');}
+	active=opt;
+	if(active){active.setAttribute('data-tc-palette-active','true');active.setAttribute('aria-selected','true');
+	input().setAttribute('aria-activedescendant',active.id);
+	active.scrollIntoView({block:'nearest'});}
+	else{var i=input();if(i)i.removeAttribute('aria-activedescendant');}}
+	function applyFilter(){
+	var i=input();if(!i)return;
+	var e=empty(),q=(i.value||'').trim(),M=window.tcSearch,any=false;
+	groups().forEach(function(g){
+	var gAny=false;
+	g.querySelectorAll('[data-tc-palette-item]').forEach(function(o){
+	var hit=!q||(M?M.matches(q,[o.textContent]):o.textContent.toLowerCase().indexOf(q.toLowerCase())!==-1);
+	o.setAttribute('data-tc-palette-hidden',hit?'false':'true');if(hit)gAny=true;});
+	g.setAttribute('data-tc-palette-hidden',gAny?'false':'true');if(gAny)any=true;});
+	if(e)e.setAttribute('data-tc-palette-hidden',any?'true':'false');
+	setActive(options()[0]||null);}
+	function open(){
+	var i=input();if(i){i.value='';}applyFilter();if(!d.open)d.showModal();i=input();if(i)i.focus();}
+	d.addEventListener('click',function(e){
+	var opt=e.target.closest('[data-tc-palette-item]');
+	if(opt){d.close();return;}
+	if(e.target.closest('[data-tc-close]'))d.close();});
+	` + backdropDismissJS("d") + `
+	d.addEventListener('input',function(e){if(e.target===input())applyFilter();});
+	d.addEventListener('keydown',function(e){
+	if(e.target!==input())return;
+	if(e.isComposing||e.keyCode===229)return;
+	var opts=options();
+	if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+	if(!opts.length)return;var i=opts.indexOf(active);
+	setActive(opts[e.key==='ArrowDown'?(i+1)%opts.length:(i-1+opts.length)%opts.length]);}
+	else if(e.key==='Enter'){if(active){e.preventDefault();active.click();}}});
+	d.addEventListener('tc-palette-open',function(){open();});
+	d.__tcPaletteOpen=open;
+	}
+` + commandPaletteSubtreeJS + commandPaletteHotkeyJS + `	tcBindPalettes();
+	__tcRebindRegister('Palette',tcBindPalettes);
+	})();`
 }
+
+// commandPaletteSubtreeJS binds what a subtree holds: the open triggers and,
+// through tcBindPalette, the palettes. tcBindPalettes is the rebinder the
+// script registers; called without a root it covers the whole document.
+const commandPaletteSubtreeJS = `	function tcBindOpenTrigger(b){
+	if(b.__tcPaletteTriggerBound)return;b.__tcPaletteTriggerBound=true;
+	b.addEventListener('click',function(){
+	document.querySelectorAll('[data-tc-palette]').forEach(function(d){if(d.__tcPaletteOpen)d.__tcPaletteOpen();});});
+	}
+	function tcBindPalettes(root){
+	var scope=root||document;
+	var list=scope.querySelectorAll?Array.prototype.slice.call(scope.querySelectorAll('[data-tc-palette],[data-tc-palette-open]')):[];
+	if(scope.matches&&scope.matches('[data-tc-palette],[data-tc-palette-open]')&&list.indexOf(scope)<0)list.unshift(scope);
+	list.forEach(function(el){
+	if(el.hasAttribute('data-tc-palette'))tcBindPalette(el);
+	if(el.hasAttribute('data-tc-palette-open'))tcBindOpenTrigger(el);});
+	}
+`
+
+// commandPaletteHotkeyJS is the page-level hotkey listener. It runs in the
+// capture phase and only dispatches the opener event on a CLOSED palette.
+const commandPaletteHotkeyJS = `	document.addEventListener('keydown',function(e){
+	if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
+	document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){if(!d.open)d.dispatchEvent(new Event('tc-palette-open'));});}},true);
+`
 
 // commandPaletteItemID derives a DOM-safe option id for the item at index i.
 func commandPaletteItemID(paletteID string, i int) string {

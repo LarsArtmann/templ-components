@@ -82,6 +82,11 @@ func IsHTMX(r *http.Request) bool {
 	return r.Header.Get(HeaderHXRequest) != ""
 }
 
+// FragmentContentType is the Content-Type Handler presets for a wrapped
+// response that carries none. It matches what the runtime requires of a
+// non-stream patch response.
+const FragmentContentType = "text/html; charset=utf-8"
+
 // Handler wraps next so one endpoint serves every caller of a wired fragment:
 //
 //   - Datastar callers receive HeaderDatastarSelector/HeaderDatastarMode
@@ -94,6 +99,16 @@ func IsHTMX(r *http.Request) bool {
 // so the Datastar runtime falls back to its default id-matched patching (a
 // fragment root whose id equals the caller's element id).
 //
+// The wrapped handler answers with an HTML fragment, so Handler presets
+// Content-Type to text/html when the response carries none; a handler that
+// sets its own value still wins (a header is only serialized at the first
+// write). Without a Content-Type Go sniffs the body, and a fragment that
+// starts with an element outside the HTML sniff list (<span>, <ul>, <form>,
+// <section>, <nav>, ...) leaves as text/plain: the pinned Datastar runtime
+// applies a non-stream response only when its Content-Type includes
+// text/html, so such a patch is dropped without an error (htmx is immune, it
+// overrides the MIME type of every response).
+//
 //	mux.Handle("/api/fragment", wire.Handler(wire.PatchTarget{
 //		Selector: "#out",
 //	}, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -102,6 +117,10 @@ func IsHTMX(r *http.Request) bool {
 //	})))
 func Handler(target PatchTarget, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if w.Header().Get("Content-Type") == "" {
+			w.Header().Set("Content-Type", FragmentContentType)
+		}
+
 		if IsDatastar(r) {
 			if target.Selector != "" {
 				w.Header().Set(HeaderDatastarSelector, target.Selector)

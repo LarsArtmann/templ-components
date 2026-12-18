@@ -208,11 +208,13 @@ func copyButtonScriptComponent(nonce string) templ.Component {
 }
 
 // CopyButtonScript mounts the clipboard-copy delegation script ONCE from the
-// page shell. Inside htmx-swapped fragments the browser never executes script
-// elements inserted via innerHTML — nonce or not, per the HTML parsing spec —
-// so a CopyButton that arrives in swapped HTML renders a dead click unless
-// the shell mounts this script. Pair it with CopyButtonProps.NoScript on the
-// buttons. Empty nonce omits the attribute (strict-CSP safe).
+// page shell. A fragment is not a dependable script carrier: whether a script
+// inside swapped or patched HTML runs depends on the transport and on the
+// page's CSP (under a nonce-only CSP one without the nonce is blocked), so a
+// CopyButton that arrives in a fragment must not depend on its own script.
+// The shell mounts this script once; it delegates at document level, so it
+// covers every button, present or future. Pair it with CopyButtonProps.NoScript
+// on the buttons. Empty nonce omits the attribute (strict-CSP safe).
 func CopyButtonScript(nonce string) templ.Component {
 	return copyButtonScriptComponent(nonce)
 }

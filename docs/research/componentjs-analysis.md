@@ -48,6 +48,12 @@ Source: `doc/component-api-*.txt` and `src/core/component-3-patt-*.js`.
      events, and no page-level bundle is exported for those scripts. A script-bearing component that
      first arrives in a patch is therefore inert (a carousel whose arrows do nothing); a later one
      scrolls but its dots never update, because its track is never bound.
+     **Correction 2026-12-18:** the first clause was wrong. The pinned Datastar
+     runtime re-creates every script that arrives in a patch (measured,
+     `visualtest.TestDatastarFragmentScripts`), so the fragment's script does
+     run unless the page's CSP blocks it; the binding still must not depend on
+     it, for the reasons in `docs/datastar-runtime-facts.md`, "Scripts inside
+     patches execute".
    - Kanban already subscribes to both transports (`display/kanban.go:413-424`).
 2. **Every state transition publishes an event.**
    - No `CustomEvent` is dispatched anywhere; the only `dispatchEvent` calls re-fire native `input`
@@ -197,6 +203,13 @@ found. Rows group scripts by behaviour.
 > are needed, because an arrived fragment carries no executable script at all. Items 3, 5 and 6
 > and the attribute-dialect pilots stay open and owner-gated
 > (`docs/research/behaviour-ladder-decisions.md`).
+>
+> **Correction 2026-12-18.** "An arrived fragment carries no executable script at all" was wrong
+> (the runtime re-creates every script that arrives; measured, `visualtest.TestDatastarFragmentScripts`).
+> The conclusion stands for another reason: an arrived instance's own script is not a dependable
+> binder (blocked without the nonce under the demo's nonce-only CSP, skipped behind the page guard
+> on every later instance, run twice in the inner and outer modes), so the rebinder is the binding
+> path. Current facts: `docs/datastar-runtime-facts.md`, "Scripts inside patches execute".
 
 1. Make the three `htmx:afterSettle`-only arrival hooks transport-agnostic: capture-phase
    `scroll`/`scrollend` delegation for the carousel (no per-track binding), one shared observer or
