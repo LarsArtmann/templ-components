@@ -12,11 +12,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `utils.SingletonScriptComponent` is the writer for component singleton
   scripts: it owns the page guard, the CSP nonce rules, and a shared
   MutationObserver that replays registered rebinders over every element
-  subtree added to the page. Until now a script-bearing component that first
-  arrived inside a Datastar patch rendered but stayed inert: the patch
-  fragment carries no executable script and fires no htmx event, so nothing
-  bound it. Carousel, RelativeTime (AutoRefresh) and Tooltip (the
-  aria-describedby propagation) are migrated and drop their
+  subtree added to the page. A script-bearing component that first arrived
+  inside a patch could render and stay unbound: an instance's own script is
+  not a dependable binder (under the demo's nonce-only CSP a Datastar
+  fragment script without the nonce never runs, a page-guarded body skips
+  itself on every instance after the first, and the Datastar morph modes run
+  a fragment script twice) and a Datastar patch fires no htmx event.
+  Carousel, RelativeTime (AutoRefresh), Tooltip (the aria-describedby
+  propagation) and CommandPalette are migrated and drop their
   htmx:afterSettle-only listeners; a contract ratchet pins the migrated set
   and holds the remaining htmx subscriptions to a per-event baseline in the
   two listed files. A rebinder is handed the root of the arrived subtree and
@@ -85,6 +88,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **`docs/datastar-runtime-facts.md` corrects its fragment-script section.**
+  It said a `<script>` inside a Datastar patch is inserted but never
+  executes. Measured on the pinned bundle (one fresh tab per cell, pinned by
+  `visualtest.TestDatastarFragmentScripts`) and read in its source: the
+  runtime re-creates every script that arrives, so it runs whenever the
+  page's CSP allows the element that carries it. The section now carries the
+  table for a page without a CSP, for the demo's nonce-only CSP and for the
+  runtime's own CSP mode, and the same correction is applied wherever the
+  old claim was repeated.
 - **Clone-gate baseline re-recorded at 144 accepted clone groups (threshold
   1).** The nonce attribute code shared by the errorpage document shell and
   the inline htmx writer is extracted into `utils.NonceAttribute`; two other
@@ -149,12 +161,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ### Fixed
 
 - **A palette opened with its Cmd/Ctrl+K hotkey now starts like one opened
-  with the trigger.** The hotkey showed the dialog directly: the first Enter
-  had no active item to activate until something was typed, and a reopen
-  kept the previous query in the input. The hotkey, the trigger and a
-  consumer's `tc-palette-open` event now run the same opener. The hotkey
-  opens a closed palette and leaves an open one alone, so pressing it again
-  while typing does not cost the query.
+  with the trigger, and the hotkey works on a palette that arrived in a
+  patch.** The hotkey showed the dialog directly: the first Enter had no
+  active item to activate until something was typed, and a reopen kept the
+  previous query in the input. The hotkey, the trigger and a consumer's
+  `tc-palette-open` event now run the same opener. The hotkey opens a closed
+  palette and leaves an open one alone, so pressing it again while typing
+  does not cost the query. The palette script is a singleton written through
+  `utils.SingletonScriptComponent` (see Added): a palette that first arrives
+  inside a Datastar patch or an htmx swap is bound by its rebinder, where its
+  own script used to be the only binder and, under a nonce-only CSP, never
+  ran. Browser-proven on a page with a nonce-only CSP and on one without:
+  the hotkey, the query filter and Enter on an arrived palette, and its
+  trigger.
+- **`wire.Handler` presets `Content-Type: text/html; charset=utf-8` on a
+  response that carries none.** The wrapped handler answers with an HTML
+  fragment. Without a Content-Type Go sniffs the body, and a fragment that
+  starts with an element outside the HTML sniff list (`<span>`, `<ul>`,
+  `<form>`, `<section>`, `<nav>`, `<dialog>`) leaves as `text/plain`: htmx
+  swapped it anyway (it overrides the MIME type), the Datastar runtime
+  dropped the patch without an error, because it applies a non-stream
+  response only when the Content-Type includes `text/html` (read from the
+  pinned bundle and measured in headless Chromium). A handler that sets its
+  own Content-Type keeps it. The constant is `wire.FragmentContentType`.
 - **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,
   `icons.ArrowPath` and `icons.Bars3` render like any other icon, but a
   validator built on `NameIsValid` rejected them as unknown: the predicate

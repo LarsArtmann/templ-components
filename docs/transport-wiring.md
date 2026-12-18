@@ -651,16 +651,21 @@ Facts worth knowing:
   Never set `htmx.config.inlineScriptNonce`: it stamps the page nonce onto
   every script in every response, including third-party content. See the
   CSP checklist in `docs/javascript-guide.md`.
-- **Script-bearing components in arrived content (both transports):** a
-  Datastar patch fragment carries no executable script and fires no htmx
-  event, so a component whose behaviour lives in a singleton script rendered
-  but stayed inert when it FIRST arrived in a patch. Library singleton
-  scripts are written through `utils.SingletonScriptComponent`: the script
-  registers a rebinder, and one shared MutationObserver replays it over every
-  subtree added to the page. Carousel, RelativeTime (AutoRefresh) and Tooltip
-  are on it (browser-proven:
-  `visualtest/arrival_e2e_test.go`); the remaining scripts migrate under a
-  ratchet (`internal/contract/singleton_script_test.go`).
+- **Script-bearing components in arrived content (both transports):** an
+  instance's own singleton script is not a reliable binder when it FIRST
+  arrives in a patch. Both runtimes re-create a script that arrives (htmx on
+  swap, Datastar on every patch, twice in its inner and outer modes), but
+  under the demo's nonce-only CSP a fragment script without the nonce never
+  runs, a page-guarded body skips itself on every instance after the first,
+  and a Datastar patch fires no htmx event. Library singleton scripts are
+  written through `utils.SingletonScriptComponent`: the script registers a
+  rebinder, and one shared MutationObserver replays it over every subtree
+  added to the page. Carousel, RelativeTime (AutoRefresh), Tooltip and
+  CommandPalette are on it (browser-proven:
+  `visualtest/arrival_e2e_test.go`, `visualtest/command_palette_arrival_e2e_test.go`);
+  the remaining scripts migrate under a ratchet
+  (`internal/contract/singleton_script_test.go`). The measured table is
+  `docs/datastar-runtime-facts.md`, "Scripts inside patches execute".
 - **Nav links**: `NavLinkProps.Wire` wires an individual nav link — the
   anchor keeps its `href` as the no-JS fallback and patches a region instead
   of navigating (the component clones the action and sets

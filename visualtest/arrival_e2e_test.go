@@ -18,13 +18,15 @@ import (
 
 // TestLibraryCarouselArrivesThroughDatastarPatch is the §7.1 acceptance proof
 // for the singleton-script writer: a Carousel that FIRST arrives inside a
-// Datastar patch must be fully functional. Before the writer, the patch
-// fragment carried no executable script and fired no htmx event, so the
-// arrived carousel rendered but its tracks were never bound — scrolling never
-// synced the dots. The writer's MutationObserver replay (registered through
-// __tcRebindRegister) binds them. The component renders through the real
-// display.Carousel with its real Nonce and the pinned runtime bundle; the
-// patch arrives over a real SSE datastar-patch-elements stream.
+// Datastar patch must be fully functional. A Datastar patch fires no htmx
+// event, and an arrived instance's own script is not a dependable binder
+// (whether it runs depends on the page's CSP, and a page-guarded body skips
+// itself on every instance after the first), so the writer's
+// MutationObserver replay (registered through __tcRebindRegister) must bind
+// the arrived tracks: scrolling syncs the dots. The component renders
+// through the real display.Carousel with its real Nonce and the pinned
+// runtime bundle; the patch arrives over a real SSE datastar-patch-elements
+// stream.
 func TestLibraryCarouselArrivesThroughDatastarPatch(t *testing.T) {
 	ctx, cancel := newTab(t)
 	defer cancel()

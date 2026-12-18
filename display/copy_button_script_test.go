@@ -7,9 +7,9 @@ import (
 )
 
 // TestCopyButtonNoScriptSkipsScript pins the #63 fragment contract: a
-// NoScript button renders markup only — no singleton script element — so it
-// is safe inside htmx-swapped fragments where script elements inserted via
-// innerHTML never execute.
+// NoScript button renders markup only, no singleton script element. The page
+// shell mounts the script once (CopyButtonScript), so a fragment carries
+// markup alone and never depends on a script inside swapped HTML.
 func TestCopyButtonNoScriptSkipsScript(t *testing.T) {
 	t.Parallel()
 	output := utils.Render(t, CopyButton(CopyButtonProps{

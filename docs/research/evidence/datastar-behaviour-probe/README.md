@@ -4,7 +4,10 @@ Browser evidence for the facts recorded in
 [`docs/datastar-runtime-facts.md`](../../../datastar-runtime-facts.md) and
 [`docs/research/componentjs-analysis.md`](../../componentjs-analysis.md) §6.
 Nine `file://` probe pages run the pinned runtime bundles in headless Chromium
-and append one result line each to a `<pre id="out">` block.
+and append one result line each to a `<pre id="out">` block. The
+fragment-script measurements of 2026-12-18 are in
+[`FRAGMENT-SCRIPTS.md`](FRAGMENT-SCRIPTS.md); their permanent form is the
+browser test `visualtest.TestDatastarFragmentScripts`, not a probe page.
 
 ## Run
 
