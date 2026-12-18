@@ -36,6 +36,19 @@ import (
 
 const behaviourRuntimeDelay = 300 * time.Millisecond
 
+// lateSubtreeTemplate is the subtree the fail-stop test and its control arm
+// insert once the page has loaded: a data-init wrapper around a wired button.
+// Inside a <template> it is inert, so the runtime's initial walk never sees
+// it; the test decides when it arrives.
+const lateSubtreeTemplate = `<template id="late-tpl"><div id="good3" data-init="el.dataset.ran='y'">` +
+	`<button id="good3btn" data-on:click="document.getElementById('good3out').textContent='clicked'"></button>` +
+	`<span id="good3out"></span></div></template>`
+
+// behaviourResultSettleDelay lets the clean page's own timers finish before
+// its results are read: the 250 ms arrival step and the 500 ms carousel
+// readback.
+const behaviourResultSettleDelay = 700 * time.Millisecond
+
 // behaviourPNG is a 1x1 transparent PNG.
 var behaviourPNG = []byte{
 	0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d,
@@ -107,7 +120,8 @@ func datastarBehaviourServer(t *testing.T, strict bool, kind string) *httptest.S
 
 	switch kind {
 	case "clean":
-		body = `<button id="elthrow" data-on:click="$r = $el.closest('body').tagName"><output id="throwout" data-text="$r">init</output></button>` +
+		body = lateSubtreeTemplate +
+			`<button id="elthrow" data-on:click="$r = $el.closest('body').tagName"><output id="throwout" data-text="$r">init</output></button>` +
 			`<button id="elhit" data-on:click="el.dataset.hit='yes'">hit</button>` +
 			`<div id="host"></div>` +
 			`<img id="imgs" src="/img/broken" alt="" data-on:error="el.src='/img/ok'">` +
@@ -152,9 +166,7 @@ setTimeout(function(){r.carouselIdx=document.getElementById('carout').textConten
 		// after the failure (PR #129 and #130 reviews).
 		body = `<div id="boom" data-init="__boom()"></div>` +
 			`<div id="good" data-init="el.dataset.ran='y'"></div>` +
-			`<template id="late-tpl"><div id="good3" data-init="el.dataset.ran='y'">` +
-			`<button id="good3btn" data-on:click="document.getElementById('good3out').textContent='clicked'"></button>` +
-			`<span id="good3out"></span></div></template>` +
+			lateSubtreeTemplate +
 			inlineScript(strict, nonce,
 				`window.__boom=function(){document.documentElement.dataset.boom='y';throw new Error('boom-init');};`)
 	case "patchabort":
@@ -226,7 +238,7 @@ func assertBehaviourClean(t *testing.T, srv *httptest.Server) {
 		pollTrue(`window.__res.arrivalClick === true`),
 		pollTrue(`String(window.__res.carouselIdx) === '1'`),
 		pollTrue(`JSON.stringify(window.__console).includes('closest is not a function')`),
-		chromedp.Sleep(700*time.Millisecond),
+		chromedp.Sleep(behaviourResultSettleDelay),
 	); err != nil {
 		var diag string
 
