@@ -43,9 +43,7 @@ func TestTouchTargetAudit(t *testing.T) {
 				t.Fatalf("touch target audit %s: %v", route.path, err)
 			}
 
-			if retried {
-				t.Logf("%s: the first load lost its stylesheet request; measured the second", route.path)
-			}
+			logStylesheetRetry(t, retried, route.path, 375)
 
 			if err := chromedp.Do(ctx, evalExprInto(touchTargetProbe, &raw)); err != nil {
 				t.Fatalf("touch target audit %s: probe %v", route.path, err)
@@ -141,49 +139,51 @@ func TestZoomReflowAudit(t *testing.T) {
 			t.Run(zoom.name+"/"+route.name, func(t *testing.T) {
 				t.Parallel()
 
-				ctx, cancel := newTab(t)
-				defer cancel()
-
-				ctx, cancelTimeout := context.WithTimeout(ctx, 60*time.Second)
-				defer cancelTimeout()
-
-				var raw string
-
-				retried, err := openAuditedPage(ctx, server, route.path, zoom.width, 900)
-				if err != nil {
-					t.Fatalf("reflow audit %s: %v", route.path, err)
-				}
-
-				if retried {
-					t.Logf(
-						"%s at %dpx: the first load lost its stylesheet request; measured the second",
-						route.path,
-						zoom.width,
-					)
-				}
-
-				if err := chromedp.Do(ctx, evalExprInto(reflowProbe, &raw)); err != nil {
-					t.Fatalf("reflow audit %s: probe %v", route.path, err)
-				}
-
-				var finding reflowFinding
-
-				if err := json.Unmarshal([]byte(raw), &finding); err != nil {
-					t.Fatalf("reflow audit %s: decode %v (raw %s)", route.path, err, raw)
-				}
-
-				if finding.Overflow > 1 {
-					t.Errorf(
-						"%s at %dpx: horizontal overflow of %dpx (worst offender: %s) — WCAG 1.4.10 reflow violation; page: %s",
-						route.name,
-						zoom.width,
-						finding.Overflow,
-						finding.Worst,
-						finding.State,
-					)
-				}
+				auditRouteZoom(t, server, route.name, route.path, zoom.width)
 			})
 		}
+	}
+}
+
+// auditRouteZoom measures one demo route at one zoom viewport and reports a
+// horizontal overflow as a WCAG 1.4.10 finding.
+func auditRouteZoom(t *testing.T, server *DemoServer, routeName, path string, width int64) {
+	t.Helper()
+
+	ctx, cancel := newTab(t)
+	defer cancel()
+
+	ctx, cancelTimeout := context.WithTimeout(ctx, 60*time.Second)
+	defer cancelTimeout()
+
+	retried, err := openAuditedPage(ctx, server, path, width, 900)
+	if err != nil {
+		t.Fatalf("reflow audit %s: %v", path, err)
+	}
+
+	logStylesheetRetry(t, retried, path, width)
+
+	var raw string
+
+	if err := chromedp.Do(ctx, evalExprInto(reflowProbe, &raw)); err != nil {
+		t.Fatalf("reflow audit %s: probe %v", path, err)
+	}
+
+	var finding reflowFinding
+
+	if err := json.Unmarshal([]byte(raw), &finding); err != nil {
+		t.Fatalf("reflow audit %s: decode %v (raw %s)", path, err, raw)
+	}
+
+	if finding.Overflow > 1 {
+		t.Errorf(
+			"%s at %dpx: horizontal overflow of %dpx (worst offender: %s) — WCAG 1.4.10 reflow violation; page: %s",
+			routeName,
+			width,
+			finding.Overflow,
+			finding.Worst,
+			finding.State,
+		)
 	}
 }
 
@@ -248,11 +248,13 @@ func openAuditedPage(
 	server *DemoServer,
 	path string,
 	width, height int64,
-) (retried bool, err error) {
+) (bool, error) {
 	const attempts = 2
 
+	retried := false
+
 	for attempt := 1; ; attempt++ {
-		err = chromedp.Do(
+		err := chromedp.Do(
 			ctx,
 			chromedp.EmulateViewport(width, height),
 			blockExternalWebFonts(),
@@ -269,6 +271,16 @@ func openAuditedPage(
 		}
 
 		retried = true
+	}
+}
+
+// logStylesheetRetry records that a measured page needed a second load
+// because the first one lost its stylesheet request.
+func logStylesheetRetry(t *testing.T, retried bool, path string, width int64) {
+	t.Helper()
+
+	if retried {
+		t.Logf("%s at %dpx: the first load lost its stylesheet request; measured the second", path, width)
 	}
 }
 
