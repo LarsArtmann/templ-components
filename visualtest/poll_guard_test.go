@@ -62,7 +62,7 @@ func TestNoRawChromedpPoll(t *testing.T) {
 func TestLiteralSleepRatchet(t *testing.T) {
 	t.Parallel()
 
-	const baseline = 19
+	const baseline = 17
 
 	literal := regexp.MustCompile(`chromedp\.Sleep\(\s*(?:[0-9][0-9_]*\s*\*\s*)?time\.(?:Millisecond|Second|Minute)`)
 
