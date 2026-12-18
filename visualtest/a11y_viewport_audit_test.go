@@ -3,6 +3,8 @@ package visualtest
 import (
 	"context"
 	"encoding/json/v2"
+	"errors"
+	"fmt"
 	"testing"
 	"time"
 
@@ -36,14 +38,17 @@ func TestTouchTargetAudit(t *testing.T) {
 
 			var raw string
 
-			if err := chromedp.Do(ctx,
-				chromedp.EmulateViewport(375, 667),
-				chromedp.Navigate(server.BaseURL()+route.path),
-				chromedp.WaitReady("body"),
-				chromedp.Sleep(settleDelay),
-				evalExprInto(touchTargetProbe, &raw),
-			); err != nil {
+			retried, err := openAuditedPage(ctx, server, route.path, 375, 667)
+			if err != nil {
 				t.Fatalf("touch target audit %s: %v", route.path, err)
+			}
+
+			if retried {
+				t.Logf("%s: the first load lost its stylesheet request; measured the second", route.path)
+			}
+
+			if err := chromedp.Do(ctx, evalExprInto(touchTargetProbe, &raw)); err != nil {
+				t.Fatalf("touch target audit %s: probe %v", route.path, err)
 			}
 
 			var findings []touchTargetFinding
@@ -144,14 +149,21 @@ func TestZoomReflowAudit(t *testing.T) {
 
 				var raw string
 
-				if err := chromedp.Do(ctx,
-					chromedp.EmulateViewport(zoom.width, 900),
-					chromedp.Navigate(server.BaseURL()+route.path),
-					chromedp.WaitReady("body"),
-					chromedp.Sleep(settleDelay),
-					evalExprInto(reflowProbe, &raw),
-				); err != nil {
+				retried, err := openAuditedPage(ctx, server, route.path, zoom.width, 900)
+				if err != nil {
 					t.Fatalf("reflow audit %s: %v", route.path, err)
+				}
+
+				if retried {
+					t.Logf(
+						"%s at %dpx: the first load lost its stylesheet request; measured the second",
+						route.path,
+						zoom.width,
+					)
+				}
+
+				if err := chromedp.Do(ctx, evalExprInto(reflowProbe, &raw)); err != nil {
+					t.Fatalf("reflow audit %s: probe %v", route.path, err)
 				}
 
 				var finding reflowFinding
@@ -162,8 +174,12 @@ func TestZoomReflowAudit(t *testing.T) {
 
 				if finding.Overflow > 1 {
 					t.Errorf(
-						"%s at %dpx: horizontal overflow of %dpx (worst offender: %s) — WCAG 1.4.10 reflow violation",
-						route.name, zoom.width, finding.Overflow, finding.Worst,
+						"%s at %dpx: horizontal overflow of %dpx (worst offender: %s) — WCAG 1.4.10 reflow violation; page: %s",
+						route.name,
+						zoom.width,
+						finding.Overflow,
+						finding.Worst,
+						finding.State,
 					)
 				}
 			})
@@ -171,10 +187,13 @@ func TestZoomReflowAudit(t *testing.T) {
 	}
 }
 
-// reflowFinding reports a page's horizontal overflow and its widest element.
+// reflowFinding reports a page's horizontal overflow, its widest element and
+// the layout state the measurement ran in, which separates an unstyled page
+// from a real layout overflow.
 type reflowFinding struct {
 	Overflow int    `json:"overflow"`
 	Worst    string `json:"worst"`
+	State    string `json:"state"`
 }
 
 // reflowProbe measures document-level horizontal overflow and names the
@@ -182,7 +201,11 @@ type reflowFinding struct {
 const reflowProbe = `(() => {
   const de = document.documentElement;
   const over = de.scrollWidth - de.clientWidth;
-  if (over <= 1) return JSON.stringify({overflow: 0, worst: ''});
+  const flexEl = document.querySelector('.flex');
+  const state = 'inner=' + window.innerWidth + ' client=' + de.clientWidth + ' scroll=' + de.scrollWidth +
+    ' css=' + (` + stylesAppliedJS + ` ? 'ok' : 'missing') +
+    ' flex=' + (flexEl ? getComputedStyle(flexEl).display : 'none-el');
+  if (over <= 1) return JSON.stringify({overflow: 0, worst: '', state: state});
   let worst = null, maxRight = 0;
   for (const el of document.querySelectorAll('body *')) {
     const r = el.getBoundingClientRect();
@@ -194,5 +217,83 @@ const reflowProbe = `(() => {
     const cls = (worst.getAttribute('class') || '').split(' ').filter(Boolean).slice(0, 3).join('.');
     if (cls) desc += '.' + cls;
   }
-  return JSON.stringify({overflow: Math.round(over), worst: desc});
+  return JSON.stringify({overflow: Math.round(over), worst: desc, state: state});
 })()`
+
+// stylesAppliedJS reports whether every same-origin stylesheet link of the
+// page holds readable rules. A link whose request failed keeps a sheet whose
+// rules cannot be read, so the try/catch is part of the check.
+const stylesAppliedJS = `Array.prototype.every.call(document.querySelectorAll('link[rel="stylesheet"]'), function(l){
+  if (l.href.indexOf(location.origin) !== 0) return true;
+  try { return !!l.sheet && l.sheet.cssRules.length > 0; } catch (e) { return false; }
+})`
+
+// errStylesheetNotApplied reports a loaded page whose same-origin stylesheet
+// never arrived. No geometry probe may measure such a page.
+var errStylesheetNotApplied = errors.New("the page's stylesheet did not load")
+
+// stylesheetSettleDelay bounds the wait for a stylesheet's rules once the
+// load event has fired: by then the sheet is either applied or its request
+// is lost.
+const stylesheetSettleDelay = 3 * time.Second
+
+// openAuditedPage navigates the tab to a demo route and returns once the
+// page is loaded, styled and settled, and whether that took a second load.
+// The Google Fonts CDN is blocked first, as in every pixel path, so the
+// geometry is the pinned system-face one and no wait depends on the
+// network. A load whose stylesheet request was aborted is retried once; a
+// second abort is reported.
+func openAuditedPage(
+	ctx context.Context,
+	server *DemoServer,
+	path string,
+	width, height int64,
+) (retried bool, err error) {
+	const attempts = 2
+
+	for attempt := 1; ; attempt++ {
+		err = chromedp.Do(
+			ctx,
+			chromedp.EmulateViewport(width, height),
+			blockExternalWebFonts(),
+			chromedp.Navigate(server.BaseURL()+path),
+			chromedp.WaitReady("body"),
+			auditPageLoaded(),
+		)
+		if err == nil {
+			return retried, nil
+		}
+
+		if attempt == attempts || !errors.Is(err, errStylesheetNotApplied) {
+			return retried, err
+		}
+
+		retried = true
+	}
+}
+
+// auditPageLoaded waits until the document has fired its load event, holds
+// its stylesheet and has settled its fonts, then lets the page settle.
+// Navigate returns with the RESPONSE of the document, not with its load
+// event, so a fixed settle after it measures whatever has arrived by then.
+// The load event alone is not enough either: it does not wait for a
+// stylesheet whose request failed, and under load Chromium now and then
+// aborts the request for the demo stylesheet (net::ERR_ABORTED, 2026-12-18).
+// The zoom reflow audit read such pages as 45-415px of overflow on a
+// different route in each run.
+func auditPageLoaded() chromedp.Action[chromedp.Void] {
+	return chromedp.Func(func(ctx context.Context, target *chromedp.Target) error {
+		if _, err := waitFontsSettled()(ctx, target); err != nil {
+			return err
+		}
+
+		sheet := pollTrue(stylesAppliedJS, chromedp.WithPollingTimeout(stylesheetSettleDelay))
+		if _, err := sheet(ctx, target); err != nil {
+			return fmt.Errorf("%w (%w)", errStylesheetNotApplied, err)
+		}
+
+		_, err := chromedp.Sleep(settleDelay)(ctx, target)
+
+		return err
+	})
+}
