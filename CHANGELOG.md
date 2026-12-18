@@ -160,6 +160,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   gained the htmx fragment-script facts: a swapped-in script runs when your
   handler stamps it with the page nonce, and `htmx.config.inlineScriptNonce`
   must stay off (it hands the page nonce to every script in every response).
+- **The zoom reflow and touch-target audits no longer read an unstyled page
+  as a violation.** Both probes ran 200 ms after the body was ready, which
+  says nothing about the stylesheet: under load Chromium now and then
+  aborts the request for the demo stylesheet, and the reflow audit then
+  reported 45-415px of horizontal overflow on a different route in each
+  run. Both audits now wait for the load event and for a stylesheet with
+  readable rules, block the Google Fonts CDN as every pixel path does, and
+  load a page whose stylesheet request was aborted once more. A reflow
+  finding names the layout state it was measured in.
 
 ## [1.29.0] — 2026-12-09
 
