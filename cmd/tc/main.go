@@ -146,6 +146,7 @@ var packageImports = map[string][]string{
 	},
 	pkgForms: {
 		impTempl,
+		impDisplay,
 		impIcons,
 		impUtils,
 		impUtilsWire,
@@ -209,7 +210,7 @@ var packageDeps = map[string][]string{
 	},
 	pkgFeedback: {enumsGoFile, "styles.go", "tone_adapters.go"},
 	pkgForms: {
-		"aria.go", "calendar_nav.go", enumsGoFile,
+		"aria.go", "calendar_nav.go", "combobox_script.go", enumsGoFile,
 		"filter_bar.go", "filter_chips.go", "ids.go",
 		"input_classes.go", "radio.go", "search_input.go", "segmented_control.go",
 	},

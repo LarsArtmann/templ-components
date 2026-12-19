@@ -5,8 +5,8 @@ go 1.27
 require (
 	github.com/a-h/templ v0.3.1118
 	github.com/larsartmann/go-error-family v0.12.0
-	github.com/larsartmann/templ-components/icons v1.29.0
-	github.com/larsartmann/templ-components/utils v1.29.0
+	github.com/larsartmann/templ-components/icons v1.30.0
+	github.com/larsartmann/templ-components/utils v1.30.0
 )
 
 require (

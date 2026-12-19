@@ -66,9 +66,9 @@ templ navigationDemo() {
 	</div>
 	@demoSection("LoadMore (Infinite Scroll)", "nav-load-more-infinite")
 	<p class="text-sm text-gray-500 dark:text-gray-400 mb-3"><code>hx-trigger="revealed"</code> — fires as soon as the button scrolls into view:</p>
-	<div class="space-y-3">
+	<div id="demo-load-more-infinite" class="space-y-3">
 		@loadMoreBatch(1)
-		@navigation.LoadMore(navigation.LoadMoreProps{Endpoint: demoURL("/api/items"), Cursor: "2"})
+		@navigation.LoadMore(navigation.LoadMoreProps{Endpoint: demoURL("/api/items"), Cursor: "2", InfiniteScroll: true})
 	</div>
 	@demoSection("EndOfList", "nav-end-of-list")
 	@navigation.EndOfList(navigation.EndOfListProps{})

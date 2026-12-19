@@ -1,15 +1,37 @@
 package forms
 
-import "github.com/larsartmann/templ-components/utils"
+import (
+	"github.com/larsartmann/templ-components/display"
+	"github.com/larsartmann/templ-components/icons"
+	"github.com/larsartmann/templ-components/utils"
+)
 
 // SelectOption represents a single option in a select.
 // If both Disabled and Selected are true, Selected is cleared because a
 // disabled option cannot be meaningfully pre-selected by the user.
+//
+// Description, ImageSrc, Initials, Icon and Badge enrich the option when the
+// select opts into the customizable <select> API (SelectProps.Stylable). In
+// that mode the option renders a rich row — media, title, secondary line and
+// badge — and the trigger mirrors it through <selectedcontent>. A plain select
+// renders Label only, so rich options are safe to reuse with progressive
+// enhancement: browsers without appearance: base-select show the label text.
 type SelectOption struct {
 	Value    string
 	Label    string
 	Disabled bool
 	Selected bool
+	// Description is a secondary line under the label (for example a company
+	// domain or a contact email).
+	Description string
+	// ImageSrc renders a photo before the label; Initials is the monogram
+	// used when no photo is set. Both render through display.Avatar.
+	ImageSrc string
+	Initials string
+	// Icon is a glyph shown when neither a photo nor initials are set.
+	Icon icons.Name
+	// Badge is a short trailing marker (for example "group" or "company").
+	Badge string
 }
 
 // SelectGroup represents an <optgroup> with a label and its options.
@@ -45,6 +67,11 @@ func normalizeSelectOptions(opts []SelectOption) []SelectOption {
 	return out
 }
 
+// selectOptionHasRich reports whether an option carries any rich-media field.
+func selectOptionHasRich(opt SelectOption) bool {
+	return opt.Description != "" || opt.ImageSrc != "" || opt.Initials != "" || opt.Icon != "" || opt.Badge != ""
+}
+
 // SelectProps configures a select dropdown.
 // Set Groups to render <optgroup> elements; Options is ignored when Groups is non-empty.
 type SelectProps struct {
@@ -60,8 +87,9 @@ type SelectProps struct {
 	Disabled bool
 	// Stylable, when true, opts into the modern customizable <select> API
 	// (appearance: base-select). Emits a <button><selectedcontent> structure
-	// inside the select for CSS styling. Non-supporting browsers ignore
-	// these elements — progressive enhancement, no breaking changes.
+	// inside the select for CSS styling and enables rich option rows
+	// (Description, ImageSrc, Initials, Icon, Badge). Non-supporting browsers
+	// ignore these elements — progressive enhancement, no breaking changes.
 	// Requires the .tc-select CSS from templates/app.css.
 	Stylable bool
 	Error    string
@@ -97,6 +125,15 @@ func DefaultSelectProps() SelectProps {
 //	     {Label: "Voice Channels", Options: []forms.SelectOption{
 //	       {Value: "voice-1", Label: "🔊 Lounge"},
 //	     }},
+//	   },
+//	})
+//	// Rich options (Stylable, customizable <select>):
+//	//
+//	@forms.Select(forms.SelectProps{
+//	   Name: "person", Label: "Person", Stylable: true,
+//	   Options: []forms.SelectOption{
+//	     {Value: "ada", Label: "Ada Lovelace", Description: "ada@example.com", Initials: "AL", Badge: "contact"},
+//	     {Value: "acme", Label: "Acme GmbH", Description: "acme.example", Icon: icons.BuildingOffice2, Badge: "company"},
 //	   },
 //	})
 templ Select(props SelectProps) {
@@ -138,7 +175,7 @@ templ Select(props SelectProps) {
 									selected
 								}
 							>
-								{ opt.Label }
+								@selectOptionContent(opt, props.Stylable)
 							</option>
 						}
 					</optgroup>
@@ -155,10 +192,51 @@ templ Select(props SelectProps) {
 							selected
 						}
 					>
-						{ opt.Label }
+						@selectOptionContent(opt, props.Stylable)
 					</option>
 				}
 			}
 		</select>
+	}
+}
+
+// selectOptionContent renders the visible body of one option. Rich fields
+// only render in Stylable mode; a plain select (and a Stylable option without
+// rich fields) keeps the original text-only body so the markup stays valid in
+// every browser.
+templ selectOptionContent(opt SelectOption, stylable bool) {
+	if stylable && selectOptionHasRich(opt) {
+		<span data-tc-option-row="" class="flex min-w-0 items-center gap-2.5 text-start">
+			if opt.ImageSrc != "" || opt.Initials != "" || opt.Icon != "" {
+				<span class="inline-flex shrink-0 items-center" aria-hidden="true">
+					@selectOptionMedia(opt)
+				</span>
+			}
+			<span class="min-w-0 flex-1">
+				<span class="block truncate">{ opt.Label }</span>
+				if opt.Description != "" {
+					<span data-tc-option-desc="" class="block truncate text-xs text-gray-500 dark:text-gray-400">{ opt.Description }</span>
+				}
+			</span>
+			if opt.Badge != "" {
+				<span data-tc-option-badge="" class="ms-auto shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">{ opt.Badge }</span>
+			}
+		</span>
+	} else {
+		{ opt.Label }
+	}
+}
+
+// selectOptionMedia renders the leading visual of a rich option: a photo or
+// initials avatar, else the option's icon glyph.
+templ selectOptionMedia(opt SelectOption) {
+	if opt.ImageSrc != "" || opt.Initials != "" {
+		@display.Avatar(display.AvatarProps{
+			Src:      opt.ImageSrc,
+			Initials: opt.Initials,
+			Size:     display.AvatarSizeXS,
+		})
+	} else if opt.Icon != "" {
+		@icons.Icon(opt.Icon, "h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400")
 	}
 }

@@ -53,7 +53,7 @@ semantics owner — definitions do not move into the generator.
   icons, errorpage, charts/echarts, htmx, datastar). `visualtest/` and
   `website/` are repo-local and never counted or published.
 
-## Tests — **~1800 functions + ~1,950 subtests**
+## Tests — **~1900 functions + ~1,950 subtests**
 
 - **Definition:** `func Test/Fuzz/Benchmark` declarations and `t.Run(`
   occurrences in `*_test.go` files of the public packages (same scope as
@@ -61,7 +61,7 @@ semantics owner — definitions do not move into the generator.
   (multiple of 50 within 49 of live).
 - **Computed by:** `utils.TestDocsCountDrift` (`countLibraryTests`).
 
-## Goldens — **373 HTML / 210 pixel**
+## Goldens — **375 HTML / 210 pixel**
 
 - **Definition:** committed baseline files under the golden testdata trees.
 - **Computed by:** `utils.TestDocsCountDrift` (file counts per tree).

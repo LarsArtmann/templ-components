@@ -8,6 +8,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **`forms.Combobox` renders rich, searchable options.** An option now carries
+  `Description`, `ImageSrc`, `Initials`, `Icon`, `Badge`, `Keywords` and
+  `Disabled`, and `ComboboxProps.Groups` renders labeled sections while
+  `EmptyText` names the no-match state. The selected option mirrors its media
+  in the field, a checkmark marks the committed choice, groups hide while
+  filtering, and the search scores label, description and keywords through
+  `window.tcSearch`. Keyboard navigation adds PageUp/PageDown, skips disabled
+  options, keeps IME composition safe and refuses to submit unselected typed
+  text on a required field. The singleton script now renders through
+  `utils.ScriptComponent` (context nonce precedence, omit-empty rule).
+- **`forms.Select` renders rich option rows in Stylable mode.** `SelectOption`
+  gains `Description`, `ImageSrc`, `Initials`, `Icon` and `Badge`; with
+  `Stylable: true` (customizable `<select>`, `appearance: base-select`) the
+  option shows a media avatar or glyph, a title with secondary line and a
+  trailing badge, and `<selectedcontent>` mirrors the selected row. Plain
+  selects and non-supporting browsers keep the text-only body as the
+  progressive fallback. `.tc-select` CSS hides the secondary line in the
+  closed control.
 - **Standalone error documents carry their own stylesheet.** `ErrorHandler`
   with `HTMLShell: true` and `WriteNotFound404Document` wrote a complete HTML
   document with no CSS in it, so the page a server actually emitted for an
@@ -44,6 +62,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   opener as `<\!--` or drop it. Every verdict was replayed through headless
   Chromium; a body that renders today and did not break its element still
   renders.
+- **`navigation.LoadMoreProps.QueryParam`.** Names the query parameter that
+  carries `Cursor`. The zero value keeps `cursor`, so every existing render
+  is byte-identical. A page-number backend can use the same component with
+  `QueryParam: "page"` and a page number as the cursor (`/items?page=3`);
+  other query parameters of the URL are preserved.
 
 ### Changed
 
@@ -63,6 +86,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   consumer can pass the width as a literal class of its own instead
   (`[--tc-grid-min:<width>]` in `Class`). The emitted class changed, so
   rebuild your CSS after bumping.
+- **`navigation.LoadMore` keeps an explicit `Wire.Reveal` when
+  `InfiniteScroll` is set.** `InfiniteScroll: true` used to overwrite a
+  consumer's `Wire.Reveal` with the fire-once default, which made
+  `ThresholdPercent` and `EveryEntry` unreachable under the flag. It now
+  defaults only an unset `Reveal`; the zero-value render is unchanged.
 
 ### Fixed
 
@@ -90,6 +118,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `'unsafe-eval'`; the hash source covers native inline handlers such as
   `onclick` only. Following the old line weakened a nonce CSP without making
   `hx-on` work.
+- **The demo's "LoadMore (Infinite Scroll)" section infinite-scrolls again.**
+  `examples/demo/navigation_demo.templ` lost `InfiniteScroll: true` on
+  2026-08-17 (`97e7bb0e`) and rendered a plain click button under a caption
+  that promises `hx-trigger="revealed"`. The wrapper now carries the id
+  `demo-load-more-infinite` so a browser test can drive it.
+- **A test name claimed the opposite of the shipped behaviour.**
+  `navigation/loadmore_test.go` had a subtest called "InfiniteScroll is
+  ignored under datastar" while asserting only that htmx attributes are
+  absent. It is renamed and asserts the Datastar `data-on-intersect__once`
+  trigger positively.
+
+### Documented
+
+- **Two recipes disagreed with the code.** `docs/recipes/transport-migration.md`
+  said `InfiniteScroll` "stays htmx-only under `Wire`", which has been false
+  since ADR-0043 (the typed reveal trigger renders `data-on-intersect__once`
+  under Datastar). `docs/recipes/cursor-pagination.md` taught a hand-rolled
+  sentinel instead of the shipped prop. The cursor recipe now uses
+  `InfiniteScroll: true`, names `navigation.EndOfList` as the end marker, and
+  states that the reveal trigger replaces the click trigger
+  (`Wire.Event: wire.EventClick` keeps click as a fallback).
+- **`skill/SKILL.md` carried a stale generated-file count** (139 library
+  files, 148 with the website's 9). The tree tracks 144 and 153.
 
 ## [1.29.0] — 2026-12-09
 

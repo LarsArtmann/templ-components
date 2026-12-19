@@ -14,10 +14,15 @@ import (
 type LoadMoreProps struct {
 	utils.BaseProps
 	// Endpoint is the URL the button requests via hx-get. The cursor is
-	// appended as a query parameter (?cursor=...).
+	// appended as a query parameter named by QueryParam (?cursor=... by
+	// default).
 	Endpoint string
 	// Cursor is the opaque cursor value for the next page of results.
 	Cursor string
+	// QueryParam is the name of the query parameter that carries Cursor.
+	// Defaults to "cursor". Set it to "page" to address a page-number
+	// backend: the cursor is an opaque string, so a page number works.
+	QueryParam string
 	// Label is the button text. Defaults to "Load more".
 	Label string
 	// InfiniteScroll, when true, adds a reveal trigger so the button
@@ -25,7 +30,8 @@ type LoadMoreProps struct {
 	// Wire this renders htmx's hx-trigger="revealed"; with Wire the typed
 	// trigger language renders it in BOTH dialects (ADR-0043): htmx
 	// "revealed", Datastar data-on-intersect__once — both fire once on first
-	// viewport entry.
+	// viewport entry. With Wire, an explicit Wire.Reveal is kept: only an unset
+	// Reveal is defaulted, so ThresholdPercent and EveryEntry stay reachable.
 	InfiniteScroll bool
 	// Wire, when set, re-renders the request wiring in the configured
 	// transport (see the utils/wire package, ADR-0036). Wire.URL replaces
@@ -60,7 +66,8 @@ func DefaultLoadMoreProps() LoadMoreProps {
 // LoadMore renders a centered "Load more" button for cursor-based pagination.
 // The button uses hx-get to fetch the next batch and hx-swap="outerHTML" so the
 // server's response (next items + updated LoadMore) replaces this button in
-// place. The cursor is appended as a ?cursor= query parameter to the hx-get URL.
+// place. The cursor is appended to the hx-get URL as a query parameter named
+// by QueryParam (?cursor= by default).
 //
 //	@navigation.LoadMore(navigation.LoadMoreProps{
 //	   Endpoint: "/api/items",
@@ -74,6 +81,15 @@ func DefaultLoadMoreProps() LoadMoreProps {
 //	   Wire:      &wire.Action{Transport: wire.TransportDatastar, URL: "/api/items"},
 //	   Cursor:    nextCursor,
 //	})
+//
+// A page-number backend uses the same component with a page number as the
+// cursor:
+//
+//	@navigation.LoadMore(navigation.LoadMoreProps{
+//	   Endpoint:   "/items",
+//	   QueryParam: "page",
+//	   Cursor:     "3",
+//	})
 templ LoadMore(props LoadMoreProps) {
 	{{
 		label := props.Label
@@ -84,15 +100,19 @@ templ LoadMore(props LoadMoreProps) {
 		if props.Wire != nil {
 			href = props.Wire.URL
 		}
+		param := props.QueryParam
+		if param == "" {
+			param = "cursor"
+		}
 		if props.Cursor != "" {
 			parsed, err := url.Parse(href)
 			if err == nil {
 				q := parsed.Query()
-				q.Set("cursor", props.Cursor)
+				q.Set(param, props.Cursor)
 				parsed.RawQuery = q.Encode()
 				href = parsed.String()
 			} else {
-				href = href + "?cursor=" + url.QueryEscape(props.Cursor)
+				href = href + "?" + url.QueryEscape(param) + "=" + url.QueryEscape(props.Cursor)
 			}
 		}
 		wired := templ.Attributes{}
@@ -102,7 +122,7 @@ templ LoadMore(props LoadMoreProps) {
 			a.URL = href
 			a.Target = ""
 			a.Swap = wire.PatchModeOuter
-			if props.InfiniteScroll {
+			if props.InfiniteScroll && a.Reveal == nil {
 				a.Reveal = &wire.Reveal{}
 			}
 			wired = a.Attributes()

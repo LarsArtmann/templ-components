@@ -1,11 +1,37 @@
 package forms
 
-import "github.com/larsartmann/templ-components/utils"
+import (
+	"strconv"
+
+	"github.com/larsartmann/templ-components/display"
+	"github.com/larsartmann/templ-components/icons"
+	"github.com/larsartmann/templ-components/utils"
+)
 
 // ComboboxOption represents a single selectable option in a combobox.
+// Label is the visible title and the text the input shows after selection;
+// Description, ImageSrc/Initials/Icon and Badge turn the option row into a
+// rich one (contact photo or initials, company glyph, secondary line, kind
+// marker), and Keywords adds search-only text that never renders.
 type ComboboxOption struct {
-	Value string
-	Label string
+	Value       string
+	Label       string
+	Description string
+	ImageSrc    string
+	Initials    string
+	Icon        icons.Name
+	Badge       string
+	Keywords    string
+	Disabled    bool
+}
+
+// ComboboxGroup is a labeled section of options. When ComboboxProps.Groups is
+// non-empty, options render under group headings instead of a flat Options
+// list (mirroring SelectProps.Groups); a heading hides while filtering when
+// none of its options match.
+type ComboboxGroup struct {
+	Label   string
+	Options []ComboboxOption
 }
 
 // ComboboxProps configures an autocomplete text input with a filterable
@@ -17,12 +43,17 @@ type ComboboxProps struct {
 	Label       string
 	Placeholder string
 	Options     []ComboboxOption
-	Value       string
-	Required    bool
-	Disabled    bool
-	Error       string
-	HelpText    string
-	Stacked     bool
+	// Groups, when non-empty, renders labeled groups instead of Options.
+	Groups   []ComboboxGroup
+	Value    string
+	Required bool
+	Disabled bool
+	Error    string
+	HelpText string
+	Stacked  bool
+	// EmptyText is the message shown when a query matches no option.
+	// Empty reads "No matches".
+	EmptyText string
 }
 
 // DefaultComboboxProps returns sensible defaults
@@ -40,52 +71,149 @@ func comboboxInputClass(hasError bool) string {
 	return base + " ring-gray-300 dark:ring-gray-600 focus:ring-blue-600 dark:focus:ring-blue-500"
 }
 
-// comboboxDisplayLabel resolves the human-readable label to show in the text
-// input. props.Value holds the submission value (the option Value); the
-// matching option's Label is shown for display so the submitted value stays
-// the machine value, not the human text.
-func comboboxDisplayLabel(props ComboboxProps) string {
-	for _, opt := range props.Options {
-		if opt.Value == props.Value {
-			return opt.Label
+// comboboxOptionHasMedia reports whether an option renders a leading visual.
+func comboboxOptionHasMedia(opt ComboboxOption) bool {
+	return opt.ImageSrc != "" || opt.Initials != "" || opt.Icon != ""
+}
+
+// comboboxAllOptions returns every option, flattened across groups.
+func comboboxAllOptions(props ComboboxProps) []ComboboxOption {
+	if len(props.Groups) > 0 {
+		all := make([]ComboboxOption, 0, len(props.Groups))
+		for _, group := range props.Groups {
+			all = append(all, group.Options...)
+		}
+		return all
+	}
+	return props.Options
+}
+
+type comboboxEntry struct {
+	Option   ComboboxOption
+	Index    int
+	Selected bool
+}
+
+type comboboxGroupView struct {
+	Label   string
+	Entries []comboboxEntry
+}
+
+type comboboxView struct {
+	ID            string
+	DisplayValue  string
+	SelectedLabel string
+	Selected      ComboboxOption
+	HasSelected   bool
+	HasMedia      bool
+	EmptyText     string
+	Groups        []comboboxGroupView
+}
+
+// newComboboxView flattens the props into indexed rows for the template and
+// resolves the selected option's label and media once per render.
+func newComboboxView(props ComboboxProps, id string) comboboxView {
+	view := comboboxView{ID: id, DisplayValue: props.Value, EmptyText: "No matches"}
+	if props.EmptyText != "" {
+		view.EmptyText = props.EmptyText
+	}
+
+	all := comboboxAllOptions(props)
+
+	for _, opt := range all {
+		if comboboxOptionHasMedia(opt) {
+			view.HasMedia = true
 		}
 	}
-	return props.Value
+
+	index := 0
+	appendEntries := func(target *comboboxGroupView, options []ComboboxOption) {
+		for _, opt := range options {
+			target.Entries = append(target.Entries, comboboxEntry{
+				Option:   opt,
+				Index:    index,
+				Selected: props.Value != "" && opt.Value == props.Value,
+			})
+			index++
+		}
+	}
+
+	if len(props.Groups) > 0 {
+		for _, group := range props.Groups {
+			groupView := comboboxGroupView{Label: group.Label}
+			appendEntries(&groupView, group.Options)
+			view.Groups = append(view.Groups, groupView)
+		}
+	} else {
+		flat := comboboxGroupView{}
+		appendEntries(&flat, props.Options)
+		view.Groups = []comboboxGroupView{flat}
+	}
+
+	for _, opt := range all {
+		if props.Value != "" && opt.Value == props.Value {
+			view.Selected = opt
+			view.HasSelected = true
+			view.DisplayValue = opt.Label
+
+			break
+		}
+	}
+
+	view.SelectedLabel = view.DisplayValue
+
+	return view
 }
 
 // Combobox renders an accessible autocomplete input with a filterable dropdown.
-// As the user types, options are filtered client-side. Clicking an option fills
-// the input and sets the hidden value for form submission.
+// As the user types, options are filtered client-side across label, description
+// and keywords with window.tcSearch (the library's one matcher). Clicking an
+// option fills the input and sets the hidden value for form submission. Rich
+// options (photo/initials/icon, description, badge) and groups render like a
+// proper select while staying plain HTML + one singleton script.
 //
 //	@forms.Combobox(forms.ComboboxProps{
-//	   Name: "country",
-//	   ID: "country",
-//	   Label: "Country",
-//	   Placeholder: "Search countries...",
-//	   Options: []forms.ComboboxOption{
-//	     {Value: "de", Label: "Germany"},
-//	     {Value: "at", Label: "Austria"},
+//	   Name: "contact",
+//	   ID: "contact",
+//	   Label: "Contact",
+//	   Placeholder: "Search people...",
+//	   Groups: []forms.ComboboxGroup{
+//	     {Label: "Contacts", Options: []forms.ComboboxOption{
+//	       {Value: "ada", Label: "Ada Lovelace", Description: "ada@example.com", Initials: "AL", Badge: "person"},
+//	     }},
+//	     {Label: "Companies", Options: []forms.ComboboxOption{
+//	       {Value: "acme", Label: "Acme GmbH", Description: "acme.example", Icon: icons.BuildingOffice2, Badge: "company"},
+//	     }},
 //	   },
 //	})
 templ Combobox(props ComboboxProps) {
 	{{ id := utils.EnsureID("combobox", props.ID) }}
-	{{ displayValue := comboboxDisplayLabel(props) }}
+	{{ view := newComboboxView(props, id) }}
 	@FormFieldWrapper(FormFieldProps{ID: id, Label: props.Label, Required: props.Required, Error: props.Error, HelpText: props.HelpText, Stacked: props.Stacked}) {
 		<div class="relative" data-combobox={ id }>
+			if view.HasMedia {
+				<span class="pointer-events-none absolute inset-y-0 inset-s-0 z-10 flex items-center ps-3" data-combobox-visual={ id } aria-hidden="true">
+					if view.HasSelected && comboboxOptionHasMedia(view.Selected) {
+						@comboboxOptionMedia(view.Selected)
+					}
+				</span>
+			}
 			<input
 				type="text"
 				id={ id }
 				if props.Placeholder != "" {
 					placeholder={ props.Placeholder }
 				}
-				value={ displayValue }
-				class={ utils.Class(comboboxInputClass(props.Error != ""), props.Class) }
+				value={ view.DisplayValue }
+				class={ utils.Class(comboboxInputClass(props.Error != ""), utils.Ternary(view.HasMedia, "ps-10", ""), props.Class) }
 				role="combobox"
 				aria-expanded="false"
 				aria-controls={ id + "-listbox" }
 				aria-autocomplete="list"
 				autocomplete="off"
+				spellcheck="false"
 				data-combobox-input={ id }
+				data-combobox-selected-label={ view.SelectedLabel }
 				if props.Required {
 					required
 					aria-required="true"
@@ -111,182 +239,81 @@ templ Combobox(props ComboboxProps) {
 			<ul
 				id={ id + "-listbox" }
 				role="listbox"
-				class="hidden absolute z-10 mt-1 max-h-60 w-full overflow-auto rounded-md bg-white dark:bg-gray-800 py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
+				class="hidden absolute z-20 mt-1 max-h-72 w-full overflow-auto rounded-md bg-white dark:bg-gray-800 py-1 text-base shadow-lg ring-1 ring-black/5 focus:outline-hidden sm:text-sm"
 				data-combobox-list={ id }
 			>
-				for _, opt := range props.Options {
-					<li
-						role="option"
-						id={ id + "-option-" + opt.Value }
-						tabindex="-1"
-						aria-selected="false"
-						class="relative cursor-pointer select-none py-2 ps-3 pe-9 text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-gray-700 data-[selected]:bg-blue-50 dark:data-[selected]:bg-gray-700"
-						data-combobox-option={ opt.Value }
-						data-combobox-label={ opt.Label }
-					>
-						{ opt.Label }
-					</li>
+				<li role="presentation" data-combobox-empty="" class="hidden px-3 py-2 text-sm text-gray-500 dark:text-gray-400">{ view.EmptyText }</li>
+				for _, grp := range view.Groups {
+					if grp.Label != "" {
+						<li role="presentation" data-combobox-group="" class="px-3 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-gray-500 dark:text-gray-400">{ grp.Label }</li>
+					}
+					for _, entry := range grp.Entries {
+						<li
+							role="option"
+							id={ id + "-option-" + strconv.Itoa(entry.Index) }
+							tabindex="-1"
+							aria-selected={ utils.Ternary(entry.Selected, "true", "false") }
+							class={ utils.Class(
+								"relative flex cursor-pointer select-none items-center gap-2.5 py-2 ps-3 pe-3 text-gray-900 dark:text-white hover:bg-blue-50 dark:hover:bg-gray-700 data-[active]:bg-blue-50 dark:data-[active]:bg-gray-700 data-[selected]:bg-blue-50 dark:data-[selected]:bg-gray-700",
+								utils.Ternary(entry.Option.Disabled, "opacity-50 cursor-not-allowed", ""),
+							) }
+							data-combobox-option={ entry.Option.Value }
+							data-combobox-label={ entry.Option.Label }
+							if entry.Option.Description != "" {
+								data-combobox-description={ entry.Option.Description }
+							}
+							if entry.Option.Keywords != "" {
+								data-combobox-keywords={ entry.Option.Keywords }
+							}
+							if entry.Selected {
+								data-combobox-selected="true"
+							}
+							if entry.Option.Disabled {
+								aria-disabled="true"
+								data-combobox-disabled="true"
+							}
+						>
+							if comboboxOptionHasMedia(entry.Option) {
+								<span data-combobox-media="" class="inline-flex shrink-0 items-center" aria-hidden="true">
+									@comboboxOptionMedia(entry.Option)
+								</span>
+							}
+							<span class="min-w-0 flex-1">
+								<span class="block truncate">{ entry.Option.Label }</span>
+								if entry.Option.Description != "" {
+									<span class="block truncate text-xs text-gray-500 dark:text-gray-400">{ entry.Option.Description }</span>
+								}
+							</span>
+							if entry.Option.Badge != "" {
+								<span class="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">{ entry.Option.Badge }</span>
+							}
+							<span
+								class={ utils.Class("inline-flex shrink-0 items-center text-blue-600 dark:text-blue-400", utils.Ternary(entry.Selected, "", "hidden")) }
+								data-combobox-check=""
+								aria-hidden="true"
+							>
+								@icons.Icon(icons.Check, "h-4 w-4")
+							</span>
+						</li>
+					}
 				}
 			</ul>
 		</div>
 	}
 	@utils.SearchMatcherScript(props.Nonce)
-	<script { utils.ScriptAttrs(props.Nonce)... }>
-		if (!window.tcComboboxAttached) {
-			window.tcComboboxAttached = true;
-			function tcClearComboSelection(opts, input) {
-				opts.forEach(function(o) {
-					o.removeAttribute('data-selected');
-					o.setAttribute('aria-selected', 'false');
-				});
-				input.removeAttribute('aria-activedescendant');
-			}
-			document.addEventListener('input', function(e) {
-				var input = e.target.closest('[data-combobox-input]');
-				if (!input) return;
-				var id = input.getAttribute('data-combobox-input');
-				var list = document.querySelector('[data-combobox-list="' + id + '"]');
-				if (!list) return;
-				var hidden = document.querySelector('[data-combobox-value="' + id + '"]');
-				if (hidden) hidden.value = '';
-				var query = input.value;
-				var matcher = window.tcSearch ? window.tcSearch.matches : null;
-				var visible = 0;
-				list.querySelectorAll('[data-combobox-option]').forEach(function(opt) {
-					var label = opt.getAttribute('data-combobox-label');
-					var match = matcher ? matcher(query, [label]) : label.toLowerCase().includes(query.toLowerCase());
-					opt.style.display = match ? '' : 'none';
-					if (match) visible++;
-				});
-				if (visible > 0) {
-					list.classList.remove('hidden');
-					input.setAttribute('aria-expanded', 'true');
-				} else {
-					list.classList.add('hidden');
-					input.setAttribute('aria-expanded', 'false');
-				}
-			});
-			document.addEventListener('click', function(e) {
-				var opt = e.target.closest('[data-combobox-option]');
-				if (opt) {
-					var list = opt.closest('[data-combobox-list]');
-					if (!list) return;
-					var id = list.getAttribute('data-combobox-list');
-					var input = document.querySelector('[data-combobox-input="' + id + '"]');
-					var hidden = document.querySelector('[data-combobox-value="' + id + '"]');
-					var label = opt.getAttribute('data-combobox-label');
-					var value = opt.getAttribute('data-combobox-option');
-					if (input) {
-						input.value = label;
-						input.setAttribute('aria-expanded', 'false');
-					}
-					if (hidden) hidden.value = value;
-					if (list) list.classList.add('hidden');
-				}
-			});
-			document.addEventListener('focusin', function(e) {
-				var input = e.target.closest('[data-combobox-input]');
-				if (!input) return;
-				var id = input.getAttribute('data-combobox-input');
-				var list = document.querySelector('[data-combobox-list="' + id + '"]');
-				if (list && list.querySelector('[data-combobox-option]')) {
-					list.classList.remove('hidden');
-					input.setAttribute('aria-expanded', 'true');
-				}
-			});
-			document.addEventListener('click', function(e) {
-				var input = e.target.closest('[data-combobox-input]');
-				var list = e.target.closest('[data-combobox-list]');
-				if (!input && !list) {
-					document.querySelectorAll('[data-combobox-list]').forEach(function(l) {
-						l.classList.add('hidden');
-					});
-					document.querySelectorAll('[data-combobox-input]').forEach(function(i) {
-						i.setAttribute('aria-expanded', 'false');
-					});
-				}
-			});
-			document.addEventListener('focusout', function(e) {
-				var input = e.target.closest('[data-combobox-input]');
-				if (!input) return;
-				var container = input.closest('[data-combobox]');
-				if (container && container.contains(e.relatedTarget)) return;
-				var id = input.getAttribute('data-combobox-input');
-				var list = document.querySelector('[data-combobox-list="' + id + '"]');
-				if (list) {
-					list.classList.add('hidden');
-					var opts = Array.prototype.slice.call(list.querySelectorAll('[data-combobox-option]'));
-					tcClearComboSelection(opts, input);
-				}
-				input.setAttribute('aria-expanded', 'false');
-			});
-			document.addEventListener('keydown', function(e) {
-				var input = e.target.closest('[data-combobox-input]');
-				if (!input) return;
-				// IME composition (CJK, Indic, dead keys): Enter commits the
-				// composition, it does not pick an option. isComposing is the
-				// standard signal; keyCode 229 covers engines that only report
-				// the legacy code. Modern Web Guidance: ime-safe-enter-submit.
-				if (e.isComposing || e.keyCode === 229) return;
-				var id = input.getAttribute('data-combobox-input');
-				var list = document.querySelector('[data-combobox-list="' + id + '"]');
-				if (!list) return;
-				var opts = Array.prototype.slice.call(list.querySelectorAll('[data-combobox-option]')).filter(function(o) {
-					return o.style.display !== 'none';
-				});
-				if (e.key === 'Tab') {
-					list.classList.add('hidden');
-					input.setAttribute('aria-expanded', 'false');
-					tcClearComboSelection(opts, input);
-					return;
-				}
-				if (e.key === 'Escape') {
-					list.classList.add('hidden');
-					input.setAttribute('aria-expanded', 'false');
-					tcClearComboSelection(opts, input);
-					return;
-				}
-				if (opts.length === 0) return;
-				if (e.key === 'Enter') {
-					var enterIdx = -1;
-					opts.forEach(function(o, i) { if (o.getAttribute('data-selected') === 'true') enterIdx = i; });
-					if (enterIdx >= 0) {
-						e.preventDefault();
-						var sel = opts[enterIdx];
-						input.value = sel.getAttribute('data-combobox-label');
-						var hidden = document.querySelector('[data-combobox-value="' + id + '"]');
-						if (hidden) hidden.value = sel.getAttribute('data-combobox-option');
-						list.classList.add('hidden');
-						input.setAttribute('aria-expanded', 'false');
-						tcClearComboSelection(opts, input);
-					}
-					return;
-				}
-				if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'Home' || e.key === 'End') {
-					e.preventDefault();
-					list.classList.remove('hidden');
-					input.setAttribute('aria-expanded', 'true');
-				}
-				var currentIdx = -1;
-				opts.forEach(function(o, i) {
-					if (o.getAttribute('data-selected') === 'true') currentIdx = i;
-				});
-				var nextIdx = currentIdx;
-				switch (e.key) {
-					case 'ArrowDown': nextIdx = currentIdx < opts.length - 1 ? currentIdx + 1 : 0; break;
-					case 'ArrowUp':   nextIdx = currentIdx > 0 ? currentIdx - 1 : opts.length - 1; break;
-					case 'Home':      nextIdx = 0; break;
-					case 'End':       nextIdx = opts.length - 1; break;
-				}
-				if (nextIdx !== currentIdx) {
-					tcClearComboSelection(opts, input);
-					var sel = opts[nextIdx];
-					sel.setAttribute('data-selected', 'true');
-					sel.setAttribute('aria-selected', 'true');
-					input.setAttribute('aria-activedescendant', sel.getAttribute('id') || '');
-					sel.scrollIntoView({ block: 'nearest' });
-				}
-			});
-		}
-	</script>
+	@utils.ScriptComponent(props.Nonce, comboboxScript, "combobox script")
+}
+
+// comboboxOptionMedia renders one option's leading visual: photo/initials
+// avatar, else the option's icon glyph.
+templ comboboxOptionMedia(opt ComboboxOption) {
+	if opt.ImageSrc != "" || opt.Initials != "" {
+		@display.Avatar(display.AvatarProps{
+			Src:      opt.ImageSrc,
+			Initials: opt.Initials,
+			Size:     display.AvatarSizeXS,
+		})
+	} else if opt.Icon != "" {
+		@icons.Icon(opt.Icon, "h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400")
+	}
 }

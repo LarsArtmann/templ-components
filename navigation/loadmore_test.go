@@ -71,13 +71,15 @@ func TestLoadMoreWire(t *testing.T) {
 		utils.AssertNotContains(t, output, "hx-")
 	})
 
-	t.Run("InfiniteScroll is ignored under datastar", func(t *testing.T) {
+	t.Run("InfiniteScroll renders the Datastar intersect trigger under datastar", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, LoadMore(LoadMoreProps{
 			ID:             "items-more",
 			Wire:           &wire.Action{Transport: wire.TransportDatastar, URL: "/api/items"},
 			InfiniteScroll: true,
 		}))
+		utils.AssertContains(t, output, `data-on-intersect__once=`)
+		utils.AssertContains(t, output, `@get(&#39;/api/items&#39;)`)
 		utils.AssertNotContains(t, output, "revealed")
 		utils.AssertNotContains(t, output, "hx-trigger")
 	})

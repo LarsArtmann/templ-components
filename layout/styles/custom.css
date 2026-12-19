@@ -774,6 +774,21 @@ input[type="range"][data-tc-slider] {
     }
   }
 
+  /* Rich option rows (SelectOption media, description, badge): the trigger
+     mirrors the selected option through <selectedcontent>; hide the secondary
+     line there so the closed control stays one line. */
+  select.tc-select option [data-tc-option-row],
+  select.tc-select selectedcontent [data-tc-option-row] {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-width: 0;
+  }
+
+  select.tc-select selectedcontent [data-tc-option-desc] {
+    display: none;
+  }
+
   /* Dark mode tokens for the picker cluster above are expressed inline via
      @variant dark — no sibling .dark forks remain in this block. */
 }

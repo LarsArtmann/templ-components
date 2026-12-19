@@ -4,12 +4,12 @@ go 1.27
 
 require (
 	github.com/a-h/templ v0.3.1118
-	github.com/larsartmann/templ-components/charts/echarts v1.29.0
-	github.com/larsartmann/templ-components/datastar v1.29.0
-	github.com/larsartmann/templ-components/errorpage v1.29.0
-	github.com/larsartmann/templ-components/htmx v1.29.0
-	github.com/larsartmann/templ-components/icons v1.29.0
-	github.com/larsartmann/templ-components/utils v1.29.0
+	github.com/larsartmann/templ-components/charts/echarts v1.30.0
+	github.com/larsartmann/templ-components/datastar v1.30.0
+	github.com/larsartmann/templ-components/errorpage v1.30.0
+	github.com/larsartmann/templ-components/htmx v1.30.0
+	github.com/larsartmann/templ-components/icons v1.30.0
+	github.com/larsartmann/templ-components/utils v1.30.0
 	github.com/stretchr/testify v1.12.1
 )
 

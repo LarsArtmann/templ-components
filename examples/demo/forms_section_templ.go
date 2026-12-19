@@ -149,6 +149,25 @@ func formsDemoSection() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
+		templ_7745c5c3_Err = forms.Combobox(forms.ComboboxProps{
+			BaseProps:   utils.BaseProps{ID: "combo-people", Nonce: demoNonceConst},
+			Name:        "entity",
+			Label:       "Combobox (rich groups)",
+			Placeholder: "Search people or companies...",
+			Value:       "ada",
+			Groups: []forms.ComboboxGroup{
+				{Label: "People", Options: []forms.ComboboxOption{
+					{Value: "ada", Label: "Ada Lovelace", Description: "ada@example.com", Initials: "AL", Badge: "person"},
+					{Value: "grace", Label: "Grace Hopper", Description: "grace@example.com", Initials: "GH", Badge: "person"},
+				}},
+				{Label: "Companies", Options: []forms.ComboboxOption{
+					{Value: "acme", Label: "Acme GmbH", Description: "acme.example", Icon: icons.BuildingOffice2, Badge: "company"},
+				}},
+			},
+		}).Render(ctx, templ_7745c5c3_Buffer)
+		if templ_7745c5c3_Err != nil {
+			return templ_7745c5c3_Err
+		}
 		templ_7745c5c3_Err = forms.Slider(forms.SliderProps{Name: "volume", Label: "Volume", Min: 0, Max: 100, Value: 50, Step: 5, ShowValue: true, Nonce: demoNonceConst}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err

@@ -143,7 +143,7 @@ func navigationDemo() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<p class=\"text-sm text-gray-500 dark:text-gray-400 mb-3\"><code>hx-trigger=\"revealed\"</code> — fires as soon as the button scrolls into view:</p><div class=\"space-y-3\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 5, "<p class=\"text-sm text-gray-500 dark:text-gray-400 mb-3\"><code>hx-trigger=\"revealed\"</code> — fires as soon as the button scrolls into view:</p><div id=\"demo-load-more-infinite\" class=\"space-y-3\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -151,7 +151,7 @@ func navigationDemo() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = navigation.LoadMore(navigation.LoadMoreProps{Endpoint: demoURL("/api/items"), Cursor: "2"}).Render(ctx, templ_7745c5c3_Buffer)
+		templ_7745c5c3_Err = navigation.LoadMore(navigation.LoadMoreProps{Endpoint: demoURL("/api/items"), Cursor: "2", InfiniteScroll: true}).Render(ctx, templ_7745c5c3_Buffer)
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}

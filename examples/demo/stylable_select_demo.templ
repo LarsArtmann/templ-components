@@ -49,6 +49,24 @@ templ stylableSelectDemo() {
 			HelpText: "Deploy target for new workloads.",
 		})
 	</div>
+	@demoSection("Stylable select (rich options)", "stylable-rich")
+	<p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
+		Rich options carry media, a secondary line and a badge; the closed
+		control mirrors the selected option through <code>&lt;selectedcontent&gt;</code>:
+	</p>
+	<div class="max-w-sm">
+		@forms.Select(forms.SelectProps{
+			BaseProps: demoBaseProps(),
+			Name:      "stylable-person",
+			Label:     "Person or company",
+			Stylable:  true,
+			Options: []forms.SelectOption{
+				{Value: "ada", Label: "Ada Lovelace", Description: "ada@example.com", Initials: "AL", Badge: "person", Selected: true},
+				{Value: "grace", Label: "Grace Hopper", Description: "grace@example.com", Initials: "GH", Badge: "person"},
+				{Value: "acme", Label: "Acme GmbH", Description: "acme.example", Icon: icons.BuildingOffice2, Badge: "company"},
+			},
+		})
+	</div>
 	@demoSection("Stylable select (option groups)", "stylable-groups")
 	<p class="text-sm text-gray-500 dark:text-gray-400 mb-2">
 		Optgroups render inside the customizable picker the same way they do

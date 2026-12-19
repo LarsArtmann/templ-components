@@ -23,10 +23,15 @@ import (
 type LoadMoreProps struct {
 	utils.BaseProps
 	// Endpoint is the URL the button requests via hx-get. The cursor is
-	// appended as a query parameter (?cursor=...).
+	// appended as a query parameter named by QueryParam (?cursor=... by
+	// default).
 	Endpoint string
 	// Cursor is the opaque cursor value for the next page of results.
 	Cursor string
+	// QueryParam is the name of the query parameter that carries Cursor.
+	// Defaults to "cursor". Set it to "page" to address a page-number
+	// backend: the cursor is an opaque string, so a page number works.
+	QueryParam string
 	// Label is the button text. Defaults to "Load more".
 	Label string
 	// InfiniteScroll, when true, adds a reveal trigger so the button
@@ -34,7 +39,8 @@ type LoadMoreProps struct {
 	// Wire this renders htmx's hx-trigger="revealed"; with Wire the typed
 	// trigger language renders it in BOTH dialects (ADR-0043): htmx
 	// "revealed", Datastar data-on-intersect__once — both fire once on first
-	// viewport entry.
+	// viewport entry. With Wire, an explicit Wire.Reveal is kept: only an unset
+	// Reveal is defaulted, so ThresholdPercent and EveryEntry stay reachable.
 	InfiniteScroll bool
 	// Wire, when set, re-renders the request wiring in the configured
 	// transport (see the utils/wire package, ADR-0036). Wire.URL replaces
@@ -69,7 +75,8 @@ func DefaultLoadMoreProps() LoadMoreProps {
 // LoadMore renders a centered "Load more" button for cursor-based pagination.
 // The button uses hx-get to fetch the next batch and hx-swap="outerHTML" so the
 // server's response (next items + updated LoadMore) replaces this button in
-// place. The cursor is appended as a ?cursor= query parameter to the hx-get URL.
+// place. The cursor is appended to the hx-get URL as a query parameter named
+// by QueryParam (?cursor= by default).
 //
 //	@navigation.LoadMore(navigation.LoadMoreProps{
 //	   Endpoint: "/api/items",
@@ -82,6 +89,15 @@ func DefaultLoadMoreProps() LoadMoreProps {
 //	   ID:        "items-load-more",
 //	   Wire:      &wire.Action{Transport: wire.TransportDatastar, URL: "/api/items"},
 //	   Cursor:    nextCursor,
+//	})
+//
+// A page-number backend uses the same component with a page number as the
+// cursor:
+//
+//	@navigation.LoadMore(navigation.LoadMoreProps{
+//	   Endpoint:   "/items",
+//	   QueryParam: "page",
+//	   Cursor:     "3",
 //	})
 func LoadMore(props LoadMoreProps) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
@@ -108,15 +124,19 @@ func LoadMore(props LoadMoreProps) templ.Component {
 		if props.Wire != nil {
 			href = props.Wire.URL
 		}
+		param := props.QueryParam
+		if param == "" {
+			param = "cursor"
+		}
 		if props.Cursor != "" {
 			parsed, err := url.Parse(href)
 			if err == nil {
 				q := parsed.Query()
-				q.Set("cursor", props.Cursor)
+				q.Set(param, props.Cursor)
 				parsed.RawQuery = q.Encode()
 				href = parsed.String()
 			} else {
-				href = href + "?cursor=" + url.QueryEscape(props.Cursor)
+				href = href + "?" + url.QueryEscape(param) + "=" + url.QueryEscape(props.Cursor)
 			}
 		}
 		wired := templ.Attributes{}
@@ -126,7 +146,7 @@ func LoadMore(props LoadMoreProps) templ.Component {
 			a.URL = href
 			a.Target = ""
 			a.Swap = wire.PatchModeOuter
-			if props.InfiniteScroll {
+			if props.InfiniteScroll && a.Reveal == nil {
 				a.Reveal = &wire.Reveal{}
 			}
 			wired = a.Attributes()
@@ -143,7 +163,7 @@ func LoadMore(props LoadMoreProps) templ.Component {
 			var templ_7745c5c3_Var2 string
 			templ_7745c5c3_Var2, templ_7745c5c3_Err = templruntime.NewAttributeExpression(utils.EnsureID("load-more", props.ID)).Resolve(ctx)
 			if templ_7745c5c3_Err != nil {
-				return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 113, Col: 44}
+				return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 133, Col: 44}
 			}
 			_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var2)
 			if templ_7745c5c3_Err != nil {
@@ -215,7 +235,7 @@ func LoadMore(props LoadMoreProps) templ.Component {
 				var templ_7745c5c3_Var5 string
 				templ_7745c5c3_Var5, templ_7745c5c3_Err = templruntime.NewAttributeExpression(href).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 124, Col: 17}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 144, Col: 17}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var5)
 				if templ_7745c5c3_Err != nil {
@@ -269,7 +289,7 @@ func LoadMore(props LoadMoreProps) templ.Component {
 				var templ_7745c5c3_Var8 string
 				templ_7745c5c3_Var8, templ_7745c5c3_Err = templruntime.NewAttributeExpression(props.AriaLabel).Resolve(ctx)
 				if templ_7745c5c3_Err != nil {
-					return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 137, Col: 32}
+					return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 157, Col: 32}
 				}
 				_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ_7745c5c3_Var8)
 				if templ_7745c5c3_Err != nil {
@@ -297,7 +317,7 @@ func LoadMore(props LoadMoreProps) templ.Component {
 		var templ_7745c5c3_Var9 string
 		templ_7745c5c3_Var9, templ_7745c5c3_Err = templ.JoinStringErrs(label)
 		if templ_7745c5c3_Err != nil {
-			return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 140, Col: 10}
+			return templ.Error{Err: templ_7745c5c3_Err, FileName: `navigation/loadmore.templ`, Line: 160, Col: 10}
 		}
 		_, templ_7745c5c3_Err = templ_7745c5c3_Buffer.WriteString(templ.EscapeString(templ_7745c5c3_Var9))
 		if templ_7745c5c3_Err != nil {

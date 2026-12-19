@@ -69,34 +69,34 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 
 #### `forms` — 26 components
 
-| Component           | Signature                                         | One-liner                                                                                                                            |
-| ------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `Input`             | `Input(props InputProps)`                         | Typed input (text, email, password, search, url, tel, number) with label, error, help text                                           |
-| `Checkbox`          | `Checkbox(props CheckboxProps)`                   | Checkbox with label, help text, error                                                                                                |
-| `Select`            | `Select(props SelectProps)`                       | Select dropdown with typed options, disabled, selected, optgroups; `Stylable` for customizable `<select>` API                        |
-| `Textarea`          | `Textarea(props TextareaProps)`                   | Multi-line text input with label, rows, max length; `AutoGrow` (field-sizing), `EnterKeyHint`                                        |
-| `Toggle`            | `Toggle(props ToggleProps)`                       | Toggle switch with label, required, error, help text                                                                                 |
-| `Radio`             | `Radio(props RadioProps)`                         | Radio button with label                                                                                                              |
-| `RadioGroup`        | `RadioGroup(props RadioGroupProps)`               | Group of radios with options                                                                                                         |
-| `Combobox`          | `Combobox(props ComboboxProps)`                   | Autocomplete input with filterable dropdown                                                                                          |
-| `DatePicker`        | `DatePicker(props DatePickerProps)`               | Date input with label                                                                                                                |
-| `FileInput`         | `FileInput(props FileInputProps)`                 | File upload input with label, accept types                                                                                           |
-| `Form`              | `Form(props FormProps)`                           | Form wrapper with action, method, CSRF token, `ContainerAware`, `Wire` for dual-transport submit (fields serialize in both dialects) |
-| `Label`             | `Label(forID, text string, required bool)`        | Form label element                                                                                                                   |
-| `FieldError`        | `FieldError(fieldID, message string)`             | Inline field error message                                                                                                           |
-| `FormFieldWrapper`  | `FormFieldWrapper(props FormFieldProps)`          | Wraps inputs with label, error, help text                                                                                            |
-| `InputGroup`        | `InputGroup(props InputGroupProps)`               | Input with prefix/suffix                                                                                                             |
-| `ValidationSummary` | `ValidationSummary(props ValidationSummaryProps)` | Accessible error summary with icon, count, linked fields                                                                             |
-| `DirtyGuard`        | `DirtyGuard(props DirtyGuardProps)`               | Page-level unsaved-changes guard (`beforeunload`); forms opt in via `FormProps.DirtyGuard`                                           |
-| `FilterDropdown`    | `FilterDropdown(props FilterDropdownProps)`       | Auto-submit select for filter bars — HTMX-native or dual-transport via `Wire`                                                        |
-| `FilterInput`       | `FilterInput(props FilterInputProps)`             | Debounced dual-transport search input — `<search>` form, auto-submits as you type (`Wire` + `DebounceMS`)                            |
-| `FilterBar`         | `FilterBar(props FilterBarProps)`                 | Horizontal auto-submit filter row — GET form, composite change trigger, Reset, noscript Apply, sticky opt-in, `Wire` dual-transport  |
-| `FilterChips`       | `FilterChips(props FilterChipsProps)`             | Zero-JS filter chips — link-based, `aria-current`, `FilterToggleHref` query builder; crawler-friendly                                |
-| `SegmentedControl`  | `SegmentedControl(props SegmentedControlProps)`   | Segmented single-select — radio mode (radiogroup, submits with the form) or link mode (aria-current); zero JS                        |
-| `Slider`            | `Slider(props SliderProps)`                       | Range input slider with label, value display, help text                                                                              |
-| `Rating`            | `Rating(props RatingProps)`                       | Accessible star rating — radio inputs, read-only mode, 3 sizes                                                                       |
-| `TagsInput`         | `TagsInput(props TagsInputProps)`                 | Tag input with add/remove — hidden inputs for submission, MaxTags/AllowDuplicate                                                     |
-| `Calendar`          | `Calendar(props CalendarProps)`                   | Month-view calendar — server-side navigation, day links, MinDate/MaxDate disabling                                                   |
+| Component           | Signature                                         | One-liner                                                                                                                                             |
+| ------------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Input`             | `Input(props InputProps)`                         | Typed input (text, email, password, search, url, tel, number) with label, error, help text                                                            |
+| `Checkbox`          | `Checkbox(props CheckboxProps)`                   | Checkbox with label, help text, error                                                                                                                 |
+| `Select`            | `Select(props SelectProps)`                       | Select dropdown with typed options, disabled, selected, optgroups; `Stylable` enables rich option rows (Description, ImageSrc, Initials, Icon, Badge) |
+| `Textarea`          | `Textarea(props TextareaProps)`                   | Multi-line text input with label, rows, max length; `AutoGrow` (field-sizing), `EnterKeyHint`                                                         |
+| `Toggle`            | `Toggle(props ToggleProps)`                       | Toggle switch with label, required, error, help text                                                                                                  |
+| `Radio`             | `Radio(props RadioProps)`                         | Radio button with label                                                                                                                               |
+| `RadioGroup`        | `RadioGroup(props RadioGroupProps)`               | Group of radios with options                                                                                                                          |
+| `Combobox`          | `Combobox(props ComboboxProps)`                   | Searchable autocomplete input with filterable dropdown, optional rich option rows, groups, media and empty state                                      |
+| `DatePicker`        | `DatePicker(props DatePickerProps)`               | Date input with label                                                                                                                                 |
+| `FileInput`         | `FileInput(props FileInputProps)`                 | File upload input with label, accept types                                                                                                            |
+| `Form`              | `Form(props FormProps)`                           | Form wrapper with action, method, CSRF token, `ContainerAware`, `Wire` for dual-transport submit (fields serialize in both dialects)                  |
+| `Label`             | `Label(forID, text string, required bool)`        | Form label element                                                                                                                                    |
+| `FieldError`        | `FieldError(fieldID, message string)`             | Inline field error message                                                                                                                            |
+| `FormFieldWrapper`  | `FormFieldWrapper(props FormFieldProps)`          | Wraps inputs with label, error, help text                                                                                                             |
+| `InputGroup`        | `InputGroup(props InputGroupProps)`               | Input with prefix/suffix                                                                                                                              |
+| `ValidationSummary` | `ValidationSummary(props ValidationSummaryProps)` | Accessible error summary with icon, count, linked fields                                                                                              |
+| `DirtyGuard`        | `DirtyGuard(props DirtyGuardProps)`               | Page-level unsaved-changes guard (`beforeunload`); forms opt in via `FormProps.DirtyGuard`                                                            |
+| `FilterDropdown`    | `FilterDropdown(props FilterDropdownProps)`       | Auto-submit select for filter bars — HTMX-native or dual-transport via `Wire`                                                                         |
+| `FilterInput`       | `FilterInput(props FilterInputProps)`             | Debounced dual-transport search input — `<search>` form, auto-submits as you type (`Wire` + `DebounceMS`)                                             |
+| `FilterBar`         | `FilterBar(props FilterBarProps)`                 | Horizontal auto-submit filter row — GET form, composite change trigger, Reset, noscript Apply, sticky opt-in, `Wire` dual-transport                   |
+| `FilterChips`       | `FilterChips(props FilterChipsProps)`             | Zero-JS filter chips — link-based, `aria-current`, `FilterToggleHref` query builder; crawler-friendly                                                 |
+| `SegmentedControl`  | `SegmentedControl(props SegmentedControlProps)`   | Segmented single-select — radio mode (radiogroup, submits with the form) or link mode (aria-current); zero JS                                         |
+| `Slider`            | `Slider(props SliderProps)`                       | Range input slider with label, value display, help text                                                                                               |
+| `Rating`            | `Rating(props RatingProps)`                       | Accessible star rating — radio inputs, read-only mode, 3 sizes                                                                                        |
+| `TagsInput`         | `TagsInput(props TagsInputProps)`                 | Tag input with add/remove — hidden inputs for submission, MaxTags/AllowDuplicate                                                                      |
+| `Calendar`          | `Calendar(props CalendarProps)`                   | Month-view calendar — server-side navigation, day links, MinDate/MaxDate disabling                                                                    |
 
 #### `feedback` — 15 components
 
@@ -147,7 +147,7 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 | `Pagination`       | `Pagination(props PaginationProps)`                     | Page-number pagination — ellipsis, prev/next, SEO rel, `ContainerAware`                                     |
 | `Breadcrumbs`      | `Breadcrumbs(props BreadcrumbsProps)`                   | Breadcrumb trail — separator, JSON-LD                                                                       |
 | `SidebarNav`       | `SidebarNav(props SidebarNavProps)`                     | Vertical sidebar — brand, icon+label items, footer slot                                                     |
-| `LoadMore`         | `LoadMore(props LoadMoreProps)`                         | Cursor-based "Load more" button — hx-get, hx-swap, optional `InfiniteScroll`                                |
+| `LoadMore`         | `LoadMore(props LoadMoreProps)`                         | Cursor-based "Load more" button — hx-get, hx-swap, `QueryParam` (default `cursor`), optional `InfiniteScroll` (typed reveal trigger in both transports) |
 | `EndOfList`        | `EndOfList(props EndOfListProps)`                       | "You've reached the end" indicator — companion to LoadMore/Pagination                                       |
 | `Footer`           | `Footer(props FooterProps)`                             | Simple footer with copyright                                                                                |
 

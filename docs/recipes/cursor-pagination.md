@@ -55,7 +55,11 @@ templ itemList(items []Item, nextCursor string) {
 2. User clicks "Load more" → `hx-get="/api/items?cursor=<cursor>"`
 3. Server returns next items + new `LoadMore` button with updated cursor
 4. `hx-swap="outerHTML"` replaces old button → new items appear above the new button
-5. When `nextCursor == ""` (no more items), no button is rendered — the list ends naturally
+5. When `nextCursor == ""` (no more items), no button is rendered — the list ends naturally. To show a visible end marker, render `navigation.EndOfList(navigation.DefaultEndOfListProps())` in place of the button (a subtle, `role="status"` indicator):
+
+```templ
+@navigation.EndOfList(navigation.DefaultEndOfListProps())
+```
 
 ## Cursor design
 
@@ -71,15 +75,35 @@ The cursor is opaque to the client. Common approaches:
 
 ## Infinite scroll variant
 
-Replace the button with an intersection observer sentinel:
+For infinite scroll, don't hand-roll a sentinel: `LoadMore` has a built-in prop.
+With `InfiniteScroll: true` the button carries the reveal trigger itself and
+auto-fires once on first viewport entry:
 
 ```templ
-<div id="infinite-sentinel" hx-get={ "/api/items?cursor=" + cursor } hx-trigger="revealed" hx-swap="outerHTML">
-</div>
+@navigation.LoadMore(navigation.LoadMoreProps{
+    Endpoint:       "/api/items",
+    Cursor:         nextCursor,
+    InfiniteScroll: true,
+})
 ```
 
-HTMX's `revealed` event fires when the sentinel enters the viewport, triggering
-the fetch automatically.
+The reveal trigger **replaces** htmx's default click trigger, so the button is a
+sentinel: it does not load on click anymore. To wire it through Datastar instead,
+pass `Wire` with an explicit `ID` (the fragment replaces the region by id-matching):
+
+```templ
+@navigation.LoadMore(navigation.LoadMoreProps{
+    ID:             "items-load-more",
+    Cursor:         nextCursor,
+    InfiniteScroll: true,
+    Wire:           &wire.Action{Transport: wire.TransportDatastar, URL: "/api/items"},
+})
+```
+
+This renders `data-on-intersect__once="@get('/api/items?cursor=...')"` (no click
+trigger). To keep click loading as a fallback, set an explicit event on the Wire
+action (`Wire.Event: wire.EventClick`): htmx then renders `hx-trigger="click,
+revealed"`, Datastar renders both `data-on:click` and `data-on-intersect__once`.
 
 ## Combining with `display.Grid`
 
@@ -104,4 +128,7 @@ the fetch automatically.
 ## Error handling
 
 Wire `htmx.GlobalErrorHandling` to show a toast when the load fails. The user
-can retry by clicking the button again — the cursor hasn't changed.
+can retry by clicking the button again — the cursor hasn't changed. With
+`InfiniteScroll: true`, though, the button is a sentinel and does not react to
+clicks, so a failed auto-load is not retryable by clicking unless the
+`Wire.Event: wire.EventClick` fallback from the infinite-scroll section is set.
