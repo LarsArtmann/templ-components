@@ -26,15 +26,16 @@ var ErrSingletonName = errors.New(
 //     `if(!window.tcXAttached)` flag, named after the `name` argument), and
 //   - the ARRIVAL contract: a shared `window.__tcRebind` registry plus ONE
 //     MutationObserver per page that replays every registered rebinder over
-//     each element subtree added to the document. This is what makes a
-//     script-bearing component work when it first arrives inside a transport
-//     patch — htmx swaps AND Datastar patches AND any other innerHTML —
-//     instead of only on `htmx:afterSettle` (the ComponentJS review §7.1/§7.4,
-//     rows 523/526: an arrived instance's own script is not a reliable
-//     binder. Under the demo's nonce-only CSP a fragment script without the
-//     nonce never runs, a guarded body skips itself on every later instance,
-//     the Datastar morph modes run a fragment script twice, and a Datastar
-//     patch fires no htmx event).
+//     each element subtree added to the document, and every registered
+//     removal rebinder over the parent an element was removed from. This is
+//     what makes a script-bearing component work when it first arrives
+//     inside a transport patch (htmx swaps, Datastar patches and any other
+//     innerHTML) instead of only on `htmx:afterSettle` (the ComponentJS
+//     review §7.1/§7.4, rows 523/526: an arrived instance's own script is
+//     not a reliable binder. Under the demo's nonce-only CSP a fragment
+//     script without the nonce never runs, a guarded body skips itself on
+//     every later instance, the Datastar morph modes run a fragment script
+//     twice, and a Datastar patch fires no htmx event).
 //
 // The arrival contract needs the singleton's script to have RUN once on the
 // page: nothing else registers its rebinder. That is an instance rendered
@@ -63,11 +64,21 @@ var ErrSingletonName = errors.New(
 // Registration is optional: scripts that cannot express a subtree rebinder
 // simply do not call the helper and keep today's page-load-only behaviour.
 //
-// The body runs at script top level, inside the page guard's `if` block: a
-// `var` or a function declaration in it becomes a page global. Wrap the body
-// in a function scope (`(function(){ ... })();`) unless a name is meant to be
-// public; the rebinder registry keeps a closure alive, so registering from
-// inside it is fine.
+// A script that must also react to content LEAVING registers a removal
+// rebinder, which receives the element an element was removed from:
+//
+//	__tcRebindOnRemove("Palette", function(parent) { ... });
+//
+// It is needed only for state that points at a node: a patch that removes
+// the selected option of an open palette adds nothing, so no arrival
+// rebinder runs for it.
+//
+// The body runs inside ONE function scope that the writer emits around it,
+// within the page guard's `if` block: nothing the body declares with `var`,
+// `let`, `const` or a function declaration is a page global. A name that is
+// meant to be public is assigned to `window` explicitly. The registries keep
+// the registered functions alive, so registering from anywhere in the body
+// is fine.
 //
 // The observer is installed lazily by the first singleton on the page and
 // swallows per-rebinder errors, so one broken rebinder cannot stop the others.
@@ -117,25 +128,32 @@ func singletonScriptJS(name, body string) string {
 
 	b.WriteString("if(!window.tc" + name + "Attached){window.tc" + name + "Attached=true;")
 	b.WriteString(singletonsPreamble)
+	b.WriteString("(function(){\n")
 	b.WriteString(body)
-	// A newline before the closing brace: a body that ends in a line comment
-	// (`window.x = true; // setup`) would otherwise comment the brace out and
-	// leave a script that cannot execute.
-	b.WriteString("\n}")
+	// Newlines around the body: a body that ends in a line comment
+	// (`window.x = true; // setup`) would otherwise comment the closer out
+	// and leave a script that cannot execute.
+	b.WriteString("\n})();\n}")
 
 	return b.String()
 }
 
-// singletonsPreamble installs the shared rebinder registry and the one
+// singletonsPreamble installs the shared rebinder registries and the one
 // MutationObserver. Kept minified-adjacent: it is inlined into every
 // singleton script on the page, and only the FIRST one executes it (the page
-// guard wraps the whole block).
-const singletonsPreamble = `window.__tcRebindRegister=function(n,f){window.__tcRebind=window.__tcRebind||{};window.__tcRebind[n]=f;` +
-	`if(!window.__tcObserver){` +
+// guard wraps the whole block). Both registries exist before the body's
+// first statement, so a body may register a removal rebinder before its
+// first arrival rebinder (the command palette does); the first registration
+// of either kind starts the observer.
+const singletonsPreamble = `window.__tcRebindWatch=function(){if(window.__tcObserver)return;` +
 	`window.__tcObserver=new MutationObserver(function(muts){` +
-	`for(var i=0;i<muts.length;i++){var a=muts[i].addedNodes;` +
+	`for(var i=0;i<muts.length;i++){var m=muts[i],a=m.addedNodes;` +
 	`for(var j=0;j<a.length;j++){var n=a[j];` +
 	`if(n.nodeType!==1)continue;` +
-	`for(var k in window.__tcRebind){try{window.__tcRebind[k](n);}catch(e){}}}}});` +
-	`window.__tcObserver.observe(document.documentElement,{childList:true,subtree:true});` +
-	`}};`
+	`for(var k in window.__tcRebind){try{window.__tcRebind[k](n);}catch(e){}}}` +
+	`var t=m.target;` +
+	`if(m.removedNodes.length&&t&&t.nodeType===1){` +
+	`for(var r in window.__tcRebindOnRemoveHooks){try{window.__tcRebindOnRemoveHooks[r](t);}catch(e){}}}}});` +
+	`window.__tcObserver.observe(document.documentElement,{childList:true,subtree:true});};` +
+	`window.__tcRebindRegister=function(n,f){window.__tcRebind=window.__tcRebind||{};window.__tcRebind[n]=f;window.__tcRebindWatch();};` +
+	`window.__tcRebindOnRemove=function(r,f){window.__tcRebindOnRemoveHooks=window.__tcRebindOnRemoveHooks||{};window.__tcRebindOnRemoveHooks[r]=f;window.__tcRebindWatch();};`

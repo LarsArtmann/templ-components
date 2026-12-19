@@ -251,11 +251,10 @@ func imageFallbackScriptComponent(nonce string) templ.Component {
 // registry, which hands the rebinder the arrived subtree root so an arrival
 // costs only that subtree, never a document scan per arrived element (the
 // MutationObserver covers htmx swaps AND Datastar patches — the former
-// htmx:afterSettle listener only covered htmx). The body keeps its own
-// function scope: none of its names is a page global.
+// htmx:afterSettle listener only covered htmx). The writer gives the body
+// its function scope: none of its names is a page global.
 func relativeTimeJS() string {
-	return `(function(){` +
-		`var tcRTFLang=null,tcRTF=null;` +
+	return `var tcRTFLang=null,tcRTF=null;` +
 		`function tcRelativeTimeFormatter(){var lang=document.documentElement.lang||'en';if(lang!==tcRTFLang){tcRTFLang=lang;tcRTF=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});}return tcRTF;}` +
 		`function tcRelativeTimeFormat(el){` +
 		`var diff=(new Date(el.getAttribute('datetime'))-Date.now())/1000;` +
@@ -277,7 +276,6 @@ func relativeTimeJS() string {
 		`tcRelativeTimeTick();` +
 		`setInterval(tcRelativeTimeTick,30000);` +
 		`__tcRebindRegister('RelativeTime',tcRelativeTimeTick);` +
-		`})();` +
 		"\n"
 }
 
@@ -443,11 +441,10 @@ func popoverPositionScriptComponent(nonce string) templ.Component {
 // a wrapper describes only a focusable that has no description yet, so that
 // order gives a button shared by nested tooltips the same description a
 // page load would (e2e: TestNestedTooltipArrivalKeepsPageLoadOrder). The
-// propagation is idempotent (hasAttribute guard). The body keeps its own
-// function scope: none of its names is a page global.
+// propagation is idempotent (hasAttribute guard). The writer gives the body
+// its function scope: none of its names is a page global.
 func tooltipAriaJS() string {
-	return `(function(){` +
-		`function tcTooltipAriaSync(root){` +
+	return `function tcTooltipAriaSync(root){` +
 		`var scope=root||document;` +
 		`var wraps=scope.querySelectorAll?[].slice.call(scope.querySelectorAll("[data-tc-tooltip]")):[];` +
 		`if(scope.matches&&scope.matches("[data-tc-tooltip]")&&wraps.indexOf(scope)<0)wraps.unshift(scope);` +
@@ -511,7 +508,6 @@ func tooltipAriaJS() string {
 		`document.addEventListener("focusin",function(e){` +
 		`tcTooltipShow(e);` +
 		`});` +
-		`})();` +
 		"\n"
 }
 

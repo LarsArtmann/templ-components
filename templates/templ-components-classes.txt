@@ -1840,8 +1840,9 @@ package display
 // arrives inside a Datastar patch or an htmx swap gets its tracks bound by the
 // observer replay instead of only at page load, and one large patch costs one
 // pass per arrived subtree, not one document scan per arrived element. The
-// body keeps its own function scope: none of its names is a page global.
-const carouselJS = `(function(){
+// writer gives the body its function scope: none of its names is a page
+// global.
+const carouselJS = `
 			var activeDot='h-2 w-2 rounded-full bg-accent-600 dark:bg-accent-500';
 			var idleDot='h-2 w-2 rounded-full bg-gray-400/60 dark:bg-gray-500/60';
 			function tcCarouselTrack(c){return c.querySelector('[data-tc-carousel-track]');}
@@ -1899,7 +1900,7 @@ const carouselJS = `(function(){
 			}
 			tcBindTracks();
 			__tcRebindRegister('Carousel',tcBindTracks);
-			})();`
+`
 
 # ── display/chart_geometry.go ─────────────────────────────────────────────
 package display
@@ -3003,35 +3004,43 @@ func CommandPaletteSizeIsValid(s CommandPaletteSize) bool {
 // binder, and that palette stays inert. Every listener sits on the dialog;
 // the input and the options are looked up when an event is handled, so a
 // patch that replaces the palette's children in place keeps the palette
-// working: the arrival rebinder re-selects the first visible option of an
-// open palette whose selected option was replaced, and Enter and the arrow
-// keys check the selection against the current options before they use it,
-// so Enter can only activate an option that is on screen. The binding is
-// guarded by a property on the dialog itself, which a morph that rewrites
-// attributes cannot strip. The built-in trigger opens its own palette; a
+// working: a patch that adds content inside an open palette re-selects the
+// first visible option when the selected one was replaced, and gives a
+// replaced input its active descendant back; a patch that only removes the
+// selected option moves the selection to the first visible option, as the
+// filter does. Enter and
+// the arrow keys check the selection against the current options before
+// they use it, so Enter can only activate an option that is on screen: an
+// option is selectable only when neither it nor its group is hidden. The
+// client filter is not re-run on arrival, because a patch may carry
+// server-filtered results that do not match the query as substrings. The
+// binding is guarded by a property on the dialog itself, which a morph
+// that rewrites attributes cannot strip. The built-in trigger opens its
+// own palette and opens nothing when that palette has left the page; a
 // consumer's own element carrying data-tc-palette-open without a value
 // opens every bound palette. Selecting an option with Enter closes the
 // palette for good: closing returns focus to the control that opened it,
 // and the keypress that follows that keydown would click a trigger button
-// and reopen it, so the rest of that key press is swallowed. Enter is
-// ignored while an IME composition is in progress: it commits the
-// composition and must not activate the highlighted result (Modern Web
-// Guidance, ime-safe-enter-submit). The body keeps its own function scope:
-// none of its names is a page global.
+// and reopen it, so the rest of that key press is swallowed, a held Enter
+// included. Enter is ignored while an IME composition is in progress: it
+// commits the composition and must not activate the highlighted result
+// (Modern Web Guidance, ime-safe-enter-submit). The writer gives the body
+// its function scope: none of its names is a page global.
 func commandPaletteJS() string {
-	return `(function(){
-	` + dialogBackdropOutsideJS() + `
+	return `	` + dialogBackdropOutsideJS() + `
 	function tcBindPalette(d){
 	if(d.__tcPaletteOpen)return;
 	var active=null;
 	function input(){return d.querySelector('[data-tc-palette-input]');}
 	function empty(){return d.querySelector('[data-tc-palette-empty]');}
 	function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))
-	.filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true';});}
-	function selected(){var o=options();if(active&&o.indexOf(active)>=0)return active;setActive(o[0]||null);return active;}
+	.filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true'&&!o.closest('[data-tc-palette-group][data-tc-palette-hidden="true"]');});}
+	function selected(){var o=options();
+	if(active&&o.indexOf(active)>=0){var i=input();if(i&&active.id&&i.getAttribute('aria-activedescendant')!==active.id)i.setAttribute('aria-activedescendant',active.id);return active;}
+	setActive(o[0]||null);return active;}
 	function swallowKey(key){
 	var press=function(ev){if(ev.key===key)ev.preventDefault();},
-	end=function(){document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
+	end=function(ev){if(ev.type==='keydown'&&ev.key===key)return;document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
 	document.addEventListener('keypress',press,true);
 	document.addEventListener('keyup',end,true);
 	document.addEventListener('keydown',end,true);
@@ -3077,19 +3086,24 @@ func commandPaletteJS() string {
 	}
 ` + commandPaletteSubtreeJS + commandPaletteHotkeyJS + `	tcBindPalettes();
 	__tcRebindRegister('Palette',tcBindPalettes);
-	})();`
+`
 }
 
 // commandPaletteSubtreeJS binds what a subtree holds: the open triggers and,
 // through tcBindPalette, the palettes. tcBindPalettes is the rebinder the
 // script registers; called without a root it covers the whole document. A
-// built-in trigger carries its palette's id; a consumer's own trigger
-// without a value opens every bound palette.
+// built-in trigger carries its palette's id and opens nothing when no
+// element with that id is left on the page; a consumer's own trigger
+// without a value opens every bound palette. The removal rebinder runs for
+// an element a patch removed inside a palette: a patch that only removes
+// the selected option adds nothing, so the arrival rebinder never sees it,
+// and the removal rebinder moves the selection of the palette it was
+// removed from.
 const commandPaletteSubtreeJS = `	function tcBindOpenTrigger(b){
 	if(b.__tcPaletteTriggerBound)return;b.__tcPaletteTriggerBound=true;
 	b.addEventListener('click',function(){
 	var id=b.getAttribute('data-tc-palette-open'),p=id?document.getElementById(id):null;
-	if(p){if(p.__tcPaletteOpen)p.__tcPaletteOpen();return;}
+	if(id){if(p&&p.__tcPaletteOpen)p.__tcPaletteOpen();return;}
 	document.querySelectorAll('[data-tc-palette]').forEach(function(d){if(d.__tcPaletteOpen)d.__tcPaletteOpen();});});
 	}
 	function tcBindPalettes(root){
@@ -3102,6 +3116,9 @@ const commandPaletteSubtreeJS = `	function tcBindOpenTrigger(b){
 	var own=scope.closest?scope.closest('[data-tc-palette]'):null;
 	if(own&&own.open&&own.__tcPaletteSync)own.__tcPaletteSync();
 	}
+	__tcRebindOnRemove('Palette',function(target){
+	var own=target.closest?target.closest('[data-tc-palette]'):null;
+	if(own&&own.open&&own.__tcPaletteSync)own.__tcPaletteSync();});
 `
 
 // commandPaletteHotkeyJS is the page-level hotkey listener. It runs in the
@@ -9050,11 +9067,10 @@ func imageFallbackScriptComponent(nonce string) templ.Component {
 // registry, which hands the rebinder the arrived subtree root so an arrival
 // costs only that subtree, never a document scan per arrived element (the
 // MutationObserver covers htmx swaps AND Datastar patches — the former
-// htmx:afterSettle listener only covered htmx). The body keeps its own
-// function scope: none of its names is a page global.
+// htmx:afterSettle listener only covered htmx). The writer gives the body
+// its function scope: none of its names is a page global.
 func relativeTimeJS() string {
-	return `(function(){` +
-		`var tcRTFLang=null,tcRTF=null;` +
+	return `var tcRTFLang=null,tcRTF=null;` +
 		`function tcRelativeTimeFormatter(){var lang=document.documentElement.lang||'en';if(lang!==tcRTFLang){tcRTFLang=lang;tcRTF=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});}return tcRTF;}` +
 		`function tcRelativeTimeFormat(el){` +
 		`var diff=(new Date(el.getAttribute('datetime'))-Date.now())/1000;` +
@@ -9076,7 +9092,6 @@ func relativeTimeJS() string {
 		`tcRelativeTimeTick();` +
 		`setInterval(tcRelativeTimeTick,30000);` +
 		`__tcRebindRegister('RelativeTime',tcRelativeTimeTick);` +
-		`})();` +
 		"\n"
 }
 
@@ -9242,11 +9257,10 @@ func popoverPositionScriptComponent(nonce string) templ.Component {
 // a wrapper describes only a focusable that has no description yet, so that
 // order gives a button shared by nested tooltips the same description a
 // page load would (e2e: TestNestedTooltipArrivalKeepsPageLoadOrder). The
-// propagation is idempotent (hasAttribute guard). The body keeps its own
-// function scope: none of its names is a page global.
+// propagation is idempotent (hasAttribute guard). The writer gives the body
+// its function scope: none of its names is a page global.
 func tooltipAriaJS() string {
-	return `(function(){` +
-		`function tcTooltipAriaSync(root){` +
+	return `function tcTooltipAriaSync(root){` +
 		`var scope=root||document;` +
 		`var wraps=scope.querySelectorAll?[].slice.call(scope.querySelectorAll("[data-tc-tooltip]")):[];` +
 		`if(scope.matches&&scope.matches("[data-tc-tooltip]")&&wraps.indexOf(scope)<0)wraps.unshift(scope);` +
@@ -9310,7 +9324,6 @@ func tooltipAriaJS() string {
 		`document.addEventListener("focusin",function(e){` +
 		`tcTooltipShow(e);` +
 		`});` +
-		`})();` +
 		"\n"
 }
 
@@ -22293,15 +22306,16 @@ var ErrSingletonName = errors.New(
 //     `if(!window.tcXAttached)` flag, named after the `name` argument), and
 //   - the ARRIVAL contract: a shared `window.__tcRebind` registry plus ONE
 //     MutationObserver per page that replays every registered rebinder over
-//     each element subtree added to the document. This is what makes a
-//     script-bearing component work when it first arrives inside a transport
-//     patch — htmx swaps AND Datastar patches AND any other innerHTML —
-//     instead of only on `htmx:afterSettle` (the ComponentJS review §7.1/§7.4,
-//     rows 523/526: an arrived instance's own script is not a reliable
-//     binder. Under the demo's nonce-only CSP a fragment script without the
-//     nonce never runs, a guarded body skips itself on every later instance,
-//     the Datastar morph modes run a fragment script twice, and a Datastar
-//     patch fires no htmx event).
+//     each element subtree added to the document, and every registered
+//     removal rebinder over the parent an element was removed from. This is
+//     what makes a script-bearing component work when it first arrives
+//     inside a transport patch (htmx swaps, Datastar patches and any other
+//     innerHTML) instead of only on `htmx:afterSettle` (the ComponentJS
+//     review §7.1/§7.4, rows 523/526: an arrived instance's own script is
+//     not a reliable binder. Under the demo's nonce-only CSP a fragment
+//     script without the nonce never runs, a guarded body skips itself on
+//     every later instance, the Datastar morph modes run a fragment script
+//     twice, and a Datastar patch fires no htmx event).
 //
 // The arrival contract needs the singleton's script to have RUN once on the
 // page: nothing else registers its rebinder. That is an instance rendered
@@ -22330,11 +22344,21 @@ var ErrSingletonName = errors.New(
 // Registration is optional: scripts that cannot express a subtree rebinder
 // simply do not call the helper and keep today's page-load-only behaviour.
 //
-// The body runs at script top level, inside the page guard's `if` block: a
-// `var` or a function declaration in it becomes a page global. Wrap the body
-// in a function scope (`(function(){ ... })();`) unless a name is meant to be
-// public; the rebinder registry keeps a closure alive, so registering from
-// inside it is fine.
+// A script that must also react to content LEAVING registers a removal
+// rebinder, which receives the element an element was removed from:
+//
+//	__tcRebindOnRemove("Palette", function(parent) { ... });
+//
+// It is needed only for state that points at a node: a patch that removes
+// the selected option of an open palette adds nothing, so no arrival
+// rebinder runs for it.
+//
+// The body runs inside ONE function scope that the writer emits around it,
+// within the page guard's `if` block: nothing the body declares with `var`,
+// `let`, `const` or a function declaration is a page global. A name that is
+// meant to be public is assigned to `window` explicitly. The registries keep
+// the registered functions alive, so registering from anywhere in the body
+// is fine.
 //
 // The observer is installed lazily by the first singleton on the page and
 // swallows per-rebinder errors, so one broken rebinder cannot stop the others.
@@ -22384,28 +22408,35 @@ func singletonScriptJS(name, body string) string {
 
 	b.WriteString("if(!window.tc" + name + "Attached){window.tc" + name + "Attached=true;")
 	b.WriteString(singletonsPreamble)
+	b.WriteString("(function(){\n")
 	b.WriteString(body)
-	// A newline before the closing brace: a body that ends in a line comment
-	// (`window.x = true; // setup`) would otherwise comment the brace out and
-	// leave a script that cannot execute.
-	b.WriteString("\n}")
+	// Newlines around the body: a body that ends in a line comment
+	// (`window.x = true; // setup`) would otherwise comment the closer out
+	// and leave a script that cannot execute.
+	b.WriteString("\n})();\n}")
 
 	return b.String()
 }
 
-// singletonsPreamble installs the shared rebinder registry and the one
+// singletonsPreamble installs the shared rebinder registries and the one
 // MutationObserver. Kept minified-adjacent: it is inlined into every
 // singleton script on the page, and only the FIRST one executes it (the page
-// guard wraps the whole block).
-const singletonsPreamble = `window.__tcRebindRegister=function(n,f){window.__tcRebind=window.__tcRebind||{};window.__tcRebind[n]=f;` +
-	`if(!window.__tcObserver){` +
+// guard wraps the whole block). Both registries exist before the body's
+// first statement, so a body may register a removal rebinder before its
+// first arrival rebinder (the command palette does); the first registration
+// of either kind starts the observer.
+const singletonsPreamble = `window.__tcRebindWatch=function(){if(window.__tcObserver)return;` +
 	`window.__tcObserver=new MutationObserver(function(muts){` +
-	`for(var i=0;i<muts.length;i++){var a=muts[i].addedNodes;` +
+	`for(var i=0;i<muts.length;i++){var m=muts[i],a=m.addedNodes;` +
 	`for(var j=0;j<a.length;j++){var n=a[j];` +
 	`if(n.nodeType!==1)continue;` +
-	`for(var k in window.__tcRebind){try{window.__tcRebind[k](n);}catch(e){}}}}});` +
-	`window.__tcObserver.observe(document.documentElement,{childList:true,subtree:true});` +
-	`}};`
+	`for(var k in window.__tcRebind){try{window.__tcRebind[k](n);}catch(e){}}}` +
+	`var t=m.target;` +
+	`if(m.removedNodes.length&&t&&t.nodeType===1){` +
+	`for(var r in window.__tcRebindOnRemoveHooks){try{window.__tcRebindOnRemoveHooks[r](t);}catch(e){}}}}});` +
+	`window.__tcObserver.observe(document.documentElement,{childList:true,subtree:true});};` +
+	`window.__tcRebindRegister=function(n,f){window.__tcRebind=window.__tcRebind||{};window.__tcRebind[n]=f;window.__tcRebindWatch();};` +
+	`window.__tcRebindOnRemove=function(r,f){window.__tcRebindOnRemoveHooks=window.__tcRebindOnRemoveHooks||{};window.__tcRebindOnRemoveHooks[r]=f;window.__tcRebindWatch();};`
 
 # ── utils/search_matcher.go ─────────────────────────────────────────────
 package utils

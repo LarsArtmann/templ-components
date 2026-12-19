@@ -123,7 +123,7 @@ func paletteStep(t *testing.T, ctx context.Context, label string, actions ...chr
 	t.Helper()
 
 	if err := chromedp.Do(ctx, actions...); err != nil {
-		t.Fatalf("%s: %v", label, err)
+		t.Fatalf("%s: %v; diag=%s", label, err, paletteDiag(ctx, palettePageDiag))
 	}
 }
 
@@ -210,10 +210,48 @@ func paletteTestListbox(t *testing.T, id string, items ...string) string {
 	return strings.TrimSpace(rendered[start:end])
 }
 
-// paletteScopeServer serves a page with two palettes, a consumer's own
-// untargeted trigger, and a button whose patch replaces the list of the
-// first palette while it is open.
-func paletteScopeServer(t *testing.T) *httptest.Server {
+// palettePageDiag is the page state a failed palette step prints.
+const palettePageDiag = `JSON.stringify({` +
+	`palettes:Array.prototype.map.call(document.querySelectorAll('[data-tc-palette]'),function(d){` +
+	`return d.id+':'+String(d.open)+'/'+String((d.querySelector('[data-tc-palette-active="true"]')||{id:'none'}).id);}),` +
+	`input:(function(){var i=document.querySelector('[data-tc-palette-input]');` +
+	`return i?i.value+'|'+String(i.getAttribute('aria-activedescendant')):'none';})(),` +
+	`focus:document.activeElement?document.activeElement.tagName+'#'+document.activeElement.id:'none',` +
+	`keys:String(window.__repeatSeen)+'/'+String(window.__enterPresses)+'/'+String(window.__enterClick)})`
+
+// paletteDiag reads the page state a failed palette step is diagnosed by.
+// It does not run on the step's own context: that one is usually what
+// expired, and a read on an expired context returns nothing.
+func paletteDiag(ctx context.Context, expression string) string {
+	diagCtx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 3*time.Second)
+	defer cancel()
+
+	var diag string
+
+	if err := chromedp.Do(diagCtx, evalExprInto(expression, &diag)); err != nil {
+		return "unreadable (" + err.Error() + ")"
+	}
+
+	return diag
+}
+
+// palettePatch is the SSE response of a patch route: elements, in mode, for
+// the selector.
+type palettePatch struct {
+	Elements string
+	Mode     string
+	Selector string
+}
+
+// palettePatchRoute serves one patch at a path.
+type palettePatchRoute struct {
+	Path  string
+	Patch palettePatch
+}
+
+// newPaletteServer serves a page whose body is body, with the Datastar
+// runtime, the compiled CSS, and one SSE endpoint per route.
+func newPaletteServer(t *testing.T, body string, routes []palettePatchRoute) *httptest.Server {
 	t.Helper()
 
 	css, err := loadCSS()
@@ -225,12 +263,7 @@ func paletteScopeServer(t *testing.T) *httptest.Server {
 		`<script>window.__dsReady=false;` +
 		`document.addEventListener('datastar-ready',function(){window.__dsReady=true;},{once:true});</script>` +
 		`<link rel="stylesheet" href="/app.css">` +
-		`<script type="module" src="/datastar.js"></script></head><body>` +
-		paletteTestHTML(t, "scope-alpha", "", false, "Alpha command", "Beta command", "Gamma command") +
-		paletteTestHTML(t, "scope-beta", "", false, "Zeta command", "Eta command") +
-		`<button id="open-any" type="button" data-tc-palette-open>any</button>` +
-		`<button id="replace" type="button" data-on:click="@get('/api/replace')">replace</button>` +
-		`</body></html>`
+		`<script type="module" src="/datastar.js"></script></head><body>` + body + `</body></html>`
 
 	mux := http.NewServeMux()
 
@@ -244,19 +277,18 @@ func paletteScopeServer(t *testing.T) *httptest.Server {
 		_, _ = w.Write(css)
 	})
 
-	mux.HandleFunc("/api/replace", func(w http.ResponseWriter, _ *http.Request) {
-		w.Header().Set("Content-Type", "text/event-stream")
-		w.Header().Set("Cache-Control", "no-cache")
+	for _, route := range routes {
+		mux.HandleFunc(route.Path, func(w http.ResponseWriter, _ *http.Request) {
+			w.Header().Set("Content-Type", "text/event-stream")
+			w.Header().Set("Cache-Control", "no-cache")
 
-		// "replace" swaps the element without morphing it: every option node of
-		// the open palette leaves the page.
-		writeSSEPatch(w, "#scope-alpha [role=listbox]", "replace",
-			paletteTestListbox(t, "scope-alpha", "Delta command", "Epsilon command"))
+			writeSSEPatch(w, route.Patch.Selector, route.Patch.Mode, route.Patch.Elements)
 
-		if f, ok := w.(http.Flusher); ok {
-			f.Flush()
-		}
-	})
+			if f, ok := w.(http.Flusher); ok {
+				f.Flush()
+			}
+		})
+	}
 
 	mux.HandleFunc("/", func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = io.WriteString(w, page)
@@ -266,4 +298,26 @@ func paletteScopeServer(t *testing.T) *httptest.Server {
 	t.Cleanup(srv.Close)
 
 	return srv
+}
+
+// paletteScopeServer serves a page with two palettes, a consumer's own
+// untargeted trigger, and a button whose patch replaces the list of the
+// first palette while it is open.
+func paletteScopeServer(t *testing.T) *httptest.Server {
+	t.Helper()
+
+	return newPaletteServer(
+		t,
+		paletteTestHTML(t, "scope-alpha", "", false, "Alpha command", "Beta command", "Gamma command")+
+			paletteTestHTML(t, "scope-beta", "", false, "Zeta command", "Eta command")+
+			`<button id="open-any" type="button" data-tc-palette-open>any</button>`+
+			`<button id="replace" type="button" data-on:click="@get('/api/replace')">replace</button>`,
+		// "replace" swaps the element without morphing it: every option node
+		// of the open palette leaves the page.
+		[]palettePatchRoute{{Path: "/api/replace", Patch: palettePatch{
+			Elements: paletteTestListbox(t, "scope-alpha", "Delta command", "Epsilon command"),
+			Mode:     "replace",
+			Selector: "#scope-alpha [role=listbox]",
+		}}},
+	)
 }
