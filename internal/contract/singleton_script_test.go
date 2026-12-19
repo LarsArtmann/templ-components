@@ -45,54 +45,49 @@ func TestSingletonScriptsArriveThroughTheWriter(t *testing.T) {
 	t.Parallel()
 
 	tests := []struct {
-		name     string
-		output   func() string
-		guard    string
-		rebinder string
+		name   string
+		script string
+		output func() string
 	}{
 		{
-			name: "carousel",
+			name:   "carousel",
+			script: "Carousel",
 			output: func() string {
 				props := display.DefaultCarouselProps()
 				props.Nonce = "n"
 
 				return renderPlain(t, display.Carousel(props))
 			},
-			guard:    "if(!window.tcCarouselAttached){window.tcCarouselAttached=true;",
-			rebinder: "__tcRebindRegister('Carousel',",
 		},
 		{
-			name: "command palette",
+			name:   "command palette",
+			script: "Palette",
 			output: func() string {
 				props := display.DefaultCommandPaletteProps()
 				props.Nonce = "n"
 
 				return renderPlain(t, display.CommandPalette(props))
 			},
-			guard:    "if(!window.tcPaletteAttached){window.tcPaletteAttached=true;",
-			rebinder: "__tcRebindRegister('Palette',",
 		},
 		{
-			name: "relative time",
+			name:   "relative time",
+			script: "RelativeTime",
 			output: func() string {
 				props := display.DefaultRelativeTimeProps()
 				props.Nonce = "n"
 
 				return renderPlain(t, display.RelativeTime(props))
 			},
-			guard:    "if(!window.tcRelativeTimeAttached){window.tcRelativeTimeAttached=true;",
-			rebinder: "__tcRebindRegister('RelativeTime',",
 		},
 		{
-			name: "tooltip aria",
+			name:   "tooltip aria",
+			script: "TooltipAria",
 			output: func() string {
 				props := display.DefaultTooltipProps()
 				props.Nonce = "n"
 
 				return renderPlain(t, display.Tooltip(props))
 			},
-			guard:    "if(!window.tcTooltipAriaAttached){window.tcTooltipAriaAttached=true;",
-			rebinder: "__tcRebindRegister('TooltipAria',",
 		},
 	}
 
@@ -121,18 +116,70 @@ func TestSingletonScriptsArriveThroughTheWriter(t *testing.T) {
 			t.Parallel()
 
 			out := tt.output()
+			guard := "if(!window.tc" + tt.script + "Attached){window.tc" + tt.script + "Attached=true;"
 
-			utils.AssertContains(t, out, tt.guard)
-			utils.AssertContains(t, out, tt.rebinder)
+			utils.AssertContains(t, out, guard)
+			utils.AssertContains(t, out, "__tcRebindRegister('"+tt.script+"',")
 			utils.AssertContains(t, out, "new MutationObserver")
 			utils.AssertContains(t, out, "observe(document.documentElement,{childList:true,subtree:true})")
-			// The body runs at script top level inside the page guard: without
-			// its own function scope every `var` and function name in it is a
-			// page global (the carousel regression of 2026-12-17).
-			utils.AssertContains(t, out, ";(function(){")
-			utils.AssertContains(t, out, "})();")
 			utils.AssertNotContains(t, out, "htmx:afterSettle")
+			// The body runs at script top level inside the page guard: every
+			// `var` and function name outside a function scope is a page
+			// global (the carousel regression of 2026-12-17).
+			assertSingletonBodyIsScoped(t, out, tt.script)
 		})
+	}
+}
+
+// assertSingletonBodyIsScoped fails when the named singleton script holds a
+// statement outside its function scope. The text between the writer's
+// wrapper (the page guard and the shared preamble) and the guard's closing
+// brace is the component's whole body, and it must open with the function
+// and end with its call: the two markers alone prove nothing, a declaration
+// in front of the opener or behind the closer still carries both.
+func assertSingletonBodyIsScoped(t *testing.T, out, script string) {
+	t.Helper()
+
+	const (
+		opener = "(function(){"
+		closer = "})();"
+	)
+
+	wrapped := utils.SingletonScriptJS(script, "")
+	open := `<script nonce="n">` + "\n" + strings.TrimSuffix(wrapped, "\n}")
+
+	start := strings.Index(out, open)
+	if start < 0 {
+		t.Fatalf("the %s script does not open with the singleton writer's wrapper", script)
+	}
+
+	rest := out[start+len(open):]
+
+	body, _, closed := strings.Cut(rest, "</script>")
+	if !closed {
+		t.Fatalf("the %s script has no closing tag", script)
+	}
+
+	body, ok := strings.CutSuffix(body, "\n}")
+	if !ok {
+		t.Fatalf("the %s script does not end with the page guard's closing brace", script)
+	}
+
+	body = strings.TrimRight(body, " \t\n")
+
+	if !strings.HasPrefix(body, opener) || !strings.HasSuffix(body, closer) {
+		head, tail := body, body
+		if len(body) > 48 {
+			head, tail = body[:48], body[len(body)-48:]
+		}
+
+		t.Fatalf(
+			"the %s script body must be ONE function scope from its first to its last statement: "+
+				"a name outside it is a page global; it starts with %q and ends with %q",
+			script,
+			head,
+			tail,
+		)
 	}
 }
 

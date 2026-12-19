@@ -5,40 +5,52 @@ import (
 	"io"
 	"net/http"
 	"net/http/httptest"
-	"strings"
 	"testing"
 	"time"
 
-	"github.com/a-h/templ"
 	"github.com/chromedp/chromedp"
 	"github.com/larsartmann/go-datastar/static"
-	"github.com/larsartmann/templ-components/display"
 )
 
 // TestCommandPaletteArrivesThroughDatastarPatch extends the arrival proof to
-// the command palette. A second palette arrives inside a real SSE patch and
-// is rendered WITHOUT the page nonce. The page-level hotkey handler only
-// dispatches an event on the dialog, so an unbound palette stays closed: the
-// rebinder of the palette script already on the page must bind what arrived.
-// Under the demo's nonce-only CSP (no html data-nonce) the fragment's own
-// script never runs; on the page without CSP it runs, but the page guard
-// keeps a second instance's body from running again. Each arm first proves
-// that premise with a marker script in the same fragment. Then the hotkey opens the arrived palette
-// with its first option active, typing narrows its list, Enter activates the
-// highlighted option (which closes the palette), and the palette's own
-// trigger button opens it again.
+// the command palette. A palette arrives inside a real SSE patch, and the
+// test drives it the way a user would: the hotkey opens it with its first
+// option active, typing narrows its list, Enter activates the highlighted
+// option (which closes the palette), and the palette's own trigger opens it
+// again. The page-level hotkey handler only dispatches an event on the
+// dialog, so an unbound palette stays closed. Three ways the singleton can
+// be in place when the palette arrives:
+//
+//   - nonce-only CSP, a palette with the page: its nonce'd script ran there.
+//     The arrived palette is rendered WITHOUT the nonce, so under that CSP
+//     (no html data-nonce) its own script and a marker script in the same
+//     fragment never run: the rebinder of the script already on the page
+//     must bind what arrived.
+//   - no CSP, a palette with the page: the fragment's scripts run, but the
+//     page guard keeps a second instance's body from running again.
+//   - nonce-only CSP, no palette with the page: the FIRST palette arrives
+//     with the page's nonce on its own script, which runs on arrival and
+//     registers the rebinder.
+//
+// Each arm first proves its premise with the marker script and the presence
+// or absence of the singleton flag. Not covered, because it does not work: a
+// page whose first palette arrives with a script the CSP blocks has no
+// binder (display/command_palette.go).
 func TestCommandPaletteArrivesThroughDatastarPatch(t *testing.T) {
 	const nonce = "ds-palette-nonce"
 
 	for _, tc := range []struct {
-		name string
-		csp  bool
+		name         string
+		csp          bool
+		host         bool
+		arrivedNonce string
 	}{
-		{name: "nonce-only CSP", csp: true},
-		{name: "no CSP", csp: false},
+		{name: "nonce-only CSP, singleton on the page", csp: true, host: true},
+		{name: "no CSP, singleton on the page", host: true},
+		{name: "nonce-only CSP, first palette arrives with the nonce", csp: true, arrivedNonce: nonce},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
-			srv := paletteArrivalServer(t, nonce, tc.csp)
+			srv := paletteArrivalServer(t, nonce, tc.csp, tc.host, tc.arrivedNonce)
 			defer srv.Close()
 
 			ctx, cancel := newTab(t)
@@ -67,17 +79,21 @@ func TestCommandPaletteArrivesThroughDatastarPatch(t *testing.T) {
 			activeID := `(document.querySelector('#arrived-palette [data-tc-palette-active="true"]')||{id:'none'}).id`
 
 			step("navigate", chromedp.Navigate(srv.URL+"/"))
-			step(
-				"scripts-bound",
-				pollTrue(`window.__dsReady === true && window.tcPaletteAttached === true`),
-			)
+			step("runtime-ready", pollTrue(`window.__dsReady === true`))
+
+			if tc.host {
+				step("singleton-ran-on-the-page", pollTrue(`window.tcPaletteAttached === true`))
+			} else {
+				step("singleton-has-not-run-yet", pollTrue(`window.tcPaletteAttached === undefined`))
+			}
+
 			step("click-add", chromedp.Click("#add", chromedp.NodeVisible))
 			step("patch-arrived", pollTrue(`!!document.getElementById('arrived-palette')`))
 
 			// The premise of the arm: the fragment's marker script ran only
-			// where the CSP allows it.
+			// where the CSP allows the element that carries it.
 			markerRan := "0"
-			if !tc.csp {
+			if !tc.csp || tc.arrivedNonce != "" {
 				markerRan = "1"
 			}
 
@@ -116,11 +132,14 @@ func TestCommandPaletteArrivesThroughDatastarPatch(t *testing.T) {
 	}
 }
 
-// paletteArrivalServer serves the host page (one palette with a nonce, so the
-// palette singleton script runs) and an /api/add SSE endpoint that patches in
-// a marker script and a second palette, both WITHOUT the nonce. With csp the
-// page carries a nonce-only Content-Security-Policy, so neither runs.
-func paletteArrivalServer(t *testing.T, nonce string, csp bool) *httptest.Server {
+// paletteArrivalServer serves the host page and an /api/add SSE endpoint
+// that patches a marker script and the palette into the body. The arrived
+// palette and the marker carry arrivedNonce: empty, they carry no nonce.
+// With csp the page carries a nonce-only Content-Security-Policy, so a
+// script without the nonce never runs. With host the page holds a palette
+// whose script carries the page nonce, so the singleton ran before the
+// arrival; without it the arrived palette is the page's first.
+func paletteArrivalServer(t *testing.T, nonce string, csp, host bool, arrivedNonce string) *httptest.Server {
 	t.Helper()
 
 	css, err := loadCSS()
@@ -128,33 +147,21 @@ func paletteArrivalServer(t *testing.T, nonce string, csp bool) *httptest.Server
 		t.Fatalf("load compiled CSS: %v", err)
 	}
 
-	palette := func(id string, hotkey bool, scriptNonce string) templ.Component {
-		props := display.DefaultCommandPaletteProps()
-		props.ID = id
-		props.Nonce = scriptNonce
-		props.Hotkey = hotkey
-		props.TriggerLabel = "Commands"
-		props.Groups = []display.CommandGroup{{
-			Label: "Commands",
-			Items: []display.CommandItem{
-				{Label: "Alpha command"},
-				{Label: "Beta command"},
-				{Label: "Gamma command"},
-			},
-		}}
+	items := []string{"Alpha command", "Beta command", "Gamma command"}
 
-		return display.CommandPalette(props)
+	hostHTML := ""
+	if host {
+		hostHTML = paletteTestHTML(t, "host-palette", nonce, false, items...)
 	}
 
-	host := &strings.Builder{}
-	if err := palette("host-palette", false, nonce).Render(context.Background(), host); err != nil {
-		t.Fatalf("render host palette: %v", err)
+	arrived := paletteTestHTML(t, "arrived-palette", arrivedNonce, true, items...)
+
+	openTag := "<script>"
+	if arrivedNonce != "" {
+		openTag = `<script nonce="` + arrivedNonce + `">`
 	}
 
-	arrived := &strings.Builder{}
-	if err := palette("arrived-palette", true, "").Render(context.Background(), arrived); err != nil {
-		t.Fatalf("render arrived palette: %v", err)
-	}
+	marker := openTag + `window.__arrivedScriptRan++;</script>`
 
 	page := `<!doctype html><html lang="en"><head><meta charset="utf-8">` +
 		`<script nonce="` + nonce + `">window.__cspViolations=[];` +
@@ -163,7 +170,7 @@ func paletteArrivalServer(t *testing.T, nonce string, csp bool) *httptest.Server
 		`window.__dsReady=false;document.addEventListener('datastar-ready',function(){window.__dsReady=true;},{once:true});</script>` +
 		`<link rel="stylesheet" href="/app.css">` +
 		`<script type="module" nonce="` + nonce + `" src="/datastar.js"></script></head><body>` +
-		host.String() +
+		hostHTML +
 		`<button id="add" type="button" data-on:click="@get('/api/add')">add</button></body></html>`
 
 	mux := http.NewServeMux()
@@ -182,8 +189,7 @@ func paletteArrivalServer(t *testing.T, nonce string, csp bool) *httptest.Server
 		w.Header().Set("Content-Type", "text/event-stream")
 		w.Header().Set("Cache-Control", "no-cache")
 
-		writeSSEPatch(w, "body", "append",
-			`<div id="arrived"><script>window.__arrivedScriptRan++;</script>`+arrived.String()+`</div>`)
+		writeSSEPatch(w, "body", "append", `<div id="arrived">`+marker+arrived+`</div>`)
 
 		if f, ok := w.(http.Flusher); ok {
 			f.Flush()

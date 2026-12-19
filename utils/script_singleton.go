@@ -36,6 +36,12 @@ var ErrSingletonName = errors.New(
 //     the Datastar morph modes run a fragment script twice, and a Datastar
 //     patch fires no htmx event).
 //
+// The arrival contract needs the singleton's script to have RUN once on the
+// page: nothing else registers its rebinder. That is an instance rendered
+// with the page, or an arriving instance whose own script the CSP lets run
+// (a fragment rendered with the page's nonce). An instance that arrives
+// before that, with a script the CSP blocks, is not bound.
+//
 // The `body` argument is the component's own JS, verbatim, exactly like
 // ScriptComponent's — it keeps its own setup code and MUST register its
 // rebinder through the injected helper when it wants re-activation:

@@ -660,7 +660,9 @@ Facts worth knowing:
   and a Datastar patch fires no htmx event. Library singleton scripts are
   written through `utils.SingletonScriptComponent`: the script registers a
   rebinder, and one shared MutationObserver replays it over every subtree
-  added to the page. Carousel, RelativeTime (AutoRefresh), Tooltip and
+  added to the page. The rebinder exists only after that script has run once
+  on the page: an instance rendered with the page, or an arriving instance
+  whose own script the CSP lets run. Carousel, RelativeTime (AutoRefresh), Tooltip and
   CommandPalette are on it (browser-proven:
   `visualtest/arrival_e2e_test.go`, `visualtest/command_palette_arrival_e2e_test.go`);
   the remaining scripts migrate under a ratchet

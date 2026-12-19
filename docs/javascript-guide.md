@@ -132,7 +132,11 @@ scope (`(function(){ … })();`) because it runs at script top level inside the
 page guard, where a `var` would become a page global. An arrived instance's
 own script element is not what binds it: its body sits behind the page guard,
 and under a nonce-only CSP a fragment script without the nonce never runs
-(`docs/datastar-runtime-facts.md`, "Scripts inside patches execute").
+(`docs/datastar-runtime-facts.md`, "Scripts inside patches execute"). The
+rebinder exists only after the singleton's script has RUN once on the page:
+an instance rendered with the page, or an arriving instance whose own script
+the CSP lets run. A component that arrives before that, with a script the
+CSP blocks, is not bound.
 
 ---
 

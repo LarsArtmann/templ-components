@@ -283,7 +283,11 @@ sync, command palette) bind an instance that first appears inside a patch
 through the script's rebinder: `utils.SingletonScriptComponent` registers one
 rebinder per page and a shared observer replays it over every subtree that is
 added. The page shell renders the script once and a patch carries markup
-only. Do not rely on a `<script>` inside the patch: Datastar re-creates it
+only; that is also the requirement: before anything can arrive, the
+singleton's script must have run once on the page, from the shell or from an
+arriving instance whose own script the CSP lets run. An instance that arrives
+before that, with a script the CSP blocks, is not bound. Do not rely on a
+`<script>` inside the patch: Datastar re-creates it
 (twice in the inner and outer modes), but under the demo's nonce-only CSP a
 fragment script without the nonce never runs. The remaining scripts migrate
 under a ratchet (`internal/contract/singleton_script_test.go`). Hand-written
