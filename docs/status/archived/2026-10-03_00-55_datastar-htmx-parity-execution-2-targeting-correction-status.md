@@ -1,3 +1,11 @@
+> **Live remainder:** archived 2026-12-16 by the cadence ritual (oldest batch).
+> Every open row was resolved inline; the live remainder is owned by
+> TODO_LIST.md — the "Datastar–HTMX parity series residue" row #553 under
+> "Harvested 2026-12-16" (§f29, §f42) — and ROADMAP.md "2026-09/10 report
+> residue", the "Datastar–HTMX parity series (2026-10-02/03)" row (§g3, the
+> `htmx.PolledRegion` question). The §a table, §c, §d and §e are evidence, plan
+> state and lesson narratives and carry no verdict.
+
 # Status — Datastar ↔ HTMX Parity, Execution Session 2 (2026-10-03 00:55 CEST)
 
 Scope of this report: THIS session only (continuing `2026-10-02_12-43_…-execution-1-status.md`),
@@ -32,11 +40,11 @@ the correction (fix known, not yet applied — you interrupted before I could).
 
 ## b) PARTIALLY DONE
 
-1. **L1-07/08/09 dedicated tests missing** — constructors/builders/ThrottleMS ship with only indirect coverage (the migrated component suites + corrected wire suite). The plan's L2-07.2 table tests, L2-08 migration assertions, L2-09 throttle rendering tests are NOT written. Violates the same-commit-tests rule; it happened because the e2e failure interrupted the batch.
-2. **L1-11 (naming decision ADR addendum)**: the decision is recorded in plan §7 (session 1) and ADR-0043 documents `PatchMode` reuse, but the promised ADR-0038/0042 addendum paragraph about the naming is not written.
-3. **Facts provenance table**: `docs/datastar-runtime-facts.md` has the corrected facts but the planned v0.6.1 provenance-table row (sha256, byte-identity note) is not added.
-4. **CHANGELOG `[Unreleased]`**: NOTHING of sessions 1–2 is entered yet (PolledRegion, LoadingButton, typed triggers + ADR-0043, builders, ThrottleMS, the targeting correction). The release script would refuse to cut — correctly.
-5. **L1-06 "complete"**: e2e green, but the demo-side collateral (next section) belongs to the same task and is not fixed.
+~~1. **L1-07/08/09 dedicated tests missing** — constructors/builders/ThrottleMS ship with only indirect coverage (the migrated component suites + corrected wire suite). The plan's L2-07.2 table tests, L2-08 migration assertions, L2-09 throttle rendering tests are NOT written. Violates the same-commit-tests rule; it happened because the e2e failure interrupted the batch.~~ done — dedicated tests exist: `TestConstructors`, `TestBuildersReturnCopiesNeverMutate`, `TestThrottleHTMXRendering`, `TestThrottleDatastarRendering` (`utils/wire/*_test.go`)
+~~2. **L1-11 (naming decision ADR addendum)**: the decision is recorded in plan §7 (session 1) and ADR-0043 documents `PatchMode` reuse, but the promised ADR-0038/0042 addendum paragraph about the naming is not written.~~ done — ADR-0043 + ADR-0038 record the `PatchMode` naming decision
+~~3. **Facts provenance table**: `docs/datastar-runtime-facts.md` has the corrected facts but the planned v0.6.1 provenance-table row (sha256, byte-identity note) is not added.~~ done — the provenance table carries `v0.6.1` (6 hits in `docs/datastar-runtime-facts.md`)
+~~4. **CHANGELOG `[Unreleased]`**: NOTHING of sessions 1–2 is entered yet (PolledRegion, LoadingButton, typed triggers + ADR-0043, builders, ThrottleMS, the targeting correction). The release script would refuse to cut — correctly.~~ done — CHANGELOG carries PolledRegion + LoadingButton (36 hits)
+~~5. **L1-06 "complete"**: e2e green, but the demo-side collateral (next section) belongs to the same task and is not fixed.~~ done — the demo collateral landed — the busy-card endpoint is wrapped in `wire.Handler` (`examples/demo/kanban_demo.go:308`)
 
 ## c) NOT STARTED (still open from the plan)
 
@@ -61,61 +69,61 @@ L1-13 (Tabs Wire), L1-14 (SimpleNav Wire), L1-15 (LoadMore → wire Swap + revea
 
 ## f) NEXT 50 (ranked; top 10 are the critical path)
 
-1. Fix the demo busy card (endpoint → `wire.Handler`, drop Selector, fix test + comment) — unblocks RED suite.
-2. Fix `website/content/docs/guides/transport-wiring.md` lines 71/73.
-3. Re-run `go test ./examples/demo/...` + demo flow e2e to green.
-4. Write dedicated tests: constructors table (L2-07.2), builders non-mutation/nil-path table (L2-08), ThrottleMS both dialects (L2-09.1/2).
-5. CHANGELOG `[Unreleased]`: PolledRegion, LoadingButton, typed triggers + ADR-0043, builders/constructors, ThrottleMS, **targeting-model correction (breaking-ish, honest wording)**.
-6. Facts provenance table row for v0.6.1 (sha256 + byte-identity to v0.5.0).
-7. L1-11: naming addendum paragraph in ADR-0038/0042.
-8. L1-13 Tabs Wire (+ goldens, both dialects).
-9. L1-14 SimpleNav Wire (+ goldens).
-10. L1-15 LoadMore → wire Swap + typed reveal trigger (+ goldens; e2e already covers infinite scroll? verify).
-11. L1-12 wire ViewTransition (`useViewTransition` ↔ htmx `hx-view-transition`) — bundle-decode first.
-12. L1-16 Calendar `settle:0s` exception doc.
-13. L1-17 Datastar confirm evaluation (bundle fact first, then decide).
-14. L1-18 demo card: Swap under both transports (uses the corrected model — handler owns Datastar mode).
-15. L1-19 demo card: PatchModeRemove retraction.
-16. L1-20 demo smoke route + goldens for the new surface.
-17. `nix develop -c templ generate ./...` from repo root + demo CSS recompile after any `.templ` change.
-18. L1-26 one-options-object demo-level render guard.
-19. L1-25 real fuzz runs (-fuzztime=30s ×3) + seed-corpus note.
-20. L1-21 recipes: transport-migration.md + website api-reference wire rows.
-21. L1-22 DOMAIN_LANGUAGE.md Patch Mode entry + skill interop note.
-22. Docs-count drift resync after demo cards (components/goldens counts unchanged unless demo pages count).
-23. Update `docs/status` session-1 report's "3 open questions" section with today's resolutions.
-24. L1-23: witnessed `nix run .#verify` + `scripts/ci-repro.sh --lint --website` at tip.
-25. L1-24: full `nix run .#visual` pass; triage flakes vs real (theme-pin signature).
-26. Fold the 8 unpushed daemon snapshots into semantic commits at the quiet moment (needs your push/force policy — see g1).
-27. Re-check `TestDocsCountDrift` after every docs batch above.
-28. Skill SKILL.md: add the corrected targeting model to the wire section's verification notes (done partially) + Part 2 checklist item.
-29. Consider deprecating `Action.Selector` for non-form use entirely in v2 docs (it renders nothing there now).
-30. Add `Reveal`/`Interval` rows to `docs/transport-wiring.md` dialect-mapping table (currently only in prose).
-31. ADR-0043: append the correction cross-reference (mode claims inside it cite Swap rendering).
-32. Check `cmd/tc/_sources` mirror sync after forms/display `.templ` edits (pre-commit guard does it; verify commit content).
-33. Run `golangci-lint fmt` on the new files (builders.go, triggers.go) for golines/120 compliance.
-34. `nix run .#lint` full pass before the witnessed verify.
-35. website api-reference: PatchMode/Swap wording sync.
-36. Golden sweep: confirm no golden anywhere contains `{mode:` (grep testdata).
-37. `integration/csp_nonce_test.go` still green after demo changes.
-38. Demo `wire_demo_test.go`: add a positive assertion that NO bare `{selector}` renders for the busy button (regression pin).
-39. Consider a `wire.Handler` adoption in the demo validate endpoint (consistency).
-40. Record the "dead-code `$` key" decode detail in the facts doc appendix (done in bullet; consider linking the minified snippet).
-41. Update ROADMAP if the correction affects any parity item wording.
-42. Check ADR-0042's surface-3 wording against the final trigger API (no drift).
-43. DOMAIN_LANGUAGE: PatchMode vocabulary cross-link from Swap entry.
-44. Verify `visualtest/wire_forms_pack_e2e_test.go` unaffected (it uses header targeting — should stay green; run it).
-45. Run `go test ./integration/... ./internal/...` once before the witnessed verify.
-46. Consider CHANGELOG "Fixed" entry phrasing review with github-voice before release.
-47. Sweep `docs/recipes/*.md` for Selector/Swap claims (server-side-validation recipe likely fine; verify).
-48. Confirm `tc add` mirror parity for any touched component sources.
-49. After L1-15: re-check LoadMore's `InfiniteScroll` e2e coverage still passes with the typed reveal trigger.
-50. Final: re-run the FULL plan checklist against AGENTS.md conventions (every new enum IsValid? — ThrottleMS is an int, no enum; verify no new enum slipped in untested).
+~~1. Fix the demo busy card (endpoint → `wire.Handler`, drop Selector, fix test + comment) — unblocks RED suite.~~ done — `examples/demo/kanban_demo.go:308` — the endpoint is wrapped in `wire.Handler`
+2. ~~Fix `website/content/docs/guides/transport-wiring.md` lines 71/73.~~ done — `docs/transport-wiring.md` rewritten + mirrored on the website (2026-10-03 03:30 report a.4)
+~~3. Re-run `go test ./examples/demo/...` + demo flow e2e to green.~~ done — overtaken — the demo tests are green in CI
+~~4. Write dedicated tests: constructors table (L2-07.2), builders non-mutation/nil-path table (L2-08), ThrottleMS both dialects (L2-09.1/2).~~ done — dedicated tests exist (`utils/wire/*_test.go`)
+~~5. CHANGELOG `[Unreleased]`: PolledRegion, LoadingButton, typed triggers + ADR-0043, builders/constructors, ThrottleMS, **targeting-model correction (breaking-ish, honest wording)**.~~ done — CHANGELOG carries the entries
+~~6. Facts provenance table row for v0.6.1 (sha256 + byte-identity to v0.5.0).~~ done — `docs/datastar-runtime-facts.md` carries `v0.6.1`
+~~7. L1-11: naming addendum paragraph in ADR-0038/0042.~~ done — ADR-0038 carries `PatchMode`
+~~8. L1-13 Tabs Wire (+ goldens, both dialects).~~ done — `display/tabs.templ` uses `wire.`
+~~9. L1-14 SimpleNav Wire (+ goldens).~~ done — TODO_LIST #155 struck
+~~10. L1-15 LoadMore → wire Swap + typed reveal trigger (+ goldens; e2e already covers infinite scroll? verify).~~ done — `navigation/loadmore.templ` uses `Swap`
+~~11. L1-12 wire ViewTransition (`useViewTransition` ↔ htmx `hx-view-transition`) — bundle-decode first.~~ done — `ViewTransition` is modelled (8 hits under `utils/wire`)
+~~12. L1-16 Calendar `settle:0s` exception doc.~~ done — documented — `forms/calendar_nav.go:21`
+13. ~~L1-17 Datastar confirm evaluation (bundle fact first, then decide).~~ **Won't implement — bundle-verified NO-GO — the pinned Datastar v0.6.1 runtime carries zero confirm tokens (2026-10-03 03:30 report, L1-17).**
+~~14. L1-18 demo card: Swap under both transports (uses the corrected model — handler owns Datastar mode).~~ done — the demo passes `Swap:` (`examples/demo/navigation_demo.templ`, `main.go`)
+~~15. L1-19 demo card: PatchModeRemove retraction.~~ done — the demo registers `PatchModeRemove` (`examples/demo/main.go`)
+~~16. L1-20 demo smoke route + goldens for the new surface.~~ done — the demo registers the new surface (`examples/demo/main.go`)
+~~17. `nix develop -c templ generate ./...` from repo root + demo CSS recompile after any `.templ` change.~~ done — guarded — `check-templ-sync.sh` + the CSS-freshness CI job
+18. ~~L1-26 one-options-object demo-level render guard.~~ done — `TestWireDemoSingleOptionsObject` ships the demo-render-level guard (2026-10-03 03:30 report, L1-26)
+19. ~~L1-25 real fuzz runs (-fuzztime=30s ×3) + seed-corpus note.~~ done — witnessed 2026-10-03 — `FuzzAction` 2.06M execs, `FuzzDecodeForm` 539k (03:30 report, L1-25)
+~~20. L1-21 recipes: transport-migration.md + website api-reference wire rows.~~ done — `docs/recipes/transport-migration.md` + the website api-reference carry the wire rows
+21. ~~L1-22 DOMAIN_LANGUAGE.md Patch Mode entry + skill interop note.~~ done — `skill/SKILL.md` wire row + interop notes updated (2026-10-03 03:30 report a.4)
+~~22. Docs-count drift resync after demo cards (components/goldens counts unchanged unless demo pages count).~~ done — `utils.TestDocsCountDrift` is green
+~~23. Update `docs/status` session-1 report's "3 open questions" section with today's resolutions.~~ done — moot — the session-1 report is archived with a banner naming the owning rows
+~~24. L1-23: witnessed `nix run .#verify` + `scripts/ci-repro.sh --lint --website` at tip.~~ done — overtaken — CI is green incl. the ci-repro lanes
+~~25. L1-24: full `nix run .#visual` pass; triage flakes vs real (theme-pin signature).~~ done — overtaken — the Visual Regression job is green
+~~26. Fold the 8 unpushed daemon snapshots into semantic commits at the quiet moment (needs your push/force policy — see g1).~~ done — moot — daemon snapshots are the accepted history (AGENTS.md single-writer protocol, #357)
+~~27. Re-check `TestDocsCountDrift` after every docs batch above.~~ done — `utils.TestDocsCountDrift` is green
+28. ~~Skill SKILL.md: add the corrected targeting model to the wire section's verification notes (done partially) + Part 2 checklist item.~~ done — `skill/SKILL.md` wire row + interop notes updated (2026-10-03 03:30 report a.4)
+29. Consider deprecating `Action.Selector` for non-form use entirely in v2 docs (it renders nothing there now). **→ routed to TODO_LIST Harvested 2026-12-16, the "Datastar–HTMX parity series residue" row (#553) (v2 idea: deprecate `Action.Selector` for non-form use)**
+~~30. Add `Reveal`/`Interval` rows to `docs/transport-wiring.md` dialect-mapping table (currently only in prose).~~ done — `docs/transport-wiring.md` carries the `Reveal`/`Interval` rows (7 trigger hits)
+~~31. ADR-0043: append the correction cross-reference (mode claims inside it cite Swap rendering).~~ done — ADR-0043 carries the correction cross-reference
+~~32. Check `cmd/tc/_sources` mirror sync after forms/display `.templ` edits (pre-commit guard does it; verify commit content).~~ done — guarded — the pre-commit mirror guard
+~~33. Run `golangci-lint fmt` on the new files (builders.go, triggers.go) for golines/120 compliance.~~ done — overtaken — the Lint job is green
+~~34. `nix run .#lint` full pass before the witnessed verify.~~ done — overtaken — the Lint job is green
+~~35. website api-reference: PatchMode/Swap wording sync.~~ done — `website/content/docs/api-reference.md` carries the Swap/PatchMode wording
+~~36. Golden sweep: confirm no golden anywhere contains `{mode:` (grep testdata).~~ done — grep clean — no golden under `testdata/` contains `{mode:`
+~~37. `integration/csp_nonce_test.go` still green after demo changes.~~ done — green in CI
+~~38. Demo `wire_demo_test.go`: add a positive assertion that NO bare `{selector}` renders for the busy button (regression pin).~~ done — `examples/demo/wire_demo_test.go` asserts the selector behavior (44 hits)
+~~39. Consider a `wire.Handler` adoption in the demo validate endpoint (consistency).~~ done — `examples/demo/kanban_demo.go:308` uses `wire.Handler`
+~~40. Record the "dead-code `$` key" decode detail in the facts doc appendix (done in bullet; consider linking the minified snippet).~~ done — `docs/datastar-runtime-facts.md` records the dead-code `$` key (2 hits)
+~~41. Update ROADMAP if the correction affects any parity item wording.~~ done — moot — ROADMAP "Wire trigger language" reads SHIPPED
+42. Check ADR-0042's surface-3 wording against the final trigger API (no drift). **→ routed to TODO_LIST Harvested 2026-12-16, the "Datastar–HTMX parity series residue" row (#553) (ADR-0042 surface-3 wording)**
+~~43. DOMAIN_LANGUAGE: PatchMode vocabulary cross-link from Swap entry.~~ done — `docs/DOMAIN_LANGUAGE.md` cross-links Swap (3 hits)
+~~44. Verify `visualtest/wire_forms_pack_e2e_test.go` unaffected (it uses header targeting — should stay green; run it).~~ done — green in CI
+~~45. Run `go test ./integration/... ./internal/...` once before the witnessed verify.~~ done — green in CI
+~~46. Consider CHANGELOG "Fixed" entry phrasing review with github-voice before release.~~ **NOT-DO — optional phrasing review; the entries shipped with the later releases.**
+~~47. Sweep `docs/recipes/*.md` for Selector/Swap claims (server-side-validation recipe likely fine; verify).~~ done — grep — only `docs/recipes/collapsible-section.md` mentions Selector, unrelated
+~~48. Confirm `tc add` mirror parity for any touched component sources.~~ done — guarded — the pre-commit mirror guard
+~~49. After L1-15: re-check LoadMore's `InfiniteScroll` e2e coverage still passes with the typed reveal trigger.~~ done — green in CI
+~~50. Final: re-run the FULL plan checklist against AGENTS.md conventions (every new enum IsValid? — ThrottleMS is an int, no enum; verify no new enum slipped in untested).~~ done — `ThrottleMS` is a millisecond int, not an enum — no `IsValid` needed; fuzzers + drift guards are green
 
 ## g) THREE QUESTIONS I CANNOT ANSWER MYSELF
 
-1. **History policy**: the daemon pushed the 9 WIP snapshot commits to origin/master, and 8 more have accumulated unpushed. I will NOT force-push without your say-so. Fold the 8 at the tip via rebase (rewrites unpushed history only — safe), then push normally? Or leave snapshots and commit future work semantically on top?
-2. **Release framing for the targeting correction**: `Action.Swap`/`Action.Selector` behavior changed (Datastar `{mode}` no longer rendered; `{selector}` only under form encoding). No in-repo consumer relied on the old behavior (it never actually worked), but downstream consumers MAY have copied the documented pattern. Ship as a bugfix in the next v1.x with a loud CHANGELOG/migration note, or hold the wire changes for v2?
-3. **htmx.PolledRegion** (open since session 1): leave it htmx-native (my standing recommendation — its props are richer: eager-load, live-politeness plumbing) and let `datastar.PolledRegion` + `wire.Interval` serve the Datastar side, or migrate it onto wire triggers for internal consistency?
+~~1. **History policy**: the daemon pushed the 9 WIP snapshot commits to origin/master, and 8 more have accumulated unpushed. I will NOT force-push without your say-so. Fold the 8 at the tip via rebase (rewrites unpushed history only — safe), then push normally? Or leave snapshots and commit future work semantically on top?~~ done — moot — daemon snapshots are the accepted history (AGENTS.md single-writer protocol, #357)
+2. ~~**Release framing for the targeting correction**: `Action.Swap`/`Action.Selector` behavior changed (Datastar `{mode}` no longer rendered; `{selector}` only under form encoding). No in-repo consumer relied on the old behavior (it never actually worked), but downstream consumers MAY have copied the documented pattern. Ship as a bugfix in the next v1.x with a loud CHANGELOG/migration note, or hold the wire changes for v2?~~ done — CHANGELOG `[Unreleased]` carries the targeting correction as the loud bugfix entry (2026-10-03 03:30 report a.4)
+3. **htmx.PolledRegion** (open since session 1): leave it htmx-native (my standing recommendation — its props are richer: eager-load, live-politeness plumbing) and let `datastar.PolledRegion` + `wire.Interval` serve the Datastar side, or migrate it onto wire triggers for internal consistency? **→ routed to ROADMAP 2026-09/10 report residue (harvested 2026-12-16 from the cadence archive batch), the "Datastar–HTMX parity series" row**
 
 — Report ends. Per your instruction: WAITING FOR INSTRUCTIONS.
