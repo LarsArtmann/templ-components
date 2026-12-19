@@ -62,8 +62,9 @@ const (
 		`document.addEventListener('keydown',function(e){if(e.key==='x')window.__xSeen=true;},true);return true;})()`
 
 	armPaletteKeyRecorderJS = `(function(){window.__enterPresses=0;window.__repeatSeen=false;` +
+		`if(!window.__keyRecorders){window.__keyRecorders=true;` +
 		`document.addEventListener('keypress',function(e){if(e.key==='Enter')window.__enterPresses++;},true);` +
-		`document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.repeat)window.__repeatSeen=true;},true);` +
+		`document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.repeat)window.__repeatSeen=true;},true);}` +
 		`return true;})()`
 )
 
@@ -166,7 +167,8 @@ func removedOption(t *testing.T, ctx context.Context) {
 // press; a repeat of the held key delivers a key down, a key press and a
 // click on the focused button. The repeat's key press is therefore the
 // first one the recorder counts, and it is the one that must stay
-// swallowed.
+// swallowed. A key up of ANOTHER key must not end the swallow either:
+// Shift let go after a Shift+Enter, with Enter still down, used to end it.
 func heldEnterStaysClosed(t *testing.T, ctx context.Context) {
 	t.Helper()
 
@@ -181,6 +183,22 @@ func heldEnterStaysClosed(t *testing.T, ctx context.Context) {
 	paletteStep(t, ctx, "repeat-delivered", pollTrue(`window.__repeatSeen===true&&window.__enterPresses===1`))
 	paletteStep(t, ctx, "held-enter-keeps-it-closed", pollTrue(paletteAlphaOpen+`===false`))
 	paletteStep(t, ctx, "enter-up", enterKeyEvent(input.DispatchKeyEventTypeKeyUp, false))
+
+	openAlpha(t, ctx)
+	paletteStep(t, ctx, "arm-key-recorders-again", evalVoid(armPaletteKeyRecorderJS))
+	paletteStep(t, ctx, "shift-down", shiftKeyEvent(input.DispatchKeyEventTypeRawKeyDown))
+	paletteStep(t, ctx, "shift-enter-down", enterKeyEvent(input.DispatchKeyEventTypeKeyDown, false))
+	paletteStep(t, ctx, "closed-by-shift-enter", pollTrue(paletteAlphaOpen+`===false`))
+	paletteStep(t, ctx, "shift-up", shiftKeyEvent(input.DispatchKeyEventTypeKeyUp))
+	paletteStep(t, ctx, "enter-repeat-after-shift", enterKeyEvent(input.DispatchKeyEventTypeKeyDown, true))
+	paletteStep(
+		t,
+		ctx,
+		"repeat-after-shift-delivered",
+		pollTrue(`window.__repeatSeen===true&&window.__enterPresses===1`),
+	)
+	paletteStep(t, ctx, "released-modifier-keeps-it-closed", pollTrue(paletteAlphaOpen+`===false`))
+	paletteStep(t, ctx, "enter-up-after-shift", enterKeyEvent(input.DispatchKeyEventTypeKeyUp, false))
 }
 
 // openAlpha opens the first palette from its trigger and waits for its

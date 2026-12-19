@@ -16,7 +16,7 @@ if(!window.tcPaletteAttached){window.tcPaletteAttached=true;window.__tcRebindWat
 	setActive(o[0]||null);return active;}
 	function swallowKey(key){
 	var press=function(ev){if(ev.key===key)ev.preventDefault();},
-	end=function(ev){if(ev.type==='keydown'&&ev.key===key)return;document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
+	end=function(ev){if(!(ev.key===key&&(ev.type==='keyup'||!ev.repeat)))return;document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
 	document.addEventListener('keypress',press,true);
 	document.addEventListener('keyup',end,true);
 	document.addEventListener('keydown',end,true);

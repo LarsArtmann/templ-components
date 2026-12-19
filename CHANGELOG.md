@@ -297,7 +297,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   trigger, and the rest of that key press is swallowed so it cannot click
   the trigger. The swallow ended on the first key repeat of a held key, and
   the key press after that reopened the palette; it now lasts until the key
-  is released or another key is pressed.
+  is released. A key up of another key (Shift let go after a Shift+Enter)
+  does not end it, and a fresh press of the same key ends it should its
+  key up never reach the page.
 
 ## [1.29.0] — 2026-12-09
 
