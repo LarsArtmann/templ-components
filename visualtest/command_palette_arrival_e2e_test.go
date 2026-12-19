@@ -63,15 +63,11 @@ func TestCommandPaletteArrivesThroughDatastarPatch(t *testing.T) {
 				t.Helper()
 
 				if err := chromedp.Do(ctx, actions...); err != nil {
-					var diag string
-
-					_ = chromedp.Do(ctx, evalExprInto(
-						`JSON.stringify({ds:!!window.__dsReady,script:!!window.tcPaletteAttached,`+
+					t.Fatalf("%s: %v; diag=%s", label, err,
+						paletteDiag(ctx, `JSON.stringify({ds:!!window.__dsReady,script:!!window.tcPaletteAttached,`+
 							`arr:!!document.getElementById('arrived-palette'),`+
 							`open:String((document.getElementById('arrived-palette')||{open:'absent'}).open),`+
-							`marker:String(window.__arrivedScriptRan),viol:window.__cspViolations})`, &diag))
-
-					t.Fatalf("%s: %v; diag=%s", label, err, diag)
+							`marker:String(window.__arrivedScriptRan),viol:window.__cspViolations})`))
 				}
 			}
 

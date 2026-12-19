@@ -39,11 +39,14 @@ func TestCommandPaletteEveryOpenerResetsAndSelectsE2E(t *testing.T) {
 			` && document.getElementById('e2e-palette-input').value==='Run job'` +
 			` && document.getElementById('e2e-palette-item-2').getAttribute('aria-selected')==='true'` +
 			` && document.getElementById('e2e-palette-item-0').getAttribute('data-tc-palette-hidden')==='true'`
+		// On screen is measured, not read from the flags: an option renders only
+		// when it and every group above it are shown (getClientRects is empty
+		// for an element inside a hidden ancestor).
 		openedJS = `document.getElementById('e2e-palette').open` +
 			` && document.getElementById('e2e-palette-input').value===''` +
 			` && document.getElementById('e2e-palette-item-0').getAttribute('aria-selected')==='true'` +
-			` && document.getElementById('e2e-palette-item-1').getAttribute('data-tc-palette-hidden')==='false'` +
-			` && document.getElementById('e2e-palette-item-2').getAttribute('data-tc-palette-hidden')==='false'`
+			` && [0,1,2].every(function(i){return document.getElementById('e2e-palette-item-'+i).getClientRects().length>0;})` +
+			` && Array.prototype.every.call(document.querySelectorAll('#e2e-palette [data-tc-palette-group]'),function(g){return g.getClientRects().length>0;})`
 	)
 
 	// seed opens the palette through its trigger, leaves the filter "Run job"

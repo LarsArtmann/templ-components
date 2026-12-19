@@ -10,8 +10,9 @@ package display
 // arrives inside a Datastar patch or an htmx swap gets its tracks bound by the
 // observer replay instead of only at page load, and one large patch costs one
 // pass per arrived subtree, not one document scan per arrived element. The
-// body keeps its own function scope: none of its names is a page global.
-const carouselJS = `(function(){
+// writer gives the body its function scope: none of its names is a page
+// global.
+const carouselJS = `
 			var activeDot='h-2 w-2 rounded-full bg-accent-600 dark:bg-accent-500';
 			var idleDot='h-2 w-2 rounded-full bg-gray-400/60 dark:bg-gray-500/60';
 			function tcCarouselTrack(c){return c.querySelector('[data-tc-carousel-track]');}
@@ -69,4 +70,4 @@ const carouselJS = `(function(){
 			}
 			tcBindTracks();
 			__tcRebindRegister('Carousel',tcBindTracks);
-			})();`
+`

@@ -124,12 +124,16 @@ rebinders (`__tcRebindRegister(name, fn)`) over every element subtree added
 to the page — so a component that first arrives inside a Datastar patch or an
 htmx swap is bound too, not only at page load (Carousel, RelativeTime,
 Tooltip and CommandPalette are migrated; the migrated set is ratcheted by
-`internal/contract.TestSingletonScriptsArriveThroughTheWriter`). Two rules of
+`internal/contract.TestSingletonScriptsArriveThroughTheWriter`). Three rules of
 that contract: a rebinder receives the root of the arrived subtree and
 confines its work to it (a document-wide pass belongs to a timer or the
-initial call, never to the rebinder), and the body keeps its own function
-scope (`(function(){ … })();`) because it runs at script top level inside the
-page guard, where a `var` would become a page global. An arrived instance's
+initial call, never to the rebinder); the body carries NO function wrapper of
+its own, because the writer puts the whole body inside one function scope, so
+nothing a body declares becomes a page global (`utils.TestSingletonScriptLeaksNoPageGlobal`
+runs a script in node to prove it); and a component that must also react to
+REMOVALS registers `__tcRebindOnRemove(name, fn)`, which the same observer
+calls with the parent an element was removed inside: the arrival rebinder
+alone never sees a patch that only takes elements away. An arrived instance's
 own script element is not what binds it: its body sits behind the page guard,
 and under a nonce-only CSP a fragment script without the nonce never runs
 (`docs/datastar-runtime-facts.md`, "Scripts inside patches execute"). The

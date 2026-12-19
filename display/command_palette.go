@@ -109,35 +109,43 @@ func CommandPaletteSizeIsValid(s CommandPaletteSize) bool {
 // binder, and that palette stays inert. Every listener sits on the dialog;
 // the input and the options are looked up when an event is handled, so a
 // patch that replaces the palette's children in place keeps the palette
-// working: the arrival rebinder re-selects the first visible option of an
-// open palette whose selected option was replaced, and Enter and the arrow
-// keys check the selection against the current options before they use it,
-// so Enter can only activate an option that is on screen. The binding is
-// guarded by a property on the dialog itself, which a morph that rewrites
-// attributes cannot strip. The built-in trigger opens its own palette; a
+// working: a patch that adds content inside an open palette re-selects the
+// first visible option when the selected one was replaced, and gives a
+// replaced input its active descendant back; a patch that only removes the
+// selected option moves the selection to the first visible option, as the
+// filter does. Enter and
+// the arrow keys check the selection against the current options before
+// they use it, so Enter can only activate an option that is on screen: an
+// option is selectable only when neither it nor its group is hidden. The
+// client filter is not re-run on arrival, because a patch may carry
+// server-filtered results that do not match the query as substrings. The
+// binding is guarded by a property on the dialog itself, which a morph
+// that rewrites attributes cannot strip. The built-in trigger opens its
+// own palette and opens nothing when that palette has left the page; a
 // consumer's own element carrying data-tc-palette-open without a value
 // opens every bound palette. Selecting an option with Enter closes the
 // palette for good: closing returns focus to the control that opened it,
 // and the keypress that follows that keydown would click a trigger button
-// and reopen it, so the rest of that key press is swallowed. Enter is
-// ignored while an IME composition is in progress: it commits the
-// composition and must not activate the highlighted result (Modern Web
-// Guidance, ime-safe-enter-submit). The body keeps its own function scope:
-// none of its names is a page global.
+// and reopen it, so the rest of that key press is swallowed, a held Enter
+// included. Enter is ignored while an IME composition is in progress: it
+// commits the composition and must not activate the highlighted result
+// (Modern Web Guidance, ime-safe-enter-submit). The writer gives the body
+// its function scope: none of its names is a page global.
 func commandPaletteJS() string {
-	return `(function(){
-	` + dialogBackdropOutsideJS() + `
+	return `	` + dialogBackdropOutsideJS() + `
 	function tcBindPalette(d){
 	if(d.__tcPaletteOpen)return;
 	var active=null;
 	function input(){return d.querySelector('[data-tc-palette-input]');}
 	function empty(){return d.querySelector('[data-tc-palette-empty]');}
 	function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))
-	.filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true';});}
-	function selected(){var o=options();if(active&&o.indexOf(active)>=0)return active;setActive(o[0]||null);return active;}
+	.filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true'&&!o.closest('[data-tc-palette-group][data-tc-palette-hidden="true"]');});}
+	function selected(){var o=options();
+	if(active&&o.indexOf(active)>=0){var i=input();if(i&&active.id&&i.getAttribute('aria-activedescendant')!==active.id)i.setAttribute('aria-activedescendant',active.id);return active;}
+	setActive(o[0]||null);return active;}
 	function swallowKey(key){
 	var press=function(ev){if(ev.key===key)ev.preventDefault();},
-	end=function(){document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
+	end=function(ev){if(ev.type==='keydown'&&ev.key===key)return;document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
 	document.addEventListener('keypress',press,true);
 	document.addEventListener('keyup',end,true);
 	document.addEventListener('keydown',end,true);
@@ -183,19 +191,24 @@ func commandPaletteJS() string {
 	}
 ` + commandPaletteSubtreeJS + commandPaletteHotkeyJS + `	tcBindPalettes();
 	__tcRebindRegister('Palette',tcBindPalettes);
-	})();`
+`
 }
 
 // commandPaletteSubtreeJS binds what a subtree holds: the open triggers and,
 // through tcBindPalette, the palettes. tcBindPalettes is the rebinder the
 // script registers; called without a root it covers the whole document. A
-// built-in trigger carries its palette's id; a consumer's own trigger
-// without a value opens every bound palette.
+// built-in trigger carries its palette's id and opens nothing when no
+// element with that id is left on the page; a consumer's own trigger
+// without a value opens every bound palette. The removal rebinder runs for
+// an element a patch removed inside a palette: a patch that only removes
+// the selected option adds nothing, so the arrival rebinder never sees it,
+// and the removal rebinder moves the selection of the palette it was
+// removed from.
 const commandPaletteSubtreeJS = `	function tcBindOpenTrigger(b){
 	if(b.__tcPaletteTriggerBound)return;b.__tcPaletteTriggerBound=true;
 	b.addEventListener('click',function(){
 	var id=b.getAttribute('data-tc-palette-open'),p=id?document.getElementById(id):null;
-	if(p){if(p.__tcPaletteOpen)p.__tcPaletteOpen();return;}
+	if(id){if(p&&p.__tcPaletteOpen)p.__tcPaletteOpen();return;}
 	document.querySelectorAll('[data-tc-palette]').forEach(function(d){if(d.__tcPaletteOpen)d.__tcPaletteOpen();});});
 	}
 	function tcBindPalettes(root){
@@ -208,6 +221,9 @@ const commandPaletteSubtreeJS = `	function tcBindOpenTrigger(b){
 	var own=scope.closest?scope.closest('[data-tc-palette]'):null;
 	if(own&&own.open&&own.__tcPaletteSync)own.__tcPaletteSync();
 	}
+	__tcRebindOnRemove('Palette',function(target){
+	var own=target.closest?target.closest('[data-tc-palette]'):null;
+	if(own&&own.open&&own.__tcPaletteSync)own.__tcPaletteSync();});
 `
 
 // commandPaletteHotkeyJS is the page-level hotkey listener. It runs in the

@@ -123,63 +123,42 @@ func TestSingletonScriptsArriveThroughTheWriter(t *testing.T) {
 			utils.AssertContains(t, out, "new MutationObserver")
 			utils.AssertContains(t, out, "observe(document.documentElement,{childList:true,subtree:true})")
 			utils.AssertNotContains(t, out, "htmx:afterSettle")
-			// The body runs at script top level inside the page guard: every
-			// `var` and function name outside a function scope is a page
-			// global (the carousel regression of 2026-12-17).
-			assertSingletonBodyIsScoped(t, out, tt.script)
+			// The writer puts one function scope around the body, so nothing the
+			// body declares is a page global (the carousel regression of
+			// 2026-12-17); utils.TestSingletonScriptLeaksNoPageGlobal proves that
+			// by running it, this pins that the rendered script carries it.
+			assertSingletonBodyIsWrapped(t, out, tt.script)
 		})
 	}
 }
 
-// assertSingletonBodyIsScoped fails when the named singleton script holds a
-// statement outside its function scope. The text between the writer's
-// wrapper (the page guard and the shared preamble) and the guard's closing
-// brace is the component's whole body, and it must open with the function
-// and end with its call: the two markers alone prove nothing, a declaration
-// in front of the opener or behind the closer still carries both.
-func assertSingletonBodyIsScoped(t *testing.T, out, script string) {
+// assertSingletonBodyIsWrapped fails when a rendered singleton script does
+// not carry the writer's function scope around its body: the text after the
+// page guard and the shared preamble must open that scope, and its closer
+// must be the last thing before the closing script tag. Whatever the body
+// declares then stays inside it.
+func assertSingletonBodyIsWrapped(t *testing.T, out, script string) {
 	t.Helper()
 
 	const (
-		opener = "(function(){"
-		closer = "})();"
+		opening = "(function(){\n"
+		closing = "\n})();\n}"
 	)
 
 	wrapped := utils.SingletonScriptJS(script, "")
-	open := `<script nonce="n">` + "\n" + strings.TrimSuffix(wrapped, "\n}")
 
-	start := strings.Index(out, open)
-	if start < 0 {
+	open, ok := strings.CutSuffix(wrapped, opening+closing)
+	if !ok {
+		t.Fatalf("the %s writer does not put a function scope around the body", script)
+	}
+
+	if !strings.Contains(out, open) {
 		t.Fatalf("the %s script does not open with the singleton writer's wrapper", script)
 	}
 
-	rest := out[start+len(open):]
-
-	body, _, closed := strings.Cut(rest, "</script>")
-	if !closed {
-		t.Fatalf("the %s script has no closing tag", script)
-	}
-
-	body, ok := strings.CutSuffix(body, "\n}")
-	if !ok {
-		t.Fatalf("the %s script does not end with the page guard's closing brace", script)
-	}
-
-	body = strings.TrimRight(body, " \t\n")
-
-	if !strings.HasPrefix(body, opener) || !strings.HasSuffix(body, closer) {
-		head, tail := body, body
-		if len(body) > 48 {
-			head, tail = body[:48], body[len(body)-48:]
-		}
-
-		t.Fatalf(
-			"the %s script body must be ONE function scope from its first to its last statement: "+
-				"a name outside it is a page global; it starts with %q and ends with %q",
-			script,
-			head,
-			tail,
-		)
+	_, after, closed := strings.CutLast(out, closing)
+	if !closed || !strings.HasPrefix(after, "</script>") {
+		t.Fatalf("the %s script body does not end inside the writer's function scope", script)
 	}
 }
 
@@ -197,7 +176,28 @@ var htmxSubscriptionReasons = map[string]string{
 	filepath.Join("display", "shared.go"): "the table row href script re-binds on settle; migrate it to the writer rebinder, then remove the file from the baseline",
 }
 
-var htmxSubscriptionPattern = regexp.MustCompile(`addEventListener\(['"` + "`" + `]htmx:([A-Za-z:]+)['"` + "`" + `]`)
+var htmxSubscriptionPattern = regexp.MustCompile(
+	`addEventListener\(\\?['"` + "`" + `]htmx:([A-Za-z:]+)\\?['"` + "`" + `]`,
+)
+
+// TestHtmxSubscriptionPatternReadsBothStringForms pins the scanner on the
+// ways a Go source spells a subscription: inside a raw string, and inside
+// an interpreted one, where each quote is escaped in the source text.
+func TestHtmxSubscriptionPatternReadsBothStringForms(t *testing.T) {
+	t.Parallel()
+
+	for _, src := range []string{
+		"document.addEventListener('htmx:afterSwap',f)",
+		`document.addEventListener("htmx:afterSwap",f)`,
+		`document.addEventListener(\"htmx:afterSwap\",f)`,
+		"document.addEventListener(`htmx:afterSwap`,f)",
+	} {
+		m := htmxSubscriptionPattern.FindStringSubmatch(src)
+		if m == nil || m[1] != "afterSwap" {
+			t.Errorf("the pattern must read the subscription in %q", src)
+		}
+	}
+}
 
 // TestHtmxSubscriptionRatchet keeps the library singleton scripts on the
 // transport-agnostic arrival contract: no script under the UI packages may

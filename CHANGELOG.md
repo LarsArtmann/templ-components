@@ -92,6 +92,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Changed
 
+- **A singleton script body no longer carries a function wrapper of its own.**
+  `utils.SingletonScriptComponent` writes every body inside one function
+  scope, so nothing a body declares can become a page global; a body is
+  plain statements. Carousel, RelativeTime, Tooltip and CommandPalette drop
+  their hand-written wrappers. The writer is new in this release, so no
+  consumer changes; a script run in node
+  (`utils.TestSingletonScriptLeaksNoPageGlobal`) proves that only the
+  writer's own names reach the page. The writer also gives a body a removal
+  rebinder, `__tcRebindOnRemove(name, fn)`, which the shared observer calls
+  with the parent an element was removed inside.
 - **`docs/datastar-runtime-facts.md` corrects its fragment-script section.**
   It said a `<script>` inside a Datastar patch is inserted but never
   executes. Measured on the pinned bundle (one fresh tab per cell, pinned by
@@ -267,6 +277,27 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   readable rules, block the Google Fonts CDN as every pixel path does, and
   load a page whose stylesheet request was aborted once more. A reflow
   finding names the layout state it was measured in.
+- **A palette's selection stays honest while patches change it.** Three
+  patch shapes left it wrong, each now proven in the browser
+  (`visualtest/command_palette_patch_e2e_test.go`): an option that arrived
+  inside a group the filter had hidden became the selection, so Enter
+  could activate an option that was not on screen (an option is selectable
+  only when neither it nor its group is hidden); a patch that replaced the
+  input left the new input without `aria-activedescendant` until the next
+  arrow key; and a patch that only removed the selected option left the
+  input pointing at the option that left, because no element arrived for
+  the rebinder (a removal rebinder now moves the selection to the first
+  option on screen).
+- **The trigger of a palette that left the page opens nothing.** A built-in
+  trigger (`data-tc-palette-open="<dialog id>"`) whose dialog a patch had
+  removed fell through to the untargeted broadcast and opened every other
+  palette on the page.
+- **A held Enter no longer reopens the palette it just closed.** Selecting
+  an option with Enter closes the palette and returns the focus to its
+  trigger, and the rest of that key press is swallowed so it cannot click
+  the trigger. The swallow ended on the first key repeat of a held key, and
+  the key press after that reopened the palette; it now lasts until the key
+  is released or another key is pressed.
 
 ## [1.29.0] — 2026-12-09
 
