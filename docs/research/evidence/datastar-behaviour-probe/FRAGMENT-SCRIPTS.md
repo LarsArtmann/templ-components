@@ -65,8 +65,19 @@ landed in the document, violations = `securitypolicyviolation` directives.
 
 Every applied cell landed its element; no cell without a CSP reported a
 violation. Every row was measured in full once (the measuring run,
-2026-12-18); the test pins all eleven plain cells and two modes of each CSP
-row.
+2026-12-18); the test pins the twelve plain cells (the eleven measured rows
+and a late append whose response takes 1.5 s, which pins the completion
+signal below) and two modes of each CSP row.
+
+A cell is read after its request's own completion signal, never a fixed time
+after the click: the Datastar runtime reports the finished fetch of the
+triggering element (`datastar-fetch`, `detail.type === 'finished'`, after the
+response was processed), htmx settles the swap (`htmx:afterSettle`). Then a
+400 ms settle delay lets the events that follow a patch land (a fragment
+script's execution and the CSP violation it may raise are queued as tasks).
+Without the signal a cell whose response is slower than the delay reads
+`runs = 0, applied = false`, which is also the expected result of the dropped
+cells, so those passed before their response had arrived.
 
 Framing and content type (page without a CSP, script without a nonce):
 
@@ -87,7 +98,11 @@ once.
   `nonce` attribute, so the copy is what the lone violation reports in the
   nonce-only regime without `data-nonce`.
 - An instance's own script is not a dependable binder. The singleton-script
-  writer's rebinder binds an arrived component in every regime.
+  writer's rebinder binds an arrived component in every regime, once the
+  singleton's script has run once on the page: an instance rendered with the
+  page, or an arriving instance whose own script the CSP lets run. An
+  instance that arrives before that, with a script the CSP blocks, is not
+  bound.
 - A non-stream patch response must carry a `text/html` Content-Type; Go
   sniffs a body that starts with an element outside the HTML sniff list as
   `text/plain`, so `wire.Handler` presets it.

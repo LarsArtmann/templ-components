@@ -7,6 +7,7 @@ import (
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/larsartmann/go-datastar/static"
 	"github.com/larsartmann/templ-components/utils/wire"
@@ -28,7 +29,14 @@ type fragmentScriptCell struct {
 	// "plain" is the same body without a Content-Type (Go sniffs it);
 	// "handler" is "plain" through wire.Handler.
 	framing string
+	// delay holds the response back longer than any fixed wait would cover:
+	// the cell proves that the page is read after the request's own
+	// completion signal and not a fixed time after the click.
+	delay time.Duration
 }
+
+// fragmentScriptLateDelay is longer than fragmentScriptSettleDelay by far.
+const fragmentScriptLateDelay = 1500 * time.Millisecond
 
 // fragmentScriptCells is the route table.
 var fragmentScriptCells = []fragmentScriptCell{
@@ -43,6 +51,7 @@ var fragmentScriptCells = []fragmentScriptCell{
 	{name: "html-inner", mode: "inner", framing: "html"},
 	{name: "plain-inner", mode: "inner", framing: "plain"},
 	{name: "handler-inner", mode: "inner", framing: "handler"},
+	{name: "late-sse-append", mode: "append", framing: "sse", delay: fragmentScriptLateDelay},
 }
 
 // fragmentScriptVariants are the two route variants; prefix is the id prefix
@@ -126,14 +135,23 @@ func fragmentScriptServer(t *testing.T) *httptest.Server {
 
 			// The wrapped routes are the only ones without routing headers
 			// and Content-Type of their own: wire.Handler presets both.
+			handler := fragmentScriptPatch(cell, nonce, withNonce)
 			if cell.framing == "handler" {
-				mux.Handle(route, wire.Handler(
+				handler = wire.Handler(
 					wire.PatchTarget{Selector: "#host", Mode: wire.PatchMode(cell.mode)},
-					fragmentScriptPatch(cell, nonce, withNonce),
-				))
-			} else {
-				mux.Handle(route, fragmentScriptPatch(cell, nonce, withNonce))
+					handler,
+				)
 			}
+
+			if cell.delay > 0 {
+				inner := handler
+				handler = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+					time.Sleep(cell.delay)
+					inner.ServeHTTP(w, r)
+				})
+			}
+
+			mux.Handle(route, handler)
 		}
 	}
 
@@ -143,7 +161,9 @@ func fragmentScriptServer(t *testing.T) *httptest.Server {
 
 	mux.HandleFunc("/htmx", func(w http.ResponseWriter, _ *http.Request) {
 		_, _ = w.Write([]byte(`<!doctype html><html lang="en"><head><meta charset="utf-8">` +
-			`<script>window.__runs=0;</script><script src="/htmx.js"></script></head><body>` +
+			`<script>window.__runs=0;window.__settled=0;` +
+			`document.addEventListener('htmx:afterSettle',function(){window.__settled++;});</script>` +
+			`<script src="/htmx.js"></script></head><body>` +
 			`<div id="host"></div><button id="go" hx-get="/api/c-plain-inner" hx-target="#host" hx-swap="innerHTML">x</button>` +
 			`</body></html>`))
 	})
@@ -177,7 +197,13 @@ func fragmentScriptPage(nonce string, page struct {
 		`document.addEventListener('securitypolicyviolation',function(e){window.__viol.push(e.effectiveDirective);});`,
 	)
 	body.WriteString(
-		`document.addEventListener('datastar-ready',function(){window.__dsReady=true;},{once:true});</script>`,
+		`document.addEventListener('datastar-ready',function(){window.__dsReady=true;},{once:true});`,
+	)
+	// The runtime reports every fetch on the document; the finished one names
+	// the element that triggered it, which is the cell's own completion signal.
+	body.WriteString(
+		`window.__finished=[];document.addEventListener('datastar-fetch',function(e){` +
+			`if(e.detail&&e.detail.type==='finished')window.__finished.push(e.detail.el?e.detail.el.id:'');});</script>`,
 	)
 	fmt.Fprintf(
 		&body,

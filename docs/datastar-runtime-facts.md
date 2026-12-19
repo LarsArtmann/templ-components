@@ -536,7 +536,9 @@ swaps the same `text/plain` fragment.
   regime), and a page-guarded body skips itself on every instance after the
   first by design. The arrival contract of `utils.SingletonScriptComponent`
   (one rebinder per page, replayed over every added subtree) binds an arrived
-  component in every regime, with or without a CSP.
+  component in every regime, with or without a CSP, once the singleton's
+  script has run once on the page: from an instance rendered with the page,
+  or from an arriving instance whose own script the CSP lets run.
 - Never put a nonce'd script into a fragment unless its body is page-guarded:
   under the demo regime it runs (twice in the morph modes on a page without a
   CSP), and an unguarded body binds its listeners again on every arrival.

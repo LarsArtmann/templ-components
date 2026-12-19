@@ -35,10 +35,17 @@ import (
 //   - htmx swaps the same text/plain fragment (it overrides the response MIME
 //     type) and executes the script in it once
 //
+// Every cell is read after its request's own completion signal (the
+// runtime's finished event for the triggering element, htmx's settle), then
+// after a settle delay for the events that follow; the late cell's response
+// takes 1.5 s and still reads one run.
+//
 // The fixture is datastar_fragment_script_server_test.go.
 // Run via `nix run .#visual`; the test skips without a browser.
 
-// fragmentScriptSettleDelay lets a click's patch land before the page is read.
+// fragmentScriptSettleDelay follows the request's completion signal: a
+// fragment script's execution and the CSP violation it may raise are queued
+// as tasks, and the page is read once they had time to land.
 const fragmentScriptSettleDelay = 400 * time.Millisecond
 
 // fragmentScriptOutcome is one measured cell: how often the fragment script
@@ -56,19 +63,20 @@ var fragmentScriptBlocked = []string{"script-src-elem"}
 // the map is not exercised.
 var fragmentScriptWant = map[string]fragmentScriptOutcome{
 	// Without a CSP every mode executes the script; the morph modes twice.
-	"plain/nonce-less/sse-append":    {runs: 1, applied: true},
-	"plain/nonce-less/sse-prepend":   {runs: 1, applied: true},
-	"plain/nonce-less/sse-before":    {runs: 1, applied: true},
-	"plain/nonce-less/sse-after":     {runs: 1, applied: true},
-	"plain/nonce-less/sse-replace":   {runs: 1, applied: true},
-	"plain/nonce-less/sse-inner":     {runs: 2, applied: true},
-	"plain/nonce-less/sse-outer":     {runs: 2, applied: true},
-	"plain/nonce-less/html-append":   {runs: 1, applied: true},
-	"plain/nonce-less/html-inner":    {runs: 2, applied: true},
-	"plain/nonce-less/plain-inner":   {runs: 0, applied: false},
-	"plain/nonce-less/handler-inner": {runs: 2, applied: true},
-	"plain/nonce/sse-append":         {runs: 1, applied: true},
-	"plain/nonce/sse-inner":          {runs: 2, applied: true},
+	"plain/nonce-less/sse-append":      {runs: 1, applied: true},
+	"plain/nonce-less/sse-prepend":     {runs: 1, applied: true},
+	"plain/nonce-less/sse-before":      {runs: 1, applied: true},
+	"plain/nonce-less/sse-after":       {runs: 1, applied: true},
+	"plain/nonce-less/sse-replace":     {runs: 1, applied: true},
+	"plain/nonce-less/sse-inner":       {runs: 2, applied: true},
+	"plain/nonce-less/sse-outer":       {runs: 2, applied: true},
+	"plain/nonce-less/html-append":     {runs: 1, applied: true},
+	"plain/nonce-less/html-inner":      {runs: 2, applied: true},
+	"plain/nonce-less/plain-inner":     {runs: 0, applied: false},
+	"plain/nonce-less/handler-inner":   {runs: 2, applied: true},
+	"plain/nonce-less/late-sse-append": {runs: 1, applied: true},
+	"plain/nonce/sse-append":           {runs: 1, applied: true},
+	"plain/nonce/sse-inner":            {runs: 2, applied: true},
 
 	// The demo regime: only a nonce'd fragment script runs.
 	"csp-nonce-eval/nonce-less/sse-append":    {applied: true, viol: fragmentScriptBlocked},
@@ -105,15 +113,24 @@ func TestDatastarFragmentScripts(t *testing.T) {
 		ctx, cancelTimeout := context.WithTimeout(tabCtx, 30*time.Second)
 		defer cancelTimeout()
 
+		// Each transport's own completion signal: the Datastar runtime reports
+		// the finished fetch of the triggering element, htmx settles the swap.
+		// A cell is read after its response was processed, never before it
+		// arrived: a dropped patch reads 0 runs and "not applied" only once the
+		// runtime has actually dropped it.
 		ready := `window.__dsReady === true`
+		done := `window.__finished.indexOf('` + button + `') >= 0`
+
 		if page == "htmx" {
 			ready = `typeof window.htmx !== 'undefined'`
+			done = `window.__settled >= 1`
 		}
 
 		if err := chromedp.Do(ctx,
 			chromedp.Navigate(srv.URL+"/"+page),
 			pollTrue(ready),
 			chromedp.Click("#"+button, chromedp.NodeVisible),
+			pollTrue(done),
 			chromedp.Sleep(fragmentScriptSettleDelay),
 		); err != nil {
 			t.Fatalf("drive %s via #%s: %v", page, button, err)

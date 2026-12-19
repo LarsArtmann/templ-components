@@ -6,7 +6,9 @@ import "github.com/larsartmann/templ-components/utils"
 // input filtering server-rendered groups client-side. Items select via links
 // (Href) or wire actions (Wire — htmx or Datastar through one spec). Open it
 // with the built-in trigger button (TriggerLabel), the Cmd/Ctrl+K hotkey
-// (Hotkey), or your own element carrying data-tc-palette-open.
+// (Hotkey), or your own element carrying data-tc-palette-open (without a
+// value it opens every palette on the page). The built-in trigger names its
+// own palette, so a page can hold several.
 //
 //	@display.CommandPalette(display.CommandPaletteProps{
 //	   TriggerLabel: "Commands", Hotkey: true,
@@ -28,8 +30,9 @@ templ CommandPalette(props CommandPaletteProps) {
 			<button
 				type="button"
 				class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 motion-reduce:transition-none motion-reduce:duration-0 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-				data-tc-palette-open
+				data-tc-palette-open={ id }
 				aria-haspopup="dialog"
+				aria-controls={ id }
 			>
 				{ props.TriggerLabel }
 				if props.Hotkey {

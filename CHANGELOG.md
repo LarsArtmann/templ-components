@@ -17,7 +17,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   not a dependable binder (under the demo's nonce-only CSP a Datastar
   fragment script without the nonce never runs, a page-guarded body skips
   itself on every instance after the first, and the Datastar morph modes run
-  a fragment script twice) and a Datastar patch fires no htmx event.
+  a fragment script twice) and a Datastar patch fires no htmx event. The
+  singleton's script must have run once before: an instance rendered with
+  the page, or an arriving instance whose own script the CSP lets run. An
+  instance that arrives before that, with a script the CSP blocks, is not
+  bound.
   Carousel, RelativeTime (AutoRefresh), Tooltip (the aria-describedby
   propagation) and CommandPalette are migrated and drop their
   htmx:afterSettle-only listeners; a contract ratchet pins the migrated set
@@ -171,9 +175,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `utils.SingletonScriptComponent` (see Added): a palette that first arrives
   inside a Datastar patch or an htmx swap is bound by its rebinder, where its
   own script used to be the only binder and, under a nonce-only CSP, never
-  ran. Browser-proven on a page with a nonce-only CSP and on one without:
-  the hotkey, the query filter and Enter on an arrived palette, and its
-  trigger.
+  ran. Browser-proven three ways: on a page with a nonce-only CSP and on one
+  without, each with a palette present at page load, and on a page with a
+  nonce-only CSP whose first palette arrives with the page's nonce on its
+  own script. Each arm proves its premise first: whether the fragment's
+  script ran and whether the singleton had. Not covered, because it does
+  not work: a page whose first palette arrives with a script the CSP blocks.
+- **A palette's built-in trigger opens its own palette.** On a page with two
+  palettes a trigger opened both dialogs: each palette's script bound every
+  trigger on the page to its own opener. The trigger now names its dialog
+  (`data-tc-palette-open="<dialog id>"` and `aria-controls`) and calls that
+  palette's opener. A consumer's own element carrying `data-tc-palette-open`
+  without a value opens every bound palette, as it did on a single-palette
+  page. Browser-proven with two palettes.
+- **Enter in a palette activates only an option that is on screen.** When a
+  patch replaced the options of an open palette, the palette's selection
+  stayed on a node that had left the page: Enter was swallowed and nothing
+  was activated. The arrival rebinder now re-selects the first visible option
+  of an open palette whose selected option was replaced, and Enter and the
+  arrow keys check the selection against the current options before they use
+  it. Browser-proven with a patch that replaces the list while the palette is
+  open.
+- **Selecting an option with Enter closes the palette for good.** In a
+  palette opened from its trigger button, Enter on an option closed the
+  dialog and reopened it at once: closing a dialog returns focus to the
+  control that opened it, and the keypress that follows the Enter keydown
+  clicked that button. The rest of that one key press is now swallowed on
+  the page; focus still returns to the trigger, and the next Enter is the
+  button's own. Reproduced on master before this change and browser-proven
+  after it.
 - **`wire.Handler` presets `Content-Type: text/html; charset=utf-8` on a
   response that carries none.** The wrapped handler answers with an HTML
   fragment. Without a Content-Type Go sniffs the body, and a fragment that

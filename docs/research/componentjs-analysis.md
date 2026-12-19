@@ -209,7 +209,9 @@ found. Rows group scripts by behaviour.
 > The conclusion stands for another reason: an arrived instance's own script is not a dependable
 > binder (blocked without the nonce under the demo's nonce-only CSP, skipped behind the page guard
 > on every later instance, run twice in the inner and outer modes), so the rebinder is the binding
-> path. Current facts: `docs/datastar-runtime-facts.md`, "Scripts inside patches execute".
+> path, and it exists only after the singleton's script has run once on the page (an instance
+> rendered with the page, or an arriving instance whose own script the CSP lets run). Current
+> facts: `docs/datastar-runtime-facts.md`, "Scripts inside patches execute".
 
 1. Make the three `htmx:afterSettle`-only arrival hooks transport-agnostic: capture-phase
    `scroll`/`scrollend` delegation for the carousel (no per-track binding), one shared observer or
