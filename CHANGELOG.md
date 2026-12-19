@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.30.0] — 2026-12-19
+
 ### Added
 
 - **Singleton scripts re-activate on arrived content, on both transports.**
@@ -63,7 +65,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   tag: that pair puts the HTML tokenizer in a state where the element's own
   close tag no longer closes it, and the rest of the page lands inside the
   script. The second refusal is `utils.ErrScriptCommentOpener`; write the
-  opener as `<\!--` or drop it. Every verdict was replayed through headless
+  opener as `<!--` or drop it. Every verdict was replayed through headless
   Chromium; a body that renders today and did not break its element still
   renders.
 - **`tc css sync` and `tc css check` carry the classes of a companion module,
