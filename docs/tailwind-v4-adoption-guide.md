@@ -89,7 +89,10 @@ Each synced file carries a first-line stamp naming the version it came from,
 so the next sync refreshes it without asking. A differing copy WITHOUT a stamp
 may hold your own rules and is kept: move those rules to a stylesheet of your
 own, then re-run with `--force`. `tc init` scaffolds a starter `app.css` for
-this layout together with the five files.
+this layout together with the five files. A project that requires a companion
+module gets one inventory more per module from `tc css sync`
+(`appshell-classes.txt` for `github.com/larsartmann/go-appkit/appshell`) and
+the `@source` line that scans it; `docs/cli.md` has the commands.
 
 ### Compile: BuildFlow or the CLI
 

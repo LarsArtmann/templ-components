@@ -3,10 +3,12 @@ package main
 
 import (
 	"bytes"
+	"context"
 	"errors"
 	"fmt"
 	"io"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -25,12 +27,18 @@ import (
 // fails nowhere, so every copy `tc css sync` writes carries a stamp naming the
 // library version it came from, and `tc css check` fails on version skew, on a
 // missing or drifted copy, and on an entry that never reaches them.
+//
+// A companion module the consumer requires (companionModules) adds its own
+// class inventory to both commands under the same rules; its stamp names the
+// version go.mod pins for that module.
 
 const (
 	// libraryModulePath is the module that ships the stylesheet inputs.
 	libraryModulePath = "github.com/larsartmann/templ-components"
+	// stampPrefix opens every stamp line; the owning module follows.
+	stampPrefix = "tc:sync "
 	// stampMarker opens the stamp line of every library-owned copy.
-	stampMarker = "tc:sync templ-components "
+	stampMarker = stampPrefix + "templ-components "
 	// starterEntryName is the consumer-owned Tailwind entry `tc init` scaffolds.
 	starterEntryName = "app.css"
 	// corpusName is the class corpus a Tailwind entry scans in the synced layout.
@@ -49,6 +57,8 @@ const (
 	cssImportDepth = 3
 	// goModSearchDepth bounds the upward search for go.mod.
 	goModSearchDepth = 32
+	// vendorDirName is the name of the directory `go mod vendor` writes.
+	vendorDirName = "vendor"
 	// syncCommand writes the library files of the version go.mod pins, for builds
 	// that compile CSS without a vendor tree. The explicit -mod=mod matters:
 	// cmd/tc is never vendored (a dependency's command packages are not part of
@@ -89,6 +99,25 @@ var libraryFiles = []libraryFile{
 	{name: "safelist.css"},
 }
 
+// companionModule is a second library a consumer renders through the same
+// Tailwind build: the module path go.mod requires, and the class inventory
+// file its package directory ships.
+type companionModule struct {
+	modulePath string
+	inventory  string
+}
+
+// companionModules are the companions whose class inventory a consumer's
+// stylesheet must scan beside the library's own, because the markup they
+// render is unstyled without it. The library embeds nothing of a foreign
+// module: `tc css sync` copies the inventory out of the consumer's module and
+// `tc css check` verifies the copy.
+//
+//nolint:gochecknoglobals // static table, the only configuration of tc css
+var companionModules = []companionModule{
+	{modulePath: "github.com/larsartmann/go-appkit/appshell", inventory: "appshell-classes.txt"},
+}
+
 // cssOptions carries the flags of `tc css sync` and `tc css check`.
 type cssOptions struct {
 	// dir overrides where the library-owned files live (default: derived from the entry).
@@ -119,6 +148,19 @@ type cssWiring struct {
 	// curatedVendorFiles counts @source lines that name single files of the
 	// vendor tree: a hand-curated list ships the next component unstyled.
 	curatedVendorFiles int
+	// scansVendorTree is set when an entry scans a path inside a Go vendor tree
+	// (one with a modules.txt): the entry reads a vendor tree, so the layout is
+	// the vendored one whatever it scans there.
+	scansVendorTree bool
+	// companionInventories are the companion modules an entry scans the
+	// inventory file of.
+	companionInventories []string
+	// companionVendorTrees are the companion modules whose vendor directory an
+	// entry scans.
+	companionVendorTrees []string
+	// missingCompanionVendors are the companion modules whose vendor directory
+	// an entry names although it does not exist.
+	missingCompanionVendors []string
 }
 
 // syncAction is what cssSync does with one library file in the target directory.
@@ -133,6 +175,14 @@ type syncAction struct {
 type cssDirective struct {
 	isImport bool
 	target   string
+}
+
+// companionPin is a companion the consumer's go.mod requires, with the version
+// it pins.
+type companionPin struct {
+	modulePath string
+	inventory  string
+	version    string
 }
 
 func cmdCSS(args []string) {
@@ -170,7 +220,9 @@ func cssUsage() {
   sync is the fallback for a CSS build that has no Go toolchain and no vendor
   tree: it writes the class corpus, templ-components.css, custom.css, the theme
   and the safelist into the directory of your Tailwind entry (or DIR), stamped
-  with the library version, then prints the lines that entry still needs.
+  with the library version, then prints the lines that entry still needs. The
+  class inventory of a companion module your go.mod requires is written the
+  same way, stamped with the version go.mod pins for it.
   check verifies either layout and exits 1 on any finding, so CI can gate on it.
 
 Run tc at the version go.mod pins (this form also works in vendored projects):
@@ -237,6 +289,13 @@ func cssSync(root string, opts cssOptions, out io.Writer) error {
 		return err
 	}
 
+	companions, companionActions, err := planCompanionInventories(root, directory, opts)
+	if err != nil {
+		return err
+	}
+
+	actions = append(actions, companionActions...)
+
 	if err := os.MkdirAll(directory, 0o750); err != nil {
 		return fmt.Errorf("create dir: %w", err)
 	}
@@ -256,7 +315,7 @@ func cssSync(root string, opts cssOptions, out io.Writer) error {
 		fmt.Fprintf(out, "tc: %s %s%s\n", action.verb, action.target, note)
 	}
 
-	hintWiring(out, entries, directory)
+	hintWiring(out, entries, directory, companions)
 
 	return nil
 }
@@ -283,10 +342,8 @@ func syncPinGate(root string, opts cssOptions, out io.Writer) error {
 }
 
 // planLibraryFiles decides per library file whether dir already holds the
-// pinned bytes and what to do otherwise. A copy that carries a stamp belongs
-// to `tc css sync` and is refreshed; an unstamped copy that differs may be the
-// consumer's own (an older scaffold, hand edits) and is only replaced with
-// force. A refusal aborts the whole plan, so a run is all or nothing.
+// pinned bytes and what to do otherwise. A refusal aborts the whole plan, so a
+// run is all or nothing.
 func planLibraryFiles(dir string, opts cssOptions) ([]syncAction, error) {
 	actions := make([]syncAction, 0, len(libraryFiles))
 
@@ -296,45 +353,216 @@ func planLibraryFiles(dir string, opts cssOptions) ([]syncAction, error) {
 			return nil, err
 		}
 
-		action := syncAction{
-			verb: "wrote", target: filepath.Join(dir, file.name), version: "", content: content,
-		}
-
-		existing, readErr := os.ReadFile(action.target)
-
-		switch {
-		case errors.Is(readErr, os.ErrNotExist):
-			// Nothing to compare against: write.
-		case readErr != nil:
-			return nil, fmt.Errorf("read %s: %w", action.target, readErr)
-		default:
-			stamped, body := splitStamp(existing)
-
-			canonical, err := libraryContent(file.name)
-			if err != nil {
-				return nil, err
-			}
-
-			switch {
-			case bytes.Equal(body, canonical):
-				action.verb, action.content = "kept", nil
-			case opts.scaffold:
-				action.verb, action.content = "skipped", nil
-			case opts.force || stamped != "":
-				action.verb, action.version = "refreshed", stamped
-			default:
-				return nil, fmt.Errorf(
-					"refusing to overwrite %s: it differs from %s and carries no tc css stamp, "+
-						"so it may hold your own rules. Move those to a stylesheet of your own, then re-run with --force",
-					action.target, libraryVersion(),
-				)
-			}
+		action, err := planStampedCopy(filepath.Join(dir, file.name), content, opts)
+		if err != nil {
+			return nil, err
 		}
 
 		actions = append(actions, action)
 	}
 
 	return actions, nil
+}
+
+// planStampedCopy decides what sync does with one file at target, where
+// content is the stamped bytes of the version go.mod pins. A copy that
+// carries a stamp belongs to `tc css sync` and is refreshed; an unstamped
+// copy that differs may be the consumer's own (an older scaffold, hand edits)
+// and is only replaced with force.
+func planStampedCopy(target string, content []byte, opts cssOptions) (syncAction, error) {
+	existing, exists, err := readCopy(target)
+	if err != nil {
+		return syncAction{}, err
+	}
+
+	return decideCopy(target, content, existing, exists, opts)
+}
+
+// decideCopy is the decision of planStampedCopy for a file whose copy on disk
+// is existing (none when exists is false).
+func decideCopy(target string, content, existing []byte, exists bool, opts cssOptions) (syncAction, error) {
+	action := syncAction{
+		verb: "wrote", target: target, version: "", content: content,
+	}
+
+	if !exists {
+		return action, nil // Nothing to compare against: write.
+	}
+
+	stamped, body := splitStamp(existing)
+
+	version, canonical := splitStamp(content)
+
+	switch {
+	case bytes.Equal(body, canonical):
+		action.verb, action.content = "kept", nil
+	case opts.scaffold:
+		action.verb, action.content = "skipped", nil
+	case opts.force || stamped != "":
+		action.verb, action.version = "refreshed", stamped
+	default:
+		return syncAction{}, fmt.Errorf(
+			"refusing to overwrite %s: it differs from %s and carries no tc css stamp, "+
+				"so it may hold your own rules. Move those to a stylesheet of your own, then re-run with --force",
+			target, version,
+		)
+	}
+
+	return action, nil
+}
+
+// readCopy reads the copy at target and reports whether there is one.
+func readCopy(target string) ([]byte, bool, error) {
+	existing, err := os.ReadFile(target)
+	if errors.Is(err, os.ErrNotExist) {
+		return nil, false, nil
+	}
+
+	if err != nil {
+		return nil, false, fmt.Errorf("read %s: %w", target, err)
+	}
+
+	return existing, true, nil
+}
+
+// planCompanionInventories decides, per companion the consumer's go.mod
+// requires, what sync does with its inventory copy in dir, and returns the
+// companions for the wiring hints. A refusal or a module that cannot be
+// resolved aborts the whole run. Scaffolding leaves a foreign module alone:
+// `tc init` writes the library's files only.
+func planCompanionInventories(root, dir string, opts cssOptions) ([]companionPin, []syncAction, error) {
+	if opts.scaffold {
+		return nil, nil, nil
+	}
+
+	companions := requiredCompanions(root)
+	actions := make([]syncAction, 0, len(companions))
+
+	for _, companion := range companions {
+		action, err := planCompanionInventory(root, dir, companion, opts)
+		if err != nil {
+			return nil, nil, err
+		}
+
+		actions = append(actions, action)
+	}
+
+	return companions, actions, nil
+}
+
+// planCompanionInventory plans the copy of one companion inventory, which
+// `tc css check` verifies by its stamp alone. So a copy whose body is already
+// the module's file is only kept when its stamp names the pinned version: one
+// stamped with another version is refreshed even though its bytes did not
+// change, and an unstamped one (the inventory's own header tells consumers to
+// copy it there by hand) only gains the stamp.
+func planCompanionInventory(root, dir string, companion companionPin, opts cssOptions) (syncAction, error) {
+	content, err := companionInventory(root, companion)
+	if err != nil {
+		return syncAction{}, err
+	}
+
+	target := filepath.Join(dir, companion.inventory)
+
+	existing, exists, err := readCopy(target)
+	if err != nil {
+		return syncAction{}, err
+	}
+
+	stamped, body := splitStamp(existing)
+
+	_, canonical := splitStamp(content)
+	if exists && bytes.Equal(body, canonical) && stamped != companion.version {
+		action := syncAction{verb: "stamped", target: target, version: "", content: content}
+		if stamped != "" {
+			action.verb, action.version = "refreshed", stamped
+		}
+
+		return action, nil
+	}
+
+	return decideCopy(target, content, existing, exists, opts)
+}
+
+// requiredCompanions lists the companions the nearest go.mod requires, each
+// with the version it pins. A project that requires none gets nothing, so its
+// sync and check stay what they were.
+func requiredCompanions(root string) []companionPin {
+	goModPath, found := findGoMod(root)
+	if !found {
+		return nil
+	}
+
+	content, err := os.ReadFile(goModPath)
+	if err != nil {
+		return nil // the pin checks report an unreadable go.mod
+	}
+
+	pins := make([]companionPin, 0, len(companionModules))
+
+	for _, companion := range companionModules {
+		version, found := requireVersion(string(content), companion.modulePath)
+		if !found {
+			continue
+		}
+
+		pins = append(pins, companionPin{
+			modulePath: companion.modulePath, inventory: companion.inventory, version: version,
+		})
+	}
+
+	return pins
+}
+
+// companionInventory is the stamped inventory of one companion: the file its
+// module ships, resolved in the consumer's module, under a first line naming
+// the module and the version go.mod pins.
+func companionInventory(root string, companion companionPin) ([]byte, error) {
+	directory, err := companionModuleDirectory(root, companion.modulePath)
+	if err != nil {
+		return nil, err
+	}
+
+	content, err := os.ReadFile(filepath.Join(directory, companion.inventory))
+	if err != nil {
+		return nil, fmt.Errorf("read %s: %w; run `go get %s` for a version that ships the inventory",
+			filepath.Join(directory, companion.inventory), err, companion.modulePath)
+	}
+
+	return append([]byte("# "+companionStamp(companion)+"\n"), content...), nil
+}
+
+// companionModuleDirectory locates a companion module with `go list -m`, run
+// in the consumer's module (the directory of its go.mod) and never in this
+// one: the result is the module cache, or the directory a replace directive
+// names. The explicit -mod=mod keeps a vendor tree from hiding the module.
+func companionModuleDirectory(root, modulePath string) (string, error) {
+	goModPath, found := findGoMod(root)
+	if !found {
+		return "", fmt.Errorf("no go.mod found from %s upward", root)
+	}
+
+	command := exec.CommandContext(
+		context.Background(), "go", "list", "-mod=mod", "-m", "-f", "{{.Dir}}", modulePath,
+	)
+	command.Dir = filepath.Dir(goModPath)
+
+	output, err := command.Output()
+	if err != nil {
+		if exitErr, exited := errors.AsType[*exec.ExitError](err); exited {
+			return "", fmt.Errorf("go list -m %s: %w: %s", modulePath, err, strings.TrimSpace(string(exitErr.Stderr)))
+		}
+
+		return "", fmt.Errorf("go list -m %s: %w", modulePath, err)
+	}
+
+	directory := strings.TrimSpace(string(output))
+	if directory == "" {
+		return "", fmt.Errorf("go list -m %s: the module is not downloaded; run `go mod download %s`", modulePath,
+			modulePath)
+	}
+
+	return directory, nil
 }
 
 // cssCheck fails on version skew, on a stale vendor tree, and when no Tailwind
@@ -345,6 +573,10 @@ func planLibraryFiles(dir string, opts cssOptions) ([]syncAction, error) {
 //     read in this layout, so they are not checked.
 //   - synced: an entry scans the synced class corpus and imports the synced
 //     stylesheet, and every synced file matches the pinned version.
+//
+// A companion the consumer's go.mod requires is held to the same two layouts:
+// its vendor directory is scanned in the first, its stamped inventory copy is
+// present and scanned in the second.
 //
 // It returns the failure count so the caller maps it to an exit code. The root
 // is the directory the go.mod search and the entry discovery start from.
@@ -366,7 +598,7 @@ func cssCheck(root string, opts cssOptions, out io.Writer) int {
 	switch {
 	case wiring.libraryDirectory != "":
 		failures += checkVendorVersion(out, root, wiring)
-	case wiring.missingVendor || wiring.curatedVendorFiles > 0:
+	case readsVendorTree(wiring):
 		break // The entry asked for the vendor tree; synced files are not what it reads.
 	default:
 		for _, file := range libraryFiles {
@@ -375,6 +607,10 @@ func cssCheck(root string, opts cssOptions, out io.Writer) int {
 	}
 
 	failures += checkWiring(out, entries, directory, wiring)
+
+	for _, companion := range requiredCompanions(root) {
+		failures += checkCompanion(out, companion, entries, directory, wiring)
+	}
 
 	return finishCSSCheck(out, failures)
 }
@@ -414,20 +650,33 @@ func finishCSSCheck(out io.Writer, failures int) int {
 	return failures
 }
 
-func checkLibraryFile(out io.Writer, file libraryFile, target string) int {
-	label := file.name + " (" + target + ")"
-
+// readableSyncedFile reads a file `tc css sync` writes, or reports what keeps
+// its content from being judged: it is not there (a file a consumer may leave
+// out is only reported when required is set) or it cannot be read. It returns
+// the content when there was nothing to report.
+func readableSyncedFile(out io.Writer, label, target string, required bool) ([]byte, int) {
 	existing, err := os.ReadFile(target)
 	if errors.Is(err, os.ErrNotExist) {
-		if !file.required {
-			return 0
+		if !required {
+			return nil, 0
 		}
 
-		return cssReport(out, label+" present", false, "run `tc css sync`")
+		return nil, cssReport(out, label+" present", false, "run `tc css sync`")
 	}
 
 	if err != nil {
-		return cssReport(out, label+" readable", false, err.Error())
+		return nil, cssReport(out, label+" readable", false, err.Error())
+	}
+
+	return existing, 0
+}
+
+func checkLibraryFile(out io.Writer, file libraryFile, target string) int {
+	label := file.name + " (" + target + ")"
+
+	existing, failures := readableSyncedFile(out, label, target, file.required)
+	if failures > 0 || existing == nil {
+		return failures
 	}
 
 	stamped, body := splitStamp(existing)
@@ -476,6 +725,67 @@ func checkVendorVersion(out io.Writer, root string, wiring cssWiring) int {
 	return cssReport(out, "vendor tree matches the go.mod pin ("+pin+")", true, "")
 }
 
+// checkCompanion verifies that the consumer's layout reaches the classes of
+// one companion: the vendored layout through an entry that scans its vendor
+// directory, the synced layout through its stamped inventory copy beside the
+// entry and an entry that scans it.
+func checkCompanion(out io.Writer, companion companionPin, entries []string, directory string, wiring cssWiring) int {
+	if readsVendorTree(wiring) {
+		return checkCompanionVendorTree(out, companion, entries, wiring)
+	}
+
+	failures := checkCompanionCopy(out, companion, filepath.Join(directory, companion.inventory))
+
+	name := "a Tailwind entry scans " + companion.inventory + " (" + companion.modulePath + ")"
+	hint := syncedSourceLine(entryDirectoryOf(entries), directory, companion.inventory) + " (after `tc css sync`)"
+
+	return failures + cssReport(out, name, companionScanned(wiring, companion.modulePath), hint)
+}
+
+// checkCompanionCopy verifies that the synced inventory of a companion exists
+// beside the entry and carries the version go.mod pins. Only the stamp is
+// compared: the module itself is not at hand where a synced build compiles.
+func checkCompanionCopy(out io.Writer, companion companionPin, target string) int {
+	label := companion.inventory + " (" + target + ")"
+
+	existing, failures := readableSyncedFile(out, label, target, true)
+	if failures > 0 {
+		return failures
+	}
+
+	stamped, _ := splitStamp(existing)
+	pin := companion.modulePath + " " + companion.version
+
+	switch {
+	case stamped == companion.version:
+		return cssReport(out, label+" matches the go.mod pin ("+pin+")", true, "")
+	case stamped != "":
+		return cssReport(out, label+" is stamped "+stamped+" but go.mod pins "+pin, false, "run `tc css sync`")
+	}
+
+	return cssReport(out, label+" carries no tc css stamp", false, "run `tc css sync`")
+}
+
+// checkCompanionVendorTree verifies that an entry scans the vendor directory
+// of a companion, the way `go mod vendor` ships its sources and inventory.
+func checkCompanionVendorTree(out io.Writer, companion companionPin, entries []string, wiring cssWiring) int {
+	name := "a Tailwind entry scans the vendor directory of " + companion.modulePath
+
+	if slices.Contains(wiring.companionVendorTrees, companion.modulePath) {
+		return cssReport(out, name, true, "")
+	}
+
+	if slices.Contains(wiring.missingCompanionVendors, companion.modulePath) {
+		return cssReport(out, name, false,
+			"the entry names the vendor directory but it does not exist here; run `go mod vendor` before Tailwind")
+	}
+
+	hint := vendoredModuleSourceLine(entryDirectoryOf(entries), companion.modulePath) +
+		" (when `go mod vendor` runs before Tailwind)"
+
+	return cssReport(out, name, false, hint)
+}
+
 // entriesWiring merges what the Tailwind entries reach. An entry that skips
 // the library does not fail the check: a project may compile stylesheets that
 // never render it.
@@ -492,6 +802,10 @@ func entriesWiring(entries []string) cssWiring {
 		merged.custom = merged.custom || wiring.custom
 		merged.missingVendor = merged.missingVendor || wiring.missingVendor
 		merged.curatedVendorFiles += wiring.curatedVendorFiles
+		merged.scansVendorTree = merged.scansVendorTree || wiring.scansVendorTree
+		merged.companionInventories = append(merged.companionInventories, wiring.companionInventories...)
+		merged.companionVendorTrees = append(merged.companionVendorTrees, wiring.companionVendorTrees...)
+		merged.missingCompanionVendors = append(merged.missingCompanionVendors, wiring.missingCompanionVendors...)
 
 		if merged.libraryDirectory == "" {
 			merged.libraryDirectory = wiring.libraryDirectory
@@ -505,8 +819,24 @@ func entriesWiring(entries []string) cssWiring {
 func emptyWiring() cssWiring {
 	return cssWiring{
 		corpus: false, custom: false, libraryDirectory: "", vendoredVersions: nil, missingVendor: false,
-		curatedVendorFiles: 0,
+		curatedVendorFiles: 0, scansVendorTree: false, companionInventories: nil, companionVendorTrees: nil,
+		missingCompanionVendors: nil,
 	}
+}
+
+// readsVendorTree reports whether the entries read from a vendor tree instead
+// of synced copies, whether or not what they name there exists: the library's
+// directory, single files of it, or any other path inside such a tree.
+func readsVendorTree(wiring cssWiring) bool {
+	return wiring.libraryDirectory != "" || wiring.missingVendor || wiring.curatedVendorFiles > 0 ||
+		wiring.scansVendorTree
+}
+
+// companionScanned reports whether an entry reaches the classes of a module:
+// through its inventory file, or through its vendor directory.
+func companionScanned(wiring cssWiring, modulePath string) bool {
+	return slices.Contains(wiring.companionInventories, modulePath) ||
+		slices.Contains(wiring.companionVendorTrees, modulePath)
 }
 
 // checkWiring verifies that a Tailwind entry reaches the library's classes and
@@ -529,7 +859,7 @@ func checkWiring(out io.Writer, entries []string, directory string, wiring cssWi
 				vendoredSourceLine(entryDirectoryOf(entries)))
 	default:
 		failures += cssReport(out, "a Tailwind entry reaches the library's classes", false,
-			strings.Join(classesHints(entries, directory), "; or "))
+			strings.Join(classesHints(entries, directory, wiring.scansVendorTree), "; or "))
 	}
 
 	if wiring.custom {
@@ -542,14 +872,20 @@ func checkWiring(out io.Writer, entries []string, directory string, wiring cssWi
 	return failures
 }
 
-// classesHints names the line that lets an entry reach the library's classes,
-// once per layout.
-func classesHints(entries []string, directory string) []string {
+// classesHints names the line that lets an entry reach the library's classes:
+// once per layout, or only the vendored one for an entry that reads a vendor
+// tree, which synced copies would not fix.
+func classesHints(entries []string, directory string, vendored bool) []string {
 	entryDirectory := entryDirectoryOf(entries)
+	vendoredLine := vendoredSourceLine(entryDirectory) + " (when `go mod vendor` runs before Tailwind)"
+
+	if vendored {
+		return []string{vendoredLine}
+	}
 
 	return []string{
-		syncedSourceLine(entryDirectory, directory) + " (after `tc css sync`)",
-		vendoredSourceLine(entryDirectory) + " (when `go mod vendor` runs before Tailwind)",
+		syncedSourceLine(entryDirectory, directory, corpusName) + " (after `tc css sync`)",
+		vendoredLine,
 	}
 }
 
@@ -564,15 +900,14 @@ func stylesheetHints(entries []string, directory string) []string {
 	}
 }
 
-// hintWiring prints the lines the Tailwind entry still needs after a sync.
-func hintWiring(out io.Writer, entries []string, directory string) {
+// hintWiring prints the lines the Tailwind entry still needs after a sync:
+// the library's, then the inventory line of every companion the consumer
+// requires.
+func hintWiring(out io.Writer, entries []string, directory string, companions []companionPin) {
 	wiring := emptyWiring()
-	entry := ""
 
 	if len(entries) > 0 {
-		entry = entries[0]
-
-		resolved, err := entryWiring(entry)
+		resolved, err := entryWiring(entries[0])
 		if err != nil {
 			return
 		}
@@ -584,30 +919,59 @@ func hintWiring(out io.Writer, entries []string, directory string) {
 
 	lines := []string{}
 	if !wiring.corpus {
-		lines = append(lines, syncedSourceLine(entryDirectory, directory))
+		lines = append(lines, syncedSourceLine(entryDirectory, directory, corpusName))
 	}
 
 	if !wiring.custom {
 		lines = append(lines, syncedImportLine(entryDirectory, directory))
 	}
 
-	if len(lines) == 0 {
+	hints := []wiringHint{}
+	if len(lines) > 0 {
+		hints = append(hints, wiringHint{missing: "does not reach every library file yet", lines: lines})
+	} else {
 		fmt.Fprintln(out, "tc css: your Tailwind entry already reaches every library file")
-
-		return
 	}
 
-	if entry == "" {
+	for _, companion := range companions {
+		if companionScanned(wiring, companion.modulePath) {
+			continue
+		}
+
+		line := syncedSourceLine(entryDirectory, directory, companion.inventory)
+		hints = append(hints, wiringHint{
+			missing: "does not scan the classes of " + companion.modulePath + " yet",
+			lines:   []string{line},
+		})
+	}
+
+	for _, hint := range hints {
+		hintLines(out, entries, hint)
+	}
+
+	if len(hints) > 0 {
+		fmt.Fprintln(out, "then verify with: tc css check")
+	}
+}
+
+// wiringHint is what an entry still lacks after a sync, and the lines that
+// fix it.
+type wiringHint struct {
+	missing string
+	lines   []string
+}
+
+// hintLines names the entry and prints the lines to add to it.
+func hintLines(out io.Writer, entries []string, hint wiringHint) {
+	if len(entries) == 0 {
 		fmt.Fprintln(out, "tc css: no Tailwind entry found; add these lines to yours (paths relative to that file):")
 	} else {
-		fmt.Fprintf(out, "tc css: %s does not reach every library file yet; add these lines to it:\n", entry)
+		fmt.Fprintf(out, "tc css: %s %s; add these lines to it:\n", entries[0], hint.missing)
 	}
 
-	for _, line := range lines {
+	for _, line := range hint.lines {
 		fmt.Fprintf(out, "  %s\n", line)
 	}
-
-	fmt.Fprintln(out, "then verify with: tc css check")
 }
 
 func entryDirectoryOf(entries []string) string {
@@ -618,8 +982,8 @@ func entryDirectoryOf(entries []string) string {
 	return filepath.Dir(entries[0])
 }
 
-func syncedSourceLine(entryDirectory, directory string) string {
-	return fmt.Sprintf("@source %q;", entryRelative(entryDirectory, directory)+corpusName)
+func syncedSourceLine(entryDirectory, directory, name string) string {
+	return fmt.Sprintf("@source %q;", entryRelative(entryDirectory, directory)+name)
 }
 
 func syncedImportLine(entryDirectory, directory string) string {
@@ -628,6 +992,10 @@ func syncedImportLine(entryDirectory, directory string) string {
 
 func vendoredSourceLine(entryDirectory string) string {
 	return fmt.Sprintf("@source %q;", vendoredLibraryRelative(entryDirectory))
+}
+
+func vendoredModuleSourceLine(entryDirectory, modulePath string) string {
+	return fmt.Sprintf("@source %q;", vendoredModuleRelative(entryDirectory, modulePath, isModule(modulePath)))
 }
 
 func vendoredImportLine(entryDirectory string) string {
@@ -650,11 +1018,20 @@ func entryRelative(entryDirectory, directory string) string {
 // conventional path of an entry one directory below the project root, which
 // is where `go mod vendor` will create it.
 func vendoredLibraryRelative(entryDirectory string) string {
+	return vendoredModuleRelative(entryDirectory, libraryModulePath, isLibraryModule)
+}
+
+// vendoredModuleRelative is a module's vendor directory as a CSS path relative
+// to the entry: the real one under the nearest vendor tree that carries the
+// module, else the conventional path of an entry one directory below the
+// project root, which is where `go mod vendor` will create it. isMine tells
+// the module's own tree from a directory that merely shares its name.
+func vendoredModuleRelative(entryDirectory, modulePath string, isMine func(string) bool) string {
 	directory := entryDirectory
 
 	for range goModSearchDepth {
-		candidate := filepath.Join(directory, "vendor", libraryModulePath)
-		if isLibraryDirectory(candidate) {
+		candidate := filepath.Join(directory, vendorDirName, modulePath)
+		if isModuleDirectory(candidate, isMine) {
 			relative, err := filepath.Rel(entryDirectory, candidate)
 			if err == nil {
 				return cssRelative(relative)
@@ -669,7 +1046,7 @@ func vendoredLibraryRelative(entryDirectory string) string {
 		directory = parent
 	}
 
-	return vendoredLibraryPath
+	return "../vendor/" + modulePath
 }
 
 // cssRelative renders a relative path the way a CSS directive wants it:
@@ -906,35 +1283,126 @@ func (wiring *cssWiring) read(stylesheet string) error {
 			continue
 		}
 
-		if fileMatches(path, corpusName) {
-			wiring.corpus = true
-
-			continue
-		}
-
-		if isVendoredLibraryPath(path) {
-			info, statErr := os.Stat(path)
-			if statErr != nil {
-				wiring.missingVendor = true
-
-				continue
-			}
-
-			if !info.IsDir() {
-				wiring.curatedVendorFiles++
-
-				continue
-			}
-		}
-
-		if isLibraryDirectory(path) {
-			wiring.corpus = true
-			wiring.libraryDirectory = path
-			wiring.vendoredVersions = vendoredVersions(path)
-		}
+		wiring.readSource(path)
 	}
 
 	return nil
+}
+
+// readSource folds one @source path into the wiring.
+func (wiring *cssWiring) readSource(path string) {
+	if _, err := os.Stat(vendorModulesTxt(path)); err == nil {
+		wiring.scansVendorTree = true
+	}
+
+	if fileMatches(path, corpusName) {
+		wiring.corpus = true
+
+		return
+	}
+
+	if modulePath := inventoryCompanion(filepath.Base(path)); modulePath != "" {
+		wiring.companionInventories = append(wiring.companionInventories, modulePath)
+
+		return
+	}
+
+	if modulePath := vendoredCompanion(path); modulePath != "" && wiring.readCompanionTree(path, modulePath) {
+		return
+	}
+
+	wiring.readLibraryTree(path)
+}
+
+// readCompanionTree records that an @source path scans, or names without
+// finding, the vendor directory of a companion module, and reports whether
+// path is that directory itself: a directory above it (the whole tree, a
+// namespace directory) holds the library as well. The directory checked is
+// the companion's under the vendor root, not the one scanned.
+func (wiring *cssWiring) readCompanionTree(path, modulePath string) bool {
+	directory := filepath.Join(filepath.Dir(vendorModulesTxt(path)), modulePath)
+
+	if _, err := os.Stat(directory); err == nil {
+		wiring.companionVendorTrees = append(wiring.companionVendorTrees, modulePath)
+	} else {
+		wiring.missingCompanionVendors = append(wiring.missingCompanionVendors, modulePath)
+	}
+
+	return isModuleVendorDirectory(path, modulePath)
+}
+
+// readLibraryTree records how an @source path reaches the library's vendor
+// tree: a tree it names that is not there, single files of it listed by hand,
+// or the directory the library's modules live in.
+func (wiring *cssWiring) readLibraryTree(path string) {
+	if isVendoredLibraryPath(path) {
+		if info, statErr := os.Stat(path); statErr == nil && !info.IsDir() {
+			wiring.curatedVendorFiles++
+
+			return
+		}
+	}
+
+	if missingVendorTree(path) {
+		wiring.missingVendor = true
+
+		return
+	}
+
+	if !isModuleDirectory(path, isLibraryModule) {
+		return
+	}
+
+	wiring.corpus = true
+	wiring.libraryDirectory = path
+	wiring.vendoredVersions = vendoredVersions(path)
+}
+
+// missingVendorTree reports whether an @source path names the library's
+// vendor tree while none of it is on disk: the library's own directory, a
+// directory called vendor, or a directory above the listed modules under
+// which none of them exists. `go mod vendor` did not run where CSS compiles.
+func missingVendorTree(path string) bool {
+	if isVendoredLibraryPath(path) {
+		_, err := os.Stat(path)
+
+		return err != nil
+	}
+
+	if filepath.Base(path) == vendorDirName && !isDirectory(path) {
+		return true
+	}
+
+	return isModuleDirectory(path, isLibraryModule) && !libraryUnder(path)
+}
+
+// libraryUnder reports whether the library's tree lies under a directory
+// isModuleDirectory accepts: outside a vendor tree it is a checkout; inside
+// one, the path lies in the library's vendor directory, or a module
+// modules.txt lists has its directory under the tree.
+func libraryUnder(path string) bool {
+	modulesTxt := vendorModulesTxt(path)
+
+	return modulesTxt == "" || isVendoredLibraryPath(path) || hasListedModule(modulesTxt, isLibraryModule)
+}
+
+// hasListedModule reports whether a module modules.txt lists for isMine has
+// its directory under the vendor tree the file belongs to.
+func hasListedModule(modulesTxt string, isMine func(string) bool) bool {
+	for _, module := range recordedModules(modulesTxt, isMine) {
+		if isDirectory(filepath.Join(filepath.Dir(modulesTxt), module)) {
+			return true
+		}
+	}
+
+	return false
+}
+
+// isDirectory reports whether path is a directory that exists.
+func isDirectory(path string) bool {
+	info, err := os.Stat(path)
+
+	return err == nil && info.IsDir()
 }
 
 // isVendoredLibraryPath reports whether a path lies in the library's vendor
@@ -945,6 +1413,49 @@ func isVendoredLibraryPath(path string) bool {
 	normalized := "/" + filepath.ToSlash(path) + "/"
 
 	return strings.Contains(normalized, "/vendor/"+libraryModulePath+"/")
+}
+
+// inventoryCompanion maps an inventory file name to the companion module that
+// ships it, or "".
+func inventoryCompanion(name string) string {
+	for _, companion := range companionModules {
+		if companion.inventory == name {
+			return companion.modulePath
+		}
+	}
+
+	return ""
+}
+
+// vendoredCompanion is the companion module whose vendor directory an
+// @source path scans: the directory itself, or any directory above it (an
+// entry may scan a whole vendor tree); "" for any other path. A path below
+// it names single files, a hand-curated list, which is not the directory.
+func vendoredCompanion(path string) string {
+	scanned := "/" + strings.Trim(filepath.ToSlash(path), "/") + "/"
+
+	vendor := strings.LastIndex(scanned, "/vendor/")
+	if vendor < 0 {
+		return ""
+	}
+
+	below := scanned[vendor+len("/vendor"):]
+
+	for _, companion := range companionModules {
+		if strings.HasPrefix("/"+companion.modulePath+"/", below) {
+			return companion.modulePath
+		}
+	}
+
+	return ""
+}
+
+// isModuleVendorDirectory reports whether path is the vendor directory of
+// modulePath itself, not one above it.
+func isModuleVendorDirectory(path, modulePath string) bool {
+	scanned := "/" + strings.Trim(filepath.ToSlash(path), "/") + "/"
+
+	return strings.HasSuffix(scanned, "/vendor/"+modulePath+"/")
 }
 
 // lexicalReference is the path a directive names, relative to the stylesheet
@@ -962,11 +1473,14 @@ func lexicalReference(stylesheet, target string) string {
 	return filepath.Clean(target)
 }
 
-// isLibraryDirectory reports whether path is the library's own tree: a
-// checkout (its go.mod names the library module) or a vendored copy (the
-// enclosing vendor/modules.txt lists it). Directory names alone would do:
-// consumers have `layout/` and `utils/` directories of their own.
-func isLibraryDirectory(path string) bool {
+// isModuleDirectory reports whether path is the tree of a module isMine
+// accepts: a checkout (its go.mod names one) or a vendored copy. In a vendor
+// tree that is the directory modules.txt names for such a module, or one
+// above it (an entry may scan the whole tree); any other directory there is
+// another module's, for the tree lists the module whatever an entry scans.
+// Directory names alone would do: consumers have `layout/` and `utils/`
+// directories of their own.
+func isModuleDirectory(path string, isMine func(string) bool) bool {
 	info, err := os.Stat(path)
 	if err != nil || !info.IsDir() {
 		return false
@@ -975,23 +1489,57 @@ func isLibraryDirectory(path string) bool {
 	content, err := os.ReadFile(filepath.Join(path, "go.mod"))
 	if err == nil {
 		for line := range strings.SplitSeq(string(content), "\n") {
-			if strings.TrimSpace(line) == "module "+libraryModulePath {
+			if module, found := strings.CutPrefix(strings.TrimSpace(line), "module "); found && isMine(module) {
 				return true
 			}
 		}
 	}
 
-	return len(vendoredVersions(path)) > 0
+	modulesTxt := vendorModulesTxt(path)
+
+	modules := recordedModules(modulesTxt, isMine)
+	if len(modules) == 0 {
+		return false
+	}
+
+	scanned, err := filepath.Rel(filepath.Dir(modulesTxt), path)
+	if err != nil {
+		return false
+	}
+
+	if scanned == "." {
+		return true // The vendor root: an entry scanning it scans every module listed.
+	}
+
+	scanned = filepath.ToSlash(scanned)
+
+	return slices.ContainsFunc(modules, func(module string) bool {
+		return module == scanned || strings.HasPrefix(module, scanned+"/")
+	})
 }
 
-// vendoredVersions are the library versions vendor/modules.txt records for a
-// vendored library directory; empty when the directory is not in a vendor tree.
-func vendoredVersions(path string) []string {
+// recordedModules lists the modules vendor/modules.txt records for isMine.
+func recordedModules(modulesTxt string, isMine func(string) bool) []string {
+	modules := []string{}
+
+	for line := range strings.SplitSeq(textFile(modulesTxt), "\n") {
+		fields := strings.Fields(line)
+		if len(fields) == 3 && fields[0] == "#" && isMine(fields[1]) && !slices.Contains(modules, fields[1]) {
+			modules = append(modules, fields[1])
+		}
+	}
+
+	return modules
+}
+
+// vendorModulesTxt is the modules.txt of the vendor tree that encloses path,
+// or "" outside a vendor tree.
+func vendorModulesTxt(path string) string {
 	directory := path
 
 	for range goModSearchDepth {
-		if filepath.Base(directory) == "vendor" {
-			return moduleVersions(filepath.Join(directory, "modules.txt"))
+		if filepath.Base(directory) == vendorDirName {
+			return filepath.Join(directory, "modules.txt")
 		}
 
 		parent := filepath.Dir(directory)
@@ -1002,17 +1550,23 @@ func vendoredVersions(path string) []string {
 		directory = parent
 	}
 
-	return nil
+	return ""
 }
 
-// moduleVersions lists the distinct versions vendor/modules.txt records for
-// the library and its sibling modules.
-func moduleVersions(modulesTxt string) []string {
+// vendoredVersions are the library versions vendor/modules.txt records for a
+// vendored library directory; empty when the directory is not in a vendor tree.
+func vendoredVersions(path string) []string {
+	return recordedVersions(vendorModulesTxt(path), isLibraryModule)
+}
+
+// recordedVersions lists the distinct versions a vendor/modules.txt records
+// for the modules isMine accepts.
+func recordedVersions(modulesTxt string, isMine func(string) bool) []string {
 	versions := []string{}
 
 	for line := range strings.SplitSeq(textFile(modulesTxt), "\n") {
 		fields := strings.Fields(line)
-		if len(fields) != 3 || fields[0] != "#" || !isLibraryModule(fields[1]) {
+		if len(fields) != 3 || fields[0] != "#" || !isMine(fields[1]) {
 			continue
 		}
 
@@ -1026,6 +1580,14 @@ func moduleVersions(modulesTxt string) []string {
 
 func isLibraryModule(module string) bool {
 	return module == libraryModulePath || strings.HasPrefix(module, libraryModulePath+"/")
+}
+
+// isModule is the identity test of one module path, for the tree lookups
+// that take a module filter.
+func isModule(modulePath string) func(string) bool {
+	return func(module string) bool {
+		return module == modulePath
+	}
 }
 
 // textFile reads a file, or "" when it cannot be read.
@@ -1357,8 +1919,15 @@ func stampText() string {
 		" (library-owned, do not edit; regenerate with: " + syncCommand + ")"
 }
 
-// splitStamp separates the stamp line of a library-owned copy from its body
-// and returns the version the stamp names ("" when the file is unstamped).
+// companionStamp names the companion module, the version go.mod pins for it
+// and the command that regenerates a copy.
+func companionStamp(companion companionPin) string {
+	return stampPrefix + companion.modulePath + " " + companion.version +
+		" (companion-owned, do not edit; regenerate with: " + syncCommand + ")"
+}
+
+// splitStamp separates the stamp line of a stamped copy from its body and
+// returns the version the stamp names ("" when the file is unstamped).
 func splitStamp(content []byte) (string, []byte) {
 	first, rest, _ := bytes.Cut(content, []byte("\n"))
 
@@ -1368,10 +1937,27 @@ func splitStamp(content []byte) (string, []byte) {
 	}
 
 	if !found {
+		stamp, found = cutCompanionStamp(first)
+	}
+
+	if !found {
 		return "", content
 	}
 
 	version, _, _ := bytes.Cut(stamp, []byte(" "))
 
 	return string(version), rest
+}
+
+// cutCompanionStamp strips the stamp prefix of a companion-owned copy, which
+// names its module before the version.
+func cutCompanionStamp(line []byte) ([]byte, bool) {
+	for _, companion := range companionModules {
+		prefix := []byte("# " + stampPrefix + companion.modulePath + " ")
+		if stamp, found := bytes.CutPrefix(line, prefix); found {
+			return stamp, true
+		}
+	}
+
+	return nil, false
 }

@@ -56,6 +56,29 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   opener as `<\!--` or drop it. Every verdict was replayed through headless
   Chromium; a body that renders today and did not break its element still
   renders.
+- **`tc css sync` and `tc css check` carry the classes of a companion module,
+  so a shell built with `github.com/larsartmann/go-appkit/appshell` is no
+  longer silently unstyled.** That module keeps the classes of its widgets in
+  an inventory inside its own module (`appshell-classes.txt`). A project
+  that required it got the library's five files from `tc css sync` and a
+  green `tc css check` while its Tailwind build never saw the shell's
+  classes. When `go.mod` requires the companion, `tc css sync` now writes
+  that inventory beside the library files, read from the module as the
+  consumer's own `go.mod` resolves it (`go list -m`, so the sync needs `go`
+  on PATH) and stamped with a first line that names the module and the
+  pinned version, and prints the line the entry still needs,
+  `@source "./appshell-classes.txt";`. `tc css check` verifies it in both
+  layouts: synced, the copy exists, carries the version `go.mod` pins and is
+  scanned by an entry; vendored, an entry scans the companion's vendor
+  directory, with a `go mod vendor` hint when the entry names a directory
+  that is not there. The check compares stamps, never the file's body, so
+  after a companion bump the sync reports `refreshed` even when the bytes
+  did not change; a hand-made copy of the module's file is reported
+  `stamped`, as only the stamp line is added. `tc init` still scaffolds
+  library files only, and a project that requires no companion gets
+  byte-identical sync and check output. The check runs no `go` command. The
+  lines for both layouts are in `docs/cli.md`; nine `Companion` tests in
+  `cmd/tc` pin the behaviour, proven red with the companion table emptied.
 
 ### Changed
 
@@ -148,6 +171,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   gained the htmx fragment-script facts: a swapped-in script runs when your
   handler stamps it with the page nonce, and `htmx.config.inlineScriptNonce`
   must stay off (it hands the page nonce to every script in every response).
+- **`tc css check` no longer passes a scan of another module's directory.**
+  An entry whose only line into the vendor tree named another module
+  (`@source "../vendor/github.com/a-h/templ";`, say) was taken as scanning
+  the library, because any directory under a vendor tree whose
+  `modules.txt` lists the library counted as the library's own; the page
+  rendered unstyled behind a green gate. The library's directory is now the
+  one `modules.txt` names for it, or one above it, so the check fails and
+  names the line to add, and the vendor tree's version is no longer reported
+  as matching when nothing of it is scanned.
+- **An entry that scans a vendor tree missing from disk is told to run
+  `go mod vendor`.** `@source "../vendor";` — the whole tree, or the
+  namespace directory above the library — passed the library scan on the
+  word of `modules.txt` alone while the module directories were gone, and
+  with the vendor directory itself missing the check fell back to the synced
+  layout's report and advised a sync. Both scans, the companion's included,
+  now fail with `run ` + "`go mod vendor`" + ` before Tailwind`.
 
 ## [1.29.0] — 2026-12-09
 

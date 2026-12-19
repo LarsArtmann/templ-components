@@ -9,6 +9,7 @@
 Accepted (decision). Amends ADR-0045: it corrects that ADR's premise, makes the vendored
 layout the default, demotes the class inventory to a fallback, and adds `tc css` as that
 fallback and as the gate. Ships as a library addition plus tooling and docs (non-breaking).
+Amended 2026-12-17: companion inventories extend items 3 and 4 — see the last section.
 
 ## Context
 
@@ -219,3 +220,38 @@ CSS and the safelist in the output.
   the consumer repositories listed above, stop BuildFlow's `tailwind-build` from
   compiling starter templates and examples in place, and narrow the demo scan to
   exclude generated and test sources.
+
+## Amendment (2026-12-17): companion inventories
+
+**A consumer that renders a companion module needs that module's classes in the same
+hand-off.** `github.com/larsartmann/go-appkit/appshell`, the app shell built on this
+library, keeps the classes of its widgets in an inventory inside its own module
+(`appshell-classes.txt`). A consumer that required it got the five files above and a green
+`tc css check` while its Tailwind build never saw the shell's classes — the silent failure
+this ADR exists to end, one module further out. Read items 3 and 4 and the first
+consequence with the following.
+
+1. **One synced inventory per companion module the consumer requires.** `tc css sync`
+   resolves the module in the CONSUMER's module (`go list -m`, so a `replace` wins and
+   the sync needs `go` on PATH), copies the inventory beside the library files and stamps
+   it `# tc:sync <module> <version>`, then prints the line the entry still needs,
+   `@source "./appshell-classes.txt";`. `tc` embeds no companion bytes: the inventory is
+   whatever version `go.mod` pins, so a bump moves the classes with it.
+2. **A third native line in the vendored layout.** `go mod vendor` ships the companion's
+   package directory with the inventory in it, so an entry reaches its classes with
+   `@source "../vendor/github.com/larsartmann/go-appkit/appshell";` and nothing is synced.
+3. **Two check legs per layout.** Synced: the copy exists and its stamp names the version
+   `go.mod` pins — the stamp is compared, never the body, for a CSS-only sandbox has no
+   module to compare against — and an entry scans it. Vendored: an entry scans the
+   companion's vendor directory; one that names it before `go mod vendor` ran is told so.
+4. **Unchanged otherwise.** `tc init` scaffolds library files only; this repository's
+   scaffolder never writes a foreign module's file. A consumer that requires no companion
+   gets byte-identical sync and check output.
+
+Consequence for a consumer: requiring the companion costs one `tc css sync`, or
+`go mod vendor` plus the third line. A companion bump then fails the synced check on the
+stamp until the next sync, which reports the copy `refreshed` even when its bytes did not
+change; a hand-made copy of the module's file is adopted as `stamped`.
+
+Proof: the `Companion` tests in `cmd/tc/css_test.go`, born red with the companion table
+emptied.
