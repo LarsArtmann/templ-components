@@ -3021,8 +3021,12 @@ func CommandPaletteSizeIsValid(s CommandPaletteSize) bool {
 // opens every bound palette. Selecting an option with Enter closes the
 // palette for good: closing returns focus to the control that opened it,
 // and the keypress that follows that keydown would click a trigger button
-// and reopen it, so the rest of that key press is swallowed, a held Enter
-// included. Enter is ignored while an IME composition is in progress: it
+// and reopen it, so the rest of that key press is swallowed for as long as
+// that key is held: its auto-repeats are ignored, and so is every event of
+// another key (Shift let go after a Shift+Enter must not end it). Only the
+// key's own key up ends the swallow, or a fresh press of it, for a key up
+// that never reached the page. Enter is ignored while an IME composition is
+// in progress: it
 // commits the composition and must not activate the highlighted result
 // (Modern Web Guidance, ime-safe-enter-submit). The writer gives the body
 // its function scope: none of its names is a page global.
@@ -3040,7 +3044,7 @@ func commandPaletteJS() string {
 	setActive(o[0]||null);return active;}
 	function swallowKey(key){
 	var press=function(ev){if(ev.key===key)ev.preventDefault();},
-	end=function(ev){if(ev.type==='keydown'&&ev.key===key)return;document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
+	end=function(ev){if(!(ev.key===key&&(ev.type==='keyup'||!ev.repeat)))return;document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
 	document.addEventListener('keypress',press,true);
 	document.addEventListener('keyup',end,true);
 	document.addEventListener('keydown',end,true);
