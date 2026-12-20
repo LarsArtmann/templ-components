@@ -446,20 +446,20 @@ func selectOptionContent(opt SelectOption, stylable bool) templ.Component {
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
 		if stylable && selectOptionHasRich(opt) {
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<span data-tc-option-row=\"\" class=\"flex min-w-0 items-center gap-2.5 text-start\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 29, "<div data-tc-option-row=\"\" class=\"flex min-w-0 items-center gap-2.5 text-start\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
 			if opt.ImageSrc != "" || opt.Initials != "" || opt.Icon != "" {
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<span class=\"inline-flex shrink-0 items-center\" aria-hidden=\"true\">")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 30, "<div class=\"inline-flex shrink-0 items-center\" aria-hidden=\"true\">")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = selectOptionMedia(opt).Render(ctx, templ_7745c5c3_Buffer)
+				templ_7745c5c3_Err = optionMedia(opt.ImageSrc, opt.Initials, opt.Icon).Render(ctx, templ_7745c5c3_Buffer)
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
-				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</span> ")
+				templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 31, "</div>")
 				if templ_7745c5c3_Err != nil {
 					return templ_7745c5c3_Err
 				}
@@ -523,7 +523,7 @@ func selectOptionContent(opt SelectOption, stylable bool) templ.Component {
 					return templ_7745c5c3_Err
 				}
 			}
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "</span>")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 39, "</div>")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
@@ -542,9 +542,9 @@ func selectOptionContent(opt SelectOption, stylable bool) templ.Component {
 	})
 }
 
-// selectOptionMedia renders the leading visual of a rich option: a photo or
-// initials avatar, else the option's icon glyph.
-func selectOptionMedia(opt SelectOption) templ.Component {
+// optionMedia renders the leading visual shared by rich select options and
+// combobox options: a photo or initials avatar, else the option's icon glyph.
+func optionMedia(imageSrc, initials string, icon icons.Name) templ.Component {
 	return templruntime.GeneratedTemplate(func(templ_7745c5c3_Input templruntime.GeneratedComponentInput) (templ_7745c5c3_Err error) {
 		templ_7745c5c3_W, ctx := templ_7745c5c3_Input.Writer, templ_7745c5c3_Input.Context
 		if templ_7745c5c3_CtxErr := ctx.Err(); templ_7745c5c3_CtxErr != nil {
@@ -561,17 +561,17 @@ func selectOptionMedia(opt SelectOption) templ.Component {
 		}
 		ctx = templ.InitializeContext(ctx)
 		ctx = templ.ClearChildren(ctx)
-		if opt.ImageSrc != "" || opt.Initials != "" {
+		if imageSrc != "" || initials != "" {
 			templ_7745c5c3_Err = display.Avatar(display.AvatarProps{
-				Src:      opt.ImageSrc,
-				Initials: opt.Initials,
+				Src:      imageSrc,
+				Initials: initials,
 				Size:     display.AvatarSizeXS,
 			}).Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-		} else if opt.Icon != "" {
-			templ_7745c5c3_Err = icons.Icon(opt.Icon, "h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400").Render(ctx, templ_7745c5c3_Buffer)
+		} else if icon != "" {
+			templ_7745c5c3_Err = icons.Icon(icon, "h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400").Render(ctx, templ_7745c5c3_Buffer)
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

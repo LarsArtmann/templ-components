@@ -52,6 +52,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   ignored under datastar" while asserting only that htmx attributes are
   absent. It is renamed and asserts the Datastar `data-on-intersect__once`
   trigger positively.
+- **The rich option rows of `Select` and `Combobox` are valid HTML.** Their
+  wrappers are `<div>` elements now; the avatar is a block element, which
+  the HTML checker rejected inside the former `<span>`. Hooks, classes and
+  rendering are unchanged, and both components share one renderer for the
+  leading avatar or icon.
 
 ### Documented
 

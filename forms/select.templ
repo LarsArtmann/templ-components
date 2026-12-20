@@ -206,11 +206,11 @@ templ Select(props SelectProps) {
 // every browser.
 templ selectOptionContent(opt SelectOption, stylable bool) {
 	if stylable && selectOptionHasRich(opt) {
-		<span data-tc-option-row="" class="flex min-w-0 items-center gap-2.5 text-start">
+		<div data-tc-option-row="" class="flex min-w-0 items-center gap-2.5 text-start">
 			if opt.ImageSrc != "" || opt.Initials != "" || opt.Icon != "" {
-				<span class="inline-flex shrink-0 items-center" aria-hidden="true">
-					@selectOptionMedia(opt)
-				</span>
+				<div class="inline-flex shrink-0 items-center" aria-hidden="true">
+					@optionMedia(opt.ImageSrc, opt.Initials, opt.Icon)
+				</div>
 			}
 			<span class="min-w-0 flex-1">
 				<span class="block truncate">{ opt.Label }</span>
@@ -221,22 +221,22 @@ templ selectOptionContent(opt SelectOption, stylable bool) {
 			if opt.Badge != "" {
 				<span data-tc-option-badge="" class="ms-auto shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">{ opt.Badge }</span>
 			}
-		</span>
+		</div>
 	} else {
 		{ opt.Label }
 	}
 }
 
-// selectOptionMedia renders the leading visual of a rich option: a photo or
-// initials avatar, else the option's icon glyph.
-templ selectOptionMedia(opt SelectOption) {
-	if opt.ImageSrc != "" || opt.Initials != "" {
+// optionMedia renders the leading visual shared by rich select options and
+// combobox options: a photo or initials avatar, else the option's icon glyph.
+templ optionMedia(imageSrc, initials string, icon icons.Name) {
+	if imageSrc != "" || initials != "" {
 		@display.Avatar(display.AvatarProps{
-			Src:      opt.ImageSrc,
-			Initials: opt.Initials,
+			Src:      imageSrc,
+			Initials: initials,
 			Size:     display.AvatarSizeXS,
 		})
-	} else if opt.Icon != "" {
-		@icons.Icon(opt.Icon, "h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400")
+	} else if icon != "" {
+		@icons.Icon(icon, "h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400")
 	}
 }

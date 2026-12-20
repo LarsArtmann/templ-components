@@ -3,7 +3,6 @@ package forms
 import (
 	"strconv"
 
-	"github.com/larsartmann/templ-components/display"
 	"github.com/larsartmann/templ-components/icons"
 	"github.com/larsartmann/templ-components/utils"
 )
@@ -192,11 +191,11 @@ templ Combobox(props ComboboxProps) {
 	@FormFieldWrapper(FormFieldProps{ID: id, Label: props.Label, Required: props.Required, Error: props.Error, HelpText: props.HelpText, Stacked: props.Stacked}) {
 		<div class="relative" data-combobox={ id }>
 			if view.HasMedia {
-				<span class="pointer-events-none absolute inset-y-0 inset-s-0 z-10 flex items-center ps-3" data-combobox-visual={ id } aria-hidden="true">
+				<div class="pointer-events-none absolute inset-y-0 inset-s-0 z-10 flex items-center ps-3" data-combobox-visual={ id } aria-hidden="true">
 					if view.HasSelected && comboboxOptionHasMedia(view.Selected) {
-						@comboboxOptionMedia(view.Selected)
+						@optionMedia(view.Selected.ImageSrc, view.Selected.Initials, view.Selected.Icon)
 					}
-				</span>
+				</div>
 			}
 			<input
 				type="text"
@@ -274,9 +273,9 @@ templ Combobox(props ComboboxProps) {
 							}
 						>
 							if comboboxOptionHasMedia(entry.Option) {
-								<span data-combobox-media="" class="inline-flex shrink-0 items-center" aria-hidden="true">
-									@comboboxOptionMedia(entry.Option)
-								</span>
+								<div data-combobox-media="" class="inline-flex shrink-0 items-center" aria-hidden="true">
+									@optionMedia(entry.Option.ImageSrc, entry.Option.Initials, entry.Option.Icon)
+								</div>
 							}
 							<span class="min-w-0 flex-1">
 								<span class="block truncate">{ entry.Option.Label }</span>
@@ -302,18 +301,4 @@ templ Combobox(props ComboboxProps) {
 	}
 	@utils.SearchMatcherScript(props.Nonce)
 	@utils.ScriptComponent(props.Nonce, comboboxScript, "combobox script")
-}
-
-// comboboxOptionMedia renders one option's leading visual: photo/initials
-// avatar, else the option's icon glyph.
-templ comboboxOptionMedia(opt ComboboxOption) {
-	if opt.ImageSrc != "" || opt.Initials != "" {
-		@display.Avatar(display.AvatarProps{
-			Src:      opt.ImageSrc,
-			Initials: opt.Initials,
-			Size:     display.AvatarSizeXS,
-		})
-	} else if opt.Icon != "" {
-		@icons.Icon(opt.Icon, "h-5 w-5 shrink-0 text-gray-500 dark:text-gray-400")
-	}
 }
