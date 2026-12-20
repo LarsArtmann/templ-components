@@ -28,9 +28,9 @@
 #                                    # so run under `nix develop` or with the PATH workaround)
 #   scripts/ci-repro.sh --tidy       # run the tidy-probe (Tidy Probe workflow): GOWORK=off tidy
 #                                    # per module + fail on go.mod/go.sum drift (needs propagated tags)
-#   scripts/ci-repro.sh --html       # also run the W3C HTML validation gate (html5validator;
-#                                    # needs Nix: `nix shell nixpkgs#html5validator` is wrapped for you,
-#                                    # or set VNU_JAR like CI's html-validation job does)
+#   scripts/ci-repro.sh --html       # also run the W3C HTML validation gate (the pinned vnu.jar from
+#                                    # scripts/vnu-version.txt; the script finds java itself via
+#                                    # `nix shell nixpkgs#jdk`, or set VNU_JAR like CI's html-validation job does)
 #   scripts/ci-repro.sh --flake      # also run `nix flake check` (needs Nix; loud skip when absent)
 #   scripts/ci-repro.sh --cold       # use a throwaway GOCACHE (simulates a cache-less runner;
 #                                    # module downloads still hit the local GOMODCACHE)
@@ -344,11 +344,12 @@ if [ "$RUN_VULN" = "1" ]; then
 	)
 fi
 
-# ADVISORY lane (never fails the run): the art-dupl clone gate is binary-pinned
-# (fork at ~/projects/art-dupl — see docs/adr/0009-accepted-clones.md), so a
-# bare "exit 1" here could be version skew, not real clones. Running it beside
-# every verdict makes drift visible without blocking the ritual.
-step "art-dupl clone gate (ADVISORY — reported beside the verdict, never fails the run)"
+# BLOCKING lane (mirrors CI's blocking clone-gate job): the art-dupl clone
+# gate is binary-pinned (fork at ~/projects/art-dupl — see
+# docs/adr/0009-accepted-clones.md), so a failed auto-build skips LOUD rather
+# than failing on version skew. With a pinned binary, new clone groups FAIL
+# the run, like every other blocking lane.
+step "art-dupl clone gate (BLOCKING — new clones outside baseline fail the run)"
 DUPL_PIN="$(sed -n 's/^PINNED_REV="\([^"]*\)".*/\1/p' scripts/pinned-art-dupl.sh 2>/dev/null || true)"
 DUPL_RECORDED="$(sed -n 's/.*"recordedAt": "\([^"]*\)".*/\1/p' .art-dupl-baseline.json 2>/dev/null || true)"
 echo "baseline recordedAt: ${DUPL_RECORDED:-UNKNOWN} (pinned rev: ${DUPL_PIN:-UNKNOWN})"
@@ -386,6 +387,7 @@ if [ -z "$DUPL_BIN" ]; then
 	fi
 fi
 
+DUPL_FAIL=0
 if [ -z "$DUPL_BIN" ]; then
 	DUPL_VER="dupl-skip"
 	echo "SKIP: no art-dupl binary at the pinned rev — the clone gate did NOT run (build via scripts/pinned-art-dupl.sh; see docs/adr/0009-accepted-clones.md)"
@@ -397,10 +399,11 @@ else
 	DUPL_EXIT=$?
 	set -e
 	printf '%s\n' "$DUPL_OUT" | tail -3
-	if [ "$DUPL_EXIT" -eq 0 ]; then
-		echo "art-dupl: GREEN — 0 clone groups outside baseline"
+	if [ "$DUPL_EXIT" -ne 0 ] || printf '%s\n' "$DUPL_OUT" | grep -q 'Found total [1-9]'; then
+		echo "art-dupl: FAIL (exit $DUPL_EXIT) — new clone groups outside baseline; extract, or accept and re-record per ADR-0009"
+		DUPL_FAIL=1
 	else
-		echo "art-dupl: ADVISORY-FAIL (exit $DUPL_EXIT) — new clone groups outside baseline; classify per ADR-0009 (extract or accept+rebaseline)"
+		echo "art-dupl: GREEN — 0 clone groups outside baseline"
 	fi
 fi
 
@@ -417,18 +420,9 @@ fi
 
 if [ "$RUN_HTML" = "1" ]; then
 	step "W3C HTML validation (golden corpus; mirrors ci.yaml's html-validation job)"
-	if [ -n "${VNU_JAR:-}" ]; then
-		scripts/check-html-valid.sh
-	elif command -v html5validator >/dev/null 2>&1; then
-		scripts/check-html-valid.sh
-	elif command -v nix >/dev/null 2>&1; then
-		nix shell nixpkgs#html5validator -c scripts/check-html-valid.sh
-	else
-		echo "ERROR: html5validator not found and Nix unavailable." >&2
-		echo "  Run under nix develop, or: nix shell nixpkgs#html5validator -c $0 --html" >&2
-		echo "  (loud skip would hide a broken page — this lane FAILS instead)" >&2
-		exit 1
-	fi
+	# check-html-valid.sh wraps itself in `nix shell nixpkgs#jdk nixpkgs#curl`
+	# when java (or curl, for the one-time jar download) is missing.
+	scripts/check-html-valid.sh
 fi
 
 if [ "$RUN_FLAKE" = "1" ]; then
@@ -438,6 +432,12 @@ if [ "$RUN_FLAKE" = "1" ]; then
 	else
 		echo "SKIP: nix not on PATH — flake checks did NOT run (TODO: rerun with nix)" >&2
 	fi
+fi
+
+if [ "$DUPL_FAIL" -ne 0 ]; then
+	echo ""
+	echo "VERDICT: FAIL (exit 1) — art-dupl clone gate found new clones outside baseline (see above)."
+	exit 1
 fi
 
 echo ""

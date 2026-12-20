@@ -54,7 +54,7 @@ func (c *SSEErrorHandlingConfig) normalize() {
 templ SSEErrorHandling(cfg SSEErrorHandlingConfig) {
 	{{ cfg.normalize() }}
 	<div id="tc-datastar-announcer" aria-live="polite" class="sr-only"></div>
-	<script { utils.ScriptAttrs(cfg.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, cfg.Nonce))... }>
 		(function() {
 			'use strict';
 			var DURATION = {{ cfg.DurationMS }};

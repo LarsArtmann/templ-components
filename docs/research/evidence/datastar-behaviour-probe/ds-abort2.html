@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar 1.0.4: a throwing expression inside an arrived patch</title>
+<script>
+  window.__throw = () => { throw new Error('probe-thrown'); };
+</script>
+<script type="module" src="datastar.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+<output id="static" data-text="'static-activated'">?</output>
+<script type="module">
+const out = [];
+const log = (key, value) => out.push(key + '=' + value);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const text = (id) => { const n = document.getElementById(id); return n ? n.textContent.trim() : 'MISSING'; };
+try {
+  await sleep(300);
+  const first = document.createElement('div');
+  first.innerHTML = '<div id="bad" data-init="__throw()"></div><output id="same" data-text="\'same-patch\'">?</output>';
+  document.body.append(first);
+  await sleep(200);
+  log('PATCH_SIBLING_OF_THROWING_ELEMENT', text('same'));
+  const second = document.createElement('div');
+  second.innerHTML = '<output id="later" data-text="\'later-patch\'">?</output>';
+  document.body.append(second);
+  await sleep(200);
+  log('LATER_SEPARATE_PATCH', text('later'));
+  document.getElementById('static').click();
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

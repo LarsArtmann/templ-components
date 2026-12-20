@@ -1,6 +1,6 @@
 # Docs-Health Status Index — `docs/status/`
 
-**Updated:** 2026-11-04 | **Maintainer ritual:** docs-health AUDIT (see the 2026-11-04 corpus
+**Updated:** 2026-12-17 | **Maintainer ritual:** docs-health AUDIT (see the 2026-11-04 corpus
 close-out sweep + self-review reports for method and gates).
 
 This directory holds point-in-time session status reports. Historical value, not living docs.
@@ -9,7 +9,7 @@ This directory holds point-in-time session status reports. Historical value, not
 
 | Path                                                                  | Contents                                                                                                                                                      |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `2026-10-*.md`, `2026-11-*.md`                                        | Open-era reports (Oct/Nov 2026) — not yet swept; newest first                                                                                                 |
+| `2026-10-*.md`, `2026-11-*.md`, `2026-12-*.md`                        | Open-era reports (Oct–Dec 2026) — not yet swept; newest first                                                                                                 |
 | 5 named 2026-09 files                                                 | Kept-open reports with genuinely-open rows (see below)                                                                                                        |
 | `2026-11-04_03-27_docs-health-corpus-close-out-sweep.md`              | 2026-0* corpus close-out sweep report + 204-file archive manifest + postmortem                                                                                |
 | `2026-11-04_03-35_docs-health-corpus-sweep-status-and-self-review.md` | Sweep self-review: done/partial/gaps, defect list, next-50                                                                                                    |

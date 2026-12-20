@@ -1822,7 +1822,7 @@ templ Carousel(props CarouselProps) {
 			</div>
 		}
 		if props.Nonce != "" {
-		@utils.ScriptComponent(props.Nonce, carouselJS, "carousel script")
+		@utils.SingletonScriptComponent(props.Nonce, "Carousel", carouselJS, "carousel script")
 		}
 	</div>
 }
@@ -1830,14 +1830,19 @@ templ Carousel(props CarouselProps) {
 # ── display/carousel_go.go ─────────────────────────────────────────────
 package display
 
-// carouselJS is the carousel's singleton script: click delegation for the
-// arrow buttons and dots, keyboard navigation (RTL-aware), and scrollend
-// (with a scroll+debounce fallback) dot sync. Extracted verbatim from the
-// former inline <script> block; rendered via utils.ScriptComponent so an
-// empty nonce OMITS the attribute (never nonce="") without dropping the
-// script for non-CSP consumers — the omit-empty rule (issues #7/#9/#24).
-const carouselJS = `			(function(){
-			if(window.tcCarouselAttached)return;window.tcCarouselAttached=true;
+// carouselJS is the carousel's singleton script BODY (for
+// utils.SingletonScriptComponent): click delegation for the arrow buttons and
+// dots, keyboard navigation (RTL-aware), and scrollend (with a
+// scroll+debounce fallback) dot sync. The writer owns the page guard, the
+// nonce rules (an empty nonce OMITS the attribute — issues #7/#9/#24) and the
+// arrival rebinder: tcBindTracks binds only the tracks inside the subtree it
+// is handed (idempotent per track, dataset guard), so a carousel that first
+// arrives inside a Datastar patch or an htmx swap gets its tracks bound by the
+// observer replay instead of only at page load, and one large patch costs one
+// pass per arrived subtree, not one document scan per arrived element. The
+// writer gives the body its function scope: none of its names is a page
+// global.
+const carouselJS = `
 			var activeDot='h-2 w-2 rounded-full bg-accent-600 dark:bg-accent-500';
 			var idleDot='h-2 w-2 rounded-full bg-gray-400/60 dark:bg-gray-500/60';
 			function tcCarouselTrack(c){return c.querySelector('[data-tc-carousel-track]');}
@@ -1880,8 +1885,11 @@ const carouselJS = `			(function(){
 			else if((!rtl&&e.key==='ArrowRight')||(rtl&&e.key==='ArrowLeft'))tcCarouselGo(c,idx+1);
 			else tcCarouselGo(c,idx-1);
 			});
-			function tcBindTracks(){
-			document.querySelectorAll('[data-tc-carousel-track]').forEach(function(track){
+			function tcBindTracks(root){
+			var scope=root||document;
+			var tracks=scope.querySelectorAll?[].slice.call(scope.querySelectorAll('[data-tc-carousel-track]')):[];
+			if(scope.matches&&scope.matches('[data-tc-carousel-track]')&&tracks.indexOf(scope)<0)tracks.unshift(scope);
+			tracks.forEach(function(track){
 			if(track.dataset.tcBound)return;track.dataset.tcBound='1';
 			if('onscrollend' in window){
 			track.addEventListener('scrollend',function(){tcUpdateDots(track);});
@@ -1891,8 +1899,8 @@ const carouselJS = `			(function(){
 			});
 			}
 			tcBindTracks();
-			document.body.addEventListener('htmx:afterSettle',tcBindTracks);
-			})();`
+			__tcRebindRegister('Carousel',tcBindTracks);
+`
 
 # ── display/chart_geometry.go ─────────────────────────────────────────────
 package display
@@ -2965,68 +2973,164 @@ func CommandPaletteSizeIsValid(s CommandPaletteSize) bool {
 	return ok
 }
 
-// commandPaletteJS returns the singleton JavaScript for the palette: open
-// triggers (button + optional Cmd/Ctrl+K), client-side filtering with group
-// collapsing and an empty state, and arrow-key/Enter navigation over the
-// visible options. Filtering is plain substring matching on the item text;
-// all highlighting toggles data attributes styled by compiled Tailwind
-// variants so no class names are assembled at runtime.
-func commandPaletteJS(id string) string {
-	guard := "window.tcPaletteAttached"
-	escapedID := strconv.Quote(id)
-
-	return "if(!" + guard + "){" + guard + "=true;" +
-		"document.addEventListener('keydown',function(e){" +
-		"if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();" +
-		"document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){if(!d.open)d.showModal();});}}" +
-		",true);" +
-		"}" +
-		"(function(id){" +
-		"var d=document.getElementById(id);if(!d)return;" +
-		dialogBackdropOutsideJS() +
-		"var input=d.querySelector('[data-tc-palette-input]');" +
-		"var empty=d.querySelector('[data-tc-palette-empty]');" +
-		"var active=null;" +
-		"function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))" +
-		".filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true';});}" +
-		"function groups(){return d.querySelectorAll('[data-tc-palette-group]');}" +
-		"function setActive(opt){if(active){active.removeAttribute('data-tc-palette-active');active.setAttribute('aria-selected','false');}" +
-		"active=opt;if(active){active.setAttribute('data-tc-palette-active','true');active.setAttribute('aria-selected','true');" +
-		"input.setAttribute('aria-activedescendant',active.id);" +
-		"active.scrollIntoView({block:'nearest'});}else{input.removeAttribute('aria-activedescendant');}}" +
-		"function applyFilter(){" +
-		"var q=(input.value||'').trim(),M=window.tcSearch,any=false;" +
-		"groups().forEach(function(g){" +
-		"var gAny=false;" +
-		"g.querySelectorAll('[data-tc-palette-item]').forEach(function(o){" +
-		"var hit=!q||(M?M.matches(q,[o.textContent]):o.textContent.toLowerCase().indexOf(q.toLowerCase())!==-1);" +
-		"o.setAttribute('data-tc-palette-hidden',hit?'false':'true');if(hit)gAny=true;});" +
-		"g.setAttribute('data-tc-palette-hidden',gAny?'false':'true');if(gAny)any=true;});" +
-		"if(empty)empty.setAttribute('data-tc-palette-hidden',any?'true':'false');" +
-		"setActive(options()[0]||null);}" +
-		"function open(){" +
-		"if(input){input.value='';}applyFilter();if(d&&!d.open)d.showModal();" +
-		"if(input)input.focus();}" +
-		"d.addEventListener('click',function(e){" +
-		"var opt=e.target.closest('[data-tc-palette-item]');" +
-		"if(opt){d.close();return;}" +
-		"if(e.target.closest('[data-tc-close]'))d.close();});" +
-		backdropDismissJS("d") +
-		"if(input){input.addEventListener('input',applyFilter);" +
-		"input.addEventListener('keydown',function(e){" +
-		// IME composition: Enter commits the composition, it must not activate
-		// the highlighted result (Modern Web Guidance: ime-safe-enter-submit).
-		"if(e.isComposing||e.keyCode===229)return;" +
-		"var opts=options();" +
-		"if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();" +
-		"if(!opts.length)return;var i=opts.indexOf(active);" +
-		"setActive(opts[e.key==='ArrowDown'?(i+1)%opts.length:(i-1+opts.length)%opts.length]);}" +
-		"else if(e.key==='Enter'){if(active){e.preventDefault();active.click();}}});}" +
-		"document.querySelectorAll('[data-tc-palette-open]').forEach(function(b){" +
-		"b.addEventListener('click',function(){open();});});" +
-		"d.addEventListener('open-restore',function(){open();});" +
-		"})(" + escapedID + ");\n"
+// commandPaletteJS returns the singleton script BODY of the palette for
+// utils.SingletonScriptComponent: open triggers (button + optional
+// Cmd/Ctrl+K), client-side filtering with group collapsing and an empty
+// state, and arrow-key/Enter navigation over the visible options. Filtering
+// is plain substring matching on the item text, or the shared client matcher
+// when the page loads it; all highlighting toggles data attributes styled by
+// compiled Tailwind variants so no class names are assembled at runtime.
+//
+// Every way of opening a palette goes through ONE opener, the `open()` of
+// its own binding: it resets the query, re-runs the filter (so Enter has an
+// active item on the very first opening) and only then shows the dialog. The
+// built-in trigger names its palette and calls that palette's opener; the
+// hotkey and any consumer script dispatch `tc-palette-open` on the dialog. A
+// bare dialog.showModal() skips all of that and is not the palette's
+// opener. The hotkey opens a closed palette and leaves an open one alone:
+// the opener resets the query, which a user who presses Cmd/Ctrl+K again
+// while typing must not lose.
+//
+// The writer owns the page guard, the nonce rules (an empty nonce OMITS the
+// attribute) and the arrival rebinder. tcBindPalettes binds the palettes and
+// the open triggers inside the subtree it is handed, so a palette that first
+// arrives inside a Datastar patch or an htmx swap opens by trigger and by
+// hotkey and navigates like one present at page load. A second instance's
+// own script cannot do that: the page guard keeps its body from running, and
+// under the demo's nonce-only CSP a fragment script without the nonce never
+// runs at all. So the singleton must have run once before: an instance
+// rendered with the page, or an arriving instance whose own script the CSP
+// lets run. A page whose FIRST palette arrives with a blocked script has no
+// binder, and that palette stays inert. Every listener sits on the dialog;
+// the input and the options are looked up when an event is handled, so a
+// patch that replaces the palette's children in place keeps the palette
+// working: a patch that adds content inside an open palette re-selects the
+// first visible option when the selected one was replaced, and gives a
+// replaced input its active descendant back; a patch that only removes the
+// selected option moves the selection to the first visible option, as the
+// filter does. Enter and
+// the arrow keys check the selection against the current options before
+// they use it, so Enter can only activate an option that is on screen: an
+// option is selectable only when neither it nor its group is hidden. The
+// client filter is not re-run on arrival, because a patch may carry
+// server-filtered results that do not match the query as substrings. The
+// binding is guarded by a property on the dialog itself, which a morph
+// that rewrites attributes cannot strip. The built-in trigger opens its
+// own palette and opens nothing when that palette has left the page; a
+// consumer's own element carrying data-tc-palette-open without a value
+// opens every bound palette. Selecting an option with Enter closes the
+// palette for good: closing returns focus to the control that opened it,
+// and the keypress that follows that keydown would click a trigger button
+// and reopen it, so the rest of that key press is swallowed for as long as
+// that key is held: its auto-repeats are ignored, and so is every event of
+// another key (Shift let go after a Shift+Enter must not end it). Only the
+// key's own key up ends the swallow, or a fresh press of it, for a key up
+// that never reached the page. Enter is ignored while an IME composition is
+// in progress: it
+// commits the composition and must not activate the highlighted result
+// (Modern Web Guidance, ime-safe-enter-submit). The writer gives the body
+// its function scope: none of its names is a page global.
+func commandPaletteJS() string {
+	return `	` + dialogBackdropOutsideJS() + `
+	function tcBindPalette(d){
+	if(d.__tcPaletteOpen)return;
+	var active=null;
+	function input(){return d.querySelector('[data-tc-palette-input]');}
+	function empty(){return d.querySelector('[data-tc-palette-empty]');}
+	function options(){return Array.prototype.slice.call(d.querySelectorAll('[data-tc-palette-item]'))
+	.filter(function(o){return o.getAttribute('data-tc-palette-hidden')!=='true'&&!o.closest('[data-tc-palette-group][data-tc-palette-hidden="true"]');});}
+	function selected(){var o=options();
+	if(active&&o.indexOf(active)>=0){var i=input();if(i&&active.id&&i.getAttribute('aria-activedescendant')!==active.id)i.setAttribute('aria-activedescendant',active.id);return active;}
+	setActive(o[0]||null);return active;}
+	function swallowKey(key){
+	var press=function(ev){if(ev.key===key)ev.preventDefault();},
+	end=function(ev){if(!(ev.key===key&&(ev.type==='keyup'||!ev.repeat)))return;document.removeEventListener('keypress',press,true);document.removeEventListener('keyup',end,true);document.removeEventListener('keydown',end,true);};
+	document.addEventListener('keypress',press,true);
+	document.addEventListener('keyup',end,true);
+	document.addEventListener('keydown',end,true);
+	}
+	function groups(){return d.querySelectorAll('[data-tc-palette-group]');}
+	function setActive(opt){
+	if(active){active.removeAttribute('data-tc-palette-active');active.setAttribute('aria-selected','false');}
+	active=opt;
+	if(active){active.setAttribute('data-tc-palette-active','true');active.setAttribute('aria-selected','true');
+	input().setAttribute('aria-activedescendant',active.id);
+	active.scrollIntoView({block:'nearest'});}
+	else{var i=input();if(i)i.removeAttribute('aria-activedescendant');}}
+	function applyFilter(){
+	var i=input();if(!i)return;
+	var e=empty(),q=(i.value||'').trim(),M=window.tcSearch,any=false;
+	groups().forEach(function(g){
+	var gAny=false;
+	g.querySelectorAll('[data-tc-palette-item]').forEach(function(o){
+	var hit=!q||(M?M.matches(q,[o.textContent]):o.textContent.toLowerCase().indexOf(q.toLowerCase())!==-1);
+	o.setAttribute('data-tc-palette-hidden',hit?'false':'true');if(hit)gAny=true;});
+	g.setAttribute('data-tc-palette-hidden',gAny?'false':'true');if(gAny)any=true;});
+	if(e)e.setAttribute('data-tc-palette-hidden',any?'true':'false');
+	setActive(options()[0]||null);}
+	function open(){
+	var i=input();if(i){i.value='';}applyFilter();if(!d.open)d.showModal();i=input();if(i)i.focus();}
+	d.addEventListener('click',function(e){
+	var opt=e.target.closest('[data-tc-palette-item]');
+	if(opt){d.close();return;}
+	if(e.target.closest('[data-tc-close]'))d.close();});
+	` + backdropDismissJS("d") + `
+	d.addEventListener('input',function(e){if(e.target===input())applyFilter();});
+	d.addEventListener('keydown',function(e){
+	if(e.target!==input())return;
+	if(e.isComposing||e.keyCode===229)return;
+	var opts=options();
+	if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();
+	if(!opts.length)return;var i=opts.indexOf(selected());
+	setActive(opts[e.key==='ArrowDown'?(i+1)%opts.length:(i-1+opts.length)%opts.length]);}
+	else if(e.key==='Enter'){var a=selected();if(a){e.preventDefault();swallowKey(e.key);a.click();}}});
+	d.addEventListener('tc-palette-open',function(){open();});
+	d.__tcPaletteOpen=open;
+	d.__tcPaletteSync=selected;
+	}
+` + commandPaletteSubtreeJS + commandPaletteHotkeyJS + `	tcBindPalettes();
+	__tcRebindRegister('Palette',tcBindPalettes);
+`
 }
+
+// commandPaletteSubtreeJS binds what a subtree holds: the open triggers and,
+// through tcBindPalette, the palettes. tcBindPalettes is the rebinder the
+// script registers; called without a root it covers the whole document. A
+// built-in trigger carries its palette's id and opens nothing when no
+// element with that id is left on the page; a consumer's own trigger
+// without a value opens every bound palette. The removal rebinder runs for
+// an element a patch removed inside a palette: a patch that only removes
+// the selected option adds nothing, so the arrival rebinder never sees it,
+// and the removal rebinder moves the selection of the palette it was
+// removed from.
+const commandPaletteSubtreeJS = `	function tcBindOpenTrigger(b){
+	if(b.__tcPaletteTriggerBound)return;b.__tcPaletteTriggerBound=true;
+	b.addEventListener('click',function(){
+	var id=b.getAttribute('data-tc-palette-open'),p=id?document.getElementById(id):null;
+	if(id){if(p&&p.__tcPaletteOpen)p.__tcPaletteOpen();return;}
+	document.querySelectorAll('[data-tc-palette]').forEach(function(d){if(d.__tcPaletteOpen)d.__tcPaletteOpen();});});
+	}
+	function tcBindPalettes(root){
+	var scope=root||document;
+	var list=scope.querySelectorAll?Array.prototype.slice.call(scope.querySelectorAll('[data-tc-palette],[data-tc-palette-open]')):[];
+	if(scope.matches&&scope.matches('[data-tc-palette],[data-tc-palette-open]')&&list.indexOf(scope)<0)list.unshift(scope);
+	list.forEach(function(el){
+	if(el.hasAttribute('data-tc-palette'))tcBindPalette(el);
+	if(el.hasAttribute('data-tc-palette-open'))tcBindOpenTrigger(el);});
+	var own=scope.closest?scope.closest('[data-tc-palette]'):null;
+	if(own&&own.open&&own.__tcPaletteSync)own.__tcPaletteSync();
+	}
+	__tcRebindOnRemove('Palette',function(target){
+	var own=target.closest?target.closest('[data-tc-palette]'):null;
+	if(own&&own.open&&own.__tcPaletteSync)own.__tcPaletteSync();});
+`
+
+// commandPaletteHotkeyJS is the page-level hotkey listener. It runs in the
+// capture phase and only dispatches the opener event on a CLOSED palette.
+const commandPaletteHotkeyJS = `	document.addEventListener('keydown',function(e){
+	if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();
+	document.querySelectorAll('[data-tc-palette][data-tc-hotkey]').forEach(function(d){if(!d.open)d.dispatchEvent(new Event('tc-palette-open'));});}},true);
+`
 
 // commandPaletteItemID derives a DOM-safe option id for the item at index i.
 func commandPaletteItemID(paletteID string, i int) string {
@@ -3047,7 +3151,9 @@ import "github.com/larsartmann/templ-components/utils"
 // input filtering server-rendered groups client-side. Items select via links
 // (Href) or wire actions (Wire — htmx or Datastar through one spec). Open it
 // with the built-in trigger button (TriggerLabel), the Cmd/Ctrl+K hotkey
-// (Hotkey), or your own element carrying data-tc-palette-open.
+// (Hotkey), or your own element carrying data-tc-palette-open (without a
+// value it opens every palette on the page). The built-in trigger names its
+// own palette, so a page can hold several.
 //
 //	@display.CommandPalette(display.CommandPaletteProps{
 //	   TriggerLabel: "Commands", Hotkey: true,
@@ -3069,8 +3175,9 @@ templ CommandPalette(props CommandPaletteProps) {
 			<button
 				type="button"
 				class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 motion-reduce:transition-none motion-reduce:duration-0 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700"
-				data-tc-palette-open
+				data-tc-palette-open={ id }
 				aria-haspopup="dialog"
+				aria-controls={ id }
 			>
 				{ props.TriggerLabel }
 				if props.Hotkey {
@@ -3188,7 +3295,7 @@ templ CommandPalette(props CommandPaletteProps) {
 		</div>
 	</dialog>
 	@utils.SearchMatcherScript(props.Nonce)
-	@utils.ScriptComponent(props.Nonce, commandPaletteJS(id), "command palette script")
+	@utils.SingletonScriptComponent(props.Nonce, "Palette", commandPaletteJS(), "command palette script")
 }
 
 # ── display/context_menu.templ ─────────────────────────────────────────────
@@ -7994,11 +8101,13 @@ type RelativeTimeProps struct {
 	// keeps the exact prior behavior.
 	EmptyText string
 	// AutoRefresh defaults to true — the component injects a singleton script
-	// that uses the native Intl.RelativeTimeFormat API to live-update the text
-	// every 30 seconds. Also listens to htmx:afterSettle so newly-swapped
-	// <time> elements are formatted immediately. This is progressive enhancement:
-	// the server-rendered text is correct without JS; the script just keeps it
-	// fresh. Set to false for static contexts (PDF, email, SEO-only).
+	// (through utils.SingletonScriptComponent) that uses the native
+	// Intl.RelativeTimeFormat API to live-update the text every 30 seconds.
+	// Newly-arrived <time> elements are formatted through the writer's
+	// rebinder registry (the MutationObserver covers htmx swaps AND Datastar
+	// patches). This is progressive enhancement: the server-rendered text is
+	// correct without JS; the script just keeps it fresh. Set to false for
+	// static contexts (PDF, email, SEO-only).
 	AutoRefresh bool
 }
 
@@ -8919,11 +9028,13 @@ func copyButtonScriptComponent(nonce string) templ.Component {
 }
 
 // CopyButtonScript mounts the clipboard-copy delegation script ONCE from the
-// page shell. Inside htmx-swapped fragments the browser never executes script
-// elements inserted via innerHTML — nonce or not, per the HTML parsing spec —
-// so a CopyButton that arrives in swapped HTML renders a dead click unless
-// the shell mounts this script. Pair it with CopyButtonProps.NoScript on the
-// buttons. Empty nonce omits the attribute (strict-CSP safe).
+// page shell. A fragment is not a dependable script carrier: whether a script
+// inside swapped or patched HTML runs depends on the transport and on the
+// page's CSP (under a nonce-only CSP one without the nonce is blocked), so a
+// CopyButton that arrives in a fragment must not depend on its own script.
+// The shell mounts this script once; it delegates at document level, so it
+// covers every button, present or future. Pair it with CopyButtonProps.NoScript
+// on the buttons. Empty nonce omits the attribute (strict-CSP safe).
 func CopyButtonScript(nonce string) templ.Component {
 	return copyButtonScriptComponent(nonce)
 }
@@ -8952,13 +9063,19 @@ func imageFallbackScriptComponent(nonce string) templ.Component {
 	return utils.ScriptComponent(nonce, imageFallbackJS(), "image fallback script")
 }
 
-// relativeTimeJS returns the singleton JavaScript for live-updating relative
-// timestamps. Uses the native Intl.RelativeTimeFormat API for localization.
-// Runs every 30 seconds via setInterval and also listens to htmx:afterSettle
-// so newly-swapped <time> elements are formatted immediately after HTMX
-// content swaps.
+// relativeTimeJS returns the singleton JavaScript body for live-updating
+// relative timestamps, for utils.SingletonScriptComponent. Uses the native
+// Intl.RelativeTimeFormat API for localization. Runs every 30 seconds via
+// setInterval (one document-wide pass per tick, one formatter per language);
+// newly-arrived <time> elements are formatted through the writer's rebinder
+// registry, which hands the rebinder the arrived subtree root so an arrival
+// costs only that subtree, never a document scan per arrived element (the
+// MutationObserver covers htmx swaps AND Datastar patches — the former
+// htmx:afterSettle listener only covered htmx). The writer gives the body
+// its function scope: none of its names is a page global.
 func relativeTimeJS() string {
-	return `if(!window.tcRelativeTimeAttached){window.tcRelativeTimeAttached=true;` +
+	return `var tcRTFLang=null,tcRTF=null;` +
+		`function tcRelativeTimeFormatter(){var lang=document.documentElement.lang||'en';if(lang!==tcRTFLang){tcRTFLang=lang;tcRTF=new Intl.RelativeTimeFormat(lang,{numeric:'auto'});}return tcRTF;}` +
 		`function tcRelativeTimeFormat(el){` +
 		`var diff=(new Date(el.getAttribute('datetime'))-Date.now())/1000;` +
 		`var abs=Math.abs(diff),val,unit;` +
@@ -8968,23 +9085,27 @@ func relativeTimeJS() string {
 		`else if(abs<604800){val=Math.round(diff/86400);unit='day'}` +
 		`else if(abs<2592000){val=Math.round(diff/604800);unit='week'}` +
 		`else{el.textContent=new Date(el.getAttribute('datetime')).toLocaleDateString();return}` +
-		`el.textContent=new Intl.RelativeTimeFormat(document.documentElement.lang||'en',{numeric:'auto'}).format(val,unit);` +
+		`el.textContent=tcRelativeTimeFormatter().format(val,unit);` +
 		`}` +
-		`function tcRelativeTimeTick(){` +
-		`document.querySelectorAll('time[data-tc-relative]').forEach(tcRelativeTimeFormat);` +
+		`function tcRelativeTimeTick(root){` +
+		`var scope=root||document;` +
+		`var times=scope.querySelectorAll?[].slice.call(scope.querySelectorAll('time[data-tc-relative]')):[];` +
+		`if(scope.matches&&scope.matches('time[data-tc-relative]')&&times.indexOf(scope)<0)times.unshift(scope);` +
+		`times.forEach(tcRelativeTimeFormat);` +
 		`}` +
 		`tcRelativeTimeTick();` +
 		`setInterval(tcRelativeTimeTick,30000);` +
-		`document.body.addEventListener('htmx:afterSettle',tcRelativeTimeTick);` +
-		`}` +
+		`__tcRebindRegister('RelativeTime',tcRelativeTimeTick);` +
 		"\n"
 }
 
 // relativeTimeScriptComponent renders the relative-time auto-refresh JS.
-// Singleton — only the first RelativeTime with AutoRefresh=true on the page
-// injects executable code; subsequent instances skip via the guard flag.
+// Singleton via utils.SingletonScriptComponent: the writer owns the page
+// guard, the nonce rules and the arrival rebinder (a <time> that first
+// arrives inside a Datastar patch or an htmx swap is formatted by the
+// observer replay, not only at page load).
 func relativeTimeScriptComponent(nonce string) templ.Component {
-	return utils.ScriptComponent(nonce, relativeTimeJS(), "relative time script")
+	return utils.SingletonScriptComponent(nonce, "RelativeTime", relativeTimeJS(), "relative time script")
 }
 
 // tableRowHrefJS returns the singleton JavaScript for clickable table rows.
@@ -9125,17 +9246,36 @@ func popoverPositionScriptComponent(nonce string) templ.Component {
 	return utils.ScriptComponent(nonce, popoverPositionJS(), "popover position script")
 }
 
-// tooltipAriaJS returns the singleton JavaScript that propagates
-// aria-describedby from a [data-tc-tooltip] wrapper to its first focusable
-// descendant and allows Escape to dismiss an active tooltip while focus stays
-// on the trigger. A <div> is not focusable, so screen readers ignore
-// aria-describedby set on the wrapper; copying it to the focusable trigger
-// (button, link, input) restores the association. Runs on load and on
-// htmx:afterSettle for dynamically swapped content.
+// tooltipAriaJS returns the singleton JavaScript body (for
+// utils.SingletonScriptComponent) that propagates aria-describedby from a
+// [data-tc-tooltip] wrapper to its first focusable descendant and allows
+// Escape to dismiss an active tooltip while focus stays on the trigger. A
+// <div> is not focusable, so screen readers ignore aria-describedby set on
+// the wrapper; copying it to the focusable trigger (button, link, input)
+// restores the association. Runs on load; newly-arrived wrappers are handled
+// through the writer's rebinder registry, which hands the rebinder the
+// arrived subtree root plus the tooltip wrappers around it, so an arrival
+// costs only that subtree (the MutationObserver covers htmx swaps AND
+// Datastar patches — the former htmx:afterSettle listener only covered
+// htmx). The wrappers around the root are processed first, outermost first:
+// a wrapper describes only a focusable that has no description yet, so that
+// order gives a button shared by nested tooltips the same description a
+// page load would (e2e: TestNestedTooltipArrivalKeepsPageLoadOrder). The
+// propagation is idempotent (hasAttribute guard). The writer gives the body
+// its function scope: none of its names is a page global.
 func tooltipAriaJS() string {
-	return `if(!window.tcTooltipAriaAttached){window.tcTooltipAriaAttached=true;` +
-		`function tcTooltipAriaSync(){` +
-		`document.querySelectorAll("[data-tc-tooltip]").forEach(function(wrap){` +
+	return `function tcTooltipAriaSync(root){` +
+		`var scope=root||document;` +
+		`var wraps=scope.querySelectorAll?[].slice.call(scope.querySelectorAll("[data-tc-tooltip]")):[];` +
+		`if(scope.matches&&scope.matches("[data-tc-tooltip]")&&wraps.indexOf(scope)<0)wraps.unshift(scope);` +
+		// The wrappers around the arrived root go FIRST, outermost first: a
+		// wrapper claims its first focusable descendant only when that
+		// descendant has no description yet, so the order decides which
+		// wrapper wins a button shared by nested tooltips. Document order
+		// (ancestors before descendants) is the order a page load produces.
+		`for(var a=root&&root.parentElement?root.parentElement.closest("[data-tc-tooltip]"):null;a;a=a.parentElement?a.parentElement.closest("[data-tc-tooltip]"):null){` +
+		`if(wraps.indexOf(a)<0)wraps.unshift(a);}` +
+		`wraps.forEach(function(wrap){` +
 		`var desc=wrap.getAttribute("aria-describedby");` +
 		`if(!desc)return;` +
 		`var focusable=wrap.querySelector('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');` +
@@ -9145,7 +9285,7 @@ func tooltipAriaJS() string {
 		`});` +
 		`}` +
 		`tcTooltipAriaSync();` +
-		`document.body.addEventListener("htmx:afterSettle",tcTooltipAriaSync);` +
+		`__tcRebindRegister('TooltipAria',tcTooltipAriaSync);` +
 		// Viewport clamp: a bubble wider than the space on its preferred side
 		// overflows the viewport (pure CSS has no flip). Shift the bubble
 		// back inside with a runtime margin-left nudge — the same class of
@@ -9188,14 +9328,14 @@ func tooltipAriaJS() string {
 		`document.addEventListener("focusin",function(e){` +
 		`tcTooltipShow(e);` +
 		`});` +
-		`}` +
 		"\n"
 }
 
 // tooltipAriaScriptComponent renders the tooltip aria-describedby
-// propagation JS. Singleton, injected by the first Tooltip on the page.
+// propagation JS. Singleton via utils.SingletonScriptComponent (page guard,
+// nonce rules, arrival rebinder).
 func tooltipAriaScriptComponent(nonce string) templ.Component {
-	return utils.ScriptComponent(nonce, tooltipAriaJS(), "tooltip aria script")
+	return utils.SingletonScriptComponent(nonce, "TooltipAria", tooltipAriaJS(), "tooltip aria script")
 }
 
 // menuKeyboardNavJS returns the singleton JavaScript implementing the WAI-ARIA
@@ -10571,7 +10711,7 @@ templ Tabs(props TabsProps) {
 			}
 		}
 		if clientSide {
-			<script { utils.ScriptAttrs(props.Nonce)... }>
+			<script { utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))... }>
 				if (!window.tcTabsAttached) {
 					window.tcTabsAttached = true;
 					document.addEventListener('click', function(e) {
@@ -17516,7 +17656,7 @@ import "github.com/larsartmann/templ-components/utils"
 //	@layout.Script(nonce, "/static/app.js", templ.Attributes{"defer": true})
 //	@layout.Script(nonce, "/static/tailwind.min.js", templ.Attributes{"type": "module"})
 templ Script(nonce string, src string, attrs templ.Attributes) {
-	<script src={ src } { utils.ScriptAttrs(nonce)... } { attrs... }></script>
+	<script src={ src } { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... } { attrs... }></script>
 }
 
 # ── layout/split.templ ─────────────────────────────────────────────
@@ -18618,7 +18758,7 @@ templ MobileMenu(links []NavLinkProps, currentPath string, nonce string, menuID 
 				}
 			</div>
 		</div>
-		<script { utils.ScriptAttrs(nonce)... }>
+		<script { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 			if (!window.tcMobileMenuAttached) {
 				window.tcMobileMenuAttached = true;
 				function tcMobileMenuSet(menu, btn, open) {
@@ -22594,6 +22734,167 @@ func NonceAttribute(nonce string) string {
 	return ` nonce="` + html.EscapeString(nonce) + `"`
 }
 
+# ── utils/script_singleton.go ─────────────────────────────────────────────
+package utils
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"io"
+	"strings"
+
+	"github.com/a-h/templ"
+)
+
+// ErrSingletonName is returned at render time by SingletonScriptComponent
+// when the name is not a plain JavaScript identifier: the name is spliced
+// into the page-guard flag (`window.tc<name>Attached`), so anything else
+// would emit broken or injected script.
+var ErrSingletonName = errors.New(
+	"singleton script name must be a JavaScript identifier (letters, digits, underscore; not starting with a digit)",
+)
+
+// SingletonScriptComponent renders a CSP-safe singleton `<script>` for the
+// component scripts that bind behaviour to elements (the `window.tc*Attached`
+// family), and owns the two halves a hand-rolled guard always grew wrong:
+//
+//   - the PAGE guard (render once per page, exactly the old
+//     `if(!window.tcXAttached)` flag, named after the `name` argument), and
+//   - the ARRIVAL contract: a shared `window.__tcRebind` registry plus ONE
+//     MutationObserver per page that replays every registered rebinder over
+//     each element subtree added to the document, and every registered
+//     removal rebinder over the parent an element was removed from. This is
+//     what makes a script-bearing component work when it first arrives
+//     inside a transport patch (htmx swaps, Datastar patches and any other
+//     innerHTML) instead of only on `htmx:afterSettle` (the ComponentJS
+//     review §7.1/§7.4, rows 523/526: an arrived instance's own script is
+//     not a reliable binder. Under the demo's nonce-only CSP a fragment
+//     script without the nonce never runs, a guarded body skips itself on
+//     every later instance, the Datastar morph modes run a fragment script
+//     twice, and a Datastar patch fires no htmx event).
+//
+// The arrival contract needs the singleton's script to have RUN once on the
+// page: nothing else registers its rebinder. That is an instance rendered
+// with the page, or an arriving instance whose own script the CSP lets run
+// (a fragment rendered with the page's nonce). An instance that arrives
+// before that, with a script the CSP blocks, is not bound.
+//
+// The `body` argument is the component's own JS, verbatim, exactly like
+// ScriptComponent's — it keeps its own setup code and MUST register its
+// rebinder through the injected helper when it wants re-activation:
+//
+//	__tcRebindRegister("RelativeTime", tcRelativeTimeTick);
+//
+// A rebinder receives one argument, the added element that is the root of an
+// arrived subtree, and must:
+//
+//   - confine its work to that root, its descendants and (when the root lands
+//     INSIDE an existing component) the component wrapper around it. It is
+//     called once per added element, so a document-wide rescan per call turns
+//     one large patch into added x live-element work; a document-wide pass
+//     belongs to a timer or the initial call, never to the rebinder, and
+//   - be idempotent per element (guard each element with a dataset flag or
+//     use an idempotent operation — formatting a <time> twice is fine,
+//     double-binding a listener is not).
+//
+// Registration is optional: scripts that cannot express a subtree rebinder
+// simply do not call the helper and keep today's page-load-only behaviour.
+//
+// A script that must also react to content LEAVING registers a removal
+// rebinder, which receives the element an element was removed from:
+//
+//	__tcRebindOnRemove("Palette", function(parent) { ... });
+//
+// It is needed only for state that points at a node: a patch that removes
+// the selected option of an open palette adds nothing, so no arrival
+// rebinder runs for it.
+//
+// The body runs inside ONE function scope that the writer emits around it,
+// within the page guard's `if` block: nothing the body declares with `var`,
+// `let`, `const` or a function declaration is a page global. A name that is
+// meant to be public is assigned to `window` explicitly. The registries keep
+// the registered functions alive, so registering from anywhere in the body
+// is fine.
+//
+// The observer is installed lazily by the first singleton on the page and
+// swallows per-rebinder errors, so one broken rebinder cannot stop the others.
+// The nonce, refusal and error-label rules are ScriptComponent's (same
+// omit-empty nonce rendering, ErrScriptCloseTag / ErrScriptCommentOpener).
+func SingletonScriptComponent(nonce, name, body, errLabel string) templ.Component {
+	return templ.ComponentFunc(func(ctx context.Context, w io.Writer) error {
+		if !isJSIdentifier(name) {
+			return fmt.Errorf("%s: %w", errLabel, ErrSingletonName)
+		}
+
+		return ScriptComponent(nonce, singletonScriptJS(name, body), errLabel).Render(ctx, w)
+	})
+}
+
+// isJSIdentifier reports whether name is a plain ASCII JavaScript identifier
+// (a letter or underscore, then letters, digits or underscores). Reserved
+// words are not excluded: the name only ever appears inside `tc<name>Attached`.
+func isJSIdentifier(name string) bool {
+	if name == "" {
+		return false
+	}
+
+	for i, r := range name {
+		isDigit := r >= '0' && r <= '9'
+
+		switch {
+		case r >= 'a' && r <= 'z', r >= 'A' && r <= 'Z', r == '_':
+		case isDigit && i > 0:
+		default:
+			return false
+		}
+	}
+
+	return true
+}
+
+// SingletonScriptJS returns the wrapped script body SingletonScriptComponent
+// renders, for tests and for callers that need the text (goldens, string
+// assertions).
+func SingletonScriptJS(name, body string) string {
+	return singletonScriptJS(name, body)
+}
+
+func singletonScriptJS(name, body string) string {
+	var b strings.Builder
+
+	b.WriteString("if(!window.tc" + name + "Attached){window.tc" + name + "Attached=true;")
+	b.WriteString(singletonsPreamble)
+	b.WriteString("(function(){\n")
+	b.WriteString(body)
+	// Newlines around the body: a body that ends in a line comment
+	// (`window.x = true; // setup`) would otherwise comment the closer out
+	// and leave a script that cannot execute.
+	b.WriteString("\n})();\n}")
+
+	return b.String()
+}
+
+// singletonsPreamble installs the shared rebinder registries and the one
+// MutationObserver. Kept minified-adjacent: it is inlined into every
+// singleton script on the page, and only the FIRST one executes it (the page
+// guard wraps the whole block). Both registries exist before the body's
+// first statement, so a body may register a removal rebinder before its
+// first arrival rebinder (the command palette does); the first registration
+// of either kind starts the observer.
+const singletonsPreamble = `window.__tcRebindWatch=function(){if(window.__tcObserver)return;` +
+	`window.__tcObserver=new MutationObserver(function(muts){` +
+	`for(var i=0;i<muts.length;i++){var m=muts[i],a=m.addedNodes;` +
+	`for(var j=0;j<a.length;j++){var n=a[j];` +
+	`if(n.nodeType!==1)continue;` +
+	`for(var k in window.__tcRebind){try{window.__tcRebind[k](n);}catch(e){}}}` +
+	`var t=m.target;` +
+	`if(m.removedNodes.length&&t&&t.nodeType===1){` +
+	`for(var r in window.__tcRebindOnRemoveHooks){try{window.__tcRebindOnRemoveHooks[r](t);}catch(e){}}}}});` +
+	`window.__tcObserver.observe(document.documentElement,{childList:true,subtree:true});};` +
+	`window.__tcRebindRegister=function(n,f){window.__tcRebind=window.__tcRebind||{};window.__tcRebind[n]=f;window.__tcRebindWatch();};` +
+	`window.__tcRebindOnRemove=function(r,f){window.__tcRebindOnRemoveHooks=window.__tcRebindOnRemoveHooks||{};window.__tcRebindOnRemoveHooks[r]=f;window.__tcRebindWatch();};`
+
 # ── utils/search_matcher.go ─────────────────────────────────────────────
 package utils
 
@@ -23640,7 +23941,7 @@ package utils
 // Version is the semantic version of the templ-components library.
 // It is the single source of truth for the current release and should be
 // bumped in lockstep with the CHANGELOG and Git tag.
-const Version = "1.29.0"
+const Version = "1.30.0"
 
 # ── utils/wire/builders.go ─────────────────────────────────────────────
 package wire
@@ -24097,6 +24398,11 @@ func IsHTMX(r *http.Request) bool {
 	return r.Header.Get(HeaderHXRequest) != ""
 }
 
+// FragmentContentType is the Content-Type Handler presets for a wrapped
+// response that carries none. It matches what the runtime requires of a
+// non-stream patch response.
+const FragmentContentType = "text/html; charset=utf-8"
+
 // Handler wraps next so one endpoint serves every caller of a wired fragment:
 //
 //   - Datastar callers receive HeaderDatastarSelector/HeaderDatastarMode
@@ -24109,6 +24415,16 @@ func IsHTMX(r *http.Request) bool {
 // so the Datastar runtime falls back to its default id-matched patching (a
 // fragment root whose id equals the caller's element id).
 //
+// The wrapped handler answers with an HTML fragment, so Handler presets
+// Content-Type to text/html when the response carries none; a handler that
+// sets its own value still wins (a header is only serialized at the first
+// write). Without a Content-Type Go sniffs the body, and a fragment that
+// starts with an element outside the HTML sniff list (<span>, <ul>, <form>,
+// <section>, <nav>, ...) leaves as text/plain: the pinned Datastar runtime
+// applies a non-stream response only when its Content-Type includes
+// text/html, so such a patch is dropped without an error (htmx is immune, it
+// overrides the MIME type of every response).
+//
 //	mux.Handle("/api/fragment", wire.Handler(wire.PatchTarget{
 //		Selector: "#out",
 //	}, http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -24117,6 +24433,10 @@ func IsHTMX(r *http.Request) bool {
 //	})))
 func Handler(target PatchTarget, next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if w.Header().Get("Content-Type") == "" {
+			w.Header().Set("Content-Type", FragmentContentType)
+		}
+
 		if IsDatastar(r) {
 			if target.Selector != "" {
 				w.Header().Set(HeaderDatastarSelector, target.Selector)
@@ -27991,7 +28311,7 @@ import "github.com/larsartmann/templ-components/utils"
 //
 //	@echarts.SDKScript(echarts.DefaultSDKScriptProps())
 templ SDKScript(props SDKScriptProps) {
-	<script src={ scriptSrc(props) } { utils.ScriptAttrs(props.Nonce)... } if props.ID != "" {
+	<script src={ scriptSrc(props) } { utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))... } if props.ID != "" {
 	id={ props.ID }
 } { props.Attrs... }></script>
 }
@@ -28214,7 +28534,7 @@ func (c *ErrorHandlingConfig) normalize() {
 templ GlobalErrorHandling(cfg ErrorHandlingConfig) {
 	{{ cfg.normalize() }}
 	<div id="tc-error-announcer" aria-live="polite" class="sr-only"></div>
-	<script { utils.ScriptAttrs(cfg.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, cfg.Nonce))... }>
 		(function() {
 			'use strict';
 
@@ -28793,7 +29113,7 @@ templ PolledRegion(props PolledRegionProps) {
 //     endpoint also un-busies the region and leaves the initial content
 //     readable).
 templ polledRegionBusyScript(nonce string) {
-	<script { polledRegionBusyScriptAttrs(nonce)... }>
+	<script { polledRegionBusyScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 		(function() {
 			'use strict';
 			if (window.tcPolledBusyAttached) return;
@@ -29277,15 +29597,19 @@ func requestCancellationValue(c RequestCancellation) RequestCancellation {
 //	        datastar.WithSelector("#metrics"), datastar.WithModeInner())
 //	}
 //
-// # Patched fragments carry no executable scripts
+// # Scripts inside patches execute
 //
-// The runtime inserts patched elements with innerHTML/morph semantics, and
-// script elements inserted via innerHTML are inert — they are NEVER executed.
-// This differs from htmx, which re-evaluates scripts in swapped content. A
-// server patch therefore cannot ship behavior as an inline <script> tag:
-// drive client-side reactions with data-* attributes and expressions on the
-// patched elements instead (bundle-proven fact — see
-// docs/datastar-runtime-facts.md, "Fragments carry no executable scripts").
+// The runtime re-creates every script that arrives in a patch, so an inline
+// <script> in a patch runs whenever the page's CSP allows the element that
+// carries it: always without a CSP (twice in the inner and outer modes), only
+// with the nonce under the demo's nonce-only CSP, with or without the nonce
+// when <html> carries data-nonce. A component whose behaviour lives in a
+// singleton script therefore binds an arrived instance through its rebinder
+// (utils.SingletonScriptComponent), never through the instance's own script.
+// Prefer data-* attributes and expressions on the patched elements for
+// behaviour the server drives; a non-stream patch response must carry a
+// text/html Content-Type, which wire.Handler presets (bundle-proven facts;
+// see docs/datastar-runtime-facts.md, "Scripts inside patches execute").
 //
 // # Client-side filter state
 //
@@ -29695,7 +30019,7 @@ templ LiveRegion(props LiveRegionProps) {
 // clear the busy state too so the static region content stays readable
 // (the global SSEErrorHandling handler announces the failure itself).
 templ liveRegionBusyScript(nonce string) {
-	<script { liveRegionBusyScriptAttrs(nonce)... }>
+	<script { liveRegionBusyScriptAttrs(utils.InlineNonce(ctx, nonce))... }>
 			(function() {
 				'use strict';
 				if (window.tcLiveBusyAttached) return;
@@ -30666,7 +30990,7 @@ func (c *SSEErrorHandlingConfig) normalize() {
 templ SSEErrorHandling(cfg SSEErrorHandlingConfig) {
 	{{ cfg.normalize() }}
 	<div id="tc-datastar-announcer" aria-live="polite" class="sr-only"></div>
-	<script { utils.ScriptAttrs(cfg.Nonce)... }>
+	<script { utils.ScriptAttrs(utils.InlineNonce(ctx, cfg.Nonce))... }>
 		(function() {
 			'use strict';
 			var DURATION = {{ cfg.DurationMS }};

@@ -87,15 +87,19 @@
 //	        datastar.WithSelector("#metrics"), datastar.WithModeInner())
 //	}
 //
-// # Patched fragments carry no executable scripts
+// # Scripts inside patches execute
 //
-// The runtime inserts patched elements with innerHTML/morph semantics, and
-// script elements inserted via innerHTML are inert — they are NEVER executed.
-// This differs from htmx, which re-evaluates scripts in swapped content. A
-// server patch therefore cannot ship behavior as an inline <script> tag:
-// drive client-side reactions with data-* attributes and expressions on the
-// patched elements instead (bundle-proven fact — see
-// docs/datastar-runtime-facts.md, "Fragments carry no executable scripts").
+// The runtime re-creates every script that arrives in a patch, so an inline
+// <script> in a patch runs whenever the page's CSP allows the element that
+// carries it: always without a CSP (twice in the inner and outer modes), only
+// with the nonce under the demo's nonce-only CSP, with or without the nonce
+// when <html> carries data-nonce. A component whose behaviour lives in a
+// singleton script therefore binds an arrived instance through its rebinder
+// (utils.SingletonScriptComponent), never through the instance's own script.
+// Prefer data-* attributes and expressions on the patched elements for
+// behaviour the server drives; a non-stream patch response must carry a
+// text/html Content-Type, which wire.Handler presets (bundle-proven facts;
+// see docs/datastar-runtime-facts.md, "Scripts inside patches execute").
 //
 // # Client-side filter state
 //

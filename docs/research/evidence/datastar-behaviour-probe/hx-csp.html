@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-HX1'; style-src 'unsafe-inline'">
+<meta charset="utf-8">
+<title>htmx 2.0.11: swapped scripts, htmx:load targets, nonce handling</title>
+<script nonce="HX1" src="htmx.min.js"></script>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+<script nonce="HX1">
+const out = [];
+const log = (key, value) => out.push(key + '=' + value);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+document.addEventListener('securitypolicyviolation', (e) => out.push('CSP-VIOLATION ' + e.violatedDirective + ' ' + (e.blockedURI || 'inline')));
+(async () => {
+  try {
+    const targets = [];
+    document.body.addEventListener('htmx:load', (e) => targets.push(e.detail.elt.id || e.detail.elt.tagName));
+    await sleep(200);
+    log('H0_VERSION', htmx.version);
+    log('H1_INIT_LOAD_TARGETS', JSON.stringify(targets));
+    window.__hxProbe = 0;
+    htmx.swap(document.body, '<div id="hx1"><script nonce="HX1">window.__hxProbe = 41<\/script><span id="hx2">child</span></div>', { swapStyle: 'beforeend' });
+    await sleep(300);
+    log('H2_STAMPED_NONCE_SCRIPT_RAN', String(window.__hxProbe));
+    log('H3_LOAD_TARGETS_AFTER_SWAP', JSON.stringify(targets));
+    htmx.swap(document.body, '<div id="hx3"><script>window.__hxProbe = 42<\/script></div>', { swapStyle: 'beforeend' });
+    await sleep(300);
+    log('H4_UNSTAMPED_SCRIPT_BLOCKED_STILL', String(window.__hxProbe));
+    htmx.config.inlineScriptNonce = 'HX1';
+    htmx.swap(document.body, '<div id="hx5"><script>window.__hxProbe = 43<\/script></div>', { swapStyle: 'beforeend' });
+    await sleep(300);
+    log('H5_UNSTAMPED_SCRIPT_WITH_CONFIG_NONCE', String(window.__hxProbe));
+  } catch (err) {
+    out.push('DRIVER-THREW ' + (err && err.message));
+  }
+  document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+})();
+</script>
+</body>
+</html>

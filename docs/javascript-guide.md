@@ -117,7 +117,30 @@ need **per-instance state** (focus trap, previous-focus element). See
 | Works after DOM swaps            | Each component repeats the boilerplate |
 
 **This repo uses 12 singleton guards** across all interactive components (see
-ADR 0005).
+ADR 0005). New script-emitting components do not hand-roll the guard:
+`utils.SingletonScriptComponent(nonce, name, body, errLabel)` owns the page
+guard, the nonce rules, and a shared MutationObserver that replays registered
+rebinders (`__tcRebindRegister(name, fn)`) over every element subtree added
+to the page — so a component that first arrives inside a Datastar patch or an
+htmx swap is bound too, not only at page load (Carousel, RelativeTime,
+Tooltip and CommandPalette are migrated; the migrated set is ratcheted by
+`internal/contract.TestSingletonScriptsArriveThroughTheWriter`). Three rules of
+that contract: a rebinder receives the root of the arrived subtree and
+confines its work to it (a document-wide pass belongs to a timer or the
+initial call, never to the rebinder); the body carries NO function wrapper of
+its own, because the writer puts the whole body inside one function scope, so
+nothing a body declares becomes a page global (`utils.TestSingletonScriptLeaksNoPageGlobal`
+runs a script in node to prove it); and a component that must also react to
+REMOVALS registers `__tcRebindOnRemove(name, fn)`, which the same observer
+calls with the parent an element was removed inside: the arrival rebinder
+alone never sees a patch that only takes elements away. An arrived instance's
+own script element is not what binds it: its body sits behind the page guard,
+and under a nonce-only CSP a fragment script without the nonce never runs
+(`docs/datastar-runtime-facts.md`, "Scripts inside patches execute"). The
+rebinder exists only after the singleton's script has RUN once on the page:
+an instance rendered with the page, or an arriving instance whose own script
+the CSP lets run. A component that arrives before that, with a script the
+CSP blocks, is not bound.
 
 ---
 
@@ -382,7 +405,7 @@ Client-side: `const config = JSON.parse(document.getElementById('page-config').t
 [x] Use templ.WithNonce() middleware to inject nonce via context
 [x] External scripts use layout.Script(nonce, src, attrs)
 [ ] CSP header includes: script-src 'nonce-<random>'
-[ ] If using Alpine.js: add 'unsafe-hashes' or 'unsafe-inline'
+[ ] If using Alpine.js (standard build): add 'unsafe-eval' (Alpine compiles expressions with Function declarations; its official CSP build @alpinejs/csp avoids eval but restricts the expression language)
 [ ] If using htmx hx-on:click: add 'unsafe-eval' (htmx compiles the attribute with the Function constructor)
 ```
 
@@ -391,6 +414,14 @@ Client-side: `const config = JSON.parse(document.getElementById('page-config').t
 > compiles it with the `Function` constructor, so it needs `'unsafe-eval'` instead. Avoid inline
 > handlers entirely if your CSP is strict — use event delegation (Pattern 1) or `addEventListener`
 > via IIFE scripts.
+>
+> **Scripts inside swapped content need no htmx nonce config.** htmx re-creates
+> every `<script>` it swaps in and copies the element's own attributes, so a
+> script your handler stamps with the page nonce (the nonce middleware
+> pattern above) runs after the swap — proven against the pinned 2.0.11
+> bundle. Do NOT set `htmx.config.inlineScriptNonce`: it stamps the page nonce
+> onto EVERY script in EVERY response, including third-party content you never
+> audited, which defeats the nonce's point.
 
 > **Which components need the nonce?** Every inline-script component is
 > inventoried in [docs/nonce-consumers.md](./nonce-consumers.md), and

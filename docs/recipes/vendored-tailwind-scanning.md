@@ -37,6 +37,9 @@ Run `go mod vendor` before Tailwind, then write two native lines:
 /* ... and its stylesheet: theme, component CSS, safelist */
 @import "../vendor/github.com/larsartmann/templ-components/layout/styles/templ-components.css";
 
+/* A companion module you render, here the app shell: its classes as well */
+@source "../vendor/github.com/larsartmann/go-appkit/appshell";
+
 @custom-variant dark (&:where(.dark, .dark *));
 ```
 
@@ -75,8 +78,11 @@ GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync
 ```
 
 `tc css sync` writes five tracked files at the pinned version and stamps each
-with that version, so the next sync refreshes them without asking. `tc css
-check` verifies this layout too.
+with that version, so the next sync refreshes them without asking. A project
+that requires a companion module gets one inventory more per module
+(`appshell-classes.txt` for `github.com/larsartmann/go-appkit/appshell`) and
+the `@source` line that scans it. `tc css check` verifies this layout too,
+companion included; `docs/cli.md` has the commands and their output.
 
 ## What `.gitignore` really does to a scan
 

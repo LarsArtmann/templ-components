@@ -117,7 +117,7 @@ templ Carousel(props CarouselProps) {
 			</div>
 		}
 		if props.Nonce != "" {
-		@utils.ScriptComponent(props.Nonce, carouselJS, "carousel script")
+		@utils.SingletonScriptComponent(props.Nonce, "Carousel", carouselJS, "carousel script")
 		}
 	</div>
 }

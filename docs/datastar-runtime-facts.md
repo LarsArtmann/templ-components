@@ -430,6 +430,14 @@ tokens below are the provable ones (all in `TestPinnedRuntimeBundleContract`):
   log line, no error event. `data-on-click="..."` therefore names an unknown
   plugin `on-click` and is inert markup (this exact spelling shipped in a
   consumer). The only correct spelling is `data-on:click`.
+- **`data-model` does not exist in the pinned runtime** (the string `model`
+  is absent from the 1.0.4 bundle; v1 renamed the plugin to `bind`). An
+  `<input data-model="q">` is inert markup under that silent-drop rule: the
+  signal never changes. The v1 spelling is `data-bind="q"` (or the keyed form
+  `data-bind:q`), proven in the browser on 2026-12-17 — the same input driven
+  through `data-bind` updates the signal and every `data-show`/`data-text`
+  expression that reads it (`visualtest/datastar_helpers_e2e_test.go`). Pre-v1
+  documentation and examples that say `data-model` are the trap.
 - **`data-class` takes an OBJECT of class names to booleans** (same audit):
   with no key the plugin evaluates the expression, iterates the result with
   `for...in`, and splits each key on whitespace; a truthy key adds its
@@ -452,9 +460,15 @@ tokens below are the provable ones (all in `TestPinnedRuntimeBundleContract`):
   signal store at init, which is how a server-rendered component seeds its
   initial state (`datastar.SignalChip`).
 - **In an expression the element is `el`, the event `evt`, the signals `$`**
-  (headless-Chromium probe of the pinned bundle, 2026-12-16; parameters read
+  (headless-Chromium probe of the pinned bundle, 2026-12-16; probe pages,
+  `run.sh` and bundle checksums committed under
+  `docs/research/evidence/datastar-behaviour-probe/`; parameters read
   from the bundle). `$el` is not the element: it reads as a signal named `el`
-  and fails at run time with `$.el.closest is not a function`.
+  and fails at run time with `$.el.closest is not a function`. Property
+  READS on `$el` do not throw (only calls do). `this` is undefined inside
+  expressions: an arrival `data-init` written as `this.dataset.ran=…`
+  threw ("Cannot set properties of undefined") and fail-stopped the rest
+  of the injected fragment; the element is only ever `el`.
 - **Attributes activate on arrival** (same probe): an element inserted with
   `innerHTML` after the runtime was ready got its `data-init`, `data-on:click`,
   per-element `data-on:scroll` and `data-text` applied with no page code.
@@ -474,12 +488,60 @@ tokens below are the provable ones (all in `TestPinnedRuntimeBundleContract`):
   browser-proven by `visualtest.TestDatastarSignalChipBrowser`, which also
   proves the dash spelling stays dead.
 
-## Fragments carry no executable scripts (innerHTML semantics)
+## Scripts inside patches execute
 
-Patched elements arrive through DOM insertion with innerHTML/morph
-semantics: `<script>` tags inside an SSE-delivered fragment are inserted
-into the DOM but NEVER execute (HTML5 spec — script content inserted via
-innerHTML is inert). This differs from htmx, which re-evaluates scripts in
-swapped content by default. Consumers should ship behaviour as page-level
-scripts, `data-on:*` attributes, or Web Components — never inline
-`<script>` inside a Datastar patch fragment.
+**Correction 2026-12-18.** This section used to say that a `<script>` inside a
+patch is inserted but never executes (innerHTML semantics). Measured on the
+pinned v0.8.0 bundle, one fresh tab per cell
+(`visualtest.TestDatastarFragmentScripts`), and read in the bundle: after
+parsing a fragment the runtime re-creates every script that was not present
+at page load (it copies the attributes and the text into a fresh element and
+replaces the node), so a patch script executes whenever the page's CSP allows
+the element that carries it. The same table holds for an SSE event and for a
+non-stream response.
+
+| Page regime                                                                                      | Fragment script   | append, prepend, before, after, replace  | inner, outer             |
+| ------------------------------------------------------------------------------------------------ | ----------------- | ---------------------------------------- | ------------------------ |
+| No CSP                                                                                           | any               | runs once                                | runs twice               |
+| `script-src 'nonce-…' 'unsafe-eval'`, no `data-nonce` (the demo and website regime)              | without the nonce | blocked, one `script-src-elem` violation | blocked, two violations  |
+| same                                                                                             | with the nonce    | runs once                                | runs once, one violation |
+| `script-src 'nonce-…'` with `<html data-nonce>` (the runtime's own CSP mode, no `'unsafe-eval'`) | without the nonce | runs once                                | runs once, one violation |
+| same                                                                                             | with the nonce    | runs once                                | runs twice               |
+
+The second run in the morph modes is the runtime re-creating a node the
+browser has already executed. After a script runs the browser empties its
+`nonce` attribute, so that copy no longer carries the nonce: in the
+nonce-only regime without `data-nonce` it is what the lone violation reports.
+In the runtime's own CSP mode the runtime stamps the page nonce on every
+script it creates, which is why a nonce-less fragment script runs there.
+
+**A non-stream response is applied only when its Content-Type includes
+`text/html`.** The bundle dispatches on it: `text/html` is an element patch,
+`application/json` a signals patch, `text/javascript` a script to run, and
+anything else is read as an event stream and yields nothing. Go sniffs a body
+that does not start with one of the HTML signatures (`<!DOCTYPE`, `<html`,
+`<head>`, `<script>`, `<iframe>`, `<h1`, `<div>`, `<font>`, `<table>`, `<a`,
+`<style>`, `<title>`, `<b>`, `<body>`, `<br>`, `<p>`, `<!--`) as
+`text/plain`, so a fragment that starts with `<span>`, `<ul>`, `<form>`,
+`<section>`, `<nav>`, `<dialog>`, ... is dropped without an error.
+`wire.Handler` therefore presets `Content-Type: text/html; charset=utf-8` on a
+response that carries none (`wire.FragmentContentType`). htmx is immune: it
+overrides the MIME type of every response and never reads it back, and it
+swaps the same `text/plain` fragment.
+
+**What this means for this library:**
+
+- An arrived instance's own `<script>` is not a reliable binder. Whether it
+  runs depends on the page's CSP (a nonce-less one is blocked in the demo
+  regime), and a page-guarded body skips itself on every instance after the
+  first by design. The arrival contract of `utils.SingletonScriptComponent`
+  (one rebinder per page, replayed over every added subtree) binds an arrived
+  component in every regime, with or without a CSP, once the singleton's
+  script has run once on the page: from an instance rendered with the page,
+  or from an arriving instance whose own script the CSP lets run.
+- Never put a nonce'd script into a fragment unless its body is page-guarded:
+  under the demo regime it runs (twice in the morph modes on a page without a
+  CSP), and an unguarded body binds its listeners again on every arrival.
+- No htmx event fires for a Datastar patch, so an `htmx:afterSettle` rebinder
+  alone never sees one.
+- htmx executes a script in swapped content once by default (`allowScriptTags`).

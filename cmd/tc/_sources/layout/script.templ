@@ -18,5 +18,5 @@ import "github.com/larsartmann/templ-components/utils"
 //	@layout.Script(nonce, "/static/app.js", templ.Attributes{"defer": true})
 //	@layout.Script(nonce, "/static/tailwind.min.js", templ.Attributes{"type": "module"})
 templ Script(nonce string, src string, attrs templ.Attributes) {
-	<script src={ src } { utils.ScriptAttrs(nonce)... } { attrs... }></script>
+	<script src={ src } { utils.ScriptAttrs(utils.InlineNonce(ctx, nonce))... } { attrs... }></script>
 }

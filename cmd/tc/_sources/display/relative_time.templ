@@ -33,11 +33,13 @@ type RelativeTimeProps struct {
 	// keeps the exact prior behavior.
 	EmptyText string
 	// AutoRefresh defaults to true — the component injects a singleton script
-	// that uses the native Intl.RelativeTimeFormat API to live-update the text
-	// every 30 seconds. Also listens to htmx:afterSettle so newly-swapped
-	// <time> elements are formatted immediately. This is progressive enhancement:
-	// the server-rendered text is correct without JS; the script just keeps it
-	// fresh. Set to false for static contexts (PDF, email, SEO-only).
+	// (through utils.SingletonScriptComponent) that uses the native
+	// Intl.RelativeTimeFormat API to live-update the text every 30 seconds.
+	// Newly-arrived <time> elements are formatted through the writer's
+	// rebinder registry (the MutationObserver covers htmx swaps AND Datastar
+	// patches). This is progressive enhancement: the server-rendered text is
+	// correct without JS; the script just keeps it fresh. Set to false for
+	// static contexts (PDF, email, SEO-only).
 	AutoRefresh bool
 }
 

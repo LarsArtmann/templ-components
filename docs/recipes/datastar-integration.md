@@ -277,6 +277,25 @@ They work identically in HTMX and Datastar apps:
 Only the `htmx` package's 8 components are HTMX-specific. Replace them with
 their Datastar equivalents as shown above.
 
+**Script-bearing components re-activate on arrival.** Components whose
+behaviour ships as a singleton script (carousel, relative time, tooltip aria
+sync, command palette) bind an instance that first appears inside a patch
+through the script's rebinder: `utils.SingletonScriptComponent` registers one
+rebinder per page and a shared observer replays it over every subtree that is
+added. The page shell renders the script once and a patch carries markup
+only; that is also the requirement: before anything can arrive, the
+singleton's script must have run once on the page, from the shell or from an
+arriving instance whose own script the CSP lets run. An instance that arrives
+before that, with a script the CSP blocks, is not bound. Do not rely on a
+`<script>` inside the patch: Datastar re-creates it
+(twice in the inner and outer modes), but under the demo's nonce-only CSP a
+fragment script without the nonce never runs. The remaining scripts migrate
+under a ratchet (`internal/contract/singleton_script_test.go`). Hand-written
+`data-*` attributes need none of this: attributes activate on arrival. But a
+throwing expression at page load is fail-stop: every later element of the
+document stays unactivated, so exercise each hand-written expression once
+before shipping it ([runtime facts](../datastar-runtime-facts.md)).
+
 ---
 
 ## Coexistence: HTMX + Datastar on the same page

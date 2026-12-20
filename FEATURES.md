@@ -1,6 +1,6 @@
 # Features — templ-components
 
-**Updated:** 2026-12-09 | **Version:** 1.29.0
+**Updated:** 2026-12-19 | **Version:** 1.30.0
 
 A Go component library built on [templ](https://templ.guide) and [Tailwind CSS v4](https://tailwindcss.com) for building server-rendered web applications.
 
@@ -45,17 +45,18 @@ type BaseProps struct {
 
 ### Functions
 
-| Function          | Signature                                               | Purpose                                                                |
-| ----------------- | ------------------------------------------------------- | ---------------------------------------------------------------------- |
-| `Class`           | `(classes ...string) string`                            | Merges Tailwind classes via tailwind-merge-go                          |
-| `CurrentYear`     | `() string`                                             | Current year string                                                    |
-| `Ternary`         | `[T any](bool, a, b T) T`                               | Generic ternary                                                        |
-| `Coalesce`        | `[T comparable](values ...T) T`                         | First non-zero value: the override-or-default idiom in one call        |
-| `Lookup`          | `[K comparable, V any](m map[K]V, key K, fallback V) V` | Generic map lookup with fallback                                       |
-| `EnsureID`        | `(prefix, id string) string`                            | Auto-generates unique ID via crypto/rand if empty                      |
-| `ScriptAttrs`     | `(nonce string) templ.Attributes`                       | Script attribute set with the omit-empty nonce rule (never `nonce=""`) |
-| `ScriptComponent` | `(nonce, script, name string) templ.Component`          | Canonical CSP-safe inline-script writer (nonce escaping + error wrap)  |
-| `DismissScript`   | `() string`                                             | Shared JS for [data-dismiss] click delegation                          |
+| Function                   | Signature                                               | Purpose                                                                                                                             |
+| -------------------------- | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
+| `Class`                    | `(classes ...string) string`                            | Merges Tailwind classes via tailwind-merge-go                                                                                       |
+| `CurrentYear`              | `() string`                                             | Current year string                                                                                                                 |
+| `Ternary`                  | `[T any](bool, a, b T) T`                               | Generic ternary                                                                                                                     |
+| `Coalesce`                 | `[T comparable](values ...T) T`                         | First non-zero value: the override-or-default idiom in one call                                                                     |
+| `Lookup`                   | `[K comparable, V any](m map[K]V, key K, fallback V) V` | Generic map lookup with fallback                                                                                                    |
+| `EnsureID`                 | `(prefix, id string) string`                            | Auto-generates unique ID via crypto/rand if empty                                                                                   |
+| `ScriptAttrs`              | `(nonce string) templ.Attributes`                       | Script attribute set with the omit-empty nonce rule (never `nonce=""`)                                                              |
+| `ScriptComponent`          | `(nonce, script, name string) templ.Component`          | Canonical CSP-safe inline-script writer (nonce escaping + error wrap)                                                               |
+| `SingletonScriptComponent` | `(nonce, name, body, errLabel string) templ.Component`  | Writer for component singleton scripts: page guard, nonce rules, and transport-agnostic arrival through one shared MutationObserver |
+| `DismissScript`            | `() string`                                             | Shared JS for [data-dismiss] click delegation                                                                                       |
 
 ### `utils/format` (display formatting helpers)
 
@@ -572,7 +573,7 @@ _(None currently)_
 - **Theming:** Tailwind v4 `@theme` override support via `templ-components-theme.css`. Components emit standard utility classes (`bg-blue-600`, `text-gray-900`) — consumers override `--color-*` variables to theme globally without touching component code.
 - **CSS delivery:** vendor-complete (ADR-0050). `go mod vendor` ships the library's stylesheet (`layout/styles/`, embedded), so two native Tailwind lines reach every class and the hand-written CSS. `tc css sync` writes stamped tracked copies for builds without a vendor tree; `tc css check` fails on a stale vendor tree, a stale or missing copy, or an entry that reaches nothing. `templates/app.css` is the consumer-owned Tailwind entry. See `docs/tailwind-v4-adoption-guide.md`.
 - **RTL/i18n:** All CSS uses logical properties (`ms-`/`me-`/`ps-`/`pe-`/`inset-s-*`/`inset-e-*`; bare `start-`/`end-` are banned — they compile to physical `left`/`right`). Components auto-mirror in `dir="rtl"` contexts. Keyboard nav (Tabs, Dropdown/ContextMenu, Carousel) swaps ArrowLeft/Right in RTL, resolved from the nearest `dir` attribute (mixed-direction pages work).
-- **Quality Gates (CI + pre-commit):** HTML validation of the full golden corpus via the Nu Html Checker (`scripts/check-html-valid.sh`, 14 documented vnu-snapshot ignore classes); per-package statement coverage floors (`scripts/check-coverage-floors.sh` — floors ratchet up only, never down); the replace-directives tripwire pinning each module's exact go.mod replace set (`scripts/check-replace-directives.sh`, born from the v1.17.0 release race); and the drift-guard test family (component/enum/generated-file/dark-mode/motion-reduce/RTL/container-query counts) enforcing doc/code consistency.
+- **Quality Gates (CI + pre-commit):** HTML validation of the full golden corpus via the Nu Html Checker (`scripts/check-html-valid.sh`, 3 documented ignore classes for the pinned vnu.jar); per-package statement coverage floors (`scripts/check-coverage-floors.sh` — floors ratchet up only, never down); the replace-directives tripwire pinning each module's exact go.mod replace set (`scripts/check-replace-directives.sh`, born from the v1.17.0 release race); and the drift-guard test family (component/enum/generated-file/dark-mode/motion-reduce/RTL/container-query counts) enforcing doc/code consistency.
 
 ---
 

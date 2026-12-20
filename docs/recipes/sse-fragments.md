@@ -73,8 +73,10 @@ source.onopen  = function () { setConnected(true); };
 source.onerror = function () { setConnected(false); };  // banner + auto-reconnect
 ```
 
-**Scripts inside swapped fragments never execute** — the HTML spec skips
-`<script>` content inserted via `innerHTML`. Anything dynamic in a
+**Scripts inside swapped fragments never execute here**: this client assigns
+`innerHTML`, and the HTML spec skips `<script>` content inserted that way (a
+transport runtime does re-create such scripts: htmx on swap, Datastar on every
+patch, see `docs/datastar-runtime-facts.md`). Anything dynamic in a
 fragment must be data (attributes/text), not scripts: timestamps ship
 pre-rendered (`display.RelativeTime` with `AutoRefresh: false`); state
 flags ride `data-*` attributes read by the page controller.

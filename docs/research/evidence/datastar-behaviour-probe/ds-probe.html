@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Datastar 1.0.4 behaviour probe (default eval mode)</title>
+<script type="module" src="datastar.js"></script>
+<style>
+  .dot-active { background: rgb(255, 0, 0); }
+</style>
+</head>
+<body>
+<pre id="out">PENDING</pre>
+
+<!-- S1 image fallback: DOM property assignment from an error listener -->
+<img id="s1" src="data:image/png;base64,AAAA" alt=""
+     data-tc-img-fallback="fallback-ok.png"
+     data-on:error="$el.src = $el.dataset.tcImgFallback">
+
+<!-- S2 dismiss: method chain returning an element, then remove() -->
+<div id="s2wrap" role="alert">
+  <button id="s2btn" data-dismiss data-on:click="$el.closest('[role=alert]').remove()">x</button>
+  <span id="s2txt">alert</span>
+</div>
+<div id="s2bwrap" role="alert">
+  <button id="s2bbtn" data-on:click="$el.parentElement.remove()">x</button>
+</div>
+
+<!-- S5a carousel dot sync, direct Math call -->
+<div id="s5a" data-signals="{idx: 0}" style="width:100px">
+  <div id="s5atrack" style="overflow-x:auto;width:100px;display:flex"
+       data-on:scroll__debounce.100ms="$idx = Math.round($el.scrollLeft / $el.offsetWidth)">
+    <div style="flex:0 0 100px;height:10px">a</div>
+    <div style="flex:0 0 100px;height:10px">b</div>
+    <div style="flex:0 0 100px;height:10px">c</div>
+  </div>
+  <output id="s5aout" data-text="$idx">?</output>
+  <span id="s5adot1" data-class:dot-active="$idx === 1">d1</span>
+</div>
+
+<!-- S5b the same with the pipe form -->
+<div id="s5b" data-signals="{idx: 0}" style="width:100px">
+  <div id="s5btrack" style="overflow-x:auto;width:100px;display:flex"
+       data-on:scroll__debounce.100ms="$idx = $el.scrollLeft / $el.offsetWidth | Math.round()">
+    <div style="flex:0 0 100px;height:10px">a</div>
+    <div style="flex:0 0 100px;height:10px">b</div>
+    <div style="flex:0 0 100px;height:10px">c</div>
+  </div>
+  <output id="s5bout" data-text="$idx">?</output>
+</div>
+
+<!-- S6 tabs-like state: signal, attribute string, visibility -->
+<div id="s6" data-signals="{tab: 'a'}">
+  <button id="s6b" data-on:click="$tab = 'b'"
+          data-attr:aria-selected="$tab === 'b' ? 'true' : 'false'">tab b</button>
+  <div id="s6panel" data-show="$tab === 'b'" style="display:none">panel b</div>
+</div>
+
+<!-- S7 slider sync: input -> signal -> output text -->
+<div id="s7" data-signals="{val: '0'}">
+  <input id="s7in" type="range" min="0" max="10" value="3" data-on:input="$val = $el.value">
+  <output id="s7out" data-text="$val">0</output>
+</div>
+
+<!-- S9 control: the dash spelling names an unknown plugin and must stay inert -->
+<div id="s9" data-on-click="$el.dataset.probe = 'ran'"><button id="s9btn">c</button></div>
+
+<script type="module">
+const out = [];
+const log = (key, value) => out.push(key + '=' + value);
+window.addEventListener('error', (e) => out.push('ERR ' + (e.message || e.type)));
+document.addEventListener('securitypolicyviolation', (e) => out.push('CSP ' + e.violatedDirective + ' ' + e.blockedURI));
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const text = (id) => { const n = document.getElementById(id); return n ? n.textContent.trim() : 'MISSING'; };
+
+try {
+  await sleep(300);
+
+  // S3: arrival AFTER the runtime initialised, inserted with innerHTML (patch semantics).
+  const host = document.createElement('div');
+  host.id = 's3host';
+  host.innerHTML =
+    '<div id="s3" data-signals="{initRan: \'no\', clicked: \'no\', scrolled: \'no\'}">' +
+    '<div id="s3a" data-init="$el.dataset.probe = \'ran\'"></div>' +
+    '<output id="s3bout" data-text="$initRan">?</output>' +
+    '<button id="s3btn" data-on:click="$clicked = \'yes\'">go</button>' +
+    '<output id="s3cout" data-text="$clicked">?</output>' +
+    '<div id="s3scr" style="height:5px;overflow-y:auto" data-on:scroll="$scrolled = \'yes\'"><div style="height:50px">x</div></div>' +
+    '<output id="s3dout" data-text="$scrolled">?</output>' +
+    '</div>';
+  document.body.append(host);
+  await sleep(200);
+  log('S3A_INIT_DOM_ASSIGNMENT', document.getElementById('s3a').dataset.probe || 'none');
+  log('S3B_INIT_VIA_INIT', 'see S3C below');
+  document.getElementById('s3btn').click();
+  await sleep(100);
+  log('S3C_CLICK_ON_ARRIVED', text('s3cout'));
+  const scr = document.getElementById('s3scr');
+  scr.scrollTop = 10;
+  await sleep(200);
+  log('S3D_SCROLL_ON_ARRIVED', text('s3dout'));
+
+  // S2
+  document.getElementById('s2btn').click();
+  document.getElementById('s2bbtn').click();
+  await sleep(100);
+  log('S2A_DISMISS_CLOSEST_REMOVE', document.getElementById('s2wrap') ? 'still-there' : 'removed');
+  log('S2B_DISMISS_PARENT_REMOVE', document.getElementById('s2bwrap') ? 'still-there' : 'removed');
+
+  // S5
+  document.getElementById('s5atrack').scrollLeft = 100;
+  document.getElementById('s5btrack').scrollLeft = 100;
+  await sleep(500);
+  log('S5A_IDX_MATH_CALL', text('s5aout'));
+  log('S5A_DOT1_ACTIVE_CLASS', document.getElementById('s5adot1').classList.contains('dot-active'));
+  log('S5B_IDX_PIPE_FORM', text('s5bout'));
+
+  // S6
+  document.getElementById('s6b').click();
+  await sleep(100);
+  log('S6_ARIA_SELECTED', document.getElementById('s6b').getAttribute('aria-selected'));
+  log('S6_PANEL_DISPLAY', getComputedStyle(document.getElementById('s6panel')).display);
+
+  // S7
+  const input = document.getElementById('s7in');
+  input.value = '7';
+  input.dispatchEvent(new Event('input', { bubbles: true }));
+  await sleep(100);
+  log('S7_OUTPUT_TEXT', text('s7out'));
+
+  // S9 control
+  document.getElementById('s9btn').click();
+  await sleep(100);
+  log('S9_DASH_SPELLING', document.getElementById('s9').dataset.probe || 'none (inert)');
+
+  // S1 (last: give the failed image decode time to raise `error`)
+  log('S1_IMG_SRC', document.getElementById('s1').getAttribute('src'));
+  log('S1_FALLBACK_CONSUMED', document.getElementById('s1').dataset.tcImgFallback || 'still-set');
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

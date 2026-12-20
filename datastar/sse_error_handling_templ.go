@@ -90,7 +90,7 @@ func SSEErrorHandling(cfg SSEErrorHandlingConfig) templ.Component {
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}
-			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(cfg.Nonce))
+			templ_7745c5c3_Err = templruntime.RenderAttributes(ctx, templ_7745c5c3_Buffer, templ_7745c5c3_ElementWriter, "script", utils.ScriptAttrs(utils.InlineNonce(ctx, cfg.Nonce)))
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

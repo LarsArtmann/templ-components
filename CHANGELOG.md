@@ -26,6 +26,72 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   selects and non-supporting browsers keep the text-only body as the
   progressive fallback. `.tc-select` CSS hides the secondary line in the
   closed control.
+- **`navigation.LoadMoreProps.QueryParam`.** Names the query parameter that
+  carries `Cursor`. The zero value keeps `cursor`, so every existing render
+  is byte-identical. A page-number backend can use the same component with
+  `QueryParam: "page"` and a page number as the cursor (`/items?page=3`);
+  other query parameters of the URL are preserved.
+
+### Changed
+
+- **`navigation.LoadMore` keeps an explicit `Wire.Reveal` when
+  `InfiniteScroll` is set.** `InfiniteScroll: true` used to overwrite a
+  consumer's `Wire.Reveal` with the fire-once default, which made
+  `ThresholdPercent` and `EveryEntry` unreachable under the flag. It now
+  defaults only an unset `Reveal`; the zero-value render is unchanged.
+
+### Fixed
+
+- **The demo's "LoadMore (Infinite Scroll)" section infinite-scrolls again.**
+  `examples/demo/navigation_demo.templ` lost `InfiniteScroll: true` on
+  2026-08-17 (`97e7bb0e`) and rendered a plain click button under a caption
+  that promises `hx-trigger="revealed"`. The wrapper now carries the id
+  `demo-load-more-infinite` so a browser test can drive it.
+- **A test name claimed the opposite of the shipped behaviour.**
+  `navigation/loadmore_test.go` had a subtest called "InfiniteScroll is
+  ignored under datastar" while asserting only that htmx attributes are
+  absent. It is renamed and asserts the Datastar `data-on-intersect__once`
+  trigger positively.
+
+### Documented
+
+- **Two recipes disagreed with the code.** `docs/recipes/transport-migration.md`
+  said `InfiniteScroll` "stays htmx-only under `Wire`", which has been false
+  since ADR-0043 (the typed reveal trigger renders `data-on-intersect__once`
+  under Datastar). `docs/recipes/cursor-pagination.md` taught a hand-rolled
+  sentinel instead of the shipped prop. The cursor recipe now uses
+  `InfiniteScroll: true`, names `navigation.EndOfList` as the end marker, and
+  states that the reveal trigger replaces the click trigger
+  (`Wire.Event: wire.EventClick` keeps click as a fallback).
+- **`skill/SKILL.md` carried a stale generated-file count** (139 library
+  files, 148 with the website's 9). The tree tracks 144 and 153.
+
+## [1.30.0] — 2026-12-19
+
+### Added
+
+- **Singleton scripts re-activate on arrived content, on both transports.**
+  `utils.SingletonScriptComponent` is the writer for component singleton
+  scripts: it owns the page guard, the CSP nonce rules, and a shared
+  MutationObserver that replays registered rebinders over every element
+  subtree added to the page. A script-bearing component that first arrived
+  inside a patch could render and stay unbound: an instance's own script is
+  not a dependable binder (under the demo's nonce-only CSP a Datastar
+  fragment script without the nonce never runs, a page-guarded body skips
+  itself on every instance after the first, and the Datastar morph modes run
+  a fragment script twice) and a Datastar patch fires no htmx event. The
+  singleton's script must have run once before: an instance rendered with
+  the page, or an arriving instance whose own script the CSP lets run. An
+  instance that arrives before that, with a script the CSP blocks, is not
+  bound.
+  Carousel, RelativeTime (AutoRefresh), Tooltip (the aria-describedby
+  propagation) and CommandPalette are migrated and drop their
+  htmx:afterSettle-only listeners; a contract ratchet pins the migrated set
+  and holds the remaining htmx subscriptions to a per-event baseline in the
+  two listed files. A rebinder is handed the root of the arrived subtree and
+  confines its work to it, so one large patch costs one pass per subtree,
+  not a document scan per arrived element. New script-emitting components
+  must use the writer (docs/javascript-guide).
 - **Standalone error documents carry their own stylesheet.** `ErrorHandler`
   with `HTMLShell: true` and `WriteNotFound404Document` wrote a complete HTML
   document with no CSS in it, so the page a server actually emitted for an
@@ -59,21 +125,59 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   tag: that pair puts the HTML tokenizer in a state where the element's own
   close tag no longer closes it, and the rest of the page lands inside the
   script. The second refusal is `utils.ErrScriptCommentOpener`; write the
-  opener as `<\!--` or drop it. Every verdict was replayed through headless
+  opener as `<!--` or drop it. Every verdict was replayed through headless
   Chromium; a body that renders today and did not break its element still
   renders.
-- **`navigation.LoadMoreProps.QueryParam`.** Names the query parameter that
-  carries `Cursor`. The zero value keeps `cursor`, so every existing render
-  is byte-identical. A page-number backend can use the same component with
-  `QueryParam: "page"` and a page number as the cursor (`/items?page=3`);
-  other query parameters of the URL are preserved.
+- **`tc css sync` and `tc css check` carry the classes of a companion module,
+  so a shell built with `github.com/larsartmann/go-appkit/appshell` is no
+  longer silently unstyled.** That module keeps the classes of its widgets in
+  an inventory inside its own module (`appshell-classes.txt`). A project
+  that required it got the library's five files from `tc css sync` and a
+  green `tc css check` while its Tailwind build never saw the shell's
+  classes. When `go.mod` requires the companion, `tc css sync` now writes
+  that inventory beside the library files, read from the module as the
+  consumer's own `go.mod` resolves it (`go list -m`, so the sync needs `go`
+  on PATH) and stamped with a first line that names the module and the
+  pinned version, and prints the line the entry still needs,
+  `@source "./appshell-classes.txt";`. `tc css check` verifies it in both
+  layouts: synced, the copy exists, carries the version `go.mod` pins and is
+  scanned by an entry; vendored, an entry scans the companion's vendor
+  directory, with a `go mod vendor` hint when the entry names a directory
+  that is not there. The check compares stamps, never the file's body, so
+  after a companion bump the sync reports `refreshed` even when the bytes
+  did not change; a hand-made copy of the module's file is reported
+  `stamped`, as only the stamp line is added. `tc init` still scaffolds
+  library files only, and a project that requires no companion gets
+  byte-identical sync and check output. The check runs no `go` command. The
+  lines for both layouts are in `docs/cli.md`; nine `Companion` tests in
+  `cmd/tc` pin the behaviour, proven red with the companion table emptied.
 
 ### Changed
 
-- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce
-  attribute code shared by the errorpage document shell and the inline htmx
-  writer is extracted into `utils.NonceAttribute`; two other flagged groups
-  are accepted and recorded in ADR-0009. Same pinned analyzer binary.
+- **A singleton script body no longer carries a function wrapper of its own.**
+  `utils.SingletonScriptComponent` writes every body inside one function
+  scope, so nothing a body declares can become a page global; a body is
+  plain statements. Carousel, RelativeTime, Tooltip and CommandPalette drop
+  their hand-written wrappers. The writer is new in this release, so no
+  consumer changes; a script run in node
+  (`utils.TestSingletonScriptLeaksNoPageGlobal`) proves that only the
+  writer's own names reach the page. The writer also gives a body a removal
+  rebinder, `__tcRebindOnRemove(name, fn)`, which the shared observer calls
+  with the parent an element was removed inside.
+- **`docs/datastar-runtime-facts.md` corrects its fragment-script section.**
+  It said a `<script>` inside a Datastar patch is inserted but never
+  executes. Measured on the pinned bundle (one fresh tab per cell, pinned by
+  `visualtest.TestDatastarFragmentScripts`) and read in its source: the
+  runtime re-creates every script that arrives, so it runs whenever the
+  page's CSP allows the element that carries it. The section now carries the
+  table for a page without a CSP, for the demo's nonce-only CSP and for the
+  runtime's own CSP mode, and the same correction is applied wherever the
+  old claim was repeated.
+- **Clone-gate baseline re-recorded at 144 accepted clone groups (threshold
+  1).** The nonce attribute code shared by the errorpage document shell and
+  the inline htmx writer is extracted into `utils.NonceAttribute`; two other
+  flagged groups are accepted and recorded in ADR-0009. Same pinned analyzer
+  binary.
 
 - **A default `display.Grid` in auto-fit mode no longer emits a `style`
   attribute.** The one literal class now carries the 240px default as the
@@ -86,14 +190,102 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   consumer can pass the width as a literal class of its own instead
   (`[--tc-grid-min:<width>]` in `Class`). The emitted class changed, so
   rebuild your CSS after bumping.
-- **`navigation.LoadMore` keeps an explicit `Wire.Reveal` when
-  `InfiniteScroll` is set.** `InfiniteScroll: true` used to overwrite a
-  consumer's `Wire.Reveal` with the fire-once default, which made
-  `ThresholdPercent` and `EveryEntry` unreachable under the flag. It now
-  defaults only an unset `Reveal`; the zero-value render is unchanged.
+- **HTML validation gate runs one pinned vnu.jar locally and in CI.** The
+  local gate ran nixpkgs' html5validator, which bundles a 2020 build of the
+  Nu Html Checker (vnu 20.6.30), while CI downloaded the current one, so the
+  two gates judged the same markup by opposite rules: the old build demanded
+  `aria-checked` on the `role="switch"` checkbox of `forms.Toggle` and
+  rejected `autocorrect` on `<input>`, the current build forbids the first
+  and accepts the second. Both gates now run the same build, pinned by
+  version in `scripts/vnu-version.txt`: `scripts/check-html-valid.sh`
+  downloads the jar once to `~/.cache/tc/`, refuses any jar that reports a
+  different version (a `VNU_JAR` override included) and explains the fix
+  when upstream moves on. It needs `java` on PATH (`nix shell
+  nixpkgs#jdk`). The two ignore classes that papered over the skew are gone,
+  and the list is re-triaged against the pinned build: only the `hx-*`,
+  `interestfor` and `@scope` body-style rules still match, so the gate reports
+  3 documented ignore classes instead of 21. Component markup is unchanged.
+
+- **Inline scripts resolve the nonce from the request context.** The nine
+  remaining emitters that read the nonce prop alone (`navigation.MobileMenu`,
+  `layout.Script`, `htmx.GlobalErrorHandling`, the eager `htmx.PolledRegion`
+  busy script, `forms.Combobox`, `display.Tabs`, the `datastar.LiveRegion`
+  busy script, `datastar.SSEErrorHandling`, `echarts.SDKScript`) now resolve
+  it like every `utils.ScriptComponent` writer (ADR-0047): an explicit prop
+  wins, a nonce in the request context fills an empty one, and with neither
+  the attribute is still omitted. A page that keeps its nonce in the context
+  (middleware, a document shell such as `errorpage.ErrorHandler`) no longer
+  ships a script without one, which a nonce CSP rejects. Renders without a
+  context nonce are byte-identical.
+
+- **Clone-gate baseline re-recorded at 144 groups at t=1.** The nonce sweep
+  above moved the hash of an already accepted twin pair, the singleton
+  scripts of `display.Tabs` and `forms.Combobox` (ADR-0009). The count did
+  not move: the pair's stale hash left the baseline as the accepted one
+  joined. Same pinned analyzer binary.
+
+### Removed
+
+- **CommandPalette no longer listens for an undocumented `open-restore` event**
+  on its dialog. Nothing in the library ever dispatched it and no document
+  mentioned it, so the listener was unreachable code. To open a palette from
+  your own script, click its `[data-tc-palette-open]` trigger or dispatch
+  `tc-palette-open` on the dialog; both run the palette's own opener, which
+  resets the query and selects the first item before the dialog shows. A
+  bare `showModal()` skips that reset and is not the palette's opener.
 
 ### Fixed
 
+- **A palette opened with its Cmd/Ctrl+K hotkey now starts like one opened
+  with the trigger, and the hotkey works on a palette that arrived in a
+  patch.** The hotkey showed the dialog directly: the first Enter had no
+  active item to activate until something was typed, and a reopen kept the
+  previous query in the input. The hotkey, the trigger and a consumer's
+  `tc-palette-open` event now run the same opener. The hotkey opens a closed
+  palette and leaves an open one alone, so pressing it again while typing
+  does not cost the query. The palette script is a singleton written through
+  `utils.SingletonScriptComponent` (see Added): a palette that first arrives
+  inside a Datastar patch or an htmx swap is bound by its rebinder, where its
+  own script used to be the only binder and, under a nonce-only CSP, never
+  ran. Browser-proven three ways: on a page with a nonce-only CSP and on one
+  without, each with a palette present at page load, and on a page with a
+  nonce-only CSP whose first palette arrives with the page's nonce on its
+  own script. Each arm proves its premise first: whether the fragment's
+  script ran and whether the singleton had. Not covered, because it does
+  not work: a page whose first palette arrives with a script the CSP blocks.
+- **A palette's built-in trigger opens its own palette.** On a page with two
+  palettes a trigger opened both dialogs: each palette's script bound every
+  trigger on the page to its own opener. The trigger now names its dialog
+  (`data-tc-palette-open="<dialog id>"` and `aria-controls`) and calls that
+  palette's opener. A consumer's own element carrying `data-tc-palette-open`
+  without a value opens every bound palette, as it did on a single-palette
+  page. Browser-proven with two palettes.
+- **Enter in a palette activates only an option that is on screen.** When a
+  patch replaced the options of an open palette, the palette's selection
+  stayed on a node that had left the page: Enter was swallowed and nothing
+  was activated. The arrival rebinder now re-selects the first visible option
+  of an open palette whose selected option was replaced, and Enter and the
+  arrow keys check the selection against the current options before they use
+  it. Browser-proven with a patch that replaces the list while the palette is
+  open.
+- **Selecting an option with Enter closes the palette for good.** In a
+  palette opened from its trigger button, Enter on an option closed the
+  dialog and reopened it at once: closing a dialog returns focus to the
+  control that opened it, and the keypress that follows the Enter keydown
+  clicked that button. The rest of that one key press is now swallowed on
+  the page; focus still returns to the trigger, and the next Enter is the
+  button's own. Reproduced on master before this change and browser-proven
+  after it.
+- **`wire.Handler` presets `Content-Type: text/html; charset=utf-8` on a
+  response that carries none.** The wrapped handler answers with an HTML
+  fragment. Without a Content-Type Go sniffs the body, and a fragment that
+  starts with an element outside the HTML sniff list (`<span>`, `<ul>`,
+  `<form>`, `<section>`, `<nav>`, `<dialog>`) leaves as `text/plain`: htmx
+  swapped it anyway (it overrides the MIME type), the Datastar runtime
+  dropped the patch without an error, because it applies a non-stream
+  response only when the Content-Type includes `text/html` (read from the
+  pinned bundle and measured in headless Chromium). A handler that sets its
+  own Content-Type keeps it. The constant is `wire.FragmentContentType`.
 - **`icons.NameIsValid` accepts the alias names.** `icons.HandThumbUp`,
   `icons.ArrowPath` and `icons.Bars3` render like any other icon, but a
   validator built on `NameIsValid` rejected them as unknown: the predicate
@@ -103,8 +295,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   to keep it that way. `AllIconNames` is unchanged and still lists one
   canonical name per icon (the icon count is derived from it); its doc now
   says that alias names are valid inputs without being listed.
-### Fixed
-
 - **`display.SearchResults` is a named landmark.** Its root element now
   carries `role="region"` next to the `aria-label` it always rendered.
   An `aria-label` on a `<div>` without a role is invalid HTML (the
@@ -117,30 +307,61 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `Function` constructor (read from the pinned 2.0.11 bundle), so it needs
   `'unsafe-eval'`; the hash source covers native inline handlers such as
   `onclick` only. Following the old line weakened a nonce CSP without making
-  `hx-on` work.
-- **The demo's "LoadMore (Infinite Scroll)" section infinite-scrolls again.**
-  `examples/demo/navigation_demo.templ` lost `InfiniteScroll: true` on
-  2026-08-17 (`97e7bb0e`) and rendered a plain click button under a caption
-  that promises `hx-trigger="revealed"`. The wrapper now carries the id
-  `demo-load-more-infinite` so a browser test can drive it.
-- **A test name claimed the opposite of the shipped behaviour.**
-  `navigation/loadmore_test.go` had a subtest called "InfiniteScroll is
-  ignored under datastar" while asserting only that htmx attributes are
-  absent. It is renamed and asserts the Datastar `data-on-intersect__once`
-  trigger positively.
-
-### Documented
-
-- **Two recipes disagreed with the code.** `docs/recipes/transport-migration.md`
-  said `InfiniteScroll` "stays htmx-only under `Wire`", which has been false
-  since ADR-0043 (the typed reveal trigger renders `data-on-intersect__once`
-  under Datastar). `docs/recipes/cursor-pagination.md` taught a hand-rolled
-  sentinel instead of the shipped prop. The cursor recipe now uses
-  `InfiniteScroll: true`, names `navigation.EndOfList` as the end marker, and
-  states that the reveal trigger replaces the click trigger
-  (`Wire.Event: wire.EventClick` keeps click as a fallback).
-- **`skill/SKILL.md` carried a stale generated-file count** (139 library
-  files, 148 with the website's 9). The tree tracks 144 and 153.
+  `hx-on` work. The Alpine clause is now separate and verified: the standard
+  Alpine build compiles expressions with `Function` declarations (also
+  `'unsafe-eval'`), and Alpine's official CSP build (`@alpinejs/csp`) is the
+  no-eval alternative with a restricted expression language. The guide also
+  gained the htmx fragment-script facts: a swapped-in script runs when your
+  handler stamps it with the page nonce, and `htmx.config.inlineScriptNonce`
+  must stay off (it hands the page nonce to every script in every response).
+- **`tc css check` no longer passes a scan of another module's directory.**
+  An entry whose only line into the vendor tree named another module
+  (`@source "../vendor/github.com/a-h/templ";`, say) was taken as scanning
+  the library, because any directory under a vendor tree whose
+  `modules.txt` lists the library counted as the library's own; the page
+  rendered unstyled behind a green gate. The library's directory is now the
+  one `modules.txt` names for it, or one above it, so the check fails and
+  names the line to add, and the vendor tree's version is no longer reported
+  as matching when nothing of it is scanned.
+- **An entry that scans a vendor tree missing from disk is told to run
+  `go mod vendor`.** `@source "../vendor";` — the whole tree, or the
+  namespace directory above the library — passed the library scan on the
+  word of `modules.txt` alone while the module directories were gone, and
+  with the vendor directory itself missing the check fell back to the synced
+  layout's report and advised a sync. Both scans, the companion's included,
+  now fail with `run ` + "`go mod vendor`" + ` before Tailwind`.
+- **The zoom reflow and touch-target audits no longer read an unstyled page
+  as a violation.** Both probes ran 200 ms after the body was ready, which
+  says nothing about the stylesheet: under load Chromium now and then
+  aborts the request for the demo stylesheet, and the reflow audit then
+  reported 45-415px of horizontal overflow on a different route in each
+  run. Both audits now wait for the load event and for a stylesheet with
+  readable rules, block the Google Fonts CDN as every pixel path does, and
+  load a page whose stylesheet request was aborted once more. A reflow
+  finding names the layout state it was measured in.
+- **A palette's selection stays honest while patches change it.** Three
+  patch shapes left it wrong, each now proven in the browser
+  (`visualtest/command_palette_patch_e2e_test.go`): an option that arrived
+  inside a group the filter had hidden became the selection, so Enter
+  could activate an option that was not on screen (an option is selectable
+  only when neither it nor its group is hidden); a patch that replaced the
+  input left the new input without `aria-activedescendant` until the next
+  arrow key; and a patch that only removed the selected option left the
+  input pointing at the option that left, because no element arrived for
+  the rebinder (a removal rebinder now moves the selection to the first
+  option on screen).
+- **The trigger of a palette that left the page opens nothing.** A built-in
+  trigger (`data-tc-palette-open="<dialog id>"`) whose dialog a patch had
+  removed fell through to the untargeted broadcast and opened every other
+  palette on the page.
+- **A held Enter no longer reopens the palette it just closed.** Selecting
+  an option with Enter closes the palette and returns the focus to its
+  trigger, and the rest of that key press is swallowed so it cannot click
+  the trigger. The swallow ended on the first key repeat of a held key, and
+  the key press after that reopened the palette; it now lasts until the key
+  is released. A key up of another key (Shift let go after a Shift+Enter)
+  does not end it, and a fresh press of the same key ends it should its
+  key up never reach the page.
 
 ## [1.29.0] — 2026-12-09
 

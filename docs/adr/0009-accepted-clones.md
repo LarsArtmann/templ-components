@@ -7,8 +7,8 @@ promoted after two consecutive green advisory runs): the `clone-gate` CI job
 installs art-dupl at the baseline-pinned rev and fails on any group outside
 the baseline. The analyzer supply is RATIFIED as `scripts/pinned-art-dupl.sh`
 (TODO #447) — local twin of the CI install, same rev, asserted in lockstep by
-`scripts/check-dupl-pin.sh` (run in the Lint job + `ci-repro --lint`). The
-advisory lane in `scripts/ci-repro.sh` stays as the pre-push mirror and logs
+`scripts/check-dupl-pin.sh` (run in the Lint job + `ci-repro --lint`). The lane in `scripts/ci-repro.sh` is BLOCKING since 2026-12-16: it is the
+pre-push mirror and logs
 the binary version beside the baseline `recordedAt` (TODO #450). Re-record
 ritual after a deliberate analyzer bump: triage new groups → update this ADR →
 re-record with the SAME binary → update `PINNED_REV` + the CI install rev in
@@ -934,3 +934,14 @@ nonce)` (ADR-0047 adoption). ACCEPT. (3) `icons/animation.go` vs
 resolving an icon name (#107): one lookup, two callers in different files.
 ACCEPT. Re-recorded with the SAME pinned binary
 (`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (143 + 2 accepted - 1 extracted).
+
+**DONE 2026-12-15 (TODO 520 nonce sweep):** the blocking gate flagged ONE
+new group on PR #118 — `display/tabs.templ:207-244` vs
+`forms/combobox.templ:134-291`: the `tcTabsAttached` and `tcComboboxAttached`
+singleton scripts, a pre-existing accepted twin pair (the singleton-script
+class of entry 21) whose hash moved when both opening lines became
+`utils.ScriptAttrs(utils.InlineNonce(ctx, props.Nonce))` (ADR-0047
+adoption). ACCEPT. Re-recorded with the SAME pinned binary
+(`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (144 - 1 stale hash
+of the same pair + 1 accepted; the count did not move). Gate green
+(`Found total 0`).

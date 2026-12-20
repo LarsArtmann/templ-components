@@ -41,9 +41,11 @@ tc init
 ```
 
 `app.css` is yours: point its two `@source` lines at your own templates. The
-other five are library-owned (see `tc css`). This starter is the synced layout;
-if `go mod vendor` runs before Tailwind in your build, you need no copies at
-all (`tc css check` below names the two lines for that).
+other five are library-owned (see `tc css`). `tc init` scaffolds library files
+only: a project that requires the appshell companion (see `tc css sync`) gets
+its class inventory from `tc css sync`, never from here. This starter is the
+synced layout; if `go mod vendor` runs before Tailwind in your build, you need
+no copies at all (`tc css check` below names the lines for that).
 
 ### `tc ls`
 
@@ -171,18 +173,48 @@ GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync
 #   @import "./templ-components.css";
 ```
 
-`go get` updates the Go code only. Re-run the sync after every library bump.
-Each written file carries a first-line stamp naming the version it came from,
-so the next sync refreshes it without asking. A differing copy WITHOUT a
-stamp may hold your own rules and is kept: move those rules to a stylesheet of
-your own, then re-run with `--force`.
+When `go.mod` also requires `github.com/larsartmann/go-appkit/appshell` — the
+app shell built on this library, the one companion `tc` knows — the same run
+writes its class inventory beside the library files and, after the library's
+own hint block, prints the third line the entry needs:
+
+```bash
+GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css sync
+# tc: wrote css/templ-components-classes.txt
+# ...
+# tc: wrote css/appshell-classes.txt
+# tc css: css/app.css does not scan the classes of github.com/larsartmann/go-appkit/appshell yet; add these lines to it:
+#   @source "./appshell-classes.txt";
+```
+
+The inventory is read from the companion module as YOUR module resolves it
+(`go list -m`): the sync itself needs `go` on PATH and the module downloaded
+(`go mod download`), and a `replace` wins. A project that requires no
+companion gets none of this: its sync prints what it always did. The copy's
+first line is a stamp of its own,
+`# tc:sync github.com/larsartmann/go-appkit/appshell v0.1.1 (…)`, naming the
+module as well as the version `go.mod` pins.
+
+`go get` updates the Go code only. Re-run the sync after every bump, the
+companion's included. Each written file carries a first-line stamp naming the
+version it came from, so the next sync refreshes it without asking — one verb
+per file: `wrote`, `kept`, `refreshed` (a stamped copy that no longer matches
+what `go.mod` pins; the companion's even when its bytes did not change, for
+the check below compares stamps, never the file's body) and `stamped` (a copy
+you made by hand from the module's file, as its header suggests: identical
+but for the stamp line, so only the stamp is added). A differing copy WITHOUT
+a stamp may hold your own rules and is kept: move those rules to a stylesheet
+of your own, then re-run with `--force`.
 
 When `go mod vendor` runs before Tailwind, skip this command: the vendor tree
-already carries the library, and two native lines reach it:
+already carries the library — the companion too, when `go.mod` requires it —
+and native lines reach them:
 
 ```css
 @source "../vendor/github.com/larsartmann/templ-components";
 @import "../vendor/github.com/larsartmann/templ-components/layout/styles/templ-components.css";
+/* only when go.mod requires the appshell companion: */
+@source "../vendor/github.com/larsartmann/go-appkit/appshell";
 ```
 
 ### `tc css check`
@@ -206,15 +238,41 @@ GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css check
 #   [pass] go.mod pin equals this tc (v1.27.2)
 #   [FAIL] vendor tree matches the go.mod pin (v1.27.0 vs v1.27.2)
 #          fix: run `go mod vendor`: the vendor tree was not refreshed after the bump
-#   [pass] a Tailwind entry scans the library sources (../vendor/github.com/larsartmann/templ-components)
+#   [pass] a Tailwind entry scans the library sources (vendor/github.com/larsartmann/templ-components)
 #   [pass] a Tailwind entry imports the library stylesheet
 # result: 1 check(s) FAILED; see the fix hints above
 ```
 
-A missing stylesheet raises nothing on its own: the page just renders
-unstyled. That is what this check is for. `--dir DIR` names where the synced
-files live, `--css PATH` one Tailwind entry to inspect instead of every
-discovered one.
+When `go.mod` requires the appshell companion, its classes take one line more
+per layout — and the check still runs no `go` command, so it works where the
+CSS compiles:
+
+- **Vendored**: a Tailwind entry scans the companion's vendor directory, and
+  passes as `a Tailwind entry scans the vendor directory of github.com/larsartmann/go-appkit/appshell`.
+- **Synced**: the copied inventory is present and stamped with the version
+  `go.mod` pins, and passes as
+  `appshell-classes.txt (css/appshell-classes.txt) matches the go.mod pin (github.com/larsartmann/go-appkit/appshell v0.1.1)`;
+  a missing, unstamped or stale one fails with the hint to run `tc css sync`.
+  A Tailwind entry scans it:
+  `a Tailwind entry scans appshell-classes.txt (github.com/larsartmann/go-appkit/appshell)`.
+
+```bash
+GOFLAGS=-mod=mod go run github.com/larsartmann/templ-components/cmd/tc css check
+# tc css check: templ-components stylesheet delivery
+#   ...
+#   [FAIL] a Tailwind entry scans the vendor directory of github.com/larsartmann/go-appkit/appshell
+#          fix: @source "../vendor/github.com/larsartmann/go-appkit/appshell"; (when `go mod vendor` runs before Tailwind)
+# result: 1 check(s) FAILED; see the fix hints above
+```
+
+When the entry already carries that line but the directory does not (it was
+written before `go mod vendor` ran), the same check fails with a hint to run
+`go mod vendor` before Tailwind.
+
+A missing stylesheet — or an inventory no entry scans — raises nothing on its
+own: the page, or the shell around it, just renders unstyled. That is what
+this check is for. `--dir DIR` names where the synced files live, `--css PATH`
+one Tailwind entry to inspect instead of every discovered one.
 
 ## Why use this?
 

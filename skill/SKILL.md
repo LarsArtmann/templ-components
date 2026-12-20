@@ -35,7 +35,7 @@ Bundled references (read on demand, not upfront):
 
 > Count-bearing cells in this file are WRITTEN by `go run ./tools/countgen/cmd/countgen -w` and VERIFIED by `utils.TestDocsCountDrift`; semantics live in `docs/count-definitions.md`.
 
-Released API: **v1.29.0**. The catalogue tracks the source tree, so a component can appear here before it reaches your pin — and names are exported from the package named in the per-package index (`FilterBar` is `forms.FilterBar`, not `display`). If a name is undefined on your pin, bump the pin before hand-rolling.
+Released API: **v1.30.0**. The catalogue tracks the source tree, so a component can appear here before it reaches your pin — and names are exported from the package named in the per-package index (`FilterBar` is `forms.FilterBar`, not `display`). If a name is undefined on your pin, bump the pin before hand-rolling.
 
 143 components across 11 packages (nine counted templ packages, plus `utils` and `icons`)
 
@@ -125,7 +125,10 @@ module supplies the CSP-safe wrapper plus the dark-mode bridge (ADR-0031, tier 2
 
 `BaseProps` (embed in every props struct), `ComponentProps`, `Class` (tailwind-merge),
 `Lookup`, `Ternary`, `Coalesce` (first non-zero value), `EnsureID`, `ScriptAttrs`,
-`ScriptComponent`, `ModuleScriptComponent` (its `<script type="module">` twin), `Version`.
+`ScriptComponent`, `ModuleScriptComponent` (its `<script type="module">` twin), `SingletonScriptComponent`
+(the writer for component singleton scripts: page guard + arrival rebinding), `InlineNonce`
+(nonce resolution: explicit prop, then request context, then empty), `NonceAttribute`
+(for raw-text `<script>`/`<style>` tags, same omit-empty rule), `Version`.
 Sub-packages: `utils/format` (`Bytes`, `CompactDuration`, `ClockDuration`, `Percent`,
 `StringOrDash`, `CompactCount`), `utils/wire` (transport-agnostic wiring, ADR-0036),
 `utils/svg`, `utils/tone`, `utils/cdn`, `utils/golden`.
@@ -233,7 +236,7 @@ done
 (cd visualtest && GOWORK=off go test ./...)   # compile check; `nix run .#visual` for real runs
 
 # Pre-push CI reproduction (read the VERDICT line, then push immediately)
-scripts/ci-repro.sh --lint --css --website
+scripts/ci-repro.sh --lint --css --html --website
 ```
 
 `nix run .#test` runs `go test ./... -count=1 -race` from the repo root: fast and useful, but
@@ -407,6 +410,8 @@ enforcement layer.
   runtime (the scanner cannot see the token), and put peer-dependent classes on a SIBLING of
   `.peer` (`peer-checked:*:inset-s-N` for nested targets).
 - **CSP nonce:** every inline script renders through `utils.ScriptComponent` (omit-empty rule);
+  a component singleton script through `utils.SingletonScriptComponent` (page guard + arrival
+  rebinding; guard: `TestSingletonScriptsArriveThroughTheWriter`);
   external scripts through `layout.Script`. New script emitters join
   `integration.TestNoEmptyNonceAttribute` + `TestEmptyNonceStillRendersScripts`.
 - **RTL:** logical properties only (`ms-/me-/ps-/pe-/inset-s-*/inset-e-*/text-start/border-s-/border-e-`);

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-nonce="PROBE1">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'nonce-PROBE1'; style-src 'unsafe-inline'; img-src data: file:">
+<title>Datastar 1.0.4 behaviour probe, CSP mode (data-nonce, no unsafe-eval)</title>
+<script nonce="PROBE1">
+  window.__probeClicks = 0;
+  window.__probeClick = () => { window.__probeClicks += 1; };
+</script>
+<script type="module" nonce="PROBE1" src="datastar.js"></script>
+</head>
+<body data-class:dark="$dark === true" data-signals="{dark: false}">
+<pre id="out">PENDING</pre>
+<div id="s2wrap" role="alert">
+  <button id="s2btn" data-on:click="el.closest('[role=alert]').remove()">x</button>
+</div>
+<button id="s11" data-on:click="__probeClick()">helper</button>
+<button id="s18" data-on:click="$dark = !$dark">theme</button>
+<script type="module" nonce="PROBE1">
+const out = [];
+const log = (key, value) => out.push(key + '=' + value);
+window.addEventListener('error', (e) => out.push('ERR ' + String((e.error && e.error.message) || e.message).split('\n')[0]));
+document.addEventListener('securitypolicyviolation', (e) => { if (e.violatedDirective.startsWith('script')) out.push('CSP-VIOLATION ' + e.violatedDirective); });
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const byId = (id) => document.getElementById(id);
+const text = (id) => { const n = byId(id); return n ? n.textContent.trim() : 'MISSING'; };
+try {
+  await sleep(300);
+  log('HTML_DATASTAR_ATTRIBUTES', JSON.stringify([...document.documentElement.attributes].filter((a) => a.name.startsWith('data-')).map((a) => a.name)));
+  const host = document.createElement('div');
+  host.innerHTML = `
+    <div id="s3" data-signals="{clicked: 'no'}">
+      <div id="s3a" data-init="el.dataset.probe = 'ran'"></div>
+      <button id="s3btn" data-on:click="$clicked = 'yes'">go</button>
+      <output id="s3cout" data-text="$clicked">?</output>
+      <img id="s1late" src="data:image/png;base64,AAAA" alt="" data-tc-img-fallback="late-ok.png"
+           data-on:error__once="el.src = el.dataset.tcImgFallback">
+    </div>`;
+  document.body.append(host);
+  await sleep(200);
+  log('S3A_INIT_DOM_ASSIGNMENT', byId('s3a').dataset.probe || 'none');
+  byId('s3btn').click();
+  await sleep(100);
+  log('S3C_CLICK_ON_ARRIVED', text('s3cout'));
+  log('S1_LATE_IMG_SRC', byId('s1late').getAttribute('src'));
+  byId('s2btn').click();
+  byId('s11').click();
+  byId('s18').click();
+  await sleep(100);
+  log('S2A_DISMISS_CLOSEST_REMOVE', byId('s2wrap') ? 'still-there' : 'removed');
+  log('S11_PAGE_HELPER_CALLS', String(window.__probeClicks));
+  log('S18_BODY_HAS_DARK_CLASS', document.body.classList.contains('dark'));
+} catch (err) {
+  out.push('DRIVER-THREW ' + (err && err.message));
+}
+document.getElementById('out').textContent = 'OUT\n' + out.join('\n') + '\nEND';
+</script>
+</body>
+</html>

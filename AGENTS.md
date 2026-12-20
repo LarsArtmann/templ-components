@@ -31,8 +31,10 @@ for mod in utils icons errorpage charts/echarts datastar htmx; do (cd "$mod" && 
 # RITUAL (M03): never push on a "should be green" — run this at the exact commit about to be
 # pushed, read "VERDICT: PASS (exit 0)", then push IMMEDIATELY (the daemon races commits onto
 # master between verify and push — re-verify the new tip if `git status -sb` moved). A bare
-# "tests pass" is not a verdict; green must name its lanes.
-scripts/ci-repro.sh --lint --css --website
+# "tests pass" is not a verdict; green must name its lanes — `--html` included: CI's HTML job
+# downloads the LATEST Nu Html Checker, so the day upstream ships a release the pin
+# (`scripts/vnu-version.txt`) fails every PR (2026-12-17): re-triage, bump the pin, rerun.
+scripts/ci-repro.sh --lint --css --html --website
 
 # Library coverage — TWO numbers, never quote raw as "the library's coverage".
 # Figures are single-sourced in scripts/coverage-baseline.txt (regenerate with
@@ -156,7 +158,7 @@ This is a templ LIBRARY: the module proxy serves tagged source as-is and never r
 
 ## CI & Tooling Gotchas
 
-- **HTML validation gate:** `scripts/check-html-valid.sh` (W3C vnu; local html5validator or CI vnu.jar — ignore regexes match BOTH quote styles; prune the ignore list when nixpkgs vnu updates; the two snapshots disagree BOTH directions — a local-only flag may be a documented ignore, a CI-only catch is a real fix). Real rules fixed forward, not ignored: `aria-expanded` prohibited next to `popovertarget`; `aria-label` invalid on roleless generic elements.
+- **HTML validation gate:** `scripts/check-html-valid.sh` (W3C vnu; one pinned jar, `scripts/vnu-version.txt`, for local and CI). Real rules fixed forward, not ignored: `aria-expanded` prohibited next to `popovertarget`; `aria-label` invalid on roleless generic elements.
 - **Workflow-YAML edits:** local actionlint silently SKIPS its embedded shellcheck pass without a shellcheck binary on PATH — CI-parity check: `nix shell nixpkgs#actionlint nixpkgs#shellcheck -c actionlint`.
 - **`.gitignore`:** a blanket `build/` rule MUST carry `!website/internal/build/` — CI failing on a package your tree has with clean `git status` ⇒ check `git status --ignored`.
 - **Replace directives are machine-guarded:** `scripts/check-replace-directives.sh` pins the exact set per module (pre-commit Guard 5b + CI) — a daemon race that strips them after a release fails in <50ms (charts/echarts needs `../../utils` — nested one level deeper).
@@ -167,6 +169,7 @@ This is a templ LIBRARY: the module proxy serves tagged source as-is and never r
 - **Docker:** `go mod download` needs ALL sub-module go.mods copied into the stage first (root `replace`s them).
 - **Visual env:** pure fontconfig pin only (never `makeFontsConf`); stale cache: `rm -rf /tmp/tc-visualtest-fontconfig-cache`; route goldens MUST pin the theme (unpinned "light" captures silently render DARK). **External webfonts are BLOCKED in every pixel-comparison path** (`visualtest/external_fonts.go`: Google Fonts CDN + `document.fonts.ready` wait) — the demo links Inter/JetBrains Mono/Space Grotesk with `display=swap`, so without the block goldens depend on CDN reachability and flake at ~1% on a shifting subset of routes. Never remove the block; capture determinism comes from the system faces the fontconfig pin provides.
 - **BuildFlow:** `workspace/pseudo-version-hygiene` preflight is a KNOWN FALSE POSITIVE here (sibling pins ride release versions by policy — do NOT zero them). Not skipped: `go-structure-linter`, `go-version-auto-configure` (`respect_patch_floor: true`), `eslint-fix` (auto-deferred, no eslint), `nix-build` (goimports runs via the offline wrapper — any treefmt formatter shelling to `go` MUST too). Stale binaries keep regenerating `cmd/tc/_sources` strays — reinstall, the guard cleans at next commit.
+- **Isolated-worktree recipe for a blocked main checkout (2026-12-17):** when foreign residue (another session's pin sync in every `go.mod`, css-companion WIP) makes the version guard refuse EVERY commit, do NOT restore or stash it — `git worktree add ~/.cache/worktrees/<name> -b <branch> origin/master`, cherry-pick your commits, move the uncommitted work with `git diff HEAD -- <own paths> > mine.patch` plus an untracked tarball, and commit there (the daemon watches the main checkout only). Two guards met on the way: the pre-commit lane enforces **350 lines max per Go file** (split a test harness from its tests), and `templates/templ-components-classes.txt` is a source SNAPSHOT — after the LAST Go/templ edit run `cd utils && go test -run TestClassInventoryFreshness .` (the first run fails and rewrites it), then copy it over `cmd/tc/_sources/starter/templ-components-classes.txt`.
 - **NEVER patch Go/test code via python heredocs** (escaping mangled code 5+ times) — use the edit/multiedit tools; shell one-liners only for docs tables and mechanical count updates, then verify with `git diff`.
 - **Go directives: workspace-wide LOCKSTEP,** bare `go 1.27` in go.work + all 9 modules, same spelling (mixed spellings kill workspace builds). Bump go.work + all modules + `nixpkgs-go` pin + golangci-lint pin (≥ v2.14.0; ≤ v2.13.2 panics on Go 1.27) + CI `go-version` + demo Dockerfile `golang:` image in ONE commit. Guards: `TestGoDirectiveSkew`/`TestGoWorkDirectiveMatchesRootGoMod`/`TestGoDirectivesAlignAcrossWorkspace` (history: `docs/agent-context-history.md#go-directives`).
 - **`encoding/json/v2` does NOT sort map keys** (v1 did) — deterministic JSON from maps needs sorted keys or structs; a generated file whose import differs from its `.templ` source is DRIFT.
