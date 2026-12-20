@@ -98,7 +98,11 @@ func TestLoadMoreInfiniteScrollKeepsExplicitReveal(t *testing.T) {
 		output := utils.Render(t, LoadMore(LoadMoreProps{
 			Endpoint:       "/items",
 			InfiniteScroll: true,
-			Wire:           &wire.Action{Transport: wire.TransportDatastar, URL: "/items", Reveal: &wire.Reveal{ThresholdPercent: 50}},
+			Wire: &wire.Action{
+				Transport: wire.TransportDatastar,
+				URL:       "/items",
+				Reveal:    &wire.Reveal{ThresholdPercent: 50},
+			},
 		}))
 		utils.AssertContains(t, output, "data-on-intersect__once__half=")
 		utils.AssertNotContains(t, output, "data-on-intersect__once=\"@get")

@@ -136,20 +136,20 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 
 #### `navigation` — 12 components
 
-| Component          | Signature                                               | One-liner                                                                                                   |
-| ------------------ | ------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `Nav`              | `Nav(props NavProps)`                                   | Full nav bar — brand, links, right items slot, mobile menu, `ContainerAware` (hamburger by container width) |
-| `SimpleNav`        | `SimpleNav(props SimpleNavProps)`                       | Simplified nav — text brand, links, `RightItems` slot                                                       |
-| `NavLink`          | `NavLink(props NavLinkProps, currentPath string)`       | Single nav link with active detection                                                                       |
-| `MobileNavLink`    | `MobileNavLink(props NavLinkProps, currentPath string)` | Mobile menu link                                                                                            |
-| `MobileMenu`       | `MobileMenu(links, currentPath, nonce, menuID)`         | Responsive mobile menu                                                                                      |
-| `MobileMenuToggle` | `MobileMenuToggle(show bool, menuID string)`            | Hamburger toggle button                                                                                     |
-| `Pagination`       | `Pagination(props PaginationProps)`                     | Page-number pagination — ellipsis, prev/next, SEO rel, `ContainerAware`                                     |
-| `Breadcrumbs`      | `Breadcrumbs(props BreadcrumbsProps)`                   | Breadcrumb trail — separator, JSON-LD                                                                       |
-| `SidebarNav`       | `SidebarNav(props SidebarNavProps)`                     | Vertical sidebar — brand, icon+label items, footer slot                                                     |
+| Component          | Signature                                               | One-liner                                                                                                                                               |
+| ------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Nav`              | `Nav(props NavProps)`                                   | Full nav bar — brand, links, right items slot, mobile menu, `ContainerAware` (hamburger by container width)                                             |
+| `SimpleNav`        | `SimpleNav(props SimpleNavProps)`                       | Simplified nav — text brand, links, `RightItems` slot                                                                                                   |
+| `NavLink`          | `NavLink(props NavLinkProps, currentPath string)`       | Single nav link with active detection                                                                                                                   |
+| `MobileNavLink`    | `MobileNavLink(props NavLinkProps, currentPath string)` | Mobile menu link                                                                                                                                        |
+| `MobileMenu`       | `MobileMenu(links, currentPath, nonce, menuID)`         | Responsive mobile menu                                                                                                                                  |
+| `MobileMenuToggle` | `MobileMenuToggle(show bool, menuID string)`            | Hamburger toggle button                                                                                                                                 |
+| `Pagination`       | `Pagination(props PaginationProps)`                     | Page-number pagination — ellipsis, prev/next, SEO rel, `ContainerAware`                                                                                 |
+| `Breadcrumbs`      | `Breadcrumbs(props BreadcrumbsProps)`                   | Breadcrumb trail — separator, JSON-LD                                                                                                                   |
+| `SidebarNav`       | `SidebarNav(props SidebarNavProps)`                     | Vertical sidebar — brand, icon+label items, footer slot                                                                                                 |
 | `LoadMore`         | `LoadMore(props LoadMoreProps)`                         | Cursor-based "Load more" button — hx-get, hx-swap, `QueryParam` (default `cursor`), optional `InfiniteScroll` (typed reveal trigger in both transports) |
-| `EndOfList`        | `EndOfList(props EndOfListProps)`                       | "You've reached the end" indicator — companion to LoadMore/Pagination                                       |
-| `Footer`           | `Footer(props FooterProps)`                             | Simple footer with copyright                                                                                |
+| `EndOfList`        | `EndOfList(props EndOfListProps)`                       | "You've reached the end" indicator — companion to LoadMore/Pagination                                                                                   |
+| `Footer`           | `Footer(props FooterProps)`                             | Simple footer with copyright                                                                                                                            |
 
 #### `htmx` — 9 components
 

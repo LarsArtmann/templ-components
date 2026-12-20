@@ -105,6 +105,29 @@ trigger). To keep click loading as a fallback, set an explicit event on the Wire
 action (`Wire.Event: wire.EventClick`): htmx then renders `hx-trigger="click,
 revealed"`, Datastar renders both `data-on:click` and `data-on-intersect__once`.
 
+### Lists inside their own scroll container
+
+Without `Wire`, `InfiniteScroll: true` renders htmx's `revealed` trigger, which
+reacts to the **window** scroll only. A list that scrolls inside its own
+`overflow-y: auto` element (a sidebar, a panel) never loads its next page: the
+sentinel becomes visible, no window scroll happens, nothing fires. Give such a
+layout an explicit threshold, which switches htmx to a real intersection
+observer:
+
+```templ
+@navigation.LoadMore(navigation.LoadMoreProps{
+    ID:             "items-load-more",
+    Cursor:         nextCursor,
+    InfiniteScroll: true,
+    Wire:           &wire.Action{URL: "/api/items", Reveal: &wire.Reveal{ThresholdPercent: 1}},
+})
+```
+
+This renders `hx-trigger="intersect once threshold:0.01"`, proven in a real
+browser for exactly this layout
+(`visualtest/loadmore_infinite_scroll_inner_scroller_e2e_test.go`).
+The Datastar trigger (`data-on-intersect__once`) has no such limit.
+
 ## Combining with `display.Grid`
 
 ```templ

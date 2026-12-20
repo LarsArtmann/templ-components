@@ -65,6 +65,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   (`Wire.Event: wire.EventClick` keeps click as a fallback).
 - **`skill/SKILL.md` carried a stale generated-file count** (139 library
   files, 148 with the website's 9). The tree tracks 144 and 153.
+- **`InfiniteScroll` inside an inner scroll container needs an explicit
+  `Wire.Reveal`.** Without `Wire`, `InfiniteScroll: true` renders htmx's
+  `revealed` trigger, which reacts to the window scroll only: a list that
+  scrolls inside its own `overflow` container never loads the next page, a
+  browser-proven fact. `wire.Reveal{ThresholdPercent: 1}` renders
+  `intersect once threshold:0.01`, a real intersection observer that fires in
+  that layout; the Datastar trigger (`data-on-intersect__once`) always did.
+  `docs/recipes/cursor-pagination.md` says so. The browser tests in
+  `visualtest/loadmore_infinite_scroll_*` pin both facts and the reveal
+  path on both transports (the demo section auto-loads on scroll, one
+  request on reveal, no loop).
 
 ## [1.30.0] — 2026-12-19
 

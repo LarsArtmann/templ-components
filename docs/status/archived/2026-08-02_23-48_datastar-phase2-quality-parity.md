@@ -271,7 +271,7 @@ The working tree is clean and `nix run .#verify` passes end-to-end.
 31. **Document the Datastar + go-error-family integration** — SSE error responses using the errorpage package's JSON mode.
 32. **Add a `datastar.SyncedForm` component** — form that syncs field values to signals in real-time.
 33. **Add a `datastar.Search` component** — debounced search input that triggers a Datastar GET on input.
-34. **Add a `datastar.InfiniteScroll` component** — Datastar-native infinite scroll using `data-on:scroll` + signal-based cursor.
+34. **Add a `datastar.InfiniteScroll` component** — Datastar-native infinite scroll using `data-on:scroll` + signal-based cursor. _Obsoleted 2026-12-19: not built, not planned. `navigation.LoadMore` with `InfiniteScroll: true` renders the typed reveal trigger (`wire.Reveal`) under Datastar as `data-on-intersect__once` since ADR-0043, so a Datastar-specific component has no remaining job; a new component stays demand-gated._
 35. **Add a `datastar.ConfirmDialog` component** — native `<dialog>` + Datastar signals for confirmation flows.
 36. **Create `docs/recipes/datastar-realtime-table.md`** — SSE-patched table rows.
 37. **Create `docs/recipes/datastar-collaborative-editing.md`** — multi-user field syncing via signals.
