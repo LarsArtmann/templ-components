@@ -47,11 +47,15 @@ import (
 //	with the rest of the shade-convention debt (2026-09-14, surfaced by the
 //	first full-suite sweep read in full).
 //
-//	stylable_select_dark color-contrast (budget 1 node) — the ACTIVE sidebar
+//	stylable_select_dark color-contrast (budget 2 nodes) — the ACTIVE sidebar
 //	item's white-on-indigo (same #6366f1, 4.46:1) — the identical demo brand
 //	override; this dark-audited route simply surfaces the sidebar node the
 //	two-pass routes ledger under their page-content entries (2026-10-15,
-//	new /stylable-select route audit).
+//	new /stylable-select route audit). Budget raised from 1 to 2 on
+//	2026-12-20: the rich option rows added a second node of the identical
+//	class, the XS initials avatar (`display.Avatar` on dark:bg-accent-500,
+//	white 12px initials, 4.46:1). It leaves the ledger with the same
+//	palette re-shading release.
 //
 //	site_sales_dark color-contrast — the WEBSITE'S dark render of the
 //	library install CTA: white on dark:bg-blue-500 is 3.76:1. This is the
