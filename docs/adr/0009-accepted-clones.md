@@ -768,7 +768,7 @@ The merged tip validates against the same pinned binary at **145 groups,
 
 - The canonical check is `art-dupl check -c .art-dupl.json -t 1 --type-aware`
   — it fails ONLY on clones not in the accepted baseline (currently 144
-  groups at t=1, per the 2026-12-01 re-record with the same fork
+  groups at t=1, per the 2026-12-20 re-record with the same fork
   detector `v0.9.1-0.20261017225421-93432fd910fb`; the 2026-11-06 merged
   re-record was 145 groups, the 2026-10-23 full re-take 150 groups). The
   analyzer-generation
@@ -945,3 +945,27 @@ adoption). ACCEPT. Re-recorded with the SAME pinned binary
 (`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (144 - 1 stale hash
 of the same pair + 1 accepted; the count did not move). Gate green
 (`Found total 0`).
+
+**DONE 2026-12-20 (rich options on `Combobox` and the stylable `Select`):**
+the blocking gate flagged FOUR groups once the rich-options work (option
+media, description and badge on both components) had landed. (1)
+`forms/combobox.templ:310-318` vs `forms/select.templ:233-241`,
+`comboboxOptionMedia` vs `selectOptionMedia`, the nine-line avatar-or-icon
+leading visual: EXTRACT, not accepted: both components call one
+`optionMedia(imageSrc, initials, icon)` in `forms/select.templ` now. The
+same pass made the rich rows valid HTML (`div` wrappers: `display.Avatar`
+is a block element, and the Nu Html Checker rejects it inside the former
+`<span>`). (2) `forms/combobox.templ` 75/80 and (3) `forms/select.templ`
+51/71: two single function-signature lines per file that both name the
+file's option type (`comboboxOptionHasMedia`/`comboboxAllOptions`,
+`normalizeSelectOptions`/`selectOptionHasRich`), matched by type-aware
+hashing at t=1; they share no logic. ACCEPT. (4) `forms/select.templ`
+168-180 vs 185-197: the `<option>` render loop inside `<optgroup>` and the
+plain loop below it, two same-file callers (ADR-0010: same-file callers
+are not extracted). ACCEPT. The same rewrite RESOLVED three earlier
+accepted groups, which left the set: the tabs/combobox singleton-script
+pair (the singleton-script class of entry 21), a combobox-internal pair,
+and the `forms/select.templ` + `forms/filter_dropdown.templ` triple.
+Re-recorded with the SAME pinned binary
+(`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (three resolved,
+three accepted; the count did not move). Gate green (`Found total 0`).
