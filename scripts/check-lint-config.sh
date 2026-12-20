@@ -81,6 +81,18 @@ if [ -z "$CI_GCL_REV" ]; then
 	exit 0
 fi
 
+# Both workflows install the SAME pin: ci.yaml lints the library modules and
+# website.yml the website module. A second pin that only states a floor
+# drifted to v2.14.0 while ci.yaml and the dev shell were at v2.15.0
+# (2026-12-20), so one lane could pass what the other's scanner flags. This
+# needs no binary on PATH, so it runs where the local lockstep below skips.
+WEBSITE_GCL_REV="$(sed -n 's|.*golangci-lint/v2/cmd/golangci-lint@\(v[0-9.]*\).*|\1|p' .github/workflows/website.yml 2>/dev/null | head -1)"
+if [ -n "$WEBSITE_GCL_REV" ] && [ "$WEBSITE_GCL_REV" != "$CI_GCL_REV" ]; then
+	echo "BLOCKED: golangci-lint pin drift — ci.yaml pins $CI_GCL_REV, website.yml pins $WEBSITE_GCL_REV." >&2
+	echo "  Align both workflow pins in ONE commit, together with the dev shell (flake nixpkgs input)." >&2
+	exit 1
+fi
+
 if ! command -v golangci-lint >/dev/null 2>&1; then
 	echo "SKIP: golangci-lint not on PATH — version lockstep unchecked (CI pins $CI_GCL_REV)" >&2
 	exit 0

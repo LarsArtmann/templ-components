@@ -267,3 +267,38 @@ func parseGoVersion(v string) [3]int {
 
 	return parts
 }
+
+// TestGolangciLintWorkflowPinsLockstep pins that ci.yaml and website.yml
+// install the same golangci-lint: the second pin only stated a floor and
+// stayed on v2.14.0 while ci.yaml and the dev shell were on v2.15.0.
+func TestGolangciLintWorkflowPinsLockstep(t *testing.T) {
+	t.Parallel()
+
+	const installPrefix = "github.com/golangci/golangci-lint/v2/cmd/golangci-lint@"
+
+	pin := func(workflow string) string {
+		t.Helper()
+
+		data, err := os.ReadFile(workflow)
+		if err != nil {
+			t.Fatalf("read %s: %v", workflow, err)
+		}
+
+		_, after, found := strings.Cut(string(data), installPrefix)
+		if !found {
+			t.Fatalf("%s no longer installs golangci-lint from the pinned module path", workflow)
+		}
+
+		return after[:strings.IndexByte(after, '\n')]
+	}
+
+	ciPin := pin("../.github/workflows/ci.yaml")
+	websitePin := pin("../.github/workflows/website.yml")
+	if ciPin != websitePin {
+		t.Errorf(
+			"golangci-lint pins drift: ci.yaml installs %s, website.yml installs %s — "+
+				"align both workflow pins in ONE commit",
+			ciPin, websitePin,
+		)
+	}
+}
