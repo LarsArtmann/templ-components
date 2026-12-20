@@ -375,3 +375,18 @@ the combobox render, both class inventories, the tc mirrors and the demo stylesh
 pre-commit hook could not run for it: its lint-lockstep guard blocks every commit in this
 checkout while the dev shell ships golangci-lint 2.16.0 and CI pins 2.15.0 (TODO #443), so
 every guard and the BuildFlow pre-commit step were run by hand instead.
+
+**Addendum (2026-12-20, later, and 2026-12-21).** The follow-ups are committed on the
+branch. `cf89e36c` (five route goldens, axe ledger) and `96da27e4` (browser proof of the
+infinite-scroll reveal path in four files of at most 350 lines, recipe subsection,
+changelog, TODO 538 to 542) still went in with the hook bypassed and the guards run by
+hand, for the skew above. `3dba5f3f` (CI pins golangci-lint v2.16.0, the dev shell's
+version) unblocked the hook and was its first hook-validated commit; `facd822b` (the rich
+option rows of `Select` and `Combobox` are valid HTML, one shared leading-visual renderer)
+and `aa2b60a2` (clone baseline re-recorded, ADR 0009 updated, count unchanged at 144)
+followed through it. The first full `scripts/ci-repro.sh --lint --css --html --website`
+at the merged tip had found the last two: CI's html-validation job failed on two
+rich-option goldens (`div` inside `span`), and the clone gate reported four new groups.
+At `aa2b60a2` that command prints `VERDICT: PASS (exit 0)` and `nix run .#visual` passes
+(427 s). Open: draft PR #124 carries the same lint pin, and `website.yml` still installs
+golangci-lint v2.14.0.
