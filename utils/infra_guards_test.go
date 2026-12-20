@@ -293,6 +293,7 @@ func TestGolangciLintWorkflowPinsLockstep(t *testing.T) {
 	}
 
 	ciPin := pin("../.github/workflows/ci.yaml")
+
 	websitePin := pin("../.github/workflows/website.yml")
 	if ciPin != websitePin {
 		t.Errorf(
