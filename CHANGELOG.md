@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The website workflow lints with the same golangci-lint as the rest of CI.**
+  `website.yml` installed v2.14.0 while `ci.yaml` and the dev shell were on
+  v2.15.0, so the website lane judged its module by an older scanner than
+  every other lane. Both workflows now pin v2.15.0, and two guards keep the
+  pins equal: `scripts/check-lint-config.sh` blocks a commit on a drift,
+  and `TestGolangciLintWorkflowPinsLockstep` fails the test lane.
+
 ## [1.30.0] — 2026-12-19
 
 ### Added
