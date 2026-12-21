@@ -204,48 +204,48 @@ falsehood by not fixing it.
 
 ### Critical — Close out this session's misses
 
-| # | Task                                                                               | Why                                                                     |
-| - | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| 1 | Run `golangci-lint run ./...`                                                      | Did not run this session                                                |
-| 2 | Run `nix flake check`                                                              | Did not run this session                                                |
-| 3 | Run `nix fmt` on changed markdown files                                            | Did not run this session                                                |
-| 4 | Verify CHANGELOG `[Unreleased]` entries against actual code diffs                  | Entries based on commit messages, not verified code                     |
-| 5 | Verify ROADMAP visual-golden component list                                        | `ls visualtest/testdata/` and confirm each named component has a golden |
-| 6 | Check Accordion Known Issue: `rg "grid-rows-\[0fr\]" examples/demo/static/app.css` | Stale known issue — fix or confirm                                      |
-| 7 | Verify AGENTS.md breadcrumbs note is updated for v2 migration                      | May be stale post-`c11d2e4`                                             |
+| #                                                                                                               | Task                                                                               | Why                                                                     |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
+| 1 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Run `golangci-lint run ./...`                                                      | Did not run this session                                                |
+| 2 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Run `nix flake check`                                                              | Did not run this session                                                |
+| 3 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Run `nix fmt` on changed markdown files                                            | Did not run this session                                                |
+| 4                                                                                                               | Verify CHANGELOG `[Unreleased]` entries against actual code diffs                  | Entries based on commit messages, not verified code                     |
+| 5                                                                                                               | Verify ROADMAP visual-golden component list                                        | `ls visualtest/testdata/` and confirm each named component has a golden |
+| 6                                                                                                               | Check Accordion Known Issue: `rg "grid-rows-\[0fr\]" examples/demo/static/app.css` | Stale known issue — fix or confirm                                      |
+| 7 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Verify AGENTS.md breadcrumbs note is updated for v2 migration                      | May be stale post-`c11d2e4`                                             |
 
 ### High Priority — Drift prevention
 
-| #  | Task                                                                                  | Why                                                |
-| -- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
-| 8  | Implement TODO_LIST #112: extend `TestDocsCountDrift` to cover README.md + ROADMAP.md | Prevents the count-drift class permanently         |
-| 9  | Implement TODO_LIST #111: write `scripts/check-version-sync.sh`                       | Prevents the version-drift class that broke v1.8.0 |
-| 10 | Decide TODO_LIST #110: force-move v1.8.0 tag or cut corrective release                | Broken tag is consumer-facing                      |
+| #                                                                                                                | Task                                                                                  | Why                                                |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------- | -------------------------------------------------- |
+| 8                                                                                                                | Implement TODO_LIST #112: extend `TestDocsCountDrift` to cover README.md + ROADMAP.md | Prevents the count-drift class permanently         |
+| 9                                                                                                                | Implement TODO_LIST #111: write `scripts/check-version-sync.sh`                       | Prevents the version-drift class that broke v1.8.0 |
+| 10 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Decide TODO_LIST #110: force-move v1.8.0 tag or cut corrective release                | Broken tag is consumer-facing                      |
 
 ### Medium Priority — Annotation quality
 
-| #  | Task                                                                  | Why                                                        |
-| -- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
-| 11 | Scan archived report prose for stale TL;DR / Executive Summary claims | ANNOTATE mode covers prose, not just numbered items        |
-| 12 | Full AGENTS.md VERIFY pass against current code                       | Breadth of stale-entry risk; hasn't been done this session |
-| 13 | Add the Accordion CSS Known Issue to a drift-guard test or remove it  | Known issues without verification rot                      |
+| #                                                                                                                | Task                                                                  | Why                                                        |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------- |
+| 11 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Scan archived report prose for stale TL;DR / Executive Summary claims | ANNOTATE mode covers prose, not just numbered items        |
+| 12                                                                                                               | Full AGENTS.md VERIFY pass against current code                       | Breadth of stale-entry risk; hasn't been done this session |
+| 13 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add the Accordion CSS Known Issue to a drift-guard test or remove it  | Known issues without verification rot                      |
 
 ### Testing & Quality (from prior reports, still open)
 
-| #  | Task                                                                  | Why                                         |
-| -- | --------------------------------------------------------------------- | ------------------------------------------- |
-| 14 | Add visual test for ContextMenu open state                            | Prior report F17 — still open               |
-| 15 | Add visual test for Badge variants                                    | Prior report F18 — still open               |
-| 16 | Add hover/focus state tests for interactive components beyond buttons | Prior report F20 — still open               |
-| 17 | Add fuzz test for `BuildSmoothPath` (Catmull-Rom spline)              | Prior report F11 — still open               |
-| 18 | Add fuzz test for `BuildAreaPath`                                     | Prior report F12 — still open               |
-| 19 | Add unit tests for `computeChartRenderData()` (12 params)             | Prior report F14 — still open               |
-| 20 | Add negative test for `TestNoOrderedTailwindSubstringsInTests`        | Prior report F21 — still open               |
-| 21 | Add browser test for popover edge-flipping                            | Prior report F22 — still open               |
-| 22 | Review Tooltip test `templ.ComponentFunc` pattern                     | Prior report F23 — still open               |
-| 23 | Add `actionlint` to CI                                                | Prior report F28 — still open               |
-| 24 | Add visual tests for Heatmap with `ShowValues`                        | Prior report F18 (self-review) — still open |
-| 25 | Add RTL visual test for charts                                        | Prior report F20 (self-review) — still open |
+| #                                                                                                                | Task                                                                  | Why                                         |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------------------------------------------- |
+| 14 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add visual test for ContextMenu open state                            | Prior report F17 — still open               |
+| 15 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add visual test for Badge variants                                    | Prior report F18 — still open               |
+| 16                                                                                                               | Add hover/focus state tests for interactive components beyond buttons | Prior report F20 — still open               |
+| 17                                                                                                               | Add fuzz test for `BuildSmoothPath` (Catmull-Rom spline)              | Prior report F11 — still open               |
+| 18                                                                                                               | Add fuzz test for `BuildAreaPath`                                     | Prior report F12 — still open               |
+| 19 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add unit tests for `computeChartRenderData()` (12 params)             | Prior report F14 — still open               |
+| 20                                                                                                               | Add negative test for `TestNoOrderedTailwindSubstringsInTests`        | Prior report F21 — still open               |
+| 21                                                                                                               | Add browser test for popover edge-flipping                            | Prior report F22 — still open               |
+| 22 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Review Tooltip test `templ.ComponentFunc` pattern                     | Prior report F23 — still open               |
+| 23 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add `actionlint` to CI                                                | Prior report F28 — still open               |
+| 24 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add visual tests for Heatmap with `ShowValues`                        | Prior report F18 (self-review) — still open |
+| 25 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add RTL visual test for charts                                        | Prior report F20 (self-review) — still open |
 
 ### Component improvements (from prior reports, still open)
 
@@ -259,38 +259,38 @@ falsehood by not fixing it.
 
 ### Architecture / DRY (from prior reports, routed to ROADMAP)
 
-| #  | Task                                                               | Why                              |
-| -- | ------------------------------------------------------------------ | -------------------------------- |
-| 31 | Reduce `computeChartRenderData` params (builder or options struct) | 12 params (ADR-0010)             |
-| 32 | Move `ChartRenderData.Attrs` out of geometry file                  | Decouples math from templ        |
-| 33 | Extract shared chart SVG wrapper sub-template                      | `<svg>` open/close duplicated    |
-| 34 | Extract `chartSeriesPaths` sub-template                            | Series-loop duplicated           |
-| 35 | Share area-chart fill path logic                                   | `BuildAreaPath` parameterization |
-| 36 | Extract `niceStepForNormalized` to lookup map                      | "Maps not switches" convention   |
+| #                                                                                                                | Task                                                               | Why                              |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | -------------------------------- |
+| 31                                                                                                               | Reduce `computeChartRenderData` params (builder or options struct) | 12 params (ADR-0010)             |
+| 32                                                                                                               | Move `ChartRenderData.Attrs` out of geometry file                  | Decouples math from templ        |
+| 33 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Extract shared chart SVG wrapper sub-template                      | `<svg>` open/close duplicated    |
+| 34 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Extract `chartSeriesPaths` sub-template                            | Series-loop duplicated           |
+| 35                                                                                                               | Share area-chart fill path logic                                   | `BuildAreaPath` parameterization |
+| 36                                                                                                               | Extract `niceStepForNormalized` to lookup map                      | "Maps not switches" convention   |
 
 ### Release / process (from prior reports, still open)
 
-| #  | Task                                                          | Why                                    |
-| -- | ------------------------------------------------------------- | -------------------------------------- |
-| 37 | Add pre-push hook running full verify suite                   | Prior report — last gate before remote |
-| 38 | Add `nix run .#release` automation                            | Prior report                           |
-| 39 | Add `.github/workflows/release.yaml` for auto GitHub Releases | Prior report                           |
-| 40 | Add `release verify` target to flake.nix                      | Prior report                           |
-| 41 | Fix `scripts/pre-commit.sh` (replaced by BuildFlow)           | Prior report                           |
-| 42 | Fix `go-structure-linter` findings (6)                        | Prior report                           |
-| 43 | Fix `gomod-check` findings (go.mod direct/indirect mix)       | Prior report                           |
+| #                                                                                                                | Task                                                          | Why                                    |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | -------------------------------------- |
+| 37                                                                                                               | Add pre-push hook running full verify suite                   | Prior report — last gate before remote |
+| 38                                                                                                               | Add `nix run .#release` automation                            | Prior report                           |
+| 39 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add `.github/workflows/release.yaml` for auto GitHub Releases | Prior report                           |
+| 40 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add `release verify` target to flake.nix                      | Prior report                           |
+| 41                                                                                                               | Fix `scripts/pre-commit.sh` (replaced by BuildFlow)           | Prior report                           |
+| 42 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Fix `go-structure-linter` findings (6)                        | Prior report                           |
+| 43                                                                                                               | Fix `gomod-check` findings (go.mod direct/indirect mix)       | Prior report                           |
 
 ### Visual testing infrastructure (from prior reports, routed to ROADMAP)
 
-| #  | Task                                                     | Why                                         |
-| -- | -------------------------------------------------------- | ------------------------------------------- |
-| 44 | Add `visualtest.AssertScreenshotStable` helper           | Formalize calibration as reusable assertion |
-| 45 | Add `nix run .#visual-diff` app for side-by-side review  | Easier human review (#80)                   |
-| 46 | Add `visualtest.Benchmark` helper                        | Per-component render latency                |
-| 47 | Profile the visual test suite for slowest tests          | Performance optimization                    |
-| 48 | Add golden file size regression detection                | >50% change warrants investigation          |
-| 49 | Add transition-duration constants to `display/shared.go` | CSS + Go harness single source of truth     |
-| 50 | Add `tc visual` CLI subcommand                           | Visual tests without nix                    |
+| #                                                                                                                | Task                                                     | Why                                         |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- | ------------------------------------------- |
+| 44                                                                                                               | Add `visualtest.AssertScreenshotStable` helper           | Formalize calibration as reusable assertion |
+| 45 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add `nix run .#visual-diff` app for side-by-side review  | Easier human review (#80)                   |
+| 46 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add `visualtest.Benchmark` helper                        | Per-component render latency                |
+| 47                                                                                                               | Profile the visual test suite for slowest tests          | Performance optimization                    |
+| 48                                                                                                               | Add golden file size regression detection                | >50% change warrants investigation          |
+| 49                                                                                                               | Add transition-duration constants to `display/shared.go` | CSS + Go harness single source of truth     |
+| 50 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add `tc visual` CLI subcommand                           | Visual tests without nix                    |
 
 ---
 

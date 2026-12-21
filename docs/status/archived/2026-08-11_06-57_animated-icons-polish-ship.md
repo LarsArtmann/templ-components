@@ -155,7 +155,7 @@ Fetched and analyzed source files from
 
 ### High Priority (blocking or near-blocking)
 
-1. **Push to remote** — `git push` (user action)
+1. **Push to remote** — `git push` (user action) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 2. **Fix BuildFlow `dprint-format` failure** — add dprint to the Nix devShell or exclude the step
 3. **Fix BuildFlow `tailwind-build` failure** — the `cmd/tc/_sources/starter` template references a non-existent `templ-components-theme.css`; fix the starter template or exclude from pipeline
 4. ~~**Fix `navigation/breadcrumbs.templ` LSP false-positive** — investigate whether the `encoding/json/v2` import can be resolved for the LSP (separate from build)~~ done (gopls reports 0 errors; encoding/json/v2 import resolves (navigation/breadcrumbs.templ))
@@ -166,27 +166,27 @@ Fetched and analyzed source files from
 6. ~~**Verify 10-20 more icon mappings** against heroicons-animated source (current: 13 verified out of 96)~~ done (all 96 mappings source-verified (HA= comments in icons/animation.go))
 7. **Add a demo page section** for animated icons (deferred in plan — hover can't be shown statically, but a grid of icons with tooltips showing the animation name would be useful)
 8. **Consider `AnimFlip` preset** — several heroicons-animated icons use flip/3D rotation patterns not covered by the 11 presets
-9. **Add `AnimatedIcon` to the demo binary** (`examples/demo`) — it's not currently showcased
+9. **Add `AnimatedIcon` to the demo binary** (`examples/demo`) — it's not currently showcased **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Cross-Cutting
 
 10. **Run `nix run .#visual`** — visual regression tests haven't been run this session; verify no visual regressions from the errorpage golden update
 11. **Audit all golden files for staleness** — the errorpage golden was stale from a prior session; others may be too. Run `go test ./... -update` and diff to check.
 12. ~~**Fix `go.mod` direct/indirect require mixing** — BuildFlow's `gomod-check` flagged 7 modules with mixed require blocks (pre-existing)~~ done (icons/go.mod separates direct/indirect require blocks)
-13. **Add `## Installation` section to README.md** — flagged by go-structure-linter (pre-existing)
-14. **Move golden test files to `testdata/`** — flagged by go-structure-linter for `display/dark_golden_test.go`, `errorpage/notfound404_golden_test.go`, `utils/golden/golden.go` (pre-existing)
+13. **Add `## Installation` section to README.md** — flagged by go-structure-linter (pre-existing) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+14. **Move golden test files to `testdata/`** — flagged by go-structure-linter for `display/dark_golden_test.go`, `errorpage/notfound404_golden_test.go`, `utils/golden/golden.go` (pre-existing) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 15. **Run the full `nix run .#verify` pipeline** — we ran individual steps but not the combined verify app
-16. **Add `icons.Animation` `IsValid()` to the typed enum drift-guard test** — verify it's covered by the enum IsValid sweep
-17. **Consider extracting animation CSS to a separate file** — `templates/custom.css` is getting large; a `templates/animations.css` would improve organization
+16. **Add `icons.Animation` `IsValid()` to the typed enum drift-guard test** — verify it's covered by the enum IsValid sweep **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+17. **Consider extracting animation CSS to a separate file** — `templates/custom.css` is getting large; a `templates/animations.css` would improve organization **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 18. **Document the animation system in a dedicated docs page** — currently spread across `doc.go`, `icons-only-adoption.md`, and inline comments
-19. **Add `Animation` type to the SKILL.md enum list** — it may be missing from the skill's typed enum documentation
+19. **Add `Animation` type to the SKILL.md enum list** — it may be missing from the skill's typed enum documentation **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 20. **Consider `AnimatedIconWithAnimation` accepting `Animation` as a variadic option** — current API requires all 3 args; option pattern would allow `AnimatedIcon(Heart, WithAnimation(AnimBeat))`
 
 ### Testing
 
 21. **Add fuzz test for `DefaultAnimation`** — verify it never panics on arbitrary `Name` input
 22. **Add fuzz test for `resolveAnimation`** — verify it never panics on arbitrary `Name`+`Animation` combinations
-23. **Add benchmark for `AnimatedIcon` rendering** — plan deferred this but it would establish a baseline
+23. **Add benchmark for `AnimatedIcon` rendering** — plan deferred this but it would establish a baseline **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 24. **Add a test verifying `AllAnimations()` returns exactly the `validAnimations` map keys** — currently checks count=11 but not that the sets match
 25. **Add CSP nonce test for animated icons** — verify the `integration/csp_nonce_test.go` covers `AnimatedIcon` (it has no inline scripts, but the test should confirm that)
 
@@ -194,16 +194,16 @@ Fetched and analyzed source files from
 
 26. ~~**Update CHANGELOG.md** — add `[Unreleased]` entry for the animated icons feature~~ done (CHANGELOG.md animated icons entry (11 presets) in released section)
 27. ~~**Update `docs/icons-only-adoption.md` default animation table** — it lists 12 icons but the table should reflect the corrected mappings (Moon, Sun, Trash changed)~~ done (docs/icons-only-adoption.md Lock-to-Wobble, Check-to-Draw rows updated)
-28. **Add animation examples to the demo** — even static icons with a "hover me" hint
+28. **Add animation examples to the demo** — even static icons with a "hover me" hint **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 29. **Create an ADR for the animated icons architecture decision** — pure CSS vs JS, 11 presets vs 316 bespoke
 30. ~~**Update `SKILL.md`** — verify the animation preset count and API surface are accurate~~ done (skill/SKILL.md lists All 11 animation presets; API table accurate)
 
 ### Maintenance
 
-31. **Pin heroicons-animated version** — we reference their source for verification; document which commit/version we verified against
-32. **Add a comment to `defaultAnimations` with verification date** — "Verified 2026-08-11 against heroicons-animated@<commit>"
+31. **Pin heroicons-animated version** — we reference their source for verification; document which commit/version we verified against **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+32. **Add a comment to `defaultAnimations` with verification date** — "Verified 2026-08-11 against heroicons-animated@<commit>" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 33. **Consider a code generator for `defaultAnimations`** — if heroicons-animated adds icons, the mapping is manual; a generator could parse their source and suggest mappings
-34. **Audit `iconPathData` for any other missing entries** — the `Refresh` bug (missing path data) was pre-existing; check if any other icons have empty/wrong paths
+34. **Audit `iconPathData` for any other missing entries** — the `Refresh` bug (missing path data) was pre-existing; check if any other icons have empty/wrong paths **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 35. **Add a test verifying every `Name` constant has path data** — `TestAllIconsHavePathData` would catch the Refresh class of bug
 
 ---

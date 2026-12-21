@@ -150,7 +150,7 @@
 35. Audit writeup / blog post ("string tests vs counterparty tests")
 36. ~~Track upstream Datastar changelog for new `datastar-fetch` lifecycle types~~ done — .github/workflows/upstream-watch.yml
 37. Typed indicator-signal constants (collision prevention)
-38. `EnsureID` default for LiveRegion root (stable patch target)
+38. `EnsureID` default for LiveRegion root (stable patch target) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 39. ~~Fuzz `actionExpr` escaping (backslash-quote sequences)~~ done — datastar/fuzz test.go
 40. CSP test for `<link rel=preconnect>` crossorigin sanity
 41. Surface the audit report + RetryMode on the website docs (content, not just counts)

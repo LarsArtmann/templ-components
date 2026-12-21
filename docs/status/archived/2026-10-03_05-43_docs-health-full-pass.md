@@ -110,7 +110,7 @@ Net: zero repo state damage survived; costs were ~12 wasted tool rounds, one arc
 5. FEATURES convention call: release-pinned vs code-current (b3). **→ routed to TODO_LIST Harvested 2026-12-16, the "Docs-health full-pass residue" row (#554) (the FEATURES convention)**
 6. **#312** export `display.HeadingTag`? — still open. **→ routed to TODO_LIST Harvested 2026-09-23 — dedup-pass follow-through (docs/status/archived/2026-09-04_22-15_transport-wiring-sdk-session.md §f), the "Export `display.HeadingTag`" row (#312)**
 7. **#303** website-module clone policy — still open. **→ routed to TODO_LIST Harvested 2026-09-23 — dedup-pass follow-through (docs/status/archived/2026-09-04_22-15_transport-wiring-sdk-session.md §f), the "Website-module content clones" row (#303)**
-8. **#329** SSE/Firebase Hosting bypass decision — still open. **→ routed to TODO_LIST Blocked — External dependencies & owner decisions, the "SSE through the Firebase Hosting `/demo/**` rewrite never streams" row (#329)**
+8. **#329** SSE/Firebase Hosting bypass decision — still open. **→ routed to TODO_LIST Blocked — External dependencies & owner decisions, the "rewrite never streams" row (#329)**
 
 **Direct follow-ups from THIS session (small, this week)**
 

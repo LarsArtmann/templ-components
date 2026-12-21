@@ -66,19 +66,19 @@
 ## f) NEXT — up to 50 things, roughly impact-ordered
 
 1. ~~Fix Deploy Docker stage: allowBuilds for `@parcel/watcher` (+esbuild/sharp for dlx) in the CSS stage~~ done (Dockerfile CSS stage printf pnpm-workspace.yaml allowBuilds)
-2. Watch a complete double-green CI + Website run end-to-end
+2. Watch a complete double-green CI + Website run end-to-end **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 3. ~~Answer v1.8.3-vs-v1.9.0 → cut release via `scripts/release.sh` (Card fix is on the proxy in v1.8.2 TODAY)~~ done (CHANGELOG.md 1.9.0 2026-08-21)
 4. templ.guide listing (verify criteria, then PR)
 5. M8: component manifest generator (name/signature/one-liner/package → MDX + sidebar)
-6. M9: website docs pages — display (40 components)
-7. M10: website docs pages — forms (21)
-8. M11: website docs pages — feedback + layout + navigation
-9. M12: website docs pages — htmx + datastar + errorpage + icons + recipes
+6. M9: website docs pages — display (40 components) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+7. M10: website docs pages — forms (21) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+8. M11: website docs pages — feedback + layout + navigation **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+9. M12: website docs pages — htmx + datastar + errorpage + icons + recipes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 10. M13: copy-paste runnable snippet + "Edit on GitHub" per docs page
-11. Datastar website integration guide (per ADR-0035 consequences)
-12. Datastar HTMX-vs-Datastar decision page on website
+11. Datastar website integration guide (per ADR-0035 consequences) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+12. Datastar HTMX-vs-Datastar decision page on website **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 13. Vendor Space Grotesk font files in-repo for visual goldens (or nixpkgs package request)
-14. Track nixpkgs jetbrains-mono/gftools breakage; re-add when fixed
+14. Track nixpkgs jetbrains-mono/gftools breakage; re-add when fixed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 15. ~~Make fc-match output an ASSERTION (fail if sans-serif ≠ Inter) instead of an echo~~ done (flake.nix fc-match fail-fast assertion (abort if not Inter))
 16. ~~AGENTS.md: makeFontsConf impurity gotcha + "always `nix run .#css`" rule~~ done (AGENTS.md makeFontsConf impurity gotcha)
 17. ~~AGENTS.md: pnpm 11 allowBuilds dead-package.json-field gotcha~~ done (AGENTS.md pnpm 11 allowBuilds gotcha)
@@ -86,33 +86,33 @@
 19. ~~AGENTS.md: pure-fontconfig SOP for golden regeneration (docs/visual-testing.md too)~~ done (AGENTS.md pure-fontconfig SOP)
 20. ~~Pre-push rehearsal script (scripts/verify-local.sh) mirroring CI exactly~~ done (scripts/verify-local.sh exists)
 21. Add `nix flake check` as its own CI job (currently only treefmt locally)
-22. cmd/tc coverage is 49% — test or exclude from gate scope
-23. recipes coverage 60% — variant tests
+22. cmd/tc coverage is 49% — test or exclude from gate scope **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+23. recipes coverage 60% — variant tests **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 24. Raise coverage gate 70 → 73 once cmd/tc + recipes are covered
-25. Convert some coverage_boost4 assertions into golden sweeps (regression value, not just coverage)
-26. Docker: pin node:22-slim digest; cache pnpm store in workflow
-27. Docker: multi-stage --mount=type=cache for go mod download (build speed)
+25. Convert some coverage_boost4 assertions into golden sweeps (regression value, not just coverage) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+26. Docker: pin node:22-slim digest; cache pnpm store in workflow **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+27. Docker: multi-stage --mount=type=cache for go mod download (build speed) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 28. Post-deploy smoke test: curl demo /health + website URL in workflow
-29. Remove continue-on-error from astro check once it passes clean
-30. Remove continue-on-error from html-validate once clean
-31. Review pnpm audit continue-on-error policy
+29. Remove continue-on-error from astro check once it passes clean **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+30. Remove continue-on-error from html-validate once clean **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+31. Review pnpm audit continue-on-error policy **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 32. ~~Deploy job `pnpm add -g firebase-tools` — preemptive allowBuilds check~~ done (website.yml deploy uses npm install -g firebase-tools)
 33. GOTH stack: cross-link templ-components in cqrs-htmx README
 34. GOTH stack badge in all three READMEs
-35. Real-world example app (templ-components + cqrs-htmx + go-cqrs-lite CRUD admin) — STANDOUT Tier-2 #9
+35. Real-world example app (templ-components + cqrs-htmx + go-cqrs-lite CRUD admin) — STANDOUT Tier-2 #9 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 36. ~~`tc add <component>` CLI (shadcn-style) — cmd/tc scaffold exists~~ done (cmd/tc/main.go has add command)
 37. STANDOUT-IDEAS Tier-2 triage session (what's done vs stale there)
 38. README comparison table: refresh templUI/goshipit versions (stale)
 39. website.yml + ci.yaml: share an action-pin revision table (renovate?)
-40. Dependabot: confirm pnpm ecosystem is enabled for website + visualtest
+40. Dependabot: confirm pnpm ecosystem is enabled for website + visualtest **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 41. Visual suite runtime ~5s — consider splitting per-package for faster feedback
-42. Upload goldens baseline artifact on green runs for historical diffing
-43. Add workflow_dispatch to ci.yaml for ad-hoc reruns
+42. Upload goldens baseline artifact on green runs for historical diffing **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+43. Add workflow_dispatch to ci.yaml for ad-hoc reruns **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 44. BuildFlow: add go test to pre-commit budget or stop auto-commit on red trees (buildflow repo change)
 45. BuildFlow: fix local pre-commit (5 missing binaries) so --no-verify is no longer routine
 46. BuildFlow: stop re-appending `*_templ.go` to .gitignore (documented AGENTS.md issue)
 47. ~~Q3 sweep: `find . -name '.out.css'` BuildFlow litter cleanup~~ done (demo.out.css and website global.out.css removed from tree)
-48. Docs: visual-testing.md — add "regenerate after Chromium pin bump" checklist item (already hinted in flake comment)
+48. Docs: visual-testing.md — add "regenerate after Chromium pin bump" checklist item (already hinted in flake comment) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 49. ~~CHANGELOG: seed `[Unreleased]` entries for this session's fixes (release convention requires warm Unreleased)~~ done (CHANGELOG.md has warm Unreleased section)
 50. Consider a `docs/status` index or archive policy (reports accumulating)
 

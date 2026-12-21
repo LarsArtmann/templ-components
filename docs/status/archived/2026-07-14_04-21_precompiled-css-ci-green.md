@@ -100,28 +100,28 @@ Full public launch of templ-components: CI fixes, demo expansion (97 components)
 
 ### Critical — Public credibility
 
-| # | Task                                                                  | Est.   |
-| - | --------------------------------------------------------------------- | ------ |
-| 1 | Whitelist Namecheap API IP, `terraform apply` for DNS                 | 10 min |
-| 2 | Verify DNS propagation + SSL cert + custom domain                     | 10 min |
-| 3 | Map custom domain to Cloud Run (`demo.templcomponents.lars.software`) | 15 min |
-| 4 | Add `.dockerignore` to speed up Docker builds                         | 5 min  |
-| 5 | Add Node stage to Dockerfile for CSS compilation                      | 15 min |
+| #                                                                                                               | Task                                                                  | Est.   |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- | ------ |
+| 1 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Whitelist Namecheap API IP, `terraform apply` for DNS                 | 10 min |
+| 2 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Verify DNS propagation + SSL cert + custom domain                     | 10 min |
+| 3                                                                                                               | Map custom domain to Cloud Run (`demo.templcomponents.lars.software`) | 15 min |
+| 4 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add `.dockerignore` to speed up Docker builds                         | 5 min  |
+| 5 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add Node stage to Dockerfile for CSS compilation                      | 15 min |
 
 ### High — First impression polish
 
-| #  | Task                                                 | Est.   |
-| -- | ---------------------------------------------------- | ------ |
-| 6  | Add CSS recompile step to CI website workflow        | 10 min |
-| 7  | Verify OG images render correctly (fetch `home.png`) | 5 min  |
-| 8  | Add Docker image tagging with git SHA in CI          | 10 min |
-| 9  | Set GCP budget alert ($5/mo)                         | 5 min  |
-| 10 | Submit sitemap to Google Search Console              | 5 min  |
-| 11 | Add demo link to Starlight docs sidebar              | 5 min  |
-| 12 | Add "Edit on GitHub" links to docs pages             | 10 min |
-| 13 | Add `/health` endpoint to demo binary                | 5 min  |
-| 14 | Add `Cache-Control` header to demo HTML responses    | 5 min  |
-| 15 | Add reading time + last-updated dates to docs        | 15 min |
+| #                                                                                                                | Task                                                 | Est.   |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- | ------ |
+| 6 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**  | Add CSS recompile step to CI website workflow        | 10 min |
+| 7                                                                                                                | Verify OG images render correctly (fetch `home.png`) | 5 min  |
+| 8 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**  | Add Docker image tagging with git SHA in CI          | 10 min |
+| 9 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**  | Set GCP budget alert ($5/mo)                         | 5 min  |
+| 10 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Submit sitemap to Google Search Console              | 5 min  |
+| 11                                                                                                               | Add demo link to Starlight docs sidebar              | 5 min  |
+| 12 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add "Edit on GitHub" links to docs pages             | 10 min |
+| 13 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add `/health` endpoint to demo binary                | 5 min  |
+| 14                                                                                                               | Add `Cache-Control` header to demo HTML responses    | 5 min  |
+| 15                                                                                                               | Add reading time + last-updated dates to docs        | 15 min |
 
 ### Medium — Quality and robustness
 

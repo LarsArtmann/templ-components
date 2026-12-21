@@ -88,7 +88,7 @@ since 21:38); the owner-gated pilots (M22–M27) were correctly not started.
 
 ## b) PARTIALLY DONE
 
-1. **THE COMMITS.** Five buckets of finished, verified work (M2 sweep docs;
+1. **THE COMMITS.** Five buckets of finished, verified work (M2 sweep docs; **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    evidence + facts + memo; CSP docs + `.buildflow.yml` exclude; the writer +
    migrations + ratchets + goldens; the three e2e suites + session report)
    sit staged/dirty and CANNOT be committed: the concurrent release-prep
@@ -96,40 +96,40 @@ since 21:38); the owner-gated pilots (M22–M27) were correctly not started.
    `utils.Version` stays 1.29.0 — the version-triple guard fails every
    commit. Foreign work: not touched, not staged, not stashed. A watcher
    polls every 30 s and will trigger the commit+push sequence when it lands.
-2. **M16 cross-engine check** — planned as a findings-lane Playwright sweep
+2. **M16 cross-engine check** — planned as a findings-lane Playwright sweep **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    of the probe pages; NOT run (its prep side-effect, the rewritten
    playwright-core pins in the spike, was found and repaired instead).
-3. **Note §7.3 status** — the writer item in the ComponentJS note describes
+3. **Note §7.3 status** — the writer item in the ComponentJS note describes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    the design; it was not edited to point at the shipped API
    (`docs/javascript-guide.md` and CHANGELOG carry the shipped state).
-4. **M18** — the `scripts/` probe-runner wrapper, the
+4. **M18** — the `scripts/` probe-runner wrapper, the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    plan-authoring-checklist line, and the deeper daemon-races investigation
    are note-only (one forensic data point recorded: the daemon has been
    silent since 21:38 because the same version guard blocks its pre-commit
    path).
-5. **M12** — `tcSearch`/relative-time helper probes in expressions: the
+5. **M12** — `tcSearch`/relative-time helper probes in expressions: the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    page-level matcher stand-in is proven, the REAL `tcSearch` call and a
    teardown spy were not run.
-6. **Test coverage of the writer** — the migrated rebinders are proven
+6. **Test coverage of the writer** — the migrated rebinders are proven **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    indirectly (e2e) and the writer is unit-tested for rendering, but there is
    no unit test that replays the observer against a synthetic mutation (the
    e2e covers it; a fast unit double would still help).
 
 ## c) NOT STARTED
 
-1. **M22–M27 pilots** — all attribute-dialect pilots (dismiss behind opt-in
+1. **M22–M27 pilots** — all attribute-dialect pilots (dismiss behind opt-in **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    `AttrDismiss`, image fallback, tabs/slider, filter/relative-time, theme,
    events/open-restore/sleep guard) are intentionally untouched: the memo
    (D1/D2) gates them on the owner's call, and tier work above was the
    prerequisite.
-2. **M23+ dialect-vs-reactivator decision artifact** — the memo recommends;
+2. **M23+ dialect-vs-reactivator decision artifact** — the memo recommends; **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    nothing was implemented against it.
-3. **The remaining 26 singleton-script migrations** — ratchet in place,
+3. **The remaining 26 singleton-script migrations** — ratchet in place, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    migration itself is opportunistic future work.
-4. **M6 `ci-repro.sh --lint --css --website` at the final tip** — cannot run
+4. **M6 `ci-repro.sh --lint --css --website` at the final tip** — cannot run **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    meaningfully before the commits exist (it reproduces CI at a tip; the tip
    predates all of this work).
-5. **ADR-0037 ratify/drop decision execution** — memo says "defined, idle"
+5. **ADR-0037 ratify/drop decision execution** — memo says "defined, idle" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    (D4); the ADR edit was NOT made (owner-gated wording choice).
 
 ## d) TOTALLY FUCKED UP
@@ -201,134 +201,134 @@ since 21:38); the owner-gated pilots (M22–M27) were correctly not started.
 
 Immediate (minutes, unblocks everything):
 
-1. When the churn watcher fires: verify the release commit landed cleanly,
+1. When the churn watcher fires: verify the release commit landed cleanly, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    re-check `git status -sb` (daemon race), then commit bucket 1 (M2 sweep
    docs).
-2. Commit bucket 2 (evidence dir + facts doc + memo + CSP docs +
+2. Commit bucket 2 (evidence dir + facts doc + memo + CSP docs + **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    `.buildflow.yml` + READMEs + status report + count claims + TODO rows).
-3. Commit bucket 3 (writer + migrations + ratchets + goldens + twins).
-4. Commit bucket 4 (the three e2e test files).
-5. `git push` the branch.
-6. Run `scripts/ci-repro.sh --lint --css --website` at the pushed tip (M6),
+3. Commit bucket 3 (writer + migrations + ratchets + goldens + twins). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+4. Commit bucket 4 (the three e2e test files). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+5. `git push` the branch. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+6. Run `scripts/ci-repro.sh --lint --css --website` at the pushed tip (M6), **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    read `VERDICT: PASS`.
-7. Check `git log` trailers after each commit for a daemon race.
+7. Check `git log` trailers after each commit for a daemon race. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
 
 Writer follow-through (short):
 
-8. Add a no-browser observer-replay test to the visualtest suite
+8. Add a no-browser observer-replay test to the visualtest suite **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    (DOM append → rebind fires).
-9. Point the ComponentJS note §7.3 at the shipped writer API.
-10. Migrate the remaining shared.go scripts (table-row-href first) onto the
+9. Point the ComponentJS note §7.3 at the shipped writer API. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+10. Migrate the remaining shared.go scripts (table-row-href first) onto the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     writer and shrink the ratchet baseline.
-11. Migrate forms/ + navigation/ singleton scripts; empty the baseline.
-12. Migrate kanban's afterSettle hook (ADR-0041 interplay — read the move
+11. Migrate forms/ + navigation/ singleton scripts; empty the baseline. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+12. Migrate kanban's afterSettle hook (ADR-0041 interplay — read the move **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     contract first).
-13. Add `SingletonScriptComponent` to FEATURES.md + SKILL.md count tables
+13. Add `SingletonScriptComponent` to FEATURES.md + SKILL.md count tables **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     (countgen) and the docs-count drift guards.
-14. Update `docs/DOMAIN_LANGUAGE.md` with the writer/rebinder terms.
-15. Add the writer to `docs/transport-wiring.md`'s arrival section.
-16. Consider a v2 note: collapse the three spellings so the flag IS the
+14. Update `docs/DOMAIN_LANGUAGE.md` with the writer/rebinder terms. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+15. Add the writer to `docs/transport-wiring.md`'s arrival section. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+16. Consider a v2 note: collapse the three spellings so the flag IS the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     registry key (kills the `tc*Attached` string duplication).
-17. Record the ADR-0037 "defined, idle" verdict IN the ADR once the owner
+17. Record the ADR-0037 "defined, idle" verdict IN the ADR once the owner **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     rules (D4) — one-line status header.
 
 Probe/verification lane (short):
 
-18. Run M16 cross-engine (30-min time-box) or write the formal waiver into
+18. Run M16 cross-engine (30-min time-box) or write the formal waiver into **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     the note.
-19. M12: probe real `tcSearch` + the relative-time helper inside expressions;
+19. M12: probe real `tcSearch` + the relative-time helper inside expressions; **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     add the teardown spy.
-20. Probe the carousel ARROW/KEY path inside Datastar content (the last
+20. Probe the carousel ARROW/KEY path inside Datastar content (the last **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     candidate row in §6.2).
-21. Probe `data-on:interval` pause/replay semantics for LiveRegion-like
+21. Probe `data-on:interval` pause/replay semantics for LiveRegion-like **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     polling (feeds M22's open-restore decision).
-22. Add the five new probe pages to the evidence README table (they're in
+22. Add the five new probe pages to the evidence README table (they're in **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     RESULTS.txt but the README table predates them — DONE for RESULTS, NOT
     for README).
-23. Delete or gitignore the regenerable `.dom.html`/`.stderr` evidence
+23. Delete or gitignore the regenerable `.dom.html`/`.stderr` evidence **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     outputs (currently untracked noise, 10 files).
-24. Record the chromedp gotchas (`Action[T]` variadic `Do`, head-vs-body
+24. Record the chromedp gotchas (`Action[T]` variadic `Do`, head-vs-body **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     script timing, output-element re-render semantics) in the visualtest
     doc-comment or docs/testing.
 
 Pilots (owner-gated, prepare but do not start):
 
-25. Draft the dismiss pilot behind opt-in `AttrDismiss` (M22) — design only,
+25. Draft the dismiss pilot behind opt-in `AttrDismiss` (M22) — design only, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     one paragraph, for the owner to approve.
-26. Draft the image-fallback pilot design note.
-27. Draft the tabs/slider attribute-dialect pilot note.
-28. Draft the filter/relative-time pilot note (both have proven expressions).
-29. Draft the theme-class pilot note (`data-class` on `<html>` children).
-30. Write the dialect-vs-reactivator decision summary for the owner from the
+26. Draft the image-fallback pilot design note. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+27. Draft the tabs/slider attribute-dialect pilot note. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+28. Draft the filter/relative-time pilot note (both have proven expressions). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+29. Draft the theme-class pilot note (`data-class` on `<html>` children). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+30. Write the dialect-vs-reactivator decision summary for the owner from the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     memo (D1/D2), with the cost table ADR-0035 asks for.
 
 Infrastructure/hygiene:
 
-31. `scripts/` churn-wait helper so the version-guard wait is observable.
-32. Investigate WHY the release-prep session left pins at v1.30.0 for 11+
+31. `scripts/` churn-wait helper so the version-guard wait is observable. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+32. Investigate WHY the release-prep session left pins at v1.30.0 for 11+ **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     hours (crash? abandoned session?) — read its status report if one lands.
 33. Consider a guard message improvement: the version-triple guard could
-    detect "pins moved but no in-flight release lock file" and say so.
-34. Check `/mnt/buildcache` disk pressure (golangci cache "no space left"
+    detect "pins moved but no in-flight release lock file" and say so. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+34. Check `/mnt/buildcache` disk pressure (golangci cache "no space left" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     mid-lint) — prune or grow; it will bite CI-parity runs again.
-35. Move the session's fresh GOCACHE (`~/.cache/gc-tc-fresh`) into the
+35. Move the session's fresh GOCACHE (`~/.cache/gc-tc-fresh`) into the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     standard location or document it in AGENTS if it must persist.
-36. Re-record the art-dupl baseline ONLY IF the writer changed clone counts
+36. Re-record the art-dupl baseline ONLY IF the writer changed clone counts **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     (check once, after commits).
-37. Sweep for other sessions' stale playwright pins (the 1.66.0 rewrite
+37. Sweep for other sessions' stale playwright pins (the 1.66.0 rewrite **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     origin was never identified — check `git reflog` + other worktrees).
-38. Add the daemon-silence observation (zero commits while the guard fails)
+38. Add the daemon-silence observation (zero commits while the guard fails) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     to `docs/agent-context-history.md` — it confirms the daemon runs the
     pre-commit path.
 
 Docs-health lane:
 
-39. HARVEST this report's section (f) into TODO_LIST/ROADMAP rows with
+39. HARVEST this report's section (f) into TODO_LIST/ROADMAP rows with **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     routing rigor (the skill mandates it after the report).
-40. Mark row 529 (evidence commit) DONE once bucket 2 lands.
-41. Mark row 518-equivalent (M9 htmx nonce e2e) DONE in whatever row tracks
+40. Mark row 529 (evidence commit) DONE once bucket 2 lands. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
+41. Mark row 518-equivalent (M9 htmx nonce e2e) DONE in whatever row tracks **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     it; the htmx nonce suite is shipped.
-42. Annotate the pre-compaction session report (`docs/status/` ComponentJS
+42. Annotate the pre-compaction session report (`docs/status/` ComponentJS **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     review) with the second-pack facts so its gap section stops claiming
     them unproven.
-43. Update the plan file itself: mark M1–M13, M20/M21 done with pointers to
+43. Update the plan file itself: mark M1–M13, M20/M21 done with pointers to **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     the shipped artifacts; M22–M27 stay ⫱.
 
 Verification debt:
 
-44. Run the FULL `nix run .#visual` suite (all routes) once after the
+44. Run the FULL `nix run .#visual` suite (all routes) once after the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     commits — the session only ran targeted `-run` patterns.
-45. Run the demo MPA smoke (`nix run .#build` + hit `/demo`) after the
+45. Run the demo MPA smoke (`nix run .#build` + hit `/demo`) after the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     writer change — the demo renders Carousel/RelativeTime/Tooltip.
-46. Re-run the axe sweep on the affected routes (script text changed;
+46. Re-run the axe sweep on the affected routes (script text changed; **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     axe reads the DOM, not scripts, so risk is low — verify once).
-47. Cross-engine spot-check of ONE arrival page in WebKit/Firefox via the
+47. Cross-engine spot-check of ONE arrival page in WebKit/Firefox via the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     existing Playwright lane (the MutationObserver contract is universal,
     but prove once).
-48. gofmt/golines the two `_sources` mirror copies after any future
+48. gofmt/golines the two `_sources` mirror copies after any future **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     `carousel.templ` edit (the twin sync must include formatting).
 
 Looking further:
 
-49. File the upstream Datastar question: is there a plan for a
+49. File the upstream Datastar question: is there a plan for a **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     patch-completed document event (would let scripts drop the MutationObserver
     for a transport-native hook)?
-50. Queue the v2 discussion: BaseProps-level `ArrivalAware` flag vs
+50. Queue the v2 discussion: BaseProps-level `ArrivalAware` flag vs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
     per-script opt-in, once all 29 scripts are migrated.
 
 ## g) Questions I cannot figure out myself
 
-1. **The release-prep session:** is the v1.30.0 release prep still alive and
+1. **The release-prep session:** is the v1.30.0 release prep still alive and **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    about to land, or was it abandoned mid-bump? I will not touch its files,
    but if it is dead, the correct move changes from "wait" to "you decide:
    either finish its bump (utils.Version → 1.30.0 + CHANGELOG heading) or
    revert its go.mod churn" — both are destructive to a session I can't see.
-2. **Playwright pin rewrite origin:** the spike's pins were rewritten to
+2. **Playwright pin rewrite origin:** the spike's pins were rewritten to **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    1.66.0 by "an npm install" per the guard. Was that you (or another
    session) running `npm install` in `tools/crossbrowser-spike/`, or should
    I treat it as unexplained? If unexplained, I'd add an `npm ci`-only note
    to that package's README.
-3. **M16 cross-engine:** do you want the Playwright 3-engine sweep of the
+3. **M16 cross-engine:** do you want the Playwright 3-engine sweep of the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 08-29 Behaviour-Ladder Follow-Through — Full Status Report (2026-12-17 08:29" row**
    probe pages actually run (30-min time-box, findings-lane only), or is the
    Chromium-only proof + a formal waiver in the note the verdict you want
    recorded?

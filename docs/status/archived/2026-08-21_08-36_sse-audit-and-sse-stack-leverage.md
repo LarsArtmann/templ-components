@@ -121,7 +121,7 @@
 24. ~~Re-verify the remaining PolledRegion-vs-LiveRegion table rows.~~ done — docs/recipes/datastar-integration.md
 25. ~~docs-health HARVEST: fold this report's (f) into `TODO_LIST.md`/`ROADMAP.md` — pending question 3.~~ done — 09-07 report harvest
 26. ~~Cross-link `docs/datastar-runtime-facts.md` from the recipe's Further Reading.~~ done — docs/recipes/datastar-integration.md
-27. Surface the audit report on the website (if site mirrors docs/research).
+27. Surface the audit report on the website (if site mirrors docs/research). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 28. Update `docs/javascript-guide.md` decision ladder with the SSE wire-format gotcha box.
 
 **Structure / hygiene**
@@ -136,7 +136,7 @@
 **Bigger follow-ons**
 36. LiveRegion signals-driven variant example (patch signals, not elements).
 37. ~~Toast-on-SSE-error E2E using datastartest (needs 20).~~ done — visualtest/datastar synthetics e2e test.go
-38. Audit remaining demo endpoints for the same "headers contract" bug class (hx-* consumers vs datastar-*).
+38. Audit remaining demo endpoints for the same "headers contract" bug class (hx-* consumers vs datastar-*). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 39. ~~LiveRegion test suite: empty-URL, whitespace-URL, URL-with-quotes (actionExpr escaping already covered for Get()).~~ done — datastar/live region test.go
 40. ~~Spike: `retry: always` demo variant behind a query param (`?retry=always`).~~ **Won't implement — demo uses retry always.**
 41. Add bundle-diff report step when the Datastar pin bumps (extract event names + attribute plugins from new bundle, diff against runtime-facts doc).

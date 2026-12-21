@@ -205,7 +205,7 @@ still dirty; the daemon will collect it.
 6. ~~`[TODO]` Run `go mod verify` on datastar/root/visualtest (b2).~~ done at `c35bdf5`
 7. ~~`[TODO]` Full `-race` pass over the datastar module (b3).~~ done at `c35bdf5`
 8. ~~`[TODO]` Run canonical `nix run .#verify` + `nix flake check` (b1).~~ done at `c35bdf5`
-9. `[TODO]` Fix the CHANGELOG blank-line style nit (b5).
+9. `[TODO]` Fix the CHANGELOG blank-line style nit (b5). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 10. ~~`[TODO]` Add provenance block (bundle sha256 + extraction commands) to~~ done — docs/datastar-runtime-facts.md
     ~~`docs/datastar-runtime-facts.md` so re-audits are reproducible.~~
 11. ~~`[TODO]` Note the v0.4.0 byte-audit result in the AGENTS.md Datastar blockquote.~~ done — AGENTS.md

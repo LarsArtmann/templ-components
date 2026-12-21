@@ -232,7 +232,7 @@ gate would catch autofix-induced regressions before they reach the commit.
 
 ### Upstream (root-cause fixes)
 
-16. Check if fatcontext #43 has been fixed in a recent release
+16. Check if fatcontext #43 has been fixed in a recent release **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 17. ~~Check if upgrading fatcontext would resolve the `:=` autofix~~ **Won't implement — nolint fix.**
 18. Monitor golangci-lint-auto-configure feedback for response
 19. Consider contributing a PR to fatcontext (check `pass.TypesInfo.Uses`
@@ -242,7 +242,7 @@ gate would catch autofix-induced regressions before they reach the commit.
 
 ### BuildFlow improvements (different repo)
 
-21. File feedback to BuildFlow: add post-repair `go build ./...` gate
+21. File feedback to BuildFlow: add post-repair `go build ./...` gate **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 22. ~~File feedback to BuildFlow: daemon should run `go test` before committing~~ done — utils/lint config test.go
 23. Consider a `.buildflowignore` or per-file repair exclusion mechanism
 
@@ -253,7 +253,7 @@ gate would catch autofix-induced regressions before they reach the commit.
 25. ~~Add a test that verifies `.golangci.yml` `disable:` list contains the three~~ done — utils/lint config test.go
     ~~linters (stronger than the current "not in enable" check)~~
 26. Consider golden-testing `.golangci.yml` structure against an expected schema
-27. Add an integration test that runs a BuildFlow repair cycle and asserts no
+27. Add an integration test that runs a BuildFlow repair cycle and asserts no **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
     regression in `.golangci.yml` or `visualtest/doc.go`
 
 ### Process improvements
@@ -275,7 +275,7 @@ gate would catch autofix-induced regressions before they reach the commit.
     `NeverAutoEnableLinters` or a new tier in golangci-lint-auto-configure
 36. ~~Review whether any other linters in the enable list are incompatible with~~ done (docs-health pass 2026-09-08)
     ~~templ projects~~
-37. Consider a templ-project preset for golangci-lint-auto-configure
+37. Consider a templ-project preset for golangci-lint-auto-configure **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 38. ~~Review the status report from earlier this session~~ done (docs-health pass 2026-09-08)
     ~~(`2026-07-30_21-49_fix-visualtest-compile-and-golangci-linter-regression.md`)~~
     ~~and reconcile/update it with this report's findings~~

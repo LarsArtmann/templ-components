@@ -354,20 +354,20 @@ new morph fact against unminified upstream v1.0.3.
 7. Record the wire benchmark numbers in `docs/` (or a benchstat baseline
 file) — regressions are currently invisible.
 8. FormEnctype fuzz test (parity with InputType/ButtonHTMLType).
-9. Duplicate-region-id static guard for demo pages (item 66).
+9. Duplicate-region-id static guard for demo pages (item 66). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 10. ~~axe audit for FilterInput's `<search><form>` nesting.~~ done — axe N2
 11. Interaction-state + RTL goldens for the six pack cards.
 12. htmx `afterSettle`-based waits replacing the 250 ms settle smell in BOTH
 e2e suites.
-13. DirtyGuard programmatic clear hook (`data-tc-dirty-guard-clear`).
-14. FilterDropdown DebounceMS parity decision (decide + document).
-15. FilterInput `pe-8` / webkit search-clear normalization investigation.
+13. DirtyGuard programmatic clear hook (`data-tc-dirty-guard-clear`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+14. FilterDropdown DebounceMS parity decision (decide + document). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+15. FilterInput `pe-8` / webkit search-clear normalization investigation. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 16. `wire.Action` Selector+Target mutual exclusion — lint or ADR note.
-17. Wire benchmark as soft CI signal.
+17. Wire benchmark as soft CI signal. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 18. Wizard region/step helper extraction after the second real consumer.
 
 **Consumer-driven backlog (owner-priority)**
-19. TODO #156a: AppShell theming (CSS vars) + breakpoint prop + SSE-bar slot.
+19. TODO #156a: AppShell theming (CSS vars) + breakpoint prop + SSE-bar slot. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 20. ~~TODO #156b: `Minimal` head-content support.~~ done — Minimal SEO N10
 21. TODO #157: Calendar month-nav Wire candidate (design first; e2e IN THE
 SAME plan now mandatory).
@@ -381,35 +381,35 @@ adopt the pack components.
 retry-until-needle, page guard, serial rationale, morph workaround.
 25. ~~transport-wiring.md: add the morph fact to the targeting/practical-notes~~ done — morph fact documented
 ~~section.~~
-26. visual-testing.md: document the pack goldens + the serial e2e suite.
+26. visual-testing.md: document the pack goldens + the serial e2e suite. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 27. SKILL.md: "By use case" rows for search/filter, wizard, dirty-guard;
 reference the pack e2e pattern.
 28. Website: "Transports" guide page; verify api-reference mentions the new
 goldens count only if it displays one.
-29. multi-step-forms.md: complete the snippet imports (strconv).
+29. multi-step-forms.md: complete the snippet imports (strconv). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 30. Release checklist: add the "expected red window" note + the
 warm-[Unreleased] reminder.
 
 **Library polish / demo**
-31. Demo `/wire/forms` subpage split (7 cards).
+31. Demo `/wire/forms` subpage split (7 cards). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 32. Demo `noStore` + rate-limit middleware.
 33. ~~Demo `main.go` gopls fixes (writestring, unused `heroWireLine`).~~ done — demo gopls fixed M9
 34. `TestDocsCountDrift`: FEATURES.md per-package rows + the README enum
 -total narrative.
-35. Website components count / sections consistency re-check after the next
+35. Website components count / sections consistency re-check after the next **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 release.
 
 **Process / tooling**
 36. Release pre-flight script (assert clean tree, govulncheck present,
 disk headroom, lint+touched-package tests) — biggest process win.
-37. GOCACHE monitor or relocation off /mnt/buildcache.
-38. BuildFlow pause/sentinel around releases.
-39. Debug-scratch hygiene rule (outside worktree) — enforce via .gitignore
+37. GOCACHE monitor or relocation off /mnt/buildcache. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+38. BuildFlow pause/sentinel around releases. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+39. Debug-scratch hygiene rule (outside worktree) — enforce via .gitignore **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 `zz_*` maybe.
 40. ~~Consider a repo-wide `visualtest/` lint exclusion decision: either fix~~ done — visualtest lint zero N4
 ~~the 31 pre-existing baseline findings or exclude the module explicitly~~
 ~~with a comment (current state is implicit).~~
-41. Add `-parallel 4` documentation for local visual runs (machine
+41. Add `-parallel 4` documentation for local visual runs (machine **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 -dependent flakes).
 42. chromedp version audit (go.mod pin vs module-cache version observed in
 tooling output — confirm the pin is what runs).
@@ -422,10 +422,10 @@ tooling output — confirm the pin is what runs).
 escalate to a structural fix.
 46. ~~The e2e suite under CI's runner (first real CI exercise is pending —~~ done — visual job green
 ~~local green ≠ runner green; watch the first Visual job after push).~~
-47. Disk: monitor after the next heavy phase (90% at session end).
+47. Disk: monitor after the next heavy phase (90% at session end). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 48. ~~The foreign `d4be2c0` "demo visual audit status report" commit appeared~~ **Won't implement — known audit commit.**
 ~~on master mid-session — confirm it is yours/expected.~~
-49. ADR-0038 consumer feedback loop (item 23) once adoption data exists.
+49. ADR-0038 consumer feedback loop (item 23) once adoption data exists. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 50. ~~Next session should START by writing the `[Unreleased]` entries (item 1)~~ done — changelog warmed since
 ~~before any new code.~~
 

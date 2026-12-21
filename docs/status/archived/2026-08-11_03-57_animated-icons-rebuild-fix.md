@@ -207,14 +207,14 @@ not correctness issues.
     ~~MagnifyingGlass, Play, ChevronDown, etc.). Only 11/316 sources were checked.~~
 45. **Add visual regression tests** for at least the verified animations (Heart,
     Bell, Settings, Eye, Beaker, Bolt) — catch layout shifts and color regressions.
-46. **Add demo page** showing all 11 animation types with before/after hover states.
+46. **Add demo page** showing all 11 animation types with before/after hover states. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 47. ~~**Update FEATURES.md** with animated icons in the feature inventory.~~ done (FEATURES.md animated icon rows)
 48. ~~**Document the `<span>` wrapper caveat** — consumers need to know the DOM~~ done (span caveat documented: icons/doc.go)
     ~~structure changes when using `AnimatedIcon` vs `Icon`.~~
 49. ~~**Consider a runtime guard for per-path animations on wrong-path-count icons** —~~ done (per-path anim on 1-path icon falls back to AnimPulse)
     ~~emit `data-tc-anim-warning` or fall back to a whole-SVG animation.~~
 50. **Add benchmark** for `AnimatedIcon` rendering (other icon tests have benchmarks).
-51. **Deduplicate `drawIcon` and `strokeIcon`** — parameterize the path rendering
+51. **Deduplicate `drawIcon` and `strokeIcon`** — parameterize the path rendering **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
     to avoid drift.
 52. **Verify `AnimSpin` spring approximation** — the `cubic-bezier(0.34, 1.56, 0.64, 1)`
     is a spring _approximation_. The original uses Motion's spring solver
@@ -227,9 +227,9 @@ not correctness issues.
     shake pattern that might warrant its own preset vs. the generic `AnimShake`.
 56. ~~**Map `Sun` and `Moon` correctly** — Sun→spin and Moon→nod are guesses. The~~ done (icons/animation.go Sun: AnimPulse HA=sun; Moon: AnimWiggle HA=moon)
     ~~original may have different animations (Sun could pulse/glow, Moon could fade).~~
-57. **Run `nix flake check`** to verify formatting compliance across all changed
+57. **Run `nix flake check`** to verify formatting compliance across all changed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
     files.
-58. **Run the full `nix run .#verify` pipeline** (generate + build + test + lint)
+58. **Run the full `nix run .#verify` pipeline** (generate + build + test + lint) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
     to catch anything the per-module tests miss.
 
 ---

@@ -141,11 +141,11 @@ The fluid typography recipe explains the concept and shows code, but doesn't hav
 ### Research & forward-looking
 
 15. **Monitor `@container style()` Baseline status** — when it hits Baseline, prototype a `Density` prop on `AppShell` that sets `--tc-density` and lets children react.
-16. **Monitor CSS Anchor Positioning Baseline** — when it lands, Dropdown/Popover/Tooltip/ContextMenu can eliminate the positioning JS entirely.
+16. **Monitor CSS Anchor Positioning Baseline** — when it lands, Dropdown/Popover/Tooltip/ContextMenu can eliminate the positioning JS entirely. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 17. **Evaluate `container-type: size` (2D container queries)** — current components use `inline-size` only; some (Grid) might benefit from block-size queries.
 18. **Research `cqmin`/`cqmax` for responsive icon sizing** — icons in constrained containers could scale via `min(cqi, cqh)`.
 19. **Prototype named containers** — `@container/sidebar` syntax in Tailwind v4 for nested container scenarios (AppShell sidebar + main).
-20. **Evaluate fluid spacing utilities** — `.tc-fluid-gap-*` classes using `cqi` for gap/padding (currently documented as "consumer CSS" only).
+20. **Evaluate fluid spacing utilities** — `.tc-fluid-gap-*` classes using `cqi` for gap/padding (currently documented as "consumer CSS" only). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Code quality
 
@@ -163,13 +163,13 @@ The fluid typography recipe explains the concept and shows code, but doesn't hav
 
 27. ~~**v2.0 default flip execution** — flip Grid/Card/Split to `ContainerAware: true` (ADR-0022). Major version, needs migration guide.~~ done (v2 default flip shipped v1.8.2: Grid/Card/Split default ContainerAware (docs/migration/v1-to-v2.md))
 28. **Container-aware `Stack`** — evaluate for `ContainerAware` (currently rejected in strategy doc, but could revisit if a clear behavior emerges).
-29. **Container-aware `AppShell` sidebar collapse** — sidebar could collapse to icons based on its own width, not the viewport.
+29. **Container-aware `AppShell` sidebar collapse** — sidebar could collapse to icons based on its own width, not the viewport. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 30. **Container query units in chart components** — SVG charts could use `cqw` for responsive viewBox sizing.
 31. **Fluid typography on `PageHeader`** — the page title is a natural candidate for `.tc-fluid-h1`.
 32. **Fluid typography on `StatCard`** — the value (`$4.2M`) is a natural candidate for `.tc-fluid-display`.
 33. **Fluid typography on `NotFound404`** — the hero numeral (`text-[8rem]`) could be `.tc-fluid-display`.
-34. **Document `@container` + HTMX interaction** — when HTMX swaps content into a container, does `cqi` recalculate? (It should, but document the behavior.)
-35. **Add container query examples to the demo's AppShell route** — show container-aware components inside a real sidebar layout.
+34. **Document `@container` + HTMX interaction** — when HTMX swaps content into a container, does `cqi` recalculate? (It should, but document the behavior.) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+35. **Add container query examples to the demo's AppShell route** — show container-aware components inside a real sidebar layout. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Testing infrastructure
 

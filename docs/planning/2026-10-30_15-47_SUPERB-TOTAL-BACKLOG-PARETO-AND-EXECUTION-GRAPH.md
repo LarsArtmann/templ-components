@@ -7,7 +7,7 @@ Modern Web Guidance (MWG) audit session and its follow-up round.
 **Inputs read before writing this plan** (skill step 0 — a plan written without them
 re-dispatches shipped work):
 `TODO_LIST.md` (all 444 lines), `FEATURES.md`, the two session reports
-(`docs/status/2026-10-30_04-33_…`, `docs/status/2026-10-30_15-40_…`), the MWG audit
+(`docs/status/archived/2026-10-30_04-33_…`, `docs/status/archived/2026-10-30_15-40_…`), the MWG audit
 (`docs/research/2026-10-30_modern-web-guidance-audit.md`), `docs/planning/2026-10-23_14-25_TRULY-COMPLETE-REMAINING-WORK-PARETO-PLAN.md`,
 `docs/planning/2026-10-23_09-27_SUPERB-REMAINING-WORK-PARETO-EXECUTION-PLAN.md`,
 `CHANGELOG.md` `[Unreleased]`, and live code/CLI probes for every "gate still closed?" claim.

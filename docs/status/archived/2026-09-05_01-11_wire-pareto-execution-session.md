@@ -101,13 +101,13 @@
 11. Catalogue survey for next transport-symmetric `Wire` candidates (TODO #153).
 12. Consider `Wire` on `SimpleNav`/`Nav` links if semantics are symmetric.
 13. ~~Evaluate `Form` + `EventSubmit` demo block (htmx carries fields natively; datastar needs bound signals — escape-hatch docs exist).~~ done — forms wire T12
-14. Wire-aware `EmptyState` action button?
-15. Wire-aware `StatCard` `Href`-vs-`Wire` decision.
-16. Consider `LoadMore` browser E2E (extend `wire_e2e_test.go` with a cursor flow).
+14. Wire-aware `EmptyState` action button? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
+15. Wire-aware `StatCard` `Href`-vs-`Wire` decision. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
+16. Consider `LoadMore` browser E2E (extend `wire_e2e_test.go` with a cursor flow). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 17. Add `wire.Handler` to the cmd/tc scaffolder's generated endpoint template.
 18.godoc example for `wire.Handler` (plan T4.5 leftover — doc-comment example).
 19. `wire.Action` JSON marshaling decision (config-as-data use case) — needs ADR-0036 annotation if added.
-20. aria-busy helper reconsideration trigger: document what consumer demand would look like (ROADMAP idea exists).
+20. aria-busy helper reconsideration trigger: document what consumer demand would look like (ROADMAP idea exists). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 
 **Contract hardening:**
 21. TODO #152: draft the wire trigger-language ADR (interval/intersect, both bundles verified).
@@ -115,10 +115,10 @@
 23. ~~Version-sync guard extended: go-datastar/static appears in exactly 3 go.mods at the pinned version (extends #138).~~ done — TestGoDatastarStaticPinSurface
 24. ~~Golden sweep: assert `datastarScriptURL` output for custom base + default (TODO #137, still open).~~ done — TestDatastarScriptURL
 25. Fuzz `wire.Handler` header combinations (extend beyond Attribute fuzzing).
-26. Benchmark `wire.Handler` middleware overhead.
+26. Benchmark `wire.Handler` middleware overhead. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 27. Property test: Handler never sets Datastar headers for htmx/plain callers even under header-smuggling (duplicate Datastar-Request headers).
 28. Document `PatchMode` → fragment-id-matching interplay in transport-wiring.md FAQ.
-29. Add `TestWireDemoTransportToggle` E2E variant (click the toggle links in Chromium).
+29. Add `TestWireDemoTransportToggle` E2E variant (click the toggle links in Chromium). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 30. ~~Prerendered index.html regeneration check after demo changes (TODO #154).~~ done — prerender diff test N16
 
 **Docs:**

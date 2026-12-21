@@ -67,20 +67,20 @@
 
 ## f) NEXT — up to 50 things (ordered: finish CV branch → upstream C-tasks → hygiene)
 
-1. Finish D2: update CV AGENTS.md adoption table (StatCard /pipeline, Table dead-portals, EmptyState pipeline, SkeletonGroup, LoadingButton, forms.Form, coaching set)
+1. Finish D2: update CV AGENTS.md adoption table (StatCard /pipeline, Table dead-portals, EmptyState pipeline, SkeletonGroup, LoadingButton, forms.Form, coaching set) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 2. Land D2/D3 content as one reviewed commit (daemon snapshot `19b19bba` → amend/squash via plumbing)
 3. D1: CV RTL sweep — inventory `ml-`/`pl-`/`left-`/`text-left` on core surfaces, convert to logical properties
 4. Pre-PR branch surgery: drop the 4 daemon noise commits (detached temp worktree, `git rebase -i` drop, verify `git diff origin/master --stat` shows only semantic content)
-5. Run CV lint (golangci-lint) on all changed packages
+5. Run CV lint (golangci-lint) on all changed packages **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 6. Run CV full test suite final gate (with `pipefail`, flake excluded/document)
-7. Push CV branch + open PR (split: one adoption PR vs per-task PRs — see Q1)
+7. Push CV branch + open PR (split: one adoption PR vs per-task PRs — see Q1) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 8. Verify the Interviews StatCard link still receives the operator API-key `?key=` stamp (JS `querySelector("a[href='/calendar/interviews.ics']")` must match StatCard's `<a href>` — expected yes, unverified)
 9. ~~Run CV e2e (playwright) for A.Team form + pipeline + landing after the markup swaps~~ done — e2e running 21-52
 10. Re-run ATS visual golden regen if e2e/visual harness flags drift (expected none beyond A2/A3)
 11. Manual/axe pass: pipeline page after EmptyState swaps (role=status nesting, heading levels)
-12. Landing page smoke: share.js still loads via nonce'd Script; theme toggle intact
-13. Confirm print/PDF CV is byte-identical (all changes were screen-side; assert no `@media print` surface touched)
-14. CV AGENTS.md: document the B1 CSRF-contract decision (meta-tag JS fill vs FormProps.CSRFToken)
+12. Landing page smoke: share.js still loads via nonce'd Script; theme toggle intact **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+13. Confirm print/PDF CV is byte-identical (all changes were screen-side; assert no `@media print` surface touched) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+14. CV AGENTS.md: document the B1 CSRF-contract decision (meta-tag JS fill vs FormProps.CSRFToken) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 15. ~~CV AGENTS.md: document the SSE-innerHTML-no-scripts mechanism note (source of truth for future adopters)~~ done — facts N18
 16. File CV issue: `TestSSEWire_DomainEventTriggersBroadcast` flake (SSE broadcast timing under parallel load)
 17. ~~Evaluate remaining raw buttons on A.Team (Validate) and ATS (Refresh/NewAnalysis — ruling-blocked) for `display.Button` swaps when surfaces reopen~~ **Won't implement — ats ruled do not invest.**
@@ -98,24 +98,24 @@
 29. ~~C5: `docs/recipes/htmx-modal.md` (dialog shell + HTMX swap + open/close helpers)~~ done — docs/recipes/htmx-modal.md
 30. ~~C6: `docs/recipes/print-pdf.md` harvested from CV's print stack~~ done — docs/recipes/print-pdf.md
 31. D5: fix TC AGENTS.md "v2.0" vs `Version=1.14.0` drift (annotate, docs-health ANNOTATE discipline)
-32. D6.1: read `admin_page.templ` 760–1669 fully
-33. D6.2: read `approvals_fragment.templ` 200–297 + `applications_fragment.templ` 200–313 fully
-34. D6.3: read `dashboard_fragments.templ` 200–285 + `psychological_impact.templ` 80–247 fully
-35. D7: HARVEST this report's section f into CV + TC `TODO_LIST.md`/`ROADMAP.md`
+32. D6.1: read `admin_page.templ` 760–1669 fully **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+33. D6.2: read `approvals_fragment.templ` 200–297 + `applications_fragment.templ` 200–313 fully **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+34. D6.3: read `dashboard_fragments.templ` 200–285 + `psychological_impact.templ` 80–247 fully **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+35. D7: HARVEST this report's section f into CV + TC `TODO_LIST.md`/`ROADMAP.md` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 36. TC: adopt `htmx.PolledRegion` internally in the demo where `HtmxCard`-style patterns exist (dogfood the recommendation given to CV)
 37. TC: consider documenting the A4 pattern (EmptyState + ActionAttrs JS hooks) as a recipe example
 38. ~~TC: RelativeTime docs — state the SSE/innerHTML limitation explicitly (library-side truth surfaced by CV)~~ done — facts N18
-39. CV: decide ateam Skills free-text vs `forms.TagsInput` (evaluation deferred from B1)
-40. CV: pipeline `Refresh` dead-portals button → `display.Button` (small follow-up to A7)
+39. CV: decide ateam Skills free-text vs `forms.TagsInput` (evaluation deferred from B1) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+40. CV: pipeline `Refresh` dead-portals button → `display.Button` (small follow-up to A7) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 41. CV: revisit ATS adoption items (A5 HtmxCard→PolledRegion, B3 buttons, B5 Modal) ONLY if the surface ruling is lifted — re-entry trigger documented in CV AGENTS.md
 42. CV: measure output.css size delta post-adoption (safelist superset risk is bounded; confirm)
-43. TC: record the "daemon vs feature-branch commits" workaround (commit-tree/write-tree/update-ref) in TC AGENTS.md daemon section
-44. TC: BuildFlow upstream issues (#93 family) — unchanged, still blocked
-45. CV: after PR merge, watch CI for the flake (#16) and safelist/CSS parity checks
+43. TC: record the "daemon vs feature-branch commits" workaround (commit-tree/write-tree/update-ref) in TC AGENTS.md daemon section **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+44. TC: BuildFlow upstream issues (#93 family) — unchanged, still blocked **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+45. CV: after PR merge, watch CI for the flake (#16) and safelist/CSS parity checks **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 46. TC: re-run `nix run .#css` byte-stability after C-task class additions
 47. CV: keep `data/last-eval-pass.json` runtime churn out of PRs (daemon attractor file — consider .gitignore proposal)
-48. Proposal: CV PR description carries the ruling-compliance note (which planned items were dropped and why)
-49. TC: consumer case-study doc ("What CV taught us") distilling the 6 gaps
+48. Proposal: CV PR description carries the ruling-compliance note (which planned items were dropped and why) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+49. TC: consumer case-study doc ("What CV taught us") distilling the 6 gaps **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 50. ~~Final status report v3 after C-tasks + CV PR~~ **Won't implement — superseded by later reports.**
 
 ## g) QUESTIONS (asked via native tool, blocking)

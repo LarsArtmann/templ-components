@@ -163,7 +163,7 @@ No reverts, no failed approaches, no broken builds. Every edit landed on the fir
 
 ### Documentation & discoverability
 
-11. **Rewrite README component catalogue** to use the same "by use case" grouping now in SKILL.md. The README is the first thing consumers see.
+11. **Rewrite README component catalogue** to use the same "by use case" grouping now in SKILL.md. The README is the first thing consumers see. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
 12. ~~**Add a "Quick decision: Table vs custom HTML" guide** — when to use `Table`, `Table.Body`, or raw HTML. The feedback showed consumers build custom helpers when `Table`'s `Rows` type is too rigid.~~ done — docs/recipes/custom-table-rows.md
 13. ~~**Create a `docs/recipes/` index page** that groups recipes by consumer problem (not by feature).~~ done — docs/recipes/recipe-index.md
 14. **Add cross-links between recipe docs** — the filter-bar recipe should link to the error-feedback recipe (HTMX auto-submit can fail).
@@ -184,7 +184,7 @@ No reverts, no failed approaches, no broken builds. Every edit landed on the fir
 ### Polish
 
 22. ~~**Add `Body` field to `SimpleCard`** — it already delegates to `Card`, but a direct `Body` field would be more ergonomic for consumers using `SimpleCard`.~~ done — display/coverage boost2 test.go
-23. **Update the demo app's Table example** to show both `Rows` and `Body` usage side by side.
+23. **Update the demo app's Table example** to show both `Rows` and `Body` usage side by side. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
 24. ~~**Add `display.Table` to the demo app's "component matrix"** if one exists, showing all options (Striped, Hover, Bordered, Caption, Body).~~ done — examples/demo/display demo.templ
 25. ~~**Review the feedback doc itself** — mark items as resolved/unresolved and file a response. The feedback is valuable; closing the loop with the consumer builds trust.~~ done — docs/feedback/2026-07-05 DiscordSync session2 ui-review.md
 

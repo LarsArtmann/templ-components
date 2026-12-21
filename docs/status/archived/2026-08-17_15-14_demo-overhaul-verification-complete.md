@@ -51,10 +51,10 @@
 **Verification & release hygiene**
 
 1. Commit the working-tree changes with a proper message (before daemon does).
-2. Kill or document the :8091 demo server.
+2. Kill or document the :8091 demo server. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 3. ~~Decide fate of `examples/demo/demo.out.css` (delete or single-source).~~ done (examples/demo/demo.out.css deleted (no such file))
 4. ~~Verify `website/src/styles/global.out.css` recompile (daemon's 7c2e3c2) against website sources.~~ done (website/src/styles/global.out.css no longer exists)
-5. Add `[Unreleased]` entry note to `docs/status/2026-08-17_14-26...md` that its "verification pending" state is now resolved.
+5. Add `[Unreleased]` entry note to `docs/status/2026-08-17_14-26...md` that its "verification pending" state is now resolved. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 6. ~~Consider cutting v1.8.5 / v1.9.0: demo overhaul + CircularProgress/SectionHeading/DateRange + StatCard ValueID are sitting in `[Unreleased]`.~~ done (CHANGELOG.md 1.9.0 cut 2026-08-21)
 
 **Drift-guard hardening**
@@ -68,16 +68,16 @@
 12. ECharts demo currently hand-authored option strings — consider a `//go:build ignore` example showing the real go-echarts `RenderSnippet()` flow.
 13. `/api/save` returns 70B — verify it returns something LoadingButton/HTMX can actually swap (swap="none" means it's ignored; fine, but confirm UX).
 14. Confirm `/api/items` EndOfList terminator actually renders (probe returned 662B at cursor=2; check cursor beyond end).
-15. Dark-mode visual pass of new pages (`/users`, `/recipes/auth`) via `nix run .#visual` if pages are in scope.
-16. RTL pass (`dir=rtl` probe) of new pages.
+15. Dark-mode visual pass of new pages (`/users`, `/recipes/auth`) via `nix run .#visual` if pages are in scope. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+16. RTL pass (`dir=rtl` probe) of new pages. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 17. ~~Add `/users` and `/recipes/auth` links to demo nav/TOC on the index page (verify they're reachable by clicking, not just URL).~~ done (recipeLinkCard links to /users and /recipes/auth on demo index)
 18. ~~`demo.out.css` vs `static/app.css`: if kept, wire the flake app to emit both or neither.~~ done (demo.out.css deleted — nothing to wire)
 
 **Known carried-over questions/infra**
-19. Canonical docs URL for hero link (question below).
+19. Canonical docs URL for hero link (question below). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 20. Move demo mock handlers out of `main.go` into `handlers.go`?
 21. ~~Revert decision on daemon's `usersTotalPages` edit — I decided KEEP; confirm.~~ **Won't implement — revert rejected — daemon edit kept: behaviorally identical, cleaner.**
-22. BuildFlow generic-commit-message fix (upstream repo).
+22. BuildFlow generic-commit-message fix (upstream repo). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 23. BuildFlow pre-commit re-appending `*_templ.go` to `.gitignore` (upstream fix).
 24. BuildFlow 60s budget skipping `go test ./...` (upstream fix).
 25. mvdan/sh lacks `kill` builtin — add a note to global memory so future sessions use `/run/current-system/sw/bin/kill` or `pkill` directly.

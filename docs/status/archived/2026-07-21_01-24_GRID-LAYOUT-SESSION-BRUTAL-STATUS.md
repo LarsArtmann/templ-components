@@ -146,7 +146,7 @@ Sorted by **impact × urgency** (high first).
 
 4. ~~**Run the demo binary and visually verify** the new `layout_demo.templ` section renders correctly. `nix run .#build && ./result/bin/demo` then visit each section.~~ done — visualtest
 5. ~~**Write `utils.TestRTLLogicalProperties`** scanner (F8.2). Scans all `.templ` files for physical `ml-`/`mr-`/`left-`/`right-`/`text-left`/`border-l-`/`border-r-` without logical equivalents. Project-wide RTL safety net.~~ done — utils/rtl compliance test.go
-6. **Add `Example_*` test** that compile-tests the AppShell recipe example (F10.3). Catches recipe drift.
+6. **Add `Example_*` test** that compile-tests the AppShell recipe example (F10.3). Catches recipe drift. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 7. **Add `Example_*` test** that compile-tests the minmax blowout recipe example.
 8. ~~**Write integration test** composing `layout.AppShell` + `navigation.SidebarNav` + `navigation.Nav` + `layout.Container` + `display.Grid` to prove cross-package composition works.~~ done — integration/appshell composition test.go
 9. ~~**Add `// Deprecated:` Go doc comment** to `FormProps.Inline` so IDEs surface the deprecation.~~ done — forms/form.templ
@@ -175,17 +175,17 @@ Sorted by **impact × urgency** (high first).
 26. ~~**Add a `data-testid` convention** to the new primitives for consumer test suites.~~ done — utils.BaseProps.Attrs
 27. ~~**Add an `AppShell.SkipLink` opt-out** for consumers who already provide their own skip link via `Base` (currently AppShell relies on Base's skip link — correct, but inflexible).~~ done — layout/base.templ
 28. ~~**Document the `--tc-sidebar-w` override pattern** in the AppShell recipe.~~ done — templates/custom.css
-29. **Add a "When NOT to use Container" section** to a recipe (for edge-to-edge layouts).
-30. **Add `FormLayoutLabelPosition` enum** (Top/Left) — currently the plan's M7 had this but I rolled it into M5's Grid layout. May want the explicit enum for control.
+29. **Add a "When NOT to use Container" section** to a recipe (for edge-to-edge layouts). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+30. **Add `FormLayoutLabelPosition` enum** (Top/Left) — currently the plan's M7 had this but I rolled it into M5's Grid layout. May want the explicit enum for control. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 31. **Verify `Split` source-order semantics** with a screen reader (the RTL test asserts source order but doesn't verify SR announcements).
-32. **Add `Stack.Divider` slot** for optional separators between items.
-33. **Add `Container.As` field** (div/section/article) for semantic flexibility.
+32. **Add `Stack.Divider` slot** for optional separators between items. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+33. **Add `Container.As` field** (div/section/article) for semantic flexibility. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 34. ~~**Write a recipe for settings forms** using `FormLayoutGrid` (currently only the AppShell and minmax recipes exist).~~ done — recipes/settings layout.templ
 35. **Migrate `errorpage/notfound404.templ` quick-links grid** to use `display.Grid` or `layout.Grid` for consistency (currently hand-rolled `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`).
 36. **Audit all `examples/demo/*.templ` files** for hand-rolled grids that should use the new primitives.
 37. **Add `navigation.Footer` to the AppShell demo** to show the full app shell + footer composition.
 38. ~~**Consider extracting `tcGoBackAttached`-style JS** if AppShell ever needs JS (currently none — keep it that way).~~ done (docs-health pass 2026-09-08)
-39. **Add a `Layout.Fluid` variant** of Container that's width-constrained but allows horizontal overflow (for code blocks, tables).
+39. **Add a `Layout.Fluid` variant** of Container that's width-constrained but allows horizontal overflow (for code blocks, tables). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 40. **Document `AppShell` z-index strategy** (header is `z-40`, native `<dialog>` is top-layer so no conflict; spell this out in godoc).
 41. **Add a "Theming" section** to ADR-0016 explaining how the `--tc-sidebar-w` var fits with the existing `--color-blue-600` theming model.
 42. **Add `FormLayoutStack` gap tuning** (currently hardcoded `space-y-6`). Field `StackGap FormLayoutStackGap`?
@@ -193,8 +193,8 @@ Sorted by **impact × urgency** (high first).
 44. ~~**Add a contract test** asserting `navigation.Footer(FooterProps{})` (zero-value) renders the legacy single-row layout — protects backward compat against future refactors.~~ done — navigation/footer multicol test.go
 45. **Add `display.Grid` ↔ `layout.Stack`** decision tree to ADR-0016 (currently implicit).
 46. **Consider promoting `layout.Stack` to be the implementation behind `space-y-*`** in Card body, EmptyState, etc. — would unify vertical rhythm but is a large refactor.
-47. **Add a `Split.MinAsideWidth` field** for cases where the aside needs a minimum width (currently 1 column unit, no explicit min).
-48. **Add `Container.Fluid` bool** as a shortcut for `Width: ContainerWidthFull, Pad: false`.
+47. **Add a `Split.MinAsideWidth` field** for cases where the aside needs a minimum width (currently 1 column unit, no explicit min). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+48. **Add `Container.Fluid` bool** as a shortcut for `Width: ContainerWidthFull, Pad: false`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 49. **Add a "Grid primer" doc** for contributors new to CSS grid — link from ADR-0016.
 50. ~~**Plan v0.19.0 release** with these primitives once the CHANGELOG `[Unreleased]` is warm.~~ done — CHANGELOG v0.19.0
 

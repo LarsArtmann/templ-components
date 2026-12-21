@@ -87,20 +87,20 @@ Priority-tagged: 🔴 high, 🟡 medium, 🟢 nice-to-have. (Brainstorm per the 
 1. 🔴 Committed chromedp e2e: fill + submit login/auth/settings forms, assert validation, success, and redirect states in a real browser.
 2. 🔴 Unit tests for `parseRecipeLogin` / `parseRecipeSignup` / `handleRecipeSettingsSave` / `recipeSavedSection` in `examples/demo`.
    ~~3. 🔴 Wire `AppShell MobileNav` (Drawer) on the dashboard demo — the sidebar disappears below `lg` with no replacement today.~~ done — shell.templ:29 wires demoMobileNav (MPA rewrite)
-3. 🔴 Mobile visual goldens for all four recipes routes.
-4. 🟡 Add recipes routes to `demo_rtl_e2e_test.go` and capture RTL goldens.
-5. 🟡 Add `/recipes/dashboard` to `demo_mobile_e2e_test.go` route list.
+3. 🔴 Mobile visual goldens for all four recipes routes. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+4. 🟡 Add recipes routes to `demo_rtl_e2e_test.go` and capture RTL goldens. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+5. 🟡 Add `/recipes/dashboard` to `demo_mobile_e2e_test.go` route list. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 6. 🟡 Visual goldens for state variants: settings success banner (`?saved=profile`), login error state, login success state.
-7. 🟡 Axe sweep dark variants for the recipes pages (only index/forms have `_dark` sweeps today).
-8. 🟡 Extend the pinTheme helper extracted from the axe fix into shots/siteshots and delete the triplicated theme logic.
+7. 🟡 Axe sweep dark variants for the recipes pages (only index/forms have `_dark` sweeps today). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+8. 🟡 Extend the pinTheme helper extracted from the axe fix into shots/siteshots and delete the triplicated theme logic. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Component gaps this session surfaced**
 
 10. 🔴 `InputProps.Autocomplete` (typed enum: email/current-password/new-password/…) — real login UX, obvious consumer demand.
-11. 🔴 `SettingsLayout`: don't render `<h1></h1>` when `Title == ""`.
+11. 🔴 `SettingsLayout`: don't render `<h1></h1>` when `Title == ""`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 12. 🟡 Decide + implement `recipes.Dashboard` Sidebar enforcement/fallback (ADR-0019 amendment; feeds question 2).
 13. 🟡 Table wrapper: consider `role="region"` + `aria-label` from `Caption` (goes beyond `tabindex="0"`; needs landmark-noise analysis).
-14. 🟡 Demo dark accent contrast: bump `--color-blue-500` above 4.5:1 (or resize dark SM-button text) and delete the `forms_dark` baseline entry.
+14. 🟡 Demo dark accent contrast: bump `--color-blue-500` above 4.5:1 (or resize dark SM-button text) and delete the `forms_dark` baseline entry. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 15. 🟢 `ValidationSummary`/`FieldError` anchor-integrity test (summary hrefs must target existing input IDs).
 
 **Demo depth / showcase value**
@@ -108,23 +108,23 @@ Priority-tagged: 🔴 high, 🟡 medium, 🟢 nice-to-have. (Brainstorm per the 
 16. 🟡 CSRF showcase on login/auth with server-verified token + extend `TestDemoKanbanHTTPContracts`-style security contract test (feeds question 1).
 17. 🟡 HTMX-fy one settings section (or the login form) to showcase `LoadingButton`/`hx-validate`/inline loading states alongside the native POST demo.
 18. 🟢 Refresh demo index recipe link-card copy; consider thumbnail images.
-19. 🟢 Dashboard: use `PageHeader.Breadcrumb` slot (documented, unexercised).
-20. 🟢 One `StatCard` with `Href` (clickable stat) to show the variant.
-21. 🟢 `ShowLegend` on the revenue line chart (legend rendering currently unexercised on the page).
+19. 🟢 Dashboard: use `PageHeader.Breadcrumb` slot (documented, unexercised). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+20. 🟢 One `StatCard` with `Href` (clickable stat) to show the variant. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+21. 🟢 `ShowLegend` on the revenue line chart (legend rendering currently unexercised on the page). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 22. 🟢 Auth panel middle: logo wall / product screenshot to reduce the empty void.
 23. 🟢 "Forgot password?" link on login (standard pattern, cheap).
-24. 🟢 Notifications section: add a `Select` (frequency) to cover the control type.
-25. 🟢 Cross-wire the dashboard search input (GET form to `/users`) instead of a dead field.
-26. 🟢 Dashboard sidebar "#" anchors: point at real demo targets or document as placeholder.
+24. 🟢 Notifications section: add a `Select` (frequency) to cover the control type. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+25. 🟢 Cross-wire the dashboard search input (GET form to `/users`) instead of a dead field. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+26. 🟢 Dashboard sidebar "#" anchors: point at real demo targets or document as placeholder. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 27. 🟢 Replace `ui-avatars.com` with locally generated SVG initials (offline demo, no third-party calls).
 28. 🟢 Consider a small shared helper for the login/auth state machines (they're near-twins; check art-dupl's verdict first — ADR-0009 accepted-duplication may apply).
 
 **Docs & process**
 
-29. 🔴 Run `docs-health` HARVEST from this report's (f) into `TODO_LIST.md` (short-term items) and `ROADMAP.md` (ideas).
+29. 🔴 Run `docs-health` HARVEST from this report's (f) into `TODO_LIST.md` (short-term items) and `ROADMAP.md` (ideas). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 30. 🟡 Update `docs/testing/a11y-gate-policy.md` with the theme-pinning lesson + the pruning that followed it.
 31. 🟡 Update AGENTS.md gotchas: golden `-update` cache trap (`-count=1`), "pin theme in every browser helper", "check mtimes when a tool claims to write".
-32. 🟡 `docs/recipes/{dashboard,settings,login}.md`: link the live demo routes and align examples with the new demo code.
+32. 🟡 `docs/recipes/{dashboard,settings,login}.md`: link the live demo routes and align examples with the new demo code. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 33. 🟢 Adopt explicit per-task commits (needs authorization policy with the daemon active) — or teach BuildFlow to write real messages from `git diff --stat`.
 34. 🟢 Trash the untracked `examples/demo/demo.out.css` zombie (the CSS inventory guard reports it informationally).
 35. 🟢 Run `scripts/ci-repro.sh --lint` (full pre-push gate) before the next push.
@@ -140,12 +140,12 @@ Priority-tagged: 🔴 high, 🟡 medium, 🟢 nice-to-have. (Brainstorm per the 
     ~~42. 🟢 Keyboard-only walkthrough test (Tab order, Enter submission) for the four pages.~~ done — TestKeyboardTraversalFocusVisibility Tabs every demo route (v1.18.0)
 42. 🟢 Consider `Table` compact padding on the demo's Top-products card (belt-and-suspenders against overflow at narrower widths).
 43. 🟢 Dashboard: add a second chart series (dashed comparison) to exercise multi-series legend rendering.
-44. 🟢 Explore `Sparkline`-in-`StatCard` composition for a richer dashboard.
+44. 🟢 Explore `Sparkline`-in-`StatCard` composition for a richer dashboard. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 45. 🟢 Login demo: wire the OAuth buttons to a mock endpoint instead of `href="#"` (or explicitly document them as placeholder chrome).
 46. 🟢 Add a `DisableGuard`/DirtyGuard showcase to the settings forms (documented features, unused on recipes pages).
 47. 🟢 Consider route goldens at a second width (e.g. 768px) to catch tablet-layout regressions.
 48. 🟢 Audit the four pages with the vision-review-agent (`scripts/vision-review-goldens.sh`) as a first-pass design QA.
-49. 🟢 Next demo section using recipes (e.g. a checkout or onboarding flow) to grow the recipe catalogue per the library's stated direction.
+49. 🟢 Next demo section using recipes (e.g. a checkout or onboarding flow) to grow the recipe catalogue per the library's stated direction. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 ---
 

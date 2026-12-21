@@ -76,7 +76,7 @@ Nothing destructive or wrong-at-the-core. Honest defects found in self-review:
 11. ~~Convert A.Team form to `forms.Form` (CSRFToken, `Validate`); delete raw `<form>` + hidden CSRF input~~ done — form B1
 12. ~~A.Team submit button → `htmx.LoadingButton` (byte-verify first, see #41)~~ done — form B1
 13. ~~A.Team progress bar → `feedback.ProgressBar` (consumer sets `BaseProps.ID` for JS targeting)~~ done — form B1
-14. A.Team Reset/Validate buttons → `display.Button`
+14. A.Team Reset/Validate buttons → `display.Button` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 15. ~~Coaching page raw inputs/textareas → `forms.Input`/`forms.Textarea`~~ done — coaching B2
 16. ~~Coaching Run buttons → `display.Button`; "503 disabled" chip → `display.Badge`~~ done — coaching B2
 17. ~~Coaching amber notices → `feedback.Alert` (warning type)~~ done — coaching B2
@@ -86,11 +86,11 @@ Nothing destructive or wrong-at-the-core. Honest defects found in self-review:
 21. ~~Fix stale comment `recent_events_fragment.templ:38` (claims no CSP nonce support — false since v1.12.0)~~ done — comment fixed A6
 22. ~~Repo-wide CV sweep + fix: `animate-pulse`/`animate-spin`/`transition-*` without `motion-reduce:` fallback~~ done — motion reduce A3
 23. Repo-wide CV sweep + fix: physical Tailwind props (`ml-`, `pl-`, `left-`) → logical (`ms-`, `ps-`, `start-`)
-24. Add the templ-components adoption table to CV's `AGENTS.md` (adopted / custom / gap, per skill recommendation)
+24. Add the templ-components adoption table to CV's `AGENTS.md` (adopted / custom / gap, per skill recommendation) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 25. Decide fate of `datastar` indirect dep in CV `go.mod` (unused → let tidy drop, or document why kept)
 26. ~~`landing.templ:73` share.js → `layout.Script(nonce, …)` for consistency (works under `script-src 'self'` either way)~~ done — sharejs D2
 27. ~~Resolve CV's two `PageHeader` components (`common.PageHeader` containers.templ:83 vs library `display.PageHeader`) — rename or converge~~ done — pageheader rename D3
-28. After adoption: re-run CV visual/golden baselines if any exist
+28. After adoption: re-run CV visual/golden baselines if any exist **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **templ-components library (this repo):**
 29. ~~Add SEO head support to `layout`: `NoIndex`, `Canonical`, hreflang `Alternates`, `JSON-LD` (CV's `screenHeadContent` is the proven template) — + golden/a11y/tests, keep `[Unreleased]` warm~~ done — layout.SEOMeta PR12
@@ -102,21 +102,21 @@ Nothing destructive or wrong-at-the-core. Honest defects found in self-review:
 35. ~~Write `docs/recipes/htmx-modal.md` (HTMX-loaded dialog: swap into `<dialog>` inner div + open/close helpers)~~ done — docs/recipes/htmx-modal.md
 36. ~~Harvest CV's print stack into `docs/recipes/print-pdf.md` (`break-inside-avoid`, `print:` variants, A4 geometry)~~ done — docs/recipes/print-pdf.md
 37. ~~Before #29–36: check templ-components `TODO_LIST.md`/`FEATURES.md`/ROADMAP for overlap; register new work~~ done — overlap checked clean
-38. Resolve the AGENTS.md "v2.0" vs `Version=1.14.0` doc drift (annotate or fix)
+38. Resolve the AGENTS.md "v2.0" vs `Version=1.14.0` doc drift (annotate or fix) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Session debt / verification:**
-39. Read `admin_page.templ` 760–1669 in full (910 lines skimmed)
-40. Read the four other skimmed fragment/section files in full
+39. Read `admin_page.templ` 760–1669 in full (910 lines skimmed) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+40. Read the four other skimmed fragment/section files in full **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 41. ~~Byte-verify `htmx.LoadingButton` markup vs A.Team's `#submission-loading` pattern (scratch render)~~ done — adopted B1
 42. Verify `StatCard.ValueID` node placement vs CV's SSE `setText("stat-…")` contract (which element gets the id)
 43. ~~Establish CV build/test baseline (`templ generate` + `go build` + tests) before any adoption PR~~ done — cv baseline green
-44. Check CV CI status on master before branching
+44. Check CV CI status on master before branching **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 45. ~~Read CV `AGENTS.md`/`README.md`/`TODO_LIST.md`; reconcile this report's findings against existing plans~~ done — cv agents read
 46. ~~Check whether v1.13.3/v1.14.0 changelog items break CV (CV already uses `FeedbackType` names — likely clean; confirm)~~ done — cv tests green A1
 47. ~~Draft upstream issues/PRs for library items #29/#31/#34 (after #37)~~ done — prs 12 13 14 merged
 48. Draft CV adoption PR(s), split: (a) mechanical component swaps, (b) error-handling consolidation, (c) form rework
 49. ~~Run docs-health **HARVEST**: route this section's items into `TODO_LIST.md` / `ROADMAP.md` of the owning repo(s)~~ done (docs-health pass 2026-09-08)
-50. Optionally: a consumer case-study doc in templ-components ("What CV taught us") distilling the 6 gaps as design input
+50. Optionally: a consumer case-study doc in templ-components ("What CV taught us") distilling the 6 gaps as design input **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 ## g) QUESTIONS I CANNOT FIGURE OUT MYSELF
 

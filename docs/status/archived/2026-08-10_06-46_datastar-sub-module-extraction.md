@@ -170,8 +170,8 @@ There should be a single source of truth (e.g., a file listing modules, or a
 1. ~~**Update `flake.nix`** — 6 locations: comment (56-57), root lint (88), lint sub-module list (89-96), test loop (140), verify lint (148-149), verify test loop (169)~~ done (flake.nix module loops include datastar+htmx)
 2. ~~**Update `scripts/pre-commit.sh`** — lines 25, 34, 37: add datastar to module loops, remove from root lint list~~ done (scripts/pre-commit.sh includes datastar+htmx)
 3. ~~**Update `scripts/release.sh`** — lines 248, 258: add datastar to module loops~~ done (scripts/release.sh includes datastar+htmx)
-4. **Verify `nix run .#verify` passes** with all 6 modules
-5. **Verify `nix run .#lint` passes** with all 6 modules
+4. **Verify `nix run .#verify` passes** with all 6 modules **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+5. **Verify `nix run .#lint` passes** with all 6 modules **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Should fix soon
 
@@ -181,44 +181,44 @@ There should be a single source of truth (e.g., a file listing modules, or a
 9. ~~Amend ADR-0034 or add a note: "datastar was extracted as the 6th module on 2026-08-10"~~ done (docs/adr/0034 covers 7 modules)
 10. ~~Update `docs/migration/v1-to-v2.md` — "5-module workspace" references~~ done (docs/migration/v1-to-v2.md 7-module workspace)
 11. ~~Add CHANGELOG `[Unreleased]` entry for sub-module extraction~~ done (CHANGELOG.md sub-module extraction entry)
-12. Verify `nix run .#test` covers datastar
+12. Verify `nix run .#test` covers datastar **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### From previous status report (still open)
 
 13. ~~Add drift-guard test: `TestDatastarVersionMatchesStatic`~~ done (datastar/version_test.go exists)
-14. Check FEATURES.md datastar section for stale SDK references
-15. Add banner to research doc re: go-datastar (from Q1 of previous report)
+14. Check FEATURES.md datastar section for stale SDK references **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+15. Add banner to research doc re: go-datastar (from Q1 of previous report) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 16. Investigate pre-existing layout test failures (from Q2 of previous report)
 
 ### Architecture improvements
 
 17. Create `scripts/modules.sh` — single source of truth for module list
 18. Refactor all scripts to source `modules.sh` instead of hardcoding lists
-19. Add a CI step: "verify module count matches go.work `use` directives"
+19. Add a CI step: "verify module count matches go.work `use` directives" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 20. ~~Consider extracting `htmx/` as a sub-module too (same pattern, same benefits)~~ done (htmx/go.mod exists)
 21. Consider a `go.work` CI check that verifies all `use` directives have corresponding go.mod
 
 ### Testing
 
-22. Add contract test for datastar sub-module (like internal/contract for other packages)
-23. Run `nix flake check` to verify flake formatting
-24. Run `nix fmt` to format any new/changed files
+22. Add contract test for datastar sub-module (like internal/contract for other packages) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+23. Run `nix flake check` to verify flake formatting **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+24. Run `nix fmt` to format any new/changed files **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 25. ~~Verify Dockerfile build still works with the new module~~ done (examples/demo/Dockerfile multi-module)
-26. Add `nix run .#coverage` — verify datastar coverage is measured
+26. Add `nix run .#coverage` — verify datastar coverage is measured **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Documentation
 
 27. ~~Update ROADMAP.md if it references module count~~ done (ROADMAP.md module structure)
 28. Update `docs/modularization/README.md` contributor setup instructions
 29. ~~Add datastar sub-module to the module dependency diagram in docs~~ done (docs/diagrams/current-architecture.d2)
-30. Consider whether ADR-0034 should be updated or a new ADR-0035 created
+30. Consider whether ADR-0034 should be updated or a new ADR-0035 created **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Cleanup
 
 31. ~~Verify `.gitignore` handles `datastar/go.sum` correctly (should be committed)~~ done (datastar/go.sum committed in tree)
 32. Check if `go.work.sum` needs regeneration after adding datastar
 33. Run `golangci-lint` on root module to verify datastar removal from root lint list didn't break anything
-34. Update the previous status report (06:32) with a pointer to this one
+34. Update the previous status report (06:32) with a pointer to this one **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 35. Verify the `skill/SKILL.md` component catalogue doesn't reference module structure
 
 ---

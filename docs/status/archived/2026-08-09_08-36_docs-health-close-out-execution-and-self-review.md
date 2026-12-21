@@ -134,7 +134,7 @@
 4. **Extract magic numbers in `waitAnimationSettled` to named constants** — `initialSleep`, `transitionRegisterTimeout`, `settleTimeout`, `pollInterval`.
 5. **Freeze spinner animation before screenshot** — instead of 8% threshold, use `animation-play-state: paused` or capture at a deterministic frame. Reduces false-positive surface.
 6. ~~**Add visual test for BarChart** — the new `BarChart` component (Tooltip, ValueLabel, MinBarWidth, Gap, Height) has zero visual golden tests.~~ done — visualtest/testdata/barchart
-7. **Add visual test for SidebarNav** — the new collapsible sections + header slot have zero visual golden tests.
+7. **Add visual test for SidebarNav** — the new collapsible sections + header slot have zero visual golden tests. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 8. ~~**Add visual test for CollapsibleSection** — exists as a component but visual coverage is missing.~~ done — visualtest/testdata/collapsible
 
 ### Medium priority (quality / cleanup)
@@ -156,7 +156,7 @@
 
 21. ~~**Update `docs/visual-testing.md`** — document two-phase detection, threshold calibration, spinner freeze alternative.~~ done — docs/visual-testing.md
 22. ~~**Update `AGENTS.md`** — document the two-phase `waitAnimationSettled` design decision.~~ done (docs-health pass 2026-09-08)
-23. **Update `SKILL.md`** — document the visual test harness fixes for future skill users.
+23. **Update `SKILL.md`** — document the visual test harness fixes for future skill users. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 24. ~~**Archive this status report** after review — point-in-time, not living.~~ done — this annotate archive pass
 25. ~~**Archive `docs/status/2026-08-09_07-58_docs-health-close-out-execution-self-review.md`** — it's partially stale now (this report supersedes it).~~ done — this annotate archive pass
 26. ~~**Review and update `ROADMAP.md`** — verify v1.8.1 features are reflected.~~ done (docs-health pass 2026-09-08)
@@ -172,8 +172,8 @@
 33. ~~**Add visual test for `BarChart` horizontal variant** — different layout path than vertical.~~ done — visualtest/testdata/barchart
 34. ~~**Add visual test for `BarChart` with `Height` prop** — the fixed-height vertical chart fix.~~ done — visualtest/testdata/barchart
 35. ~~**Add visual test for `BarChart` with `MinBarWidth` + `Gap`** — the new spacing props.~~ done — visualtest/testdata/barchart
-36. **Add visual test for `SidebarNav` with collapsible sections** — open/closed states.
-37. **Add visual test for `SidebarNav` with `Header` slot** — search input between brand and links.
+36. **Add visual test for `SidebarNav` with collapsible sections** — open/closed states. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+37. **Add visual test for `SidebarNav` with `Header` slot** — search input between brand and links. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 38. ~~**Add golden HTML test for BarChart** — no `golden_sweep_test.go` coverage for the new props.~~ done — display/testdata
 39. ~~**Add golden HTML test for SidebarNav collapsible sections** — verify section grouping HTML structure.~~ done — navigation/golden test.go
 40. ~~**Add golden HTML test for CollapsibleSection** — verify `<details>/<summary>` structure.~~ done — display/testdata
@@ -183,12 +183,12 @@
 41. **Add `--dry-run` flag to `scripts/release.sh`** — preview what would change without committing.
 42. ~~**Add `scripts/check-css-freshness.sh`** — standalone script mirroring `check-templ-sync.sh` / `check-version-sync.sh` for CSS drift.~~ **Won't implement — covered by ci css job.**
 43. **Consider `content-visibility: auto` visual test** — verify table lazy rows render correctly when scrolled into view.
-44. **Add RTL visual tests for BarChart** — chart labels, axis orientation.
-45. **Add dark-mode visual tests for BarChart** — stroke/fill color correctness.
-46. **Add visual test for `Dropdown` with `ContainerAware`** — container query breakpoint switching.
+44. **Add RTL visual tests for BarChart** — chart labels, axis orientation. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+45. **Add dark-mode visual tests for BarChart** — stroke/fill color correctness. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+46. **Add visual test for `Dropdown` with `ContainerAware`** — container query breakpoint switching. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 47. ~~**Review the 4 Dependabot vulnerabilities** — `github.com/chromedp/cdproto`, `golang.org/x/net`, etc.~~ done — CHANGELOG v1.13.0
 48. **Consider adding `nix run .#visual` to `pre-push` hook** — not just `pre-commit`, to catch regressions right before sharing.
-49. **Consider `git config blame.ignoreRevsFile .git-blame-ignore-revs`** — add formatting-only commits to the ignore file for cleaner `git blame`.
+49. **Consider `git config blame.ignoreRevsFile .git-blame-ignore-revs`** — add formatting-only commits to the ignore file for cleaner `git blame`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 50. ~~**Update `cmd/tc` CLI to generate `check-version-sync.sh`-compatible version output** — for consumers who want to verify version alignment programmatically.~~ done — cmd/tc/main.go
 
 ---

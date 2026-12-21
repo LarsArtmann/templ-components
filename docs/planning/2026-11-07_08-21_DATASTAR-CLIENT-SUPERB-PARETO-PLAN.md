@@ -2,7 +2,7 @@
 
 **Origin:** this morning's deep-research session
 (`docs/research/2026-11-07_datastar-client-side-deep-dive.html` + status snapshot
-`docs/status/2026-11-07_08-18_datastar-client-research-status.md`). Every
+`docs/status/archived/2026-11-07_08-18_datastar-client-research-status.md`). Every
 load-bearing claim below was **verified against the sha-pinned Datastar 1.0.3
 bundle bytes** (`go-datastar/static v0.6.1`, sha256 `5d6b7794…`) or the repo
 tree this session — evidence tiers live in the report's Appendix.

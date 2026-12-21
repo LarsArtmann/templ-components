@@ -71,26 +71,26 @@
 **Release & user-facing truth (highest impact)**
 
 1. ~~[C] Decide v1.8.3 vs v1.9.0 and cut via `scripts/release.sh` — proxy's v1.8.2 ships the Card zero-width collapse bug (needs user answer, see g/1).~~ done (CHANGELOG.md 1.9.0 2026-08-21 — decided and cut)
-2. [N] Fix stale homepage stats: 94→116 components, 102→106 icons, "4 Stars"/"94 Stars" badge, 37 enums claim — the live site undercounts the library (see e/1 above).
+2. [N] Fix stale homepage stats: 94→116 components, 102→106 icons, "4 Stars"/"94 Stars" badge, 37 enums claim — the live site undercounts the library (see e/1 above). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 3. ~~[C] Seed CHANGELOG `[Unreleased]` with deploy/CI fixes so the next release is warm.~~ done (CHANGELOG.md Unreleased warm)
 4. [C] Decide golden typography: accept Inter/DejaVu deterministic fallbacks or vendor real font files (g/2).
 
 **Pipeline hardening**
 5. [N] Pin tailwindcss version in demo Dockerfile CSS stage (split-brain fix, e/1).
-6. [N] Add demo `docker build` validation to PR-triggered Website runs (e/2).
+6. [N] Add demo `docker build` validation to PR-triggered Website runs (e/2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 7. [N] Add post-deploy `/health` smoke assertion to the deploy job (e/3).
-8. [N] Reference `scripts/verify-local.sh` in AGENTS.md Build & Test Commands (e/4).
+8. [N] Reference `scripts/verify-local.sh` in AGENTS.md Build & Test Commands (e/4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 9. [N] Decide pnpm 11.x float policy in Docker (accept or exact-pin, e/5).
-10. [N] Replace `gh run list --limit 1` watch pattern with `--commit <sha>` to kill the race (d/4).
+10. [N] Replace `gh run list --limit 1` watch pattern with `--commit <sha>` to kill the race (d/4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 11. [N] Consider a weekly scheduled workflow that builds the demo Dockerfile (base-image drift: `node:22-slim`, `golang:1.26` are moving tags).
 12. [N] Consider a scheduled dependency-audit run for the Docker CSS stage (tailwind/pnpm minor drift alerts).
-13. [N] Unify or document Node version policy across the three pipeline sites (e/8).
+13. [N] Unify or document Node version policy across the three pipeline sites (e/8). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 **Docs & discoverability**
 14. [C] Submit templ.guide Showcase listing.
-15. [C] M8 docs generator; per-package website docs (M9–M12).
+15. [C] M8 docs generator; per-package website docs (M9–M12). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 16. ~~[N] HARVEST this + prior status report f-lists into TODO_LIST.md (docs-health).~~ done (TODO_LIST.md harvest sections cite docs/status f-lists)
-17. [N] Document the new font-guard assertion in `docs/visual-testing.md` (behavior changed this session).
+17. [N] Document the new font-guard assertion in `docs/visual-testing.md` (behavior changed this session). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 18. [N] AGENTS.md: add the "watch runs by --commit" + "full docker build before deploy-fix pushes" lessons to the gotchas section.
 19. [N] Add a "known-noise" note on the breadcrumbs.templ IDE false positives somewhere agents will see it before 'fixing' them (e/7).
 
@@ -98,7 +98,7 @@
 20. [C] `cmd/tc` coverage 49% → lift (it's excluded from lint; tests are the only guard).
 21. [C] `recipes` coverage 60% → lift.
 22. [C] Decide coverage gate policy: hold 70 / raise 73–75 / per-package floors (g/3).
-23. [N] Check whether `visualtest` module should count toward the coverage gate (currently outside it).
+23. [N] Check whether `visualtest` module should count toward the coverage gate (currently outside it). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 24. [N] Add a test/lint check that the Dockerfile CSS stage's tailwind pin matches the flake's (locks e/1 shut).
 25. ~~[N] Add `actionlint` to the flake devShell (verify-local currently treats it as optional).~~ done (pkgs.actionlint in flake devShell)
 
@@ -106,13 +106,13 @@
 26. [N] Demo endpoints doc: `/api/load-more` and `/api/delete` mock endpoints — confirm they match current handlers after deploy changes (no behavior change expected; verify only).
 27. [N] Consider COPYing a committed `pnpm-workspace.yaml` into the Docker stage instead of `printf` (single-sources the allowBuilds knowledge; needs the right dir layout).
 28. [N] Website build job: consider failing on astro/tailwind warnings (currently warnings pass silently).
-29. [N] Add `--exit-status`+artifact upload parity to the deploy job's docker push (push failures currently surface raw).
+29. [N] Add `--exit-status`+artifact upload parity to the deploy job's docker push (push failures currently surface raw). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 30. [N] Re-check `upload-artifact` retention settings for visual failures (default 90d; maybe 14d is enough).
-31. [N] Sweep `.github/workflows/*` for any other `pnpm add -g` / `pnpm dlx` occurrences (policy landmines).
+31. [N] Sweep `.github/workflows/*` for any other `pnpm add -g` / `pnpm dlx` occurrences (policy landmines). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 32. [N] Write the "three failures, one pipeline" deploy postmortem into docs/adr or docs/status as a pattern reference (layers masked by earlier failures).
 
 **Then the feature track (after Tier-1 is truly closed)**
-33. [C] Whatever the ROADMAP holds next — this session deliberately stayed in Tier-1/CI scope per standing instruction.
+33. [C] Whatever the ROADMAP holds next — this session deliberately stayed in Tier-1/CI scope per standing instruction. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 _(33 concrete items; padding to 50 with speculation would violate the "report what you noticed" instruction.)_
 

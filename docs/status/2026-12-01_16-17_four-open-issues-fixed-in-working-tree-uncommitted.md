@@ -76,38 +76,38 @@ issues and their pin sites.
 
 ## b) PARTIALLY DONE
 
-1. **`TestDemoNavTimingBudget` is unproven, not failed-and-fixed.** Full run:
+1. **`TestDemoNavTimingBudget` is unproven, not failed-and-fixed.** Full run: **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
    first paint 1712 ms against a 1500 ms on one route. Isolated rerun: a
    different route, a missing paint entry. Different failure each time at
    load ~150 says contention, but I have no clean-machine run to show green.
    I did not touch the budget. Remaining: one full `nix run .#visual` on a
    quiet machine.
-2. **`scripts/ci-repro.sh` never printed a VERDICT.** It stops at "Verify no
+2. **`scripts/ci-repro.sh` never printed a VERDICT.** It stops at "Verify no **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
    untracked changes" on an uncommitted tree by design. Its first three
    steps passed (generate on 1118, all generated files tracked, tidy); I ran
    the other lanes individually instead. Remaining: run it at the commit.
-3. **Demo prose `htmx:beforeOnError`** (an event htmx has never dispatched in
+3. **Demo prose `htmx:beforeOnError`** (an event htmx has never dispatched in **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
    any 2.x build) — I fixed it, then reverted it: regenerating its two route
    goldens hit the harness's fixed 20 s capture deadline twice under load. A
    known-stale sentence remains on the demo page. Remaining: redo on a quiet
    machine, then `-update` the two `htmx_*` goldens.
-4. **Upstream-watch coverage for htmx** — identified, written as TODO 518,
+4. **Upstream-watch coverage for htmx** — identified, written as TODO 518, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
    not implemented: the workflow assumes Go proxy sources and I could only
    validate new YAML by pushing.
-5. **`SimpleEmptyState`** takes a bare string; any override is a breaking
+5. **`SimpleEmptyState`** takes a bare string; any override is a breaking **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
    signature change. Left alone deliberately; #93 stays honest about it.
 
 ## c) NOT STARTED
 
-1. Commit, push, close #93/#100/#105, then #102 after master is green.
-2. Branch cleanup (`wip/legal-pages`, `search-pair`, `feat/layout-seo-meta`,
+1. Commit, push, close #93/#100/#105, then #102 after master is green. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
+2. Branch cleanup (`wip/legal-pages`, `search-pair`, `feat/layout-seo-meta`, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
    `integrate/open-work`), both local and remote.
-3. Release vehicle for this work (one release or split).
-4. Moving daemon commit `04c16eca` (six status reports) onto `master`; it
+3. Release vehicle for this work (one release or split). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
+4. Moving daemon commit `04c16eca` (six status reports) onto `master`; it **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
    landed on `integrate/open-work` only.
-5. `<hx-partial>` (new in 2.0.11) as a component/recipe opportunity.
-6. htmx 4.x audit (the v4 checklist's trigger fired 2026-11-07).
-7. Any look inside the 17 unmerged commits of `feat/layout-seo-meta`.
+5. `<hx-partial>` (new in 2.0.11) as a component/recipe opportunity. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
+6. htmx 4.x audit (the v4 checklist's trigger fired 2026-11-07). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
+7. Any look inside the 17 unmerged commits of `feat/layout-seo-meta`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
 
 ## d) TOTALLY FUCKED UP
 
@@ -165,43 +165,43 @@ Nothing was destroyed; no data lost. Honest mistakes, by severity:
 
 ## f) Next tasks (harvest-ready, NOT written to TODO_LIST except #1)
 
-| #  | Task                                                                                                                          | Impact | Effort | Category |
-| -- | ----------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | -------- |
-| 1  | Upstream watch: npm probes for `htmx.org` + `htmx-ext-response-targets` (TODO 518)                                            | High   | S      | Feature  |
-| 2  | Full `nix run .#visual` on a quiet machine; read `TestDemoNavTimingBudget` green                                              | High   | S      | Quality  |
-| 3  | Fix demo prose `htmx:beforeOnError`, regenerate `htmx_light`/`htmx_dark` goldens                                              | Low    | S      | Docs     |
-| 4  | Commit this tree; run `scripts/ci-repro.sh --lint --css --website --tidy` at the commit; read VERDICT                         | High   | S      | Process  |
-| 5  | Push master; watch CI; close #93, #100, #105; close #102 when green                                                           | High   | S      | Process  |
-| 6  | Decide release vehicle (1.29.0: legal pages + search + htmx 2.0.11 + templ 1118 + muted-text classes)                         | Medium | S      | Process  |
-| 7  | `ci-repro.sh`: lane set that skips the git gate for uncommitted trees                                                         | Medium | S      | Tooling  |
-| 8  | Visual harness: env override for `captureTimeout`                                                                             | Medium | S      | Tooling  |
-| 9  | Nav timing budget: load-aware skip or inconclusive marker                                                                     | Medium | S      | Quality  |
-| 10 | Cherry-pick `04c16eca` (status reports) onto master or accept the divergence                                                  | Low    | S      | Process  |
-| 11 | Delete stale branches local+remote (`wip/legal-pages`, `search-pair`, `feat/layout-seo-meta`) after confirming nothing wanted | Medium | S      | Process  |
-| 12 | Audit the 17 unmerged `feat/layout-seo-meta` commits line by line                                                             | Medium | M      | Process  |
-| 13 | Remove worktree `tc-search` (untracked copy of a file master already has)                                                     | Low    | S      | Process  |
-| 14 | Pin the HTML checker used by `ci-repro.sh`/`check-html-valid.sh` (5 false errors on untouched master with the unpinned build) | Medium | S      | CI       |
-| 15 | `<hx-partial>` evaluation: a multi-target swap recipe on 2.0.11                                                               | Low    | M      | Feature  |
-| 16 | `SimpleEmptyState`: props-based variant with a class field (v2 candidate)                                                     | Low    | S      | Feature  |
-| 17 | README code example: show `SubtitleClass` next to `TitleClass`/`HeaderClass`                                                  | Low    | S      | Docs     |
-| 18 | Add `DescriptionClass`/`SubtitleClass` to the demo display page so the override has a visible example                         | Low    | S      | Demo     |
-| 19 | Extract a `scripts/templ-bump.sh` from the AGENTS.md recipe (hashes, go get, regenerate, gate)                                | Medium | M      | Tooling  |
-| 20 | htmx 4.x audit per the migration checklist (trigger fired 2026-11-07)                                                         | Medium | L      | Feature  |
-| 21 | Consumer pairing note in `docs/version-support.md`: releases from this change pin templ ≥ v0.3.1118                           | Low    | S      | Docs     |
-| 22 | `TC` docs: record that the embed was a beautified artifact for two releases (so nobody hunts for a lost build)                | Low    | S      | Docs     |
-| 23 | Run `scripts/erraudit-sweep.sh` on the new test files                                                                         | Low    | S      | Quality  |
-| 24 | `docs/guard-tests.md` in the skill: add `TestPinnedHTMXBundleContract` to the guard matrix                                    | Low    | S      | Docs     |
-| 25 | Website: rebuild + redeploy so `version-support` and `api-reference` show the new pins                                        | Low    | S      | Website  |
-| 26 | Re-run `scripts/coverage-library.sh --gate 94` (new code paths: bundle guard, per-part classes)                               | Medium | S      | Quality  |
-| 27 | Tidy Probe workflow: confirm the per-module tidy result (testify dropped as indirect in two modules) is what CI expects       | Medium | S      | CI       |
-| 28 | Chase the `test@example.com` author identity writer (six cherry-picked commits carried it last session)                       | Medium | M      | Process  |
-| 29 | Review TODO 512 (consumer sweep for new pins) now that templ moved again                                                      | Medium | M      | Process  |
-| 30 | Cross-browser diagnostics run (`nix run .#crossbrowser`) on the new htmx bundle, findings lane                                | Low    | M      | Quality  |
+| #                                                                                                                                                            | Task                                                                                                                          | Impact | Effort | Category |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------- | ------ | ------ | -------- |
+| 1 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Upstream watch: npm probes for `htmx.org` + `htmx-ext-response-targets` (TODO 518)                                            | High   | S      | Feature  |
+| 2 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Full `nix run .#visual` on a quiet machine; read `TestDemoNavTimingBudget` green                                              | High   | S      | Quality  |
+| 3 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Fix demo prose `htmx:beforeOnError`, regenerate `htmx_light`/`htmx_dark` goldens                                              | Low    | S      | Docs     |
+| 4 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Commit this tree; run `scripts/ci-repro.sh --lint --css --website --tidy` at the commit; read VERDICT                         | High   | S      | Process  |
+| 5 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Push master; watch CI; close #93, #100, #105; close #102 when green                                                           | High   | S      | Process  |
+| 6 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Decide release vehicle (1.29.0: legal pages + search + htmx 2.0.11 + templ 1118 + muted-text classes)                         | Medium | S      | Process  |
+| 7 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | `ci-repro.sh`: lane set that skips the git gate for uncommitted trees                                                         | Medium | S      | Tooling  |
+| 8 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Visual harness: env override for `captureTimeout`                                                                             | Medium | S      | Tooling  |
+| 9 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**  | Nav timing budget: load-aware skip or inconclusive marker                                                                     | Medium | S      | Quality  |
+| 10 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Cherry-pick `04c16eca` (status reports) onto master or accept the divergence                                                  | Low    | S      | Process  |
+| 11 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Delete stale branches local+remote (`wip/legal-pages`, `search-pair`, `feat/layout-seo-meta`) after confirming nothing wanted | Medium | S      | Process  |
+| 12 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Audit the 17 unmerged `feat/layout-seo-meta` commits line by line                                                             | Medium | M      | Process  |
+| 13 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Remove worktree `tc-search` (untracked copy of a file master already has)                                                     | Low    | S      | Process  |
+| 14 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Pin the HTML checker used by `ci-repro.sh`/`check-html-valid.sh` (5 false errors on untouched master with the unpinned build) | Medium | S      | CI       |
+| 15 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | `<hx-partial>` evaluation: a multi-target swap recipe on 2.0.11                                                               | Low    | M      | Feature  |
+| 16 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | `SimpleEmptyState`: props-based variant with a class field (v2 candidate)                                                     | Low    | S      | Feature  |
+| 17 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | README code example: show `SubtitleClass` next to `TitleClass`/`HeaderClass`                                                  | Low    | S      | Docs     |
+| 18 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Add `DescriptionClass`/`SubtitleClass` to the demo display page so the override has a visible example                         | Low    | S      | Demo     |
+| 19 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Extract a `scripts/templ-bump.sh` from the AGENTS.md recipe (hashes, go get, regenerate, gate)                                | Medium | M      | Tooling  |
+| 20 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | htmx 4.x audit per the migration checklist (trigger fired 2026-11-07)                                                         | Medium | L      | Feature  |
+| 21 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Consumer pairing note in `docs/version-support.md`: releases from this change pin templ ≥ v0.3.1118                           | Low    | S      | Docs     |
+| 22 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | `TC` docs: record that the embed was a beautified artifact for two releases (so nobody hunts for a lost build)                | Low    | S      | Docs     |
+| 23 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Run `scripts/erraudit-sweep.sh` on the new test files                                                                         | Low    | S      | Quality  |
+| 24 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | `docs/guard-tests.md` in the skill: add `TestPinnedHTMXBundleContract` to the guard matrix                                    | Low    | S      | Docs     |
+| 25 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Website: rebuild + redeploy so `version-support` and `api-reference` show the new pins                                        | Low    | S      | Website  |
+| 26 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Re-run `scripts/coverage-library.sh --gate 94` (new code paths: bundle guard, per-part classes)                               | Medium | S      | Quality  |
+| 27 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Tidy Probe workflow: confirm the per-module tidy result (testify dropped as indirect in two modules) is what CI expects       | Medium | S      | CI       |
+| 28 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Chase the `test@example.com` author identity writer (six cherry-picked commits carried it last session)                       | Medium | M      | Process  |
+| 29 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Review TODO 512 (consumer sweep for new pins) now that templ moved again                                                      | Medium | M      | Process  |
+| 30 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row** | Cross-browser diagnostics run (`nix run .#crossbrowser`) on the new htmx bundle, findings lane                                | Low    | M      | Quality  |
 
 ## g) Questions I cannot answer myself
 
-1. **May I commit this tree and push `master`** (then close #93/#100/#105 and #102 once CI is green)? Everything is verified except the load-dependent browser items.
-2. **One release (1.29.0) for legal pages + search pair + htmx 2.0.11 + templ 1118 + muted-text classes, or split?** The htmx and templ bumps change what every consumer ships; the features are additive.
-3. **Should `master` take daemon commit `04c16eca`** (the six status reports) and the three stale branches be deleted, or do you want to review `feat/layout-seo-meta`'s 17 commits first?
+1. **May I commit this tree and push `master`** (then close #93/#100/#105 and #102 once CI is green)? Everything is verified except the load-dependent browser items. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
+2. **One release (1.29.0) for legal pages + search pair + htmx 2.0.11 + templ 1118 + muted-text classes, or split?** The htmx and templ bumps change what every consumer ships; the features are additive. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
+3. **Should `master` take daemon commit `04c16eca`** (the six status reports) and the three stale branches be deleted, or do you want to review `feat/layout-seo-meta`'s 17 commits first? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row**
 
 _Waiting for instructions._

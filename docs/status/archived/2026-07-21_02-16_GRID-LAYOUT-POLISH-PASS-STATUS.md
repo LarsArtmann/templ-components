@@ -205,30 +205,30 @@ specifically before marking the task done. `go test` is not enough.
 15. ~~**AppShell desktop sidebar collapse** (icon-only collapse button) — common admin pattern.~~ done — layout/appshell.templ
 16. ~~**Split responsive collapse** — stack columns vertically below a breakpoint automatically.~~ done — layout/split.templ
 17. **Stack direction prop** (horizontal flex-row variant) — though that's arguably just `flex flex-row gap`.
-18. **Stack.Divider prop** — render `<hr>` or custom divider between children.
-19. **Container.ContainerResponsive** — container-query variant (like `Grid.ContainerResponsive`).
-20. **Container width "Between"** — e.g. `max-w-screen-xl` option.
+18. **Stack.Divider prop** — render `<hr>` or custom divider between children. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+19. **Container.ContainerResponsive** — container-query variant (like `Grid.ContainerResponsive`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+20. **Container width "Between"** — e.g. `max-w-screen-xl` option. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 21. **More `SidebarWidth` values** — XS (8rem), 2XL (24rem).
 22. **Footer responsive column counts** — currently hardcoded `grid-cols-2 md:grid-cols-4`; make it a prop.
 23. **Form Layout `TwoColumnGrid`** variant (beyond current single-column Grid).
-24. **AppShell variant: top-bar only** (no sidebar) — or document that `Nav + Container` is the pattern.
-25. **AppShell variant: dual sidebar** (left nav + right detail panel).
-26. **Split.FlippedOnMobile** — swap source order on mobile.
+24. **AppShell variant: top-bar only** (no sidebar) — or document that `Nav + Container` is the pattern. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+25. **AppShell variant: dual sidebar** (left nav + right detail panel). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+26. **Split.FlippedOnMobile** — swap source order on mobile. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 27. ~~**CSS subgrid prototype** on Card (align header/title/footer across sibling cards) — research note exists.~~ **Won't implement — track only decision.**
 
 ### 🟢 Docs / recipes / demo
 
-28. **Dedicated layout-primitives page on the website** (`website/src/content/`).
+28. **Dedicated layout-primitives page on the website** (`website/src/content/`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 29. **README "Layout primitives" section** — currently describes the old 6-component layout package.
-30. **Recipe: Split with sticky aside** (common docs-layout pattern).
+30. **Recipe: Split with sticky aside** (common docs-layout pattern). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 31. **Recipe: AppShell + HTMX** — sidebar links use `hx-get` for SPA-like nav.
 32. ~~**Recipe: Container + Grid dashboard** (the canonical dashboard composition).~~ done — docs/recipes/dashboard.md
 33. **Recipe: multi-column Footer with real content** (links, newsletter, social).
-34. **Demo: interactive AppShell** with collapsible sidebar.
+34. **Demo: interactive AppShell** with collapsible sidebar. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 35. **Demo: Split with real article + metadata.**
 36. **Demo: Container width comparison** (all 6 widths side-by-side).
-37. **Demo: Stack gap comparison.**
-38. _\*Example_* compile-tests_* for recipe code (plan F10.3) — prevents another `Cog6Tooth` incident.
+37. **Demo: Stack gap comparison.** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+38. _\*Example_* compile-tests_* for recipe code (plan F10.3) — prevents another `Cog6Tooth` incident. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 39. ~~**Update `skill/Skill.md`** with the 3 new test names (`TestRTLLogicalProperties`, `TestBodyPrimitivesDoNotEmitMain`, `TestAppShellCrossPackageComposition`).~~ done — skill/SKILL.md
 40. **ADR for the MobileNav slot decision** (avoiding `layout → display` import).
 41. **ADR for the `<main>` singleton ownership** by Base.

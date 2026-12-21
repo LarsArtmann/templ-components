@@ -100,7 +100,7 @@ T11 (search index scope: per G1 decision, docs-search stays clean → likely a s
 25. Decide whether `DefaultPageProps()` should stop defaulting `SecurityHeaders: true` now that it's a no-op (behavior-neutral, docs-honest) — or defer to v2.
 26. Consider deprecating/removing `SecurityHeaders` entirely in the planned v2 migration doc.
 ~~27. Add the scroll-reveal + animation-settle gotcha to AGENTS.md's visual-testing section (it bit twice).~~ done — AGENTS.md:322 load-flake entry (09-23)
-28. Add the templ-formatter composite-literal gotcha to AGENTS.md (templ section).
+28. Add the templ-formatter composite-literal gotcha to AGENTS.md (templ section). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 29. Document the `.#ogshot` app + OG-card regeneration in `docs/` (website docs or recipes) so it's discoverable outside the tool's doc comment.
 30. Extend the site golden set to one representative docs page (code-block + sidebar shapes) — cheap, catches docs-shell regressions.
 31. Consider siteshots `-route` flag parity for ogshot (arbitrary OG cards for docs pages reuse the same tool).
@@ -108,7 +108,7 @@ T11 (search index scope: per G1 decision, docs-search stays clean → likely a s
 ~~33. Zoom-reflow: re-run at 320px after T15 tint changes (visual changes can alter break points).~~ done — full visual suite green post-T15 (00-16)
 34. Touch-target: log-only 44px AAA gap on site header controls — decide if the site should meet AAA like the demo aspirations.
 ~~35. Live-vnu vs pinned-vnu drift: after T9's ignores settle, re-run the live `html5.validator.nu` check on prod and reconcile (the `type="search"` live finding is unexplained; pinned checker may not flag it — document either way).~~ done — type=search mystery root-caused+fixed in T9
-36. Wire `docs-testing/a11y-gate-policy.md` (if present) to mention the site tier alongside the demo tier.
+36. Wire `docs-testing/a11y-gate-policy.md` (if present) to mention the site tier alongside the demo tier. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 37. Consider naming the site tier in `visualtest/doc.go` so future sessions find both tiers.
 38. OG image: decide if docs pages' OG set needs regeneration in the same style (they predate this card design).
 39. OG image: add a CI/integrity check that every page's og:image target exists in dist (link-checker covers `href/src` but og meta is absolute URL — verify CheckLinks actually skips it; add explicit check if so).
@@ -118,7 +118,7 @@ T11 (search index scope: per G1 decision, docs-search stays clean → likely a s
 ~~43. Newsletter form: `target="popupwindow"` without a `popupwindow` JS opener — check buttondown docs; may be a leftover Astro pattern (T16-adjacent).~~ done — newsletter.js opens 'popupwindow' (newsletter.js:9)
 ~~44. Search smoke (siteshots) runs against dist — confirm it still passes after header nav change (it did in this session's runs; keep in the loop after future header edits).~~ done — green in later full suites (00-16)
 ~~45. Add `site-sales` to the axe sweep's **light** ledger only if future real findings appear — currently clean; do not pre-accept.~~ NOT-DO — in-item policy: keep clean, do not pre-accept
-46. Version claims: when Go bumps to 1.27, verify the sales badge auto-updates (the derivation exists; add a one-line note to the release checklist).
+46. Version claims: when Go bumps to 1.27, verify the sales badge auto-updates (the derivation exists; add a one-line note to the release checklist). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 47. Same for library version: the FAQ "at v1" flips to "at v2" automatically at the major bump — verify then.
 ~~48. Consider extracting the repeated "scroll + settle + pin" chromedp sequence into one shared site-audit helper (three call sites now).~~ done — waitAnimationsSettled shared (visualtest/harness.go:269)
 49. Retire the session-2/3 "awaiting gate answers" language in older status docs (annotate as resolved-by-execution).

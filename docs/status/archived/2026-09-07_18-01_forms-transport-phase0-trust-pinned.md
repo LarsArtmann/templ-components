@@ -207,7 +207,7 @@ None of these left residue: debug scaffolding (`zz_debug_test.go`,
 
 **Phase 1 — Forms Pattern Pack (T07–T16):**
 13. ~~T07: `FormProps.NoValidate` render + tests.~~ done — cache cleaned
-14. T07: golden + parity-table doc row update.
+14. T07: golden + parity-table doc row update. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 15. T07: facts-doc check — `novalidate` skips the Datastar gate (bundle token).
 16. T08: fetch unminified Datastar upstream source at the pinned ref.
 17. ~~T08: decode the `data-on` modifier key spelling (debounce et al).~~ done — modifier decoded

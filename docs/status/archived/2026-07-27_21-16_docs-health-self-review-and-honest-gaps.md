@@ -144,9 +144,9 @@
 17. ~~**Add "Visual test coverage expansion" as a ROADMAP direction** — currently 4/15 packages covered; target all high-risk components. Explicit direction, not buried in a report.~~ done — ROADMAP.md
 18. ~~**Add "Container-aware default flip" details to ROADMAP v2.0** — the container-query report (g.1) raises making `ContainerAware` default for Grid/Card post-v1.0. Currently only mentioned generically.~~ done — docs/adr/0022-v2-default-flip-migration.md
 19. **Add `Container.ContainerAware`** (container-query report f.11) — padding adapts to container, candidate M17.
-20. **Add `Breadcrumbs.ContainerAware`** (f.12) — `md:space-x-3` → `@md:space-x-3`.
-21. **Add `EmptyState.ContainerAware`** (f.13) — `sm:py-16` → `@sm:py-16`.
-22. **Add `NotFound404.ContainerAware`** (f.14) — grid `sm:`/`lg:` → `@sm:`/`@lg:`.
+20. **Add `Breadcrumbs.ContainerAware`** (f.12) — `md:space-x-3` → `@md:space-x-3`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+21. **Add `EmptyState.ContainerAware`** (f.13) — `sm:py-16` → `@sm:py-16`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+22. **Add `NotFound404.ContainerAware`** (f.14) — grid `sm:`/`lg:` → `@sm:`/`@lg:`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 23. **Add `Footer.ContainerAware`** (f.15) — multi-column grid `md:grid-cols-4` → `@md:`.
 24. ~~**Calibrate `MaxMismatch` with a deliberate-breakage experiment** (visual report e.4/P1#19) — 0.1% default is unvalidated.~~ done — visualtest/visual test.go
 25. **Fix `StateHover` to target first interactive child, not wrapper center** (visual report e.6/P0#6).
@@ -159,7 +159,7 @@
 ### Low — documentation polish
 
 31. **Cross-reference ADR-0017 revision in `docs/research/popover-api.md`** (prior session B3).
-32. **Add ADR-0016 to an ADR index** if one exists (prior session flagged).
+32. **Add ADR-0016 to an ADR index** if one exists (prior session flagged). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 33. ~~**Document `cmd/tc/_sources/` naming convention** in AGENTS.md (prior session flagged).~~ done — AGENTS.md
 34. **Update `docs/icons-only-adoption.md`** to mention `tc` CLI extraction.
 35. ~~**Add `htmx.SwapStyleIsValid`** — drift from convention (prior session #47).~~ done — htmx/enums test.go
@@ -181,7 +181,7 @@
 
 46. **Write a shared `containerAwareWrapper` sub-template** — 8 components hand-write the same wrapper (container report e.3).
 47. **Centralize the container-aware dual-lookup-map pattern** to reduce boilerplate.
-48. **Add a test that renders each container-aware component inside a fixed-width wrapper** and asserts the `@container` wrapper (container report f.26).
+48. **Add a test that renders each container-aware component inside a fixed-width wrapper** and asserts the `@container` wrapper (container report f.26). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 49. ~~**Add golden file tests for container-aware variants** of all 5 new components (container report f.27).~~ done — display/golden sweep layout test.go
 50. **Consider a `Container` wrapper component** that just emits `<div class="@container">` for consumer convenience (container report f.24).
 

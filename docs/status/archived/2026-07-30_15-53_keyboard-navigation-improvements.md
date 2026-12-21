@@ -207,7 +207,7 @@ effect of editing the function rather than a deliberate improvement.
 2. ~~Simplify tooltip Escape to `e.target.blur()` instead of attribute state machine~~ **Won't implement — kept attribute approach.**
 3. ~~Revert unnecessary quote-style change in tooltipAriaJS (`"-1"` → `'-1'`)~~ **Won't implement — was correct fix.**
 4. ~~Fix Rating radio DOM order (5→1 reversed breaks arrow keys)~~ done — forms/rating.templ
-5. Add `aria-live="polite"` + `aria-atomic="true"` to Carousel slide container
+5. Add `aria-live="polite"` + `aria-atomic="true"` to Carousel slide container **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### ContextMenu (fully inaccessible to keyboard)
 
@@ -222,7 +222,7 @@ effect of editing the function rather than a deliberate improvement.
 
 12. Add focus trap (Tab/Shift+Tab cycling within menu while open)
 13. Add ArrowUp/ArrowDown navigation between menu items
-14. Add click-outside-to-close
+14. Add click-outside-to-close **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 15. Add `aria-modal="true"` while open (or migrate to `<dialog>`)
 16. Consider migrating MobileMenu to native `<dialog>` for free focus trap + Escape
 
@@ -237,16 +237,16 @@ effect of editing the function rather than a deliberate improvement.
 
 21. Add keyboard support for server-rendered tabs (ClientSide: false) — at minimum, tabs are links so Enter navigates, but arrow-key activation is client-side only
 22. Add `manual` vs `automatic` activation mode prop (WAI-ARIA supports both)
-23. Add Tab/Shift+Tab to move into the associated tab panel
+23. Add Tab/Shift+Tab to move into the associated tab panel **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Testing infrastructure
 
 24. ~~Add chromedp keyboard interaction test harness in visualtest~~ done — visualtest/kanban e2e test.go
-25. Write keyboard focus-traversal test for Dropdown (focus follows arrow keys)
+25. Write keyboard focus-traversal test for Dropdown (focus follows arrow keys) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 26. Write keyboard test for Carousel (ArrowRight advances slide)
-27. Write keyboard test for MobileMenu (Escape closes, focus returns to toggle)
+27. Write keyboard test for MobileMenu (Escape closes, focus returns to toggle) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 28. Write keyboard test for Tooltip (Escape dismisses, focus stays on trigger)
-29. Write keyboard test for Combobox (full APG pattern)
+29. Write keyboard test for Combobox (full APG pattern) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 30. ~~Add CSP nonce assertion test for new keyboard JS in MobileMenu~~ done (docs-health pass 2026-09-08)
 31. ~~Add TestDarkModeCompliance check for any new focus-visible ring classes~~ done (docs-health pass 2026-09-08)
 
@@ -266,7 +266,7 @@ effect of editing the function rather than a deliberate improvement.
 40. ~~Standardize keyboard handler pattern across all interactive components (compute `next` index → single `preventDefault` + `focus` at end)~~ done (docs-health pass 2026-09-08)
 41. ~~Extract shared keyboard-nav helper for menu-like components (Dropdown, ContextMenu, MobileMenu)~~ done — display/shared.go
 42. ~~Consider `role="menu"` vs `role="menubar"` for Nav horizontal navigation~~ done (docs-health pass 2026-09-08)
-43. Add `aria-keyshortcuts` attribute on components with keyboard shortcuts
+43. Add `aria-keyshortcuts` attribute on components with keyboard shortcuts **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 44. ~~Audit all `e.preventDefault()` calls — ensure none block native HTMX event handling~~ done (docs-health pass 2026-09-08)
 
 ### Visual regression

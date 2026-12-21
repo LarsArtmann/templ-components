@@ -123,11 +123,11 @@ These are from the 16-task Pareto plan in `docs/planning/2026-07-12_19-00_MODERN
 13. ~~**Apply `content-visibility: auto` to Table body rows** — `VirtualScroll bool`~~ done — table lazy rows.golden
 14. ~~**Write ADR 0014: Popover API blocked on Anchor Positioning**~~ **Won't implement — superseded ADR-0017.**
 15. ~~**Add `EnterKeyHint` field to TextareaProps**~~ done — EnterKeyHintType
-16. **Add Speculation Rules helper component** (`htmx.SpeculationRules`)
+16. **Add Speculation Rules helper component** (`htmx.SpeculationRules`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 17. ~~**Style Select with `appearance-none` + custom arrow**~~ done — SelectProps.Stylable
-18. **Migrate MobileMenu to Popover API** (blocked on Anchor Positioning Baseline)
-19. **Write consumer migration guide** for browser features
-20. **CSS Anchor Positioning spike + prototype**
+18. **Migrate MobileMenu to Popover API** (blocked on Anchor Positioning Baseline) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+19. **Write consumer migration guide** for browser features **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+20. **CSS Anchor Positioning spike + prototype** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 21. ~~**`light-dark()` architectural assessment ADR**~~ **Won't implement — rejected revisit 2027.**
 
 ### Further `<dialog>` / overlay improvements
@@ -137,9 +137,9 @@ These are from the 16-task Pareto plan in `docs/planning/2026-07-12_19-00_MODERN
 24. ~~**Investigate `<dialog>` migration for ContextMenu**~~ done — ADR-0017
 25. **Add HTMX `hx-on` support for dialog close events** — consumers may need to run server calls on close
 26. **Test `<dialog>` with HTMX boosted links** — does `showModal()` survive `hx-boost`?
-27. **Add `autofocus` support to Modal/Drawer** — `<dialog>` supports `autofocus` natively
+27. **Add `autofocus` support to Modal/Drawer** — `<dialog>` supports `autofocus` natively **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 28. **Consider `dialog method="dialog"` for non-modal dialogs** — dismissable without JS
-29. **Add `returnValue` support** — `dialog.close(returnValue)` for form dialogs
+29. **Add `returnValue` support** — `dialog.close(returnValue)` for form dialogs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 30. **Test nested dialogs** — `<dialog>` inside `<dialog>` (settings dialog inside a modal)
 31. **Add CSS `:has()` selector for dialog-open body scroll lock** — `body:has(dialog[open]) { overflow: hidden; }`
 32. **Document that `<dialog>` + `<form method="dialog">` enables form-close-on-submit** without any JS
@@ -147,15 +147,15 @@ These are from the 16-task Pareto plan in `docs/planning/2026-07-12_19-00_MODERN
 ### Testing & quality
 
 33. **Add browser-based E2E test** — Playwright/Cypress test for actual `showModal()` behavior
-34. **Add test for backdrop-click-to-close** — currently only tested via Go string assertion, not browser
+34. **Add test for backdrop-click-to-close** — currently only tested via Go string assertion, not browser **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 35. **Add test for focus trap** — verify Tab cycles within dialog (native, but should verify)
-36. **Add test for focus restore** — verify focus returns to trigger after close
+36. **Add test for focus restore** — verify focus returns to trigger after close **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 37. **Add test for Escape-to-close** — verify native Escape behavior works
 38. ~~**Add test for `prefers-reduced-motion`** — verify animations disabled~~ done — templates/custom.css
-39. **Add test for `prefers-reduced-transparency`** — verify backdrop opacity increases
+39. **Add test for `prefers-reduced-transparency`** — verify backdrop opacity increases **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 40. ~~**Add test for RTL drawer** — verify `margin-inline` positioning mirrors correctly~~ done — display/rtl test.go
 41. **Add test for forced-colors mode** — verify dialog border visibility
-42. **Benchmark dialog render performance** vs old overlay div approach
+42. **Benchmark dialog render performance** vs old overlay div approach **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 43. **Add fuzz test for `overlayDialogJS`** — verify no JS injection via ID
 44. **Add test for multiple modals on same page** — singleton guard + multiple IIFEs
 
@@ -165,7 +165,7 @@ These are from the 16-task Pareto plan in `docs/planning/2026-07-12_19-00_MODERN
 46. ~~**Update `docs/research/modern-browser-capabilities.md`** — mark `<dialog>` as DONE~~ done — modern-browser-capabilities.md
 47. ~~**Write ADR for `<dialog>` migration** — document why we chose `<dialog>` over Popover API~~ done — ADR-0014
 48. ~~**Update `README.md` component catalogue** — Modal/Drawer now native dialog~~ done — README.md
-49. **Add `docs/recipes/dialog-forms.md`** — pattern for forms inside `<dialog>` with `method="dialog"`
+49. **Add `docs/recipes/dialog-forms.md`** — pattern for forms inside `<dialog>` with `method="dialog"` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 50. **Create consumer migration note** — `<dialog>` changes: closed = `display:none`, `showModal()` required, `::backdrop` styling in CSS
 
 ---

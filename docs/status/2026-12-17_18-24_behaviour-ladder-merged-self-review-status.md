@@ -24,44 +24,44 @@ at `294c97cd` with 13 foreign files; this report is committed on the local branc
 
 ## a) Fully done
 
-| Item                                                                                     | Evidence                                                                                                       |
-| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
-| Plan milestones M1–M5, M7–M15, M18–M21                                                   | plan file `## Execution status (2026-12-17)` block                                                             |
-| Singleton-script writer + Carousel/RelativeTime/Tooltip migration + arrival proofs       | `utils/script_singleton.go`, `display/shared.go`, `display/carousel_go.go`, `visualtest/arrival_*_e2e_test.go` |
-| Browser suites for the Datastar, htmx and helper facts                                   | `visualtest/datastar_behaviour_*_test.go`, `htmx_nonce_e2e_test.go`, `datastar_helpers_e2e_test.go`            |
-| Evidence pack, memo, note, second probe pack, clone-runnable probe                       | `docs/research/`, `scripts/runtime-probe.sh`                                                                   |
-| Sleep ratchet, dead `open-restore` listener removed, docs/skill/TODO/plan/AGENTS updates | commits on the branch                                                                                          |
-| Branch rebuilt from `origin/master`, 16 hook-guarded commits, pushed non-force           | `git log 9871c2ab..573e6982`                                                                                   |
-| CI caught and I fixed two things local verification missed                               | vnu pin 26.12.12 → 26.12.17; ritual now `--lint --css --html --website`                                        |
-| PR #129 merged on the owner's "merge it?" (rebase merge, linear history)                 | MERGED, merge commit `573e6982`                                                                                |
-| Housekeeping                                                                             | remote branch auto-deleted, local branch deleted, worktree removed, backup trashed                             |
-| Main checkout carries only foreign residue                                               | 13 files, none mine                                                                                            |
+| Item                                                                                                                                                                                 | Evidence                                                                                                           |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
+| ~~Plan milestones M1–M5, M7–M15, M18–M21~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                                   | ~~plan file `## Execution status (2026-12-17)` block~~                                                             |
+| ~~Singleton-script writer + Carousel/RelativeTime/Tooltip migration + arrival proofs~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)       | ~~`utils/script_singleton.go`, `display/shared.go`, `display/carousel_go.go`, `visualtest/arrival_*_e2e_test.go`~~ |
+| ~~Browser suites for the Datastar, htmx and helper facts~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                   | ~~`visualtest/datastar_behaviour_*_test.go`, `htmx_nonce_e2e_test.go`, `datastar_helpers_e2e_test.go`~~            |
+| ~~Evidence pack, memo, note, second probe pack, clone-runnable probe~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                       | ~~`docs/research/`, `scripts/runtime-probe.sh`~~                                                                   |
+| ~~Sleep ratchet, dead `open-restore` listener removed, docs/skill/TODO/plan/AGENTS updates~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21) | ~~commits on the branch~~                                                                                          |
+| ~~Branch rebuilt from `origin/master`, 16 hook-guarded commits, pushed non-force~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)           | ~~`git log 9871c2ab..573e6982`~~                                                                                   |
+| ~~CI caught and I fixed two things local verification missed~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                               | ~~vnu pin 26.12.12 → 26.12.17; ritual now `--lint --css --html --website`~~                                        |
+| ~~PR #129 merged on the owner's "merge it?" (rebase merge, linear history)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                 | ~~MERGED, merge commit `573e6982`~~                                                                                |
+| ~~Housekeeping~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                                                             | ~~remote branch auto-deleted, local branch deleted, worktree removed, backup trashed~~                             |
+| ~~Main checkout carries only foreign residue~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                               | ~~13 files, none mine~~                                                                                            |
 
 ## b) Partially done
 
-1. **M22 (event convention).** The listener half and the sleep ratchet shipped;
+1. **M22 (event convention).** The listener half and the sleep ratchet shipped; **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    the `tc:<component>:<verb>` convention is untouched (TODO 525).
-2. **M17 (lint follow-up).** Duplicate `### Fixed` heading fixed on master before
+2. **M17 (lint follow-up).** Duplicate `### Fixed` heading fixed on master before **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    the branch; the rest of the old `fix/todo-521-lint-followup` scope was never
    re-audited in this session.
-3. **Singleton migration.** 3 of 29 scripts are on the writer. The other 26 work
+3. **Singleton migration.** 3 of 29 scripts are on the writer. The other 26 work **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    as before at load and under htmx; 2 files still hold htmx-only subscriptions.
-4. **Release readiness of the branch.** Green and merged. The release itself is
+4. **Release readiness of the branch.** Green and merged. The release itself is **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    not cut: see c) and the questions.
-5. **The review of my own PR.** I read CodeRabbit's summary headline only
+5. **The review of my own PR.** I read CodeRabbit's summary headline only **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    ("Review completed") and treated it as a pass. The ten inline comments were
    read after the merge, on the owner's prompt for this report. All ten are
    valid; none is fixed yet.
 
 ## c) Not started
 
-1. **The v1.30.0 release.** `origin/master` (`573e6982`) carries everything
+1. **The v1.30.0 release.** `origin/master` (`573e6982`) carries everything **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    since v1.29.0 unpublished. Local `master` (`c6d5ca68`, worktree
    `tc-signal-chip-repair`) still holds the stale cut (`ec396d47`) and seven
    LOCAL, unpushed tags. The cut must be redone from the pushed tip.
-2. **M16 cross-engine** (Firefox/WebKit): not run; row 534 says NOT RUN.
-3. **M23–M27 attribute-dialect pilots and ADR-0037**: owner-gated (D1/D2).
-4. **Main checkout hygiene**: foreign residue, superseded remote branch, 15
+2. **M16 cross-engine** (Firefox/WebKit): not run; row 534 says NOT RUN. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+3. **M23–M27 attribute-dialect pilots and ADR-0037**: owner-gated (D1/D2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+4. **Main checkout hygiene**: foreign residue, superseded remote branch, 15 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    sibling worktrees under `~/.cache/worktrees` (see f).
 
 ## d) Totally fucked up
@@ -156,98 +156,98 @@ at `294c97cd` with 13 foreign files; this report is committed on the local branc
 
 ## f) Next, in order
 
-1. Restore the carousel's function scope inside the writer body (no page
+1. Restore the carousel's function scope inside the writer body (no page **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    globals); assert `typeof window.activeDot === 'undefined'` in the e2e.
-2. Scope the three rebinders to the added subtree (root + descendants, plus
+2. Scope the three rebinders to the added subtree (root + descendants, plus **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    the ancestor tooltip wrapper); keep the document-wide relative-time tick
    for the 30 s timer only.
-3. Writer: newline before the closing brace + a test with a trailing line
+3. Writer: newline before the closing brace + a test with a trailing line **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    comment (`SingletonScriptJS` and the component).
-4. Fix the CHANGELOG `Removed` entry and the release notes: the opener is the
+4. Fix the CHANGELOG `Removed` entry and the release notes: the opener is the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    `[data-tc-palette-open]` trigger or the script's `open()`; decide whether a
    public programmatic opener is owed.
-5. Add a migrated-set baseline to `TestSingletonScriptsArriveThroughTheWriter`
+5. Add a migrated-set baseline to `TestSingletonScriptsArriveThroughTheWriter` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    (removing a component must fail).
-6. Tighten `TestHtmxSubscriptionRatchet`: scan `.templ` and `_templ.go`;
+6. Tighten `TestHtmxSubscriptionRatchet`: scan `.templ` and `_templ.go`; **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    baseline the individual listeners in `kanban.go` and `shared.go`.
-7. Fail-stop test: insert the later subtree from the driver, require `#good3`
+7. Fail-stop test: insert the later subtree from the driver, require `#good3` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    to exist, then assert it is unactivated and its button inert.
-8. htmx nonce test: parse `window.__loads`, require the fragment's target,
+8. htmx nonce test: parse `window.__loads`, require the fragment's target, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    assert the initial `BODY` event separately.
-9. htmx nonce test: require `window.__unstampedListed !== true` plus a
+9. htmx nonce test: require `window.__unstampedListed !== true` plus a **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    `script-src` violation; remove the indicator-style violation from the
    fixture's noise.
-10. Update the validator ledger to 26.12.17 (counts 121 / 3 / 6).
-11. Open these ten as one TODO row each (or one row with ten checkboxes) so
+10. Update the validator ledger to 26.12.17 (counts 121 / 3 / 6). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+11. Open these ten as one TODO row each (or one row with ten checkboxes) so **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     they are tracked even if not fixed today.
-12. Cut v1.30.0 from the pushed tip: reset local master to `origin/master`,
+12. Cut v1.30.0 from the pushed tip: reset local master to `origin/master`, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     delete the seven unpushed local tags, run `release.sh`, review, owner
     pushes master + tags.
-13. After the release: verify the module proxy and `pkg.go.dev` for the root
+13. After the release: verify the module proxy and `pkg.go.dev` for the root **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     and six sub-modules; `go get` in one consumer.
-14. Publish the GitHub Release from the notes draft (after item 4).
-15. Run M16 (30-minute box) or write the Chromium-only waiver into the facts
+14. Publish the GitHub Release from the notes draft (after item 4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+15. Run M16 (30-minute box) or write the Chromium-only waiver into the facts **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     sheet; close TODO 534.
-16. Migrate `tableRowHref` onto the writer; shrink the htmx-subscription
+16. Migrate `tableRowHref` onto the writer; shrink the htmx-subscription **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     baseline.
-17. Migrate the kanban afterSettle hook; empty the baseline.
-18. Migrate the forms and navigation singleton scripts, with arrival
+17. Migrate the kanban afterSettle hook; empty the baseline. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+18. Migrate the forms and navigation singleton scripts, with arrival **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     assertions where arrival matters.
-19. Cache one `Intl.RelativeTimeFormat` per language instead of one per
+19. Cache one `Intl.RelativeTimeFormat` per language instead of one per **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     element per tick.
-20. Decide the shared preamble's delivery: it is inlined into every singleton
+20. Decide the shared preamble's delivery: it is inlined into every singleton **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     script on a page (only the first executes).
-21. Isolated retry for site-route goldens before a failure is reported.
-22. Print the differing bounding box on a golden mismatch (the throwaway
+21. Isolated retry for site-route goldens before a failure is reported. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+22. Print the differing bounding box on a golden mismatch (the throwaway **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     bbox tool from this session belongs in the harness).
-23. Name the remaining 19 literal sleeps; lower `TestLiteralSleepRatchet`.
-24. Document the Datastar typing idiom (set the value, dispatch `input`) in
+23. Name the remaining 19 literal sleeps; lower `TestLiteralSleepRatchet`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+24. Document the Datastar typing idiom (set the value, dispatch `input`) in **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     the visualtest doc comment.
-25. Add "read every inline review comment" to the PR flow line in AGENTS.md
+25. Add "read every inline review comment" to the PR flow line in AGENTS.md **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     (swap a line out; the size gate is at 219/220).
-26. Reword the `tidy-probe.yml` echo that the commit scanner misreads as a
+26. Reword the `tidy-probe.yml` echo that the commit scanner misreads as a **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     `git commit` (hook warning on every commit).
-27. Drop the hardcoded Chromium store path from the evidence `run.sh` in
+27. Drop the hardcoded Chromium store path from the evidence `run.sh` in **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     favour of the wrapper's resolution.
-28. Grep the demo, the recipes and the website for `data-model` and correct
+28. Grep the demo, the recipes and the website for `data-model` and correct **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     any consumer-visible instance.
-29. Open the deployed site after the merge and look at one Carousel, one
+29. Open the deployed site after the merge and look at one Carousel, one **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     RelativeTime and one Tooltip page (not done).
-30. Consumer-facing "arrival contract" page on the website (today it lives in
+30. Consumer-facing "arrival contract" page on the website (today it lives in **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     the repo docs and the skill only).
-31. Decide the `tc:<component>:<verb>` convention (TODO 525) with a consumer
+31. Decide the `tc:<component>:<verb>` convention (TODO 525) with a consumer **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     use case, or close it as no demand.
-32. M23–M27 pilots and ADR-0037, once the owner opens the gate.
-33. Move the foreign residue out of the main checkout: the css-companion WIP
+32. M23–M27 pilots and ADR-0037, once the owner opens the gate. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+33. Move the foreign residue out of the main checkout: the css-companion WIP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     into its existing `tc-css-companion` worktree; decide the `go.mod` ×8 +
     `flake.lock` sync and the 10:31 `FEATURES.md` edit.
-34. Switch the main checkout to `master`; delete the superseded remote branch
+34. Switch the main checkout to `master`; delete the superseded remote branch **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     `fix/todo-521-lint-followup`.
-35. Merge or prune the 15 sibling worktrees under `~/.cache/worktrees`
+35. Merge or prune the 15 sibling worktrees under `~/.cache/worktrees` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     (`tc-ci`, `tc-dupl-gate`, `tc-golangci-216`, `tc-ignore-count-guard`,
     `tc-layout-deps`, `tc-lessons`, `tc-release-notes`, `tc-search`,
     `tc-signal-chip-repair`, `tc-status-archive`, `tc-status-final`,
     `tc-css-companion`, `tc-status-bl-merged`, …).
-36. Archive ritual for the December status batch (138 reports in
+36. Archive ritual for the December status batch (138 reports in **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     `docs/status`): banner + manifest + README row.
-37. Annotate the two stale claims in the 16:40 report at the next harvest
+37. Annotate the two stale claims in the 16:40 report at the next harvest **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     (tip sha, backup path); never rewrite it.
-38. Push this report's branch and merge it (waiting for the owner's word).
-39. Post-release consumer bumps across the fleet (the owner's standing step).
-40. Add an e2e matrix row "arrives through a Datastar patch" for every wired
+38. Push this report's branch and merge it (waiting for the owner's word). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+39. Post-release consumer bumps across the fleet (the owner's standing step). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
+40. Add an e2e matrix row "arrives through a Datastar patch" for every wired **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
     component (kanban, accordion, tabs, …), the ADR-0048 findings lane.
 
 ## g) Questions I cannot answer myself
 
-1. **The ten confirmed review findings are on master now.** Do you want the
+1. **The ten confirmed review findings are on master now.** Do you want the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    fix-forward PR (items 1–10) started immediately and merged on green, and
    should the v1.30.0 cut wait for it? (My recommendation: yes to both; the
    carousel globals and the wrong `showModal()` guidance are consumer-visible.)
-2. **The release cut:** may I prepare it, which means resetting local `master`
+2. **The release cut:** may I prepare it, which means resetting local `master` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    in the `tc-signal-chip-repair` worktree to `origin/master` and deleting its
    seven unpushed tags before `release.sh` recreates them, with you pushing
    `master` and the tags yourself afterwards?
-3. **The main checkout and the sibling worktrees:** are the foreign files
+3. **The main checkout and the sibling worktrees:** are the foreign files **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 18-24 Behaviour-Ladder Merged: Self-Review and Status (2026-12-17 18:24)" row**
    (go.mod ×8 + `flake.lock` from 2026-12-16 23:44, the css-companion WIP, the
    `FEATURES.md` edit from 10:31 today) and the 15 worktrees other sessions'
    live work, or may I clear and prune them?

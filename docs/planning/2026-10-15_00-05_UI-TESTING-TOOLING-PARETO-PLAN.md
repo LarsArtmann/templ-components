@@ -2,7 +2,7 @@
 
 **Scope:** Everything from the 2026-10-14 session: the open-source UI/UX/Web testing tool
 research (verified-facts answer) and its status report
-(`docs/status/2026-10-14_23-59_ui-testing-tool-research-status.md`, §f items 1–50).
+(`docs/status/archived/2026-10-14_23-59_ui-testing-tool-research-status.md`, §f items 1–50).
 Point-in-time snapshot; `TODO_LIST.md` stays the living source (new items #411–#420
 registered there alongside this plan).
 
@@ -527,7 +527,7 @@ flowchart TD
 > proof + dispatch-only CI draft). Verdicts: `docs/testing/tooling-evaluation.md` §6;
 > decision record: ADR 0048; protocol + budget: `docs/testing/tool-trial-protocol.md`;
 > engine matrix: `docs/browser-support.md`; spike findings → TODO #421–#424.
-> ⫱G1–⫱G4 POSED to the owner (see `docs/status/2026-10-15_17-10_ui-testing-plan-execution-status.md` §g for the original questions; the final gate report supersedes it).
+> ⫱G1–⫱G4 POSED to the owner (see `docs/status/archived/2026-10-15_17-10_ui-testing-plan-execution-status.md` §g for the original questions; the final gate report supersedes it).
 
 - [x] Phase-0/1 tasks: no build impact expected; any repo edit re-runs the per-module loop
       `for mod in utils icons errorpage charts/echarts datastar htmx; do (cd "$mod" && GOWORK=off go test ./...); done`

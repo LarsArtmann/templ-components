@@ -73,7 +73,7 @@ _(ranked by impact; TODO IDs in parens; the plan file's 92-row fine table stays 
 15. ~~M23: prerender-vs-live HTML diff, 7 routes (#167) — L, S~~ done — prerender diff N16
 16. ~~M24: upstream-watch workflow_dispatch dry-run green check (#128) — L, S~~ done — upstream watch N17
 17. M25: demo niceties — file-backed kanban state, Dashboard-recipe kanban section (#189) — L, M
-18. M26: Calendar Wire adoption per the D3 rule (#157 deferred) — M, L
+18. M26: Calendar Wire adoption per the D3 rule (#157 deferred) — M, L **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 19. ~~#179: `layout.Minimal` head-content support (SEO parity with Base)~~ done — Minimal SEO N10
 20. ~~#180: document the SSE-fragment innerHTML-no-scripts fact in datastar/SSE docs~~ done — facts N18
 21. Human-eyeball the kanban board PNGs (3, agent-captured — #80 family) and the recaptured widths

@@ -97,72 +97,72 @@ Calendar e2e fixed for the new preventDefault reality (`dispatchEvent() && ''` �
 
 **Repair / hardening (highest first):**
 
-1. PolledRegion threshold margin fix (e1) — before CI bites.
+1. PolledRegion threshold margin fix (e1) — before CI bites. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 2. Convert recipes_login/recipes_auth/forms axe accepts from `-1` to budgets (e2).
 3. AGENTS + flake-policy: "visual suite runs exclusive" rule (e3).
-4. `.review/` eyeball-artifact protocol for image goldens + generate this session's set for human review (e4).
+4. `.review/` eyeball-artifact protocol for image goldens + generate this session's set for human review (e4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 5. ~~Extend `nix run .#lint` to the visualtest package; fix or nolint-justify the pack gocognit (e5).~~ done (DONE 2026-09-17 (TODO #225 - visualtest lint lane + findings to 0))
 6. Hedge or verify the Slider Firefox comment (quick: one manual Firefox check, or reword to "Chromium-verified, Firefox pending F118").
-7. ci-repro.sh `--html` flag (prior item 38).
-8. ci-repro.sh `--floors` flag (prior item 39).
+7. ci-repro.sh `--html` flag (prior item 38). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+8. ci-repro.sh `--floors` flag (prior item 39). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 9. `check-coverage-floors.sh`: print a ratchet-UP suggestion when actual > floor + 5 (prior item 40).
 
 **M23 API depth (the natural next wave — not demand-gated):**
 
 10. F105: compound overlays — turn ADR-0023 into a concrete implementation plan (Trigger/Content/Close sub-component API).
 11. F106: typed wire triggers ADR #178 (interval/intersect subset language; both dialects' concepts already bundle-verified).
-12. F107: DataTable contract — typed sort/filter/paginate request→response types + demo endpoint.
+12. F107: DataTable contract — typed sort/filter/paginate request→response types + demo endpoint. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 13. F108: URL-state helpers (encode ActiveTabID / open sections / overlay state into query params).
 
 **Depth-test follow-ons (cheap, compounding — carried):**
 
-14. Extend `FuzzDecodeForm` corpus: nested-slice + map-field targets.
+14. Extend `FuzzDecodeForm` corpus: nested-slice + map-field targets. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 15. Property-test `BuildSmoothPath` (Catmull-Rom): curve stays within bbox.
-16. Property-test `computeArcPath`: pie slices sum ≈ full circle for any partition.
+16. Property-test `computeArcPath`: pie slices sum ≈ full circle for any partition. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 17. Golden-diff test for the class-normalization regex (quotes/escapes in attributes).
 18. `TestPropsIDRendersInOutput`: add the htmx-package components (ConfirmDelete, SwapOOB, PolledRegion, GlobalErrorHandling, LoadingButton, InlineLoadingOverlay).
-19. Per-package coverage floors for the sub-modules.
-20. HTML validation of live demo routes (not just goldens) once per CI run.
+19. Per-package coverage floors for the sub-modules. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+20. HTML validation of live demo routes (not just goldens) once per CI run. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 21. benchstat baseline capture on master (feeds #214).
 22. `tc doctor`: sub-module replace-directive check (mirrors guard #1 in the doctor UX).
 
 **Visual/a11y polish:**
 
-23. Toggle + Sparkline + BarChart + Heatmap light/dark visual golden captures (prior items 41–42 — they still have none).
+23. Toggle + Sparkline + BarChart + Heatmap light/dark visual golden captures (prior items 41–42 — they still have none). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 24. Re-triage the 14 vnu ignore classes on the next nixpkgs bump (TODO #216).
-25. Tighten the touch-audit inline-link exemption on first false negative (e7).
+25. Tighten the touch-audit inline-link exemption on first false negative (e7). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 26. Forced-colors + prefers-contrast visual proof: emulate the media features in one visualtest pass (currently CSS-logic-verified only).
 
 **M26 browser matrix (pull forward selectively per e6):**
 
 27. F118 Firefox lane spike (chromedp→playwright/webdriver decision + 3 pilot goldens) — now higher priority because of e6.
-28. F119 Arabic RTL full-page e2e + long-string overflow test.
-29. F120 10k-row LazyRows stress with published numbers.
+28. F119 Arabic RTL full-page e2e + long-string overflow test. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+29. F120 10k-row LazyRows stress with published numbers. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 30. F121 demo-server race CI job under e2e load.
 31. F122 heroicons sync script (diff upstream, list adds).
-32. F123 design tokens: 3 presets from one JSON; byte-compare.
+32. F123 design tokens: 3 presets from one JSON; byte-compare. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **M27 docs & reach:**
 
-33. F124 docs/reviews index page.
+33. F124 docs/reviews index page. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 34. F125 pkg.go.dev Example funcs: 10 flagship components.
 35. F126 pkg.go.dev Example funcs: 10 more + lint exclusion check.
 36. F127 blog post: SSE-inert audit writeup.
-37. F128 blog post: Tailwind v4 dark-mode research.
-38. F129 playground spec + prototype route.
+37. F128 blog post: Tailwind v4 dark-mode research. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+38. F129 playground spec + prototype route. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 39. F130 versioned docs (switcher + latest alias).
 40. F131 README component table with flagship screenshots.
 41. F132 public roadmap page + adoption case study.
 
 **Carried runbooks / blocked:**
 
-42. TODO #213 wall-clock CI budget job.
+42. TODO #213 wall-clock CI budget job. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 43. TODO #214 benchstat PR comments.
 44. TODO #215 gremlins mutation pilot.
 45. Website: publish flake-policy + a11y-gate-policy + aria-live docs (check the site's sidebar policy).
 46. ~~M02/#80/#162 vision-model golden review — blocked on Q1.~~ done (duplicate of TODO_LIST #80)
-47. F058 (v2 module-path move) — blocked on Q2.
-48. cqrs-htmx AppShell-adoption migration PR — blocked on Q3.
+47. F058 (v2 module-path move) — blocked on Q2. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+48. cqrs-htmx AppShell-adoption migration PR — blocked on Q3. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 49. nsfw-classifier v1.13.0 → current upgrade PR — blocked on Q3.
 50. ~~#211 consumerless CSS artifacts delete-vs-keep — still awaiting the owner call.~~ done (duplicate of owner gate TODO_LIST #211)
 

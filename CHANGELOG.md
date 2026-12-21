@@ -14,6 +14,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   every other lane. Both workflows now pin v2.15.0, and two guards keep the
   pins equal: `scripts/check-lint-config.sh` blocks a commit on a drift,
   and `TestGolangciLintWorkflowPinsLockstep` fails the test lane.
+- **The October and November status reports are archived, and every open
+  report item names the TODO row that owns it.** A routing pass gave each
+  unstruck table row and numbered item of the 112 live reports, and each
+  open next-step item of the older archives, an arrow to a `TODO_LIST.md`
+  row: 124 new rows under "Harvested 2026-12-21", one per report and one
+  per week for the older archives, every one marked as routed without
+  verification. 98 reports dated 2026-10-06 to 2026-11-28 moved to
+  `docs/status/archived/`, leaving 14 live reports. Nothing was verified or
+  closed by claim; `docs-gates` now reports freshness, audit-all, routing
+  and cadence green.
 
 ### Fixed
 

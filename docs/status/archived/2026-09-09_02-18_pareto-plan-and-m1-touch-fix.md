@@ -76,7 +76,7 @@ _(authoritative list = plan `2026-09-09_01-53` fine table; here the resume order
 24. ~~f23.x — prerender-vs-live diff (M23)~~ done — prerender diff N16
 25. ~~f24.x — upstream-watch dry-run (M24)~~ done — upstream watch N17
 26. f25.x — demo niceties (M25)
-27. f26.x — Calendar Wire adoption (M26)
+27. f26.x — Calendar Wire adoption (M26) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 28. Owner decisions: Q1/Q2/Q3 (below) — they gate the polyfill, the kanban props, and the release
 29. ~~Push `ce4ae91` with the next explicitly-authorized push (or the daemon may do it)~~ done — pushed by daemon
 30. ~~Re-check CI green on origin after `8b199a7` (first push of the kanban work — CI runs the full matrix on it)~~ done — ci green

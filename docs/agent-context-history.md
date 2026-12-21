@@ -635,3 +635,32 @@ not merge.
   `/tmp` is wiped, and a commit that only stages files without `git add` commits nothing
   (the PR step then fails with "no pull requests found"). Rule: do not build shell logic on
   blocked tools, masked exit codes, `/tmp` persistence, or staging without `git add`.
+
+## 2026-12-21 — the routing pass: four red docs gates to green, and the emptied bundle rows (§routingpass)
+
+- **A merged archive PR left twenty bundle rows empty.** PR #133 renumbered its rows by
+  script, and the commit that landed on master carried `| 538 |` to `| 558 |` as empty
+  cells: 26 archived reports pointed at rows that named nothing, and no gate noticed
+  (`audit-all` only counted their arrows as loose). Restored from the head of the closed
+  PR #132. Rule: after any scripted edit of a `TODO_LIST.md` table, count the rows that
+  still carry text before and after (`grep -cE '^\| [0-9]{3} +\| \*\*'`).
+- **The exact-arrow grammar has three traps.** The quoted row title is the LAST quoted
+  span from the arrow to the END of the item, so a hard-wrapped item needs its arrow after
+  the last line. A title cannot contain `*` (the parser strips `**` as bold markers, so a
+  title holding `` `/demo/**` `` can never match) nor `"`. A table row whose id cell holds
+  the arrow is not a row start for the gate: it merges into the row above, and the merged
+  item takes the last quoted span of the whole run.
+- **The audit set moves with the living docs.** An item that matches a living line by
+  token coincidence stops matching once the living docs grow. This pass took five
+  audit-route rounds to reach zero, each driven from `docs-gates freshness --audit-all`
+  output, never from a hand-rolled scan of the reports.
+- **Bullets are prose for the writer and items for honesty.** `annotate.go repair`
+  annotates numbered lines, checkboxes and table rows only. Reports whose open work is
+  written as bullets (four of the 98 moved files had no annotation at all after the
+  writer pass) needed the arrow appended after each bullet block, or the archive would
+  have moved files nothing had touched.
+- **The pre-commit hook runs without `nix develop`.** With another session building (74
+  nix-daemon workers, `db.sqlite is busy`) the dev shell hung for the whole 880 s timeout
+  and no commit was made; prefixing the pinned golangci-lint 2.15.0 store path to `PATH`
+  ran the same BuildFlow hook in 52 s. Outside that path the host lint is 2.16.0 and the
+  hook stops at the version-skew guard.

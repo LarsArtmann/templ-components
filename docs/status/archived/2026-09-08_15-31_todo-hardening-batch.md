@@ -137,7 +137,7 @@ messages throughout — expected per AGENTS.md; CSS defused via `nix run .#css`.
 
 1. ~~#158 overlay open-state captures (Modal/Drawer/Tooltip/Combobox/Carousel, State:Click + FullViewport)~~ done — overlay captures N8
 2. ~~#147 chromedp synthetic `datastar-fetch` → SSEErrorHandling DOM; patch-elements → aria-busy clear~~ done — visualtest synthetic N12
-3. PolledRegion busy-clear browser proof (e)7 above
+3. PolledRegion busy-clear browser proof (e)7 above **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 4. ~~#167 prerender vs live-server HTML diff (7 routes)~~ done — prerender diff N16
 5. ~~#163 full-route page-level goldens (new tier)~~ done — route goldens N11
 6. ~~#159 mobile 375px sweep (MobileMenu, ContainerAware collapse, forms, tables)~~ done — mobile sweep N6
@@ -152,15 +152,15 @@ messages throughout — expected per AGENTS.md; CSS defused via `nix run .#css`.
 15. ~~#128 residual: run workflow_dispatch dry-run on GitHub after push~~ done — upstream-watch run 34391305391
 16. ~~#152 coverage: targeted missing-coverage tests OR owner-approved floor raise~~ done — coverage 72.0 N9
 17. ~~#146 fold nixpkgs-go into nixpkgs at next deliberate flake update~~ done — flake fold N21
-18. Fix AGENTS.md stale "cmd/tc excluded from lint" claim
+18. Fix AGENTS.md stale "cmd/tc excluded from lint" claim **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 19. FEATURES.md PolledRegion aria-busy row check/update
 20. ~~Pre-commit CSS minified-line-count guard (e)3)~~ done — check-css-minified.sh
 21. Negative DOM-measure for SM sidebar overflow (e)6)
 22. ~~TODO_LIST renumbering to kill duplicate IDs (e)4)~~ done — todo renumber M2
-23. #80 human eyeball of agent-captured goldens (now incl. appshell + heatmap/dark)
+23. #80 human eyeball of agent-captured goldens (now incl. appshell + heatmap/dark) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 24. #162 human eyeball progressbar/half_light.png (45% fill suspicion)
 25. #150(dup) human eyeball wire dual_transport goldens
-26. #123 branch protection + required checks on master (owner)
+26. #123 branch protection + required checks on master (owner) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 27. #93 BuildFlow honest commit messages (separate repo)
 28. #124 BuildFlow stop re-appending *_templ.go to .gitignore
 29. #125 BuildFlow stop un-minifying committed CSS (recurred TODAY, live)
@@ -169,13 +169,13 @@ messages throughout — expected per AGENTS.md; CSS defused via `nix run .#css`.
 32. #107 BuildFlow preflight jsonv2 scan fix
 33. #28 awesome-templ PR submission (upstream approval)
 34. #29 templ.guide listing (upstream approval)
-35. AGENTS.md: add "lint after each file" + "guards fail loud" conventions (e)1/2)
+35. AGENTS.md: add "lint after each file" + "guards fail loud" conventions (e)1/2) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 36. `TestDemoIndexSDKScriptRender`: pin the exact version from `static.Version`, not just URL prefix/suffix
 37. ECharts SDKScript page-level contract test (mirror of #132's test for the echarts demo page)
 38. docs/external-dependency-bumps.md: add an actual worked example after the first real bump
 39. ~~Consider `ci-repro --visual` note in CI job summary / PR template~~ done — docs/visual-testing.md #155
-40. #157(deferred) Calendar Wire candidacy survey (D3 rule)
-41. #155(deferred) SimpleNav Wire candidacy survey
+40. #157(deferred) Calendar Wire candidacy survey (D3 rule) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+41. #155(deferred) SimpleNav Wire candidacy survey **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 42. #156(deferred) AppShell theming/breakpoint props + Minimal HeadContent (consumer demand)
 43. #152(deferred-ADR) typed interval/intersect triggers in wire.Event
 44. #151(deferred) go-datastar/static v0.5.0→next bump when published (protocol now exists)

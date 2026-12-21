@@ -55,22 +55,22 @@ The sales-page Pareto plan is DONE except the push. This resume session executed
 3. Run `check-draft.py` on the parked Scrollback draft; then decide G-question 3 below.
 4. TODO #282 decision (G-question 2 below), then implement if approved: library HTMX-off semantics + site adoption + goldens.
 5. TODO #272 `.#lighthouse` flake app or chromedp nav-timing budget (make this session's numbers reproducible).
-6. TODO #273 + e1: `scripts/serve-dist.sh` (kill-stale, cleanUrls, 200-gate) — retire the python-server class.
+6. TODO #273 + e1: `scripts/serve-dist.sh` (kill-stale, cleanUrls, 200-gate) — retire the python-server class. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 7. TODO #271: flip `SITE_SKIP_STARS=1` to default for `.#shots`/`siteshots` (flag-gate production).
 8. TODO #275: `docs/visual-testing.md` site-tier section (8 goldens, sweep, copy e2e, skip-stars pin).
 9. TODO #276: SKILL.md website section (search scope, lastmod convention, `topLevelPages`).
 10. TODO #279: warm-dark override pattern → `docs/theming.md` + website theming page.
-11. TODO #278: verify demo CSS vs the `[&>details]:` classes (or prove demo routes don't use them).
-12. TODO #274: library grep `role="combobox"` input-type audit + policy call.
+11. TODO #278: verify demo CSS vs the `[&>details]:` classes (or prove demo routes don't use them). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+12. TODO #274: library grep `role="combobox"` input-type audit + policy call. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 13. TODO #277: repo sweep for `WriteString(literal + literal)`.
 14. TODO #281: ogshot × skip-stars verification + README note.
-15. TODO #216 (extended): prune the `media`-on-meta ignore class on the next vnu bump.
+15. TODO #216 (extended): prune the `media`-on-meta ignore class on the next vnu bump. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 16. ROADMAP "Counts truth table": one counter behind `build.CountStats` + `TestDocsCountDrift` + the docs' visual-goldens number.
 17. ROADMAP "gopls analyzer lint gates": evaluate writestring/prealloc in `.golangci.yml`.
 18. ROADMAP "Production stars caching": last-good badge value between deploys.
 19. ROADMAP "Dark CTA contrast decision": make the v2-scale call (re-shade to `-400` vs accept-and-document).
 20. Standing watches (open-by-design): `*_templ.go` gitignore re-adds (f31), autoclose keywords post-push (f32), v0.3.1020 templ pin (f49), chroma `PreventSurroundingPre` behavior on upgrades (f49-adjacent).
-21. Celebrate → next Pareto planning cycle from the refreshed TODO_LIST (#271–#282 are all ≤1h bounded).
+21. Celebrate → next Pareto planning cycle from the refreshed TODO_LIST (#271–#282 are all ≤1h bounded). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 ## g) QUESTIONS FOR YOU (cannot answer myself)
 

@@ -268,11 +268,11 @@ the commit is now pushed to remote with no message.
 
 ### Visual testing infrastructure
 
-41. Run 20× stress test on the full visual suite for p99 confidence. ← open (nice-to-have).
-42. Add `visualtest.AssertScreenshotStable` helper. ← → ROADMAP.
+41. Run 20× stress test on the full visual suite for p99 confidence. ← open (nice-to-have). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+42. Add `visualtest.AssertScreenshotStable` helper. ← → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 43. Profile the visual test suite for slowest tests. ← open (nice-to-have).
-44. Add `nix run .#visual-diff` app for side-by-side golden vs actual review. ← → ROADMAP.
-45. Investigate `chromedp.WaitReady` vs `chromedp.WaitVisible` for overlay timing. ← open.
+44. Add `nix run .#visual-diff` app for side-by-side golden vs actual review. ← → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+45. Investigate `chromedp.WaitReady` vs `chromedp.WaitVisible` for overlay timing. ← open. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 46. Add transition-duration constants to `display/shared.go` shared with CSS. ← → ROADMAP.
 47. Add golden file size regression detection (>50% change warrants investigation). ← → ROADMAP.
 

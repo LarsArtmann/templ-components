@@ -117,20 +117,20 @@ A generated file had an uncommitted change (json v2 → v1 regeneration) that I 
 11. **`utils` package: 48.2% coverage** — write targeted tests for untested helpers
 12. **`recipes` package: 61.2% coverage** — Dashboard, SettingsLayout, LoginCard need tests
 13. **Review which `utils` functions are untested** — `Class()`, `EnsureID()`, `ValidateID()` have tests; what doesn't?
-14. **Add coverage CI gate per-package** (not just total) — catch a package dropping to 30% even if total stays above 70%
+14. **Add coverage CI gate per-package** (not just total) — catch a package dropping to 30% even if total stays above 70% **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Environment & Tooling
 
 15. ~~**Check if direnv (`direnv allow`) is available on the system** — if not, `.envrc` won't work~~ done — .envrc
 16. ~~**Add `GOEXPERIMENT=jsonv2` to CI workflow env** — already done in `.github/workflows/ci.yaml` (verified), but document it~~ done — .github/workflows/ci.yaml
 17. ~~**Consider a `scripts/dev-shell.sh` wrapper** — for users without nix/direnv~~ **Won't implement — envrc instead.**
-18. **Document the GOEXPERIMENT requirement in README.md** — consumers need this too
+18. **Document the GOEXPERIMENT requirement in README.md** — consumers need this too **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 19. **Check if `go 1.27` is available** — json v2 becomes stable, no experiment flag needed
-20. **Add a `make`/nix target that runs BuildFlow in the correct env** — `nix run .#buildflow`?
+20. **Add a `make`/nix target that runs BuildFlow in the correct env** — `nix run .#buildflow`? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Documentation
 
-21. **Update `docs/adr/` with an ADR for the json v2 adoption** — why, when, what breaks
+21. **Update `docs/adr/` with an ADR for the json v2 adoption** — why, when, what breaks **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 22. **Add a troubleshooting section for "build constraints exclude all Go files"** — this exact error will confuse consumers
 23. **Update `CONTRIBUTING.md` with the GOEXPERIMENT requirement** — new contributors will hit this
 24. ~~**Fix the auto-committed commit messages** via `git notes` (non-destructive annotation)~~ **Won't implement — history immutable.**
@@ -139,7 +139,7 @@ A generated file had an uncommitted change (json v2 → v1 regeneration) that I 
 
 25. ~~**Add a smoke test that runs `templ generate` and asserts zero diff** — catches stale generated files~~ done — scripts/check-templ-sync.sh
 26. **Add a test that `go build ./...` works without GOEXPERIMENT for packages that DON'T use json v2** — graceful degradation
-27. **Add integration test: BuildFlow runs end-to-end in CI** — `buildflow verify` step
+27. **Add integration test: BuildFlow runs end-to-end in CI** — `buildflow verify` step **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 28. **Fuzz test for `encoding/json/v2` migration** — ensure no panics on edge-case JSON
 
 ### Code Quality
@@ -147,11 +147,11 @@ A generated file had an uncommitted change (json v2 → v1 regeneration) that I 
 29. **Audit all `encoding/json/v2` usage** — is it only `errorpage`? If so, consider if the experiment flag is worth the friction
 30. **Check if `breadcrumbs.templ` should migrate to json v2** or stay on v1 — consistency decision
 31. ~~**Review the `.golangci.yml` uncommitted change** — removes `godoclint`, `ireturn`, `testableexamples` (aligns with AGENTS.md decisions); should be committed~~ done — .golangci.yml
-32. **Run `golangci-lint` to verify zero findings** — after the `.golangci.yml` changes
+32. **Run `golangci-lint` to verify zero findings** — after the `.golangci.yml` changes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Process
 
-33. **Establish a "verification protocol"** — after any fix, run the ACTUAL failing command, not a proxy
+33. **Establish a "verification protocol"** — after any fix, run the ACTUAL failing command, not a proxy **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 34. **Add "check git status for unexpected changes" to the workflow** — I missed breadcrumbs_templ.go drift
 35. **Create a pre-push hook that runs `buildflow verify`** — catches env issues before they reach CI
 36. ~~**Document the BuildFlow invocation pattern** — `nix develop -c buildflow ...` vs bare `buildflow`~~ done — AGENTS.md
@@ -159,19 +159,19 @@ A generated file had an uncommitted change (json v2 → v1 regeneration) that I 
 
 ### Polish
 
-38. **Clean up the working tree** — commit or discard the 5 uncommitted files
+38. **Clean up the working tree** — commit or discard the 5 uncommitted files **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 39. **Regenerate all `*_templ.go` from within `nix develop`** — ensure consistency with pinned templ v0.3.1020
-40. **Run `nix fmt` after all changes** — ensure formatting is clean
-41. **Verify `go.mod` still pins `templ v0.3.1020`** — don't accidentally bump
-42. **Check `go.sum` for any unexpected changes** — auto-commit daemon may have touched it
+40. **Run `nix fmt` after all changes** — ensure formatting is clean **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+41. **Verify `go.mod` still pins `templ v0.3.1020`** — don't accidentally bump **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+42. **Check `go.sum` for any unexpected changes** — auto-commit daemon may have touched it **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Future-Proofing
 
 43. **Plan the Go 1.27 migration** — when json v2 is stable, remove GOEXPERIMENT everywhere
 44. **Consider vendoring a `.envrc` template for consumers** — they'll hit the same issue
-45. **Add a `doctor` check to BuildFlow** — `buildflow doctor` should detect missing GOEXPERIMENT
+45. **Add a `doctor` check to BuildFlow** — `buildflow doctor` should detect missing GOEXPERIMENT **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 46. **Create a `Makefile`-equivalent in `flake.nix`** — `nix run .#buildflow` that wraps buildflow with correct env
-47. **Add GOEXPERIMENT to `go.toolchain` directives** — if Go supports it in `go.mod`
+47. **Add GOEXPERIMENT to `go.toolchain` directives** — if Go supports it in `go.mod` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 48. **Review whether `encoding/json/v2` is worth the cost** — 1 package uses it; 5 packages fail without the flag; the entire dev experience depends on an experiment flag
 49. ~~**Document the decision: keep json v2 or revert to v1** — ADR with tradeoffs~~ **Won't implement — kept jsonv2.**
 50. **Celebrate that the root cause was found in <5 minutes** — the fix took longer than the diagnosis

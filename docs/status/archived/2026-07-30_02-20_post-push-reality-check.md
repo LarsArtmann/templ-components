@@ -191,8 +191,8 @@ The `docs/status/2026-07-30_01-55_snapshot-test-infrastructure-overhaul.md` repo
 5. ~~Clean up `.fail/` artifacts in visualtest and add to `.gitignore`~~ done — visualtest/.gitignore
 6. ~~Fix the 2 failing visual tests or mark with `t.Skip` + TODO comment~~ done — visualtest/visual test.go
 7. ~~Migrate `display/golden_test.go` and `golden_new_test.go` to `AssertSnapshots` pattern~~ done — visualtest/visual test.go
-8. Add fuzz test for `normalizeIDs` (arbitrary ID-like strings)
-9. Add fuzz test for `normalizeClasses` (malformed class attributes)
+8. Add fuzz test for `normalizeIDs` (arbitrary ID-like strings) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+9. Add fuzz test for `normalizeClasses` (malformed class attributes) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 10. Add fuzz test for `diff` (arbitrary strings should not crash or hang)
 
 ### Tier 2: Medium Effort, High Impact
@@ -211,9 +211,9 @@ The `docs/status/2026-07-30_01-55_snapshot-test-infrastructure-overhaul.md` repo
 ### Tier 3: Medium Effort, Medium Impact
 
 21. Add golden tests for enum variant matrices (BadgeType × BadgeSize, AlertType × Dismissible)
-22. Add golden tests for container-aware variants (`ContainerAware: true`)
-23. Add golden tests for edge cases (empty props, nil children, error states)
-24. Add RTL golden variants for components with directional classes
+22. Add golden tests for container-aware variants (`ContainerAware: true`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+23. Add golden tests for edge cases (empty props, nil children, error states) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+24. Add RTL golden variants for components with directional classes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 25. Add responsive viewport visual tests (Nav hamburger, Grid, Table)
 26. Add interaction-state visual tests (Tab switch, Accordion expand/collapse)
 27. Audit substring tests for redundancy with golden tests
@@ -230,13 +230,13 @@ The `docs/status/2026-07-30_01-55_snapshot-test-infrastructure-overhaul.md` repo
 35. Consider HTML structural normalization (attribute ordering via `x/net/html`)
 36. Add `-update --dry-run` mode (show what would change without writing)
 37. ~~Add golden file count metric to status reports~~ done — visualtest/coverage test.go
-38. Consider snapshot testing for generated CSS
+38. Consider snapshot testing for generated CSS **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 39. ~~Add visual test for Carousel slide navigation~~ done — visualtest/visual test.go
 40. ~~Add visual test for Tooltip positioning (all 4 positions)~~ done — visualtest/visual test.go
 41. ~~Add visual test for Dropdown open state (all positions)~~ done — visualtest/visual test.go
 42. ~~Add visual test for Table sortable headers (asc/desc indicators)~~ done — visualtest/visual test.go
-43. Add golden tests for `htmx` interaction states (loading, error, retry)
-44. Add golden tests for `errorpage` handler JSON mode
+43. Add golden tests for `htmx` interaction states (loading, error, retry) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+44. Add golden tests for `errorpage` handler JSON mode **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 45. Add golden tests for `errorpage` WriteError/WriteErrorPage wrappers
 
 ### Tier 5: Process & Tooling
@@ -244,7 +244,7 @@ The `docs/status/2026-07-30_01-55_snapshot-test-infrastructure-overhaul.md` repo
 46. Fix BuildFlow daemon to generate commit messages from `git diff --stat` (requires `larsartmann/buildflow` change)
 47. Add pre-push hook that runs `go test ./...` (not just pre-commit which has 60s budget)
 48. ~~Add CI check for golden file count trend (alert on sudden drops)~~ done — visualtest/coverage test.go
-49. Document the normalization pipeline design decisions in `docs/adr/`
+49. Document the normalization pipeline design decisions in `docs/adr/` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 50. ~~Consider a `make golden-update` convenience target~~ **Won't implement — flake workflow.**
 
 ---

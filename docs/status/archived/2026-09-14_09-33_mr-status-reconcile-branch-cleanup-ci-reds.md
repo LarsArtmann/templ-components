@@ -81,22 +81,22 @@ _Brainstorm per the skill contract — HARVEST should route most of these; ~10 a
 
 1. Push master (~6 commits) and watch the full CI + Website runs confirm all five previously-red jobs green. _(owner-gated)_
 2. Delete remote `origin/feat/layout-seo-meta` (content fully preserved on master). _(owner-gated)_
-3. Commit/verify the 3 pending `cmd/tc/_sources` files land (daemon lag at session end).
-4. Cut the release carrying the a11y/validator pack (`[Unreleased]` is warm; release.sh + lockstep sub-module tags). _(owner-gated)_
+3. Commit/verify the 3 pending `cmd/tc/_sources` files land (daemon lag at session end). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+4. Cut the release carrying the a11y/validator pack (`[Unreleased]` is warm; release.sh + lockstep sub-module tags). _(owner-gated)_ **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 5. One-time `git status --ignored` audit for other source files hidden by broad ignore patterns (`coverage/`, `reports/`, `demo`, `tc` verified benign this session; sweep the rest).
 6. Add a cheap CI/pre-commit guard for the ghost-package class: fail if any Go package directory imported by tracked code matches a `.gitignore` pattern.
 7. Verify the daemon doesn't strip the `!website/internal/build/` negation or re-flip the generated json import on future cycles (extend the existing post-daemon-commit re-check list).
 8. Triage the two stale dependabot branches on origin (rebase-merge or close). _(owner-gated)_
-9. Review `backup/pre-reword2` / `backup/reword-css` for obsolescence and delete if dead.
-10. Harvest this report's (f) into TODO_LIST/ROADMAP (docs-health HARVEST).
+9. Review `backup/pre-reword2` / `backup/reword-css` for obsolescence and delete if dead. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+10. Harvest this report's (f) into TODO_LIST/ROADMAP (docs-health HARVEST). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Guard hardening (close this session's escape holes):**
-11. Extend `TestDocsCountDrift` to assert FEATURES.md per-package component rows (the guard gap that let icons sit at "3" for six days).
+11. Extend `TestDocsCountDrift` to assert FEATURES.md per-package component rows (the guard gap that let icons sit at "3" for six days). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 12. Consider checksum-pinning vnu.jar in CI instead of `releases/latest` (moving tag = snapshot drift by design today; tradeoff: manual bump ritual vs surprise rules). _(policy decision)_
 13. Add `timeout-minutes` + retry to the html-validation job's jar download (network flake = red job).
 14. Route-golden theme pin: add a comment/assertion linking `layout/theme.templ`'s `theme` localStorage key so a rename doesn't silently unpin captures.
 15. Confirm `wire_*` visual goldens render via `#tc-root` snippets (not unpinned demo routes) — I verified only `route_golden_test.go` uses `demoRouteBase`; make it structural (grep-time) not incidental.
-16. Regenerate `TestSourcesMatchPackageFiles`-style drift automatically: add an `-update`-style fix mode or a documented one-liner to the failure message.
+16. Regenerate `TestSourcesMatchPackageFiles`-style drift automatically: add an `-update`-style fix mode or a documented one-liner to the failure message. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 17. Re-run the axe sweep and prune `axe_baseline.json` entries that stopped matching after the aria fixes (policy: delete stale ledger entries).
 
 **A11y follow-through (fixes shipped, verification depth shallow):**
@@ -110,8 +110,8 @@ _Brainstorm per the skill contract — HARVEST should route most of these; ~10 a
 **Docs consistency (found during the sweep, not fixed):**
 24. AGENTS.md module table says forms has "22 components"; FEATURES/guard count says 23 — reconcile the prose number or reference the guard.
 25. Document the component-count convention (121 = primitives excluding icons 8 + recipes 4 screens) next to README's total so future recounts don't re-derive it.
-26. Annotate the 3 restored status docs (docs-health ANNOTATE): their "master CI red" observations are resolved as of this session.
-27. SKILL.md catalogue sweep (session-4 item #32) — verify icons `Render`/SEO adoption is reflected in the skill catalogue. _(not checked this session)_
+26. Annotate the 3 restored status docs (docs-health ANNOTATE): their "master CI red" observations are resolved as of this session. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+27. SKILL.md catalogue sweep (session-4 item #32) — verify icons `Render`/SEO adoption is reflected in the skill catalogue. _(not checked this session)_ **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **json/serialization hardening:**
 28. Replace `softwareApplicationJSONLD`'s `map[string]any` with a struct — makes the site's JSON-LD order-deterministic under BOTH json v1 and v2 (currently safe only because v1 sorts).
@@ -123,7 +123,7 @@ _Brainstorm per the skill contract — HARVEST should route most of these; ~10 a
 32. Fix `wire_forms_pack_e2e_test.go` gocognit 28 (`packE2EServer`) — extract helpers.
 33. Remove dead code: `uploadEchoMarker` const, `regionExistsExpr` func (LSP-flagged unused).
 34. Inspect `options_test.go:33/38` nilness "impossible condition" warnings — intentional tri-state demo or bug.
-35. Modernize `datastar_runtime_e2e_test.go` WriteString concatenations (LSP writestring warnings ×3).
+35. Modernize `datastar_runtime_e2e_test.go` WriteString concatenations (LSP writestring warnings ×3). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Validator/CI sustainability:**
 36. Track TODO #216: prune the 14 ignore classes when nixpkgs' bundled vnu advances (the quote-agnostic list now serves two snapshots — verify both stay green after each prune).
@@ -133,8 +133,8 @@ _Brainstorm per the skill contract — HARVEST should route most of these; ~10 a
 
 **Process/build-flow:**
 40. Branch protection on master (session-4 item #38, TODO #123) — daemon + humans still push master directly. _(owner-gated)_
-41. BuildFlow daemon message quality (upstream family #93/#107/#108/#124/#125/#126) — 5 more "heuristic" commits landed this session; still the root cause of unauditable history.
-42. Per-task explicit commits when authorized (standing lesson) — this session again relied on daemon snapshots + final-state verification.
+41. BuildFlow daemon message quality (upstream family #93/#107/#108/#124/#125/#126) — 5 more "heuristic" commits landed this session; still the root cause of unauditable history. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+42. Per-task explicit commits when authorized (standing lesson) — this session again relied on daemon snapshots + final-state verification. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 43. Extend the AGENTS.md post-daemon-commit re-check bullet with: `.gitignore` negations intact, generated json imports match `.templ` sources.
 
 **Roadmap fuel (noted, not urgent):**
@@ -142,7 +142,7 @@ _Brainstorm per the skill contract — HARVEST should route most of these; ~10 a
 45. Route-golden viewport: add a mobile-width route-golden pass (goldens are desktop-only today; mobile is covered by overflow audits, not pixel goldens).
 46. Consider golden-testing the demo's JSON-LD `<script>` content explicitly (currently only the website pages goldens pin it).
 47. `nix run .#shots`/siteshots: verify its theme pinning uses the same `theme` key + reload pattern as the fixed route goldens (documented fixed 2026-09-13; spot-verify during next visual session).
-48. Consolidate the overlapping CV-adoption status docs (session-4 item #50, docs-health CONSOLIDATE candidate) — now 4 docs on master covering 2026-09-08.
+48. Consolidate the overlapping CV-adoption status docs (session-4 item #50, docs-health CONSOLIDATE candidate) — now 4 docs on master covering 2026-09-08. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 49. Label the `_sources` embedded-copy convention in AGENTS.md (component edits silently require re-copying; the drift guard catches it late in the test order).
 50. After the next release: standard post-release verification (proxy propagation, pkg.go.dev, `nix run .#css` byte-stability) per release-checklist. _(owner-gated)_
 

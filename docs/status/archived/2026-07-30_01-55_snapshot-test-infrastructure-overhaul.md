@@ -233,14 +233,14 @@ Only ran `golangci-lint` on `internal/golden/...`. Did NOT lint the new `golden_
 
 21. ~~Migrate existing `golden_test.go` / `golden_new_test.go` to `AssertSnapshots` pattern~~ done (docs-health pass 2026-09-08)
 22. ~~Add dark-mode golden variants systematically (render each component, golden the dark output)~~ done (docs-health pass 2026-09-08)
-23. Add golden tests for component edge cases (empty props, nil children, error states)
+23. Add golden tests for component edge cases (empty props, nil children, error states) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 24. Add golden tests for all enum variants (BadgeType × BadgeSize matrix, AlertType × Dismissible, etc.)
 25. ~~Add golden tests for container-aware variants (`ContainerAware: true`)~~ done — display/golden sweep layout test.go
 26. Normalize nonces in golden output (currently `nonce=""` — if components start embedding actual nonces)
 27. ~~Add a golden file count drift guard test~~ done — visualtest/coverage test.go
 28. Consider HTML normalization (attribute ordering, whitespace normalization) beyond just CSS classes
 29. Add `--dry-run` mode to `-update` flag that shows diffs without writing
-30. Document the normalization pipeline in `docs/`
+30. Document the normalization pipeline in `docs/` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Lower Priority (Cleanup & Polish)
 
@@ -251,13 +251,13 @@ Only ran `golangci-lint` on `internal/golden/...`. Did NOT lint the new `golden_
 35. Benchmark the normalization + diff pipeline on the largest golden file
 36. Consider using `htmlparse`/`golang.org/x/net/html` for structural normalization instead of regex
 37. Add fuzz test for `normalizeIDs` (random ID-like strings should not crash)
-38. Add fuzz test for `normalizeClasses` (malformed class attributes)
+38. Add fuzz test for `normalizeClasses` (malformed class attributes) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 39. Add fuzz test for `diff` (arbitrary strings should not crash)
-40. Add fuzz test for `AssertSnapshots` (empty names, duplicate names)
+40. Add fuzz test for `AssertSnapshots` (empty names, duplicate names) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 41. ~~Add a test that renders every component with `Default*Props()` and asserts no panic~~ done (docs-health pass 2026-09-08)
 42. ~~Add a test that renders every component with zero-value props and asserts no panic~~ done (docs-health pass 2026-09-08)
 43. ~~Add golden tests for `htmx` interaction states (HTMX loading, error, retry)~~ done (docs-health pass 2026-09-08)
-44. Add golden tests for `errorpage` handler JSON mode
+44. Add golden tests for `errorpage` handler JSON mode **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 45. Add golden tests for `errorpage` `WriteError`/`WriteErrorPage` wrappers
 46. Consider snapshot testing for generated CSS (detect unintended style changes)
 47. ~~Add visual test for Carousel slide navigation (arrow click state)~~ done — visualtest/visual test.go

@@ -1,7 +1,7 @@
 # Extraction-Backlog Pareto Master Plan (2026-10-10 06:06)
 
 **Origin:** 4-project component-extraction analysis (DiscordSync, mr-sync, nsfw-classifier,
-dnsblockd) — findings in `docs/status/2026-10-10_05-51_extraction-analysis-four-projects.md`.
+dnsblockd) — findings in `docs/status/archived/2026-10-10_05-51_extraction-analysis-four-projects.md`.
 This plan converts that analysis into an executable, prioritized backlog. All load-bearing
 claims were **source-verified on 2026-10-10 06:06–06:10** (see Evidence).
 Consumer-side runbook: `docs/integration/extraction-analysis.md`.

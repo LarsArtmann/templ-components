@@ -152,7 +152,7 @@ rushing test-writing ahead of lint, and not reading-before-editing twice.
 **Close the loop (highest value):**
 
 1. ~~Cut library release v1.10.0 via `scripts/release.sh` (CHANGELOG is warm; verify runs clean)~~ done — CHANGELOG v1.10.0
-2. In dnsblockd: bump vendored templ-components to the new tag
+2. In dnsblockd: bump vendored templ-components to the new tag **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 3. In dnsblockd: replace `dnsblockd-eyebrow` CSS/usage with `display.Eyebrow`
 4. In dnsblockd: replace `blockScrollback` templ + `dnsblockd-log*` CSS with `display.Scrollback`
 5. In dnsblockd: regenerate `library-classes.txt` + recompile CSS artifacts (Nix verifies byte-stability)
@@ -160,17 +160,17 @@ rushing test-writing ahead of lint, and not reading-before-editing twice.
 
 **Library polish for the new components:**
 7. ~~Add visual goldens for Eyebrow + Scrollback (final state, light+dark) via `nix run .#visual`~~ done — visualtest/testdata/eyebrow
-8. Add both recipes to SKILL.md Part-1 Recipes table
-9. Slot Eyebrow/Scrollback into SKILL.md "By use case" rows (error pages, detail page)
-10. Add composition snapshot test (Eyebrow + Scrollback + PageHeader)
-11. Add `BenchmarkEyebrow` / `BenchmarkScrollback` to the display benchmark suite
+8. Add both recipes to SKILL.md Part-1 Recipes table **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+9. Slot Eyebrow/Scrollback into SKILL.md "By use case" rows (error pages, detail page) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+10. Add composition snapshot test (Eyebrow + Scrollback + PageHeader) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+11. Add `BenchmarkEyebrow` / `BenchmarkScrollback` to the display benchmark suite **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 12. ~~Add dark-golden variants for both components~~ done — visualtest/testdata/scrollback
 13. Decide tag-column width semantics: `min-w-12` (rem) vs dnsblockd's `6ch` (font-relative) — ch aligns with mono rhythm
 14. Consider `PageHeaderProps.Eyebrow string` (eyrow slot above title — dnsblockd's exact pattern)
-15. Consider `StatCard` eyebrow support (dnsblockd uses eyebrows on big numeric stats)
+15. Consider `StatCard` eyebrow support (dnsblockd uses eyebrows on big numeric stats) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 16. Document self-hosted JetBrains Mono loading via `layout.Stylesheet` in the split-identity recipe (dnsblockd T1.2/T1.3)
 17. ~~Fix the Split-ratio imprecision in split-identity-page.md ("closest", plus when to use the arbitrary grid)~~ done — docs/recipes/split-identity-page.md
-18. Add `tc-log-line` to `TestCustomCSSUtilities` required-classes list (like the fluid classes) so it can't be deleted silently
+18. Add `tc-log-line` to `TestCustomCSSUtilities` required-classes list (like the fluid classes) so it can't be deleted silently **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 19. Add an `overflow-wrap` edge test (long unbroken domain in a Scrollback line)
 20. Consider a `recipes.StatusPage` composition screen (like recipes.Dashboard) if the pattern recurs
 
@@ -182,18 +182,18 @@ rushing test-writing ahead of lint, and not reading-before-editing twice.
 25. ~~Run website `astro check` to validate the sections.ts edit~~ done — .github/workflows/website.yml
 
 **Environment (blocking quality of life):**
-26. Fix or repin `/mnt/buildcache` autofs mount (system-level)
-27. Repair stale `~/.cache/go*` home-manager symlinks
+26. Fix or repin `/mnt/buildcache` autofs mount (system-level) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+27. Repair stale `~/.cache/go*` home-manager symlinks **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 28. Consider adding the working cache paths to `.envrc` or direnv fallback so sessions stop tripping on this
 
 **Bigger ideas surfaced by the dnsblockd study:**
-29. Audit which OTHER dnsblockd UI inventions deserve library treatment (warm-paper theme preset file? signal-accent convention doc?)
-30. Publish `templ-components-theme.css` variant with a "paper" preset
+29. Audit which OTHER dnsblockd UI inventions deserve library treatment (warm-paper theme preset file? signal-accent convention doc?) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+30. Publish `templ-components-theme.css` variant with a "paper" preset **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 31. Consider a `display.Trace`/`Timeline` component if scrollback generalizes to request traces
 32. ~~Document the "one motion moment per page" rule as an ADR or design-principle note~~ done — docs/recipes/split-identity-page.md
 33. ADR for the CSS-only stagger pattern (why no JS, cap at 8, n+9 catch-all)
 34. Investigate `@starting-style` as a future replacement for the nth-child stagger (single-element animations)
-35. Review remaining dnsblockd planning doc items (T3.x dashboard refactor ideas) for more library gaps
+35. Review remaining dnsblockd planning doc items (T3.x dashboard refactor ideas) for more library gaps **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 
 ---
 

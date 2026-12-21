@@ -130,11 +130,11 @@ I read that lesson. I then repeated the mistake. I rationalized: "today is 2026-
 
 7. ~~**Add "Visual test coverage expansion" as a ROADMAP direction** — currently 4/15 packages; target all high-risk components.~~ done — ROADMAP.md
 8. ~~**Add "Container-aware default flip" details to ROADMAP v2.0** — make `ContainerAware` default for Grid/Card/Split post-v1.0.~~ done — docs/adr/0022-v2-default-flip-migration.md
-9. **Add `Container.ContainerAware` candidate to ROADMAP** (container report f.11).
-10. **Add `Breadcrumbs.ContainerAware` candidate to ROADMAP** (f.12).
-11. **Add `EmptyState.ContainerAware` candidate to ROADMAP** (f.13).
-12. **Add `NotFound404.ContainerAware` candidate to ROADMAP** (f.14).
-13. **Add `Footer.ContainerAware` candidate to ROADMAP** (f.15).
+9. **Add `Container.ContainerAware` candidate to ROADMAP** (container report f.11). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+10. **Add `Breadcrumbs.ContainerAware` candidate to ROADMAP** (f.12). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+11. **Add `EmptyState.ContainerAware` candidate to ROADMAP** (f.13). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+12. **Add `NotFound404.ContainerAware` candidate to ROADMAP** (f.14). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+13. **Add `Footer.ContainerAware` candidate to ROADMAP** (f.15). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 14. **Add "Centralize container-aware wrapper sub-template" to ROADMAP** — 8 components hand-write the same `@container` wrapper (container report e.3).
 15. **Add `StateHover` fix (target first interactive child) to TODO** — visual report e.6.
 16. ~~**Add `MaxMismatch` calibration experiment to TODO** — visual report e.4.~~ done — visualtest/visual test.go
@@ -152,7 +152,7 @@ I read that lesson. I then repeated the mistake. I rationalized: "today is 2026-
 25. ~~**Visual regression tests for Modal/Drawer/Dropdown/Input/Select** (TODO #75).~~ done — visualtest/testdata
 26. ~~**Share one Chromium process across visual tests** (TODO #76).~~ done — visualtest/harness.go
 27. ~~**First RTL visual test** (TODO #77) — verified 0 RTL tests.~~ done — visualtest/testdata
-28. **Lint test: Tailwind lookup maps must live in `.templ` files** (TODO #78).
+28. **Lint test: Tailwind lookup maps must live in `.templ` files** (TODO #78). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Medium — living-doc gaps still open
 
@@ -164,14 +164,14 @@ I read that lesson. I then repeated the mistake. I rationalized: "today is 2026-
 ### Medium — BuildFlow / process (systemic)
 
 33. **Fix BuildFlow auto-commit messages** (`larsartmann/buildflow`) — 5+ sessions document this.
-34. **Add lint verification to BuildFlow pre-commit** — it committed a `.golangci.yml` with 71 findings.
-35. **Consider a `docs-health` exception to "never commit"** — or disable the daemon during docs-health sessions.
-36. **Run `nix run .#visual`** — skipped 2 sessions; low risk but unverified.
+34. **Add lint verification to BuildFlow pre-commit** — it committed a `.golangci.yml` with 71 findings. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+35. **Consider a `docs-health` exception to "never commit"** — or disable the daemon during docs-health sessions. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+36. **Run `nix run .#visual`** — skipped 2 sessions; low risk but unverified. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Low — documentation polish
 
 37. **Cross-reference ADR-0017 revision in `docs/research/popover-api.md`** (prior session B3).
-38. **Add ADR-0016 to an ADR index** if one exists.
+38. **Add ADR-0016 to an ADR index** if one exists. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 39. ~~**Document `cmd/tc/_sources/` naming convention** in AGENTS.md.~~ done — AGENTS.md
 40. ~~**Add `htmx.SwapStyleIsValid`** — `SwapStyleIsValid` exists but convention drift (prior #47).~~ **Won't implement — already exists.**
 41. ~~**Add `layout.ContainerWidthIsValid` test** (prior #48) — `ContainerWidthIsValid` exists.~~ **Won't implement — already exists.**

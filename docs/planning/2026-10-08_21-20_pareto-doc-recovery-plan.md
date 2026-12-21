@@ -2,7 +2,7 @@
 
 **Created:** 2026-10-08 21:20 CEST
 **Author:** Crush session (docs-health HARVEST + pareto-planning)
-**Inputs:** `docs/status/2026-10-08_19-57_*` §f (40 items), `docs/status/2026-10-08_20-45_*` §f (40 items), TODO_LIST #371–#381 (harvested this evening), ROADMAP "Competitor-signal & distribution ideas" (harvested this evening).
+**Inputs:** `docs/status/archived/2026-10-08_19-57_*` §f (40 items), `docs/status/archived/2026-10-08_20-45_*` §f (40 items), TODO_LIST #371–#381 (harvested this evening), ROADMAP "Competitor-signal & distribution ideas" (harvested this evening).
 **Scope:** every open item discovered by this session. Pre-existing TODO_LIST residents (#335, #368–#370, …) are NOT re-planned — they have their own home and owners.
 
 ## Non-negotiable guardrails (Verschlimmbesser-prevention)
@@ -197,7 +197,7 @@ flowchart TD
 
 ## Provenance
 
-- Findings: `docs/status/2026-10-08_19-57_docs-health-readme-usvsx-competitor-fixes.md`, `docs/status/2026-10-08_20-45_readme-fitness-conversion-pass.md`
+- Findings: `docs/status/archived/2026-10-08_19-57_docs-health-readme-usvsx-competitor-fixes.md`, `docs/status/archived/2026-10-08_20-45_readme-fitness-conversion-pass.md`
 - Routed rows: TODO_LIST #371–#381 (this evening), #217 (evidence appended), ROADMAP "Competitor-signal & distribution ideas"
 - Skills: docs-health (HARVEST), pareto-planning (tiers, tables), copywriting (T7 context)
 - Guardrails: AGENTS.md M03 push ritual; `.golangci.yml` disabled-linters policy untouched

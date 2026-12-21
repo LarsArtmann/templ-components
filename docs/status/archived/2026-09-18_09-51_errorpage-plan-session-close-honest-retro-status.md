@@ -227,9 +227,9 @@ session — listed honestly:
    (200 empty-form + a status-code case).
 7. Vision-model pass over the new errorpage goldens (needs owner API
    key) to eyeball-verify detail/alert/secondary/neutral captures.
-8. Run `nix run .#visual-update -- -run TestNothing` once to prove the
+8. Run `nix run .#visual-update -- -run TestNothing` once to prove the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
    new app end-to-end.
-9. `.fail/` artifact naming convention + CI cleanup step (ROADMAP).
+9. `.fail/` artifact naming convention + CI cleanup step (ROADMAP). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 10. setup-hooks fresh-clone assertion in CI/doctor (ROADMAP).
 11. MaxMismatch/viewport audit for errorpage captures (ROADMAP).
 12. BuildFlow go-structure-linter rule-level config upstream (#231/#93).
@@ -237,22 +237,22 @@ session — listed honestly:
 14. Consider `ErrorHandlerConfig.HeadContent` so standalone error routes
     can use the library HTMLShell with styles (M03 discovery, ROADMAP
     candidate).
-15. Link the playground from the website error-pages guide.
+15. Link the playground from the website error-pages guide. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 16. Focus-order keyboard test for the primary + secondary action pair.
-17. Extend `TestChipsJSONParity` to the `context` map ↔ context table.
-18. Benchmark `writeJSONError` and record numbers in FEATURES.
-19. Fuzz `sanitizeErrorMessage` (length/control characters).
+17. Extend `TestChipsJSONParity` to the `context` map ↔ context table. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+18. Benchmark `writeJSONError` and record numbers in FEATURES. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+19. Fuzz `sanitizeErrorMessage` (length/control characters). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 20. Check `TestFeaturesEnumValuesExhaustive` actually parsed the two new
     enums' VALUES (the guard is conservative by design — verify, don't
     assume).
-21. Gray-family `ActionButtonGhost` contrast double-check in both themes.
-22. Consider `SecondaryWayOut` for `NotFound404` (ErrorPage-only today).
-23. Link the new website guide from the errorpage FEATURES rows.
+21. Gray-family `ActionButtonGhost` contrast double-check in both themes. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+22. Consider `SecondaryWayOut` for `NotFound404` (ErrorPage-only today). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+23. Link the new website guide from the errorpage FEATURES rows. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 24. Sweep errorpage `//nolint:exhaustruct_v5` directives for continued
     validity.
 25. Promote the copy listener to `utils/` if a third package needs it
     (goBackScript precedent documented in shared.templ).
-26. Verify `nix flake check --all-systems` before the next release (the
+26. Verify `nix flake check --all-systems` before the next release (the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     darwin systems were omitted locally).
 27. Prune `check-html-valid.sh` ignore classes after the next vnu
     upgrade (14 currently documented).
@@ -272,9 +272,9 @@ session — listed honestly:
 34. Add a CHANGELOG entry hook to the release script that flags
     `[Unreleased]` entries lacking a golden-count mention when goldens
     changed (mechanical check of the same-edit rule).
-35. Review `familyStyleDefault` ghost style for infrastructure-family
+35. Review `familyStyleDefault` ghost style for infrastructure-family **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     contrast in dark mode specifically.
-36. Keyboard: confirm Enter on the playground form works without JS
+36. Keyboard: confirm Enter on the playground form works without JS **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     (native form — should be free; assert once in the contract test).
 37. Consider `robots` noindex on the playground route (demo hygiene).
 38. Ship the `#errors-playground` anchor link from the errorpage demo
@@ -290,7 +290,7 @@ session — listed honestly:
     labels wrap inputs so technically valid — confirm with axe in dark).
 43. Update `docs/external-dependency-bumps.md` checklist entry for
     go-datastar if/when the next bump happens (process doc freshness).
-44. Sweep for any remaining `.golden`/count claims in `skill/SKILL.md`
+44. Sweep for any remaining `.golden`/count claims in `skill/SKILL.md` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     (guard covers components/icons only — golden counts there would be
     manual).
 45. Consider a `TestDemoPlaygroundCLamps` fuzz-lite test (oversized
@@ -300,7 +300,7 @@ session — listed honestly:
     consumers ask about mixing display+errorpage copy buttons.
 47. Re-verify the daemon's `lib.getExe` flake rewrite on a real run of
     each app (`.#test`, `.#build`) — kept on judgment, not execution.
-48. Schedule the deferred v2 items (ADR-0039) review after v1.19.0
+48. Schedule the deferred v2 items (ADR-0039) review after v1.19.0 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     ships.
 
 ## g) Questions I CANNOT answer myself

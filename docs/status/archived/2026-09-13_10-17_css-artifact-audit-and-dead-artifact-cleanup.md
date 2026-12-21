@@ -113,8 +113,8 @@ _Brainstorm per skill contract — most items below #10 are ROADMAP fuel, not co
 3. ~~✱ Confirm + finish the tracked-hooks promotion from the concurrent session (Q3).~~ done (DONE - tracked .githooks/pre-commit promoted 2026-09-13 (scripts/setup-hooks.sh + AGENTS))
 4. ✱ Presets: bless `templates/presets/*.css` as a documented consumer feature (theming.md) — or
    remove if the scaffolder story was their only purpose (I lean keep; docs document them).
-5. Document or delete the "pre-compiled CSS distribution" consumer path (c7).
-6. Decide `tc init --theme` (use the preset sources) vs. status-quo (c9).
+5. Document or delete the "pre-compiled CSS distribution" consumer path (c7). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+6. Decide `tc init --theme` (use the preset sources) vs. status-quo (c9). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 7. Decide compiled-artifact naming convention (c8).
 
 **Direct cleanup follow-ups (small, this week)**
@@ -122,21 +122,21 @@ _Brainstorm per skill contract — most items below #10 are ROADMAP fuel, not co
 9. ✱ Prune "tc new tests" reference from `docs/cross-project-analysis.md` + audit siblings (b2).
 10. ✱ Reorder CHANGELOG `### Removed` into canonical position (b5).
 11. Extend minification guard to the two `templates/` targets or fold into the Go guard (c5).
-12. Single-source the compiled-target list shared by release.sh + guard test (c6).
-13. Annotate the 2026-09-08 report's ghost "daemon-regression-check.sh done" item (c10).
-14. HARVEST this report's section (f) into TODO_LIST/ROADMAP (c2).
-15. One `nix run .#visual` pass post-cleanup (c3).
-16. One `scripts/ci-repro.sh --lint` before next push (c4).
+12. Single-source the compiled-target list shared by release.sh + guard test (c6). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+13. Annotate the 2026-09-08 report's ghost "daemon-regression-check.sh done" item (c10). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+14. HARVEST this report's section (f) into TODO_LIST/ROADMAP (c2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+15. One `nix run .#visual` pass post-cleanup (c3). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+16. One `scripts/ci-repro.sh --lint` before next push (c4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 17. Observe one daemon cycle for `.out.css` resurrection; if it happens, delete + escalate to BuildFlow (b3).
 18. Post-cleanup `nix run .#css` byte-stability check per the post-daemon-commit trio.
-19. Add cross-referencing header comments (or rename) to disambiguate the two `templ-components-theme.css` files (e4).
-20. Add "committed artifact ⇒ named consumer" rule to CONTRIBUTING.md (e1).
+19. Add cross-referencing header comments (or rename) to disambiguate the two `templ-components-theme.css` files (e4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+20. Add "committed artifact ⇒ named consumer" rule to CONTRIBUTING.md (e1). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Guard/test hardening**
 21. Guard test: also assert the three targets are minified (move check-css-minified.sh's logic into Go, one place).
 22. Guard test: fail-loud audit — confirm `TestCompiledCSSInventory` cannot `t.Skipf` on any path (it currently can't; keep it that way).
 23. Consider a release.sh unit test (bash-bats or golden) pinning the compile-command list (supports #12).
-24. Re-check `TestCSSFreshness` CI-scope extension (older report flagged only 1 of 5 targets gated; now 3 targets exist — re-evaluate scope post-cleanup).
+24. Re-check `TestCSSFreshness` CI-scope extension (older report flagged only 1 of 5 targets gated; now 3 targets exist — re-evaluate scope post-cleanup). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 25. Drift-guard the AGENTS.md inventory bullet: guard test asserts the three artifact paths it names still exist (docs vs reality single-sourcing).
 
 **Daemon/BuildFlow (upstream)**
@@ -151,16 +151,16 @@ _Brainstorm per skill contract — most items below #10 are ROADMAP fuel, not co
 32. Audit remaining planning docs for `tc new` promises (found 1 hit in cross-project-analysis; ROADMAP/planning dirs excluded from my sweep — one deliberate pass).
 33. Status-report archive policy: 144 files in `docs/status/`, growing ~10/day on daemon-heavy days; define prune/archive rule.
 34. FEATURES.md/ROADMAP: reflect the artifact-inventory decision (harvest will do part of this).
-35. README CSS section: decide whether to mention the pre-compiled artifacts at all (ties to #5).
+35. README CSS section: decide whether to mention the pre-compiled artifacts at all (ties to #5). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **CLI/consumer surface**
-36. `tc init`: optionally scaffold `templ-components-theme.css` (align with README:344 flow).
-37. `tc presets` or `tc init --preset <name>`: the original unshipped idea, built on preset _sources_ — roadmap decision (#4, #6).
-38. `tc` binary size: verify embed shrank as expected (~12.6 KB) and note in release notes if consumer-visible.
+36. `tc init`: optionally scaffold `templ-components-theme.css` (align with README:344 flow). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+37. `tc presets` or `tc init --preset <name>`: the original unshipped idea, built on preset _sources_ — roadmap decision (#4, #6). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+38. `tc` binary size: verify embed shrank as expected (~12.6 KB) and note in release notes if consumer-visible. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 39. Consider `tc add --css` hint: when adding components with `.tc-*` classes, remind about `custom.css` (idea-grade).
 
 **Verification/process**
-40. Run the full `nix run .#verify` once before next release cut (session used per-module loop; the flake app is the canonical done-check).
+40. Run the full `nix run .#verify` once before next release cut (session used per-module loop; the flake app is the canonical done-check). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 41. govulncheck via the nix-shell wrapper at next release (standing convention, unchanged).
 42. Keep the two-registries lesson: when another actor's changes appear mid-session, read + judge + leave (this session's d1 handling worked; codify in AGENTS.md collaboration note if not already implied).
 43. Add the negative-case proof pattern to the testing docs: this session's guard was proven by planting a zombie file — worth a line in the guard-test conventions.
@@ -169,7 +169,7 @@ _Brainstorm per skill contract — most items below #10 are ROADMAP fuel, not co
 
 **Farther out (roadmap fuel)**
 46. Website: `global.out.css` deletion means the site's only CSS path is Vite — document that in website/README if one exists.
-47. Docker CSS stage: confirm it never depended on deleted artifacts (it compiles fresh from demo.css — verify once).
+47. Docker CSS stage: confirm it never depended on deleted artifacts (it compiles fresh from demo.css — verify once). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 48. Consider `.gitignore` hardening: ignore `*.out.css` globally _except_ the tracked one, as belt-and-suspenders against future stray artifacts (gitignore allowlist juggling — only if #2 upstream stalls).
 49. Demos: `demo.out.css` deletion closes the 2026-08-17 "delete or single-source" item — annotate that old report's open item as resolved.
 50. Revisit in 30 days: if the inventory guard never fired and the daemon never resurrected anything, consider demoting it from hard FAIL to informational (guards that never earn their keep are noise).

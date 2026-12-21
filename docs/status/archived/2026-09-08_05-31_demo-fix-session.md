@@ -97,7 +97,7 @@ Nothing newly broken this session — all original CRITICAL/HIGH findings are fi
 10. Resolve the ProgressBar 45% fill-color suspicion against goldens (still open from the audit).
 11. ~~Component-level `FormLayoutInline` width contract design + fix.~~ done — refuted N13
 12. ~~Page-level visual goldens for the 7 demo routes (new tier; would have caught the dashboard collapse).~~ done — route goldens N11
-13. Golden-coverage sweep: every demo section ≥1 visual golden (LoadingButton now covered by unit tests but still has no visual golden; AppShell likewise).
+13. Golden-coverage sweep: every demo section ≥1 visual golden (LoadingButton now covered by unit tests but still has no visual golden; AppShell likewise). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 14. ~~Demo copy drift-guard test (user-visible numbers sourced from single constants — the "116" class of bug).~~ done — hero counts guard
 15. ~~Prerender (`-prerender`) vs live-server HTML sync check (TODO #154).~~ done — prerender diff N16
 

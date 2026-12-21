@@ -121,8 +121,8 @@ I removed `.envrc` from `.gitignore` because my `.envrc` has no secrets (just tw
 1. **Fix BuildFlow commit messages** — the daemon must generate messages from `git diff --stat`, not hallucinate. This is the #1 systemic issue. 5+ sessions.
 2. ~~**Investigate WHY the working tree gets stale** — what process re-generates `.golangci.yml` with the disabled linters re-added? Is it `buildflow init`? A nix cache?~~ done — status 2026-07-28 10-14
 3. **Add `StateClick` to the visual test harness** — enables Dropdown/Popover/ContextMenu visual tests
-4. **Add visual tests for Dropdown/Popover/ContextMenu** (T8 — the one I skipped)
-5. **Write a real commit for the CSS bug fix** — `git log --grep "amber\|missing CSS\|errorpage.*css"` returns nothing for the most important fix of this session
+4. **Add visual tests for Dropdown/Popover/ContextMenu** (T8 — the one I skipped) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+5. **Write a real commit for the CSS bug fix** — `git log --grep "amber\|missing CSS\|errorpage.*css"` returns nothing for the most important fix of this session **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 6. ~~**Push the 13 unpushed commits** — `origin/master` is 13 commits behind~~ **Won't implement — house rule no push.**
 
 ### Prevention Guards (harden what we built)
@@ -130,27 +130,27 @@ I removed `.envrc` from `.gitignore` because my `.envrc` has no secrets (just tw
 7. **Make `TestCSSFreshness` fail in CI** — change `t.Logf` to `t.Errorf` when `CI=true`
 8. **Add `TestEnvrcConsistency`** — verify `.envrc` contains `GOEXPERIMENT=jsonv2` and `GOWORK=off`
 9. **Add `TestPreCommitHookInstallsGuard`** — verify `.git/hooks/pre-commit` contains the `check-lint-config.sh` call
-10. **Add visual test for dark-mode Input** — I have `input/text_dark` but not `input/error_dark` or `input/disabled_dark`
+10. **Add visual test for dark-mode Input** — I have `input/text_dark` but not `input/error_dark` or `input/disabled_dark` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 11. **Verify the 7 container-query exemptions are genuinely viewport-only** — each one needs a code review pass
 
 ### Test Coverage (close gaps)
 
-12. **Convert `navigation/pagination_test.go` to golden files** — proof of concept for T14
-13. **Convert `navigation/breadcrumbs_test.go` to golden files**
+12. **Convert `navigation/pagination_test.go` to golden files** — proof of concept for T14 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+13. **Convert `navigation/breadcrumbs_test.go` to golden files** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 14. ~~**Convert `navigation/nav_test.go` to golden files**~~ done — navigation/golden test.go
 15. ~~**Convert `feedback/alert_test.go` to golden files** — T15~~ done — navigation/golden test.go
 16. ~~**Convert `forms/input_test.go` to golden files** — T15~~ done — navigation/golden test.go
 17. ~~**Add visual test for Combobox** — most complex form component, zero visual coverage~~ done — navigation/golden test.go
-18. **Add visual test for Tabs** — structural variant component, zero visual coverage
+18. **Add visual test for Tabs** — structural variant component, zero visual coverage **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 19. **Add visual test for Table** — sortable headers, clickable rows, zero visual coverage
-20. **Add visual test for Accordion** — `<details>`/`<summary>`, zero visual coverage
-21. **Add visual test for Tooltip** — pure CSS, zero visual coverage
+20. **Add visual test for Accordion** — `<details>`/`<summary>`, zero visual coverage **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+21. **Add visual test for Tooltip** — pure CSS, zero visual coverage **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 22. **Add visual test for Carousel** — scroll-snap, zero visual coverage
-23. **Add visual test for CopyButton** — clipboard JS, zero visual coverage
-24. **Add visual test for Badge variants** — currently only 2 of 8 variants tested
-25. **Add visual test for ProgressBar** — zero visual coverage
-26. **Add visual test for Spinner** — zero visual coverage
-27. **Add visual test for Skeleton** — zero visual coverage
+23. **Add visual test for CopyButton** — clipboard JS, zero visual coverage **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+24. **Add visual test for Badge variants** — currently only 2 of 8 variants tested **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+25. **Add visual test for ProgressBar** — zero visual coverage **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+26. **Add visual test for Spinner** — zero visual coverage **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+27. **Add visual test for Skeleton** — zero visual coverage **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Documentation
 
@@ -165,7 +165,7 @@ I removed `.envrc` from `.gitignore` because my `.envrc` has no secrets (just tw
 ### Infrastructure
 
 35. **Add `golangci-lint run` to BuildFlow pre-commit** (T25 — I wired `check-lint-config.sh` but not full lint)
-36. **Create a `justfile` → `flake.nix` migration plan** (AGENTS.md says justfile is deprecated)
+36. **Create a `justfile` → `flake.nix` migration plan** (AGENTS.md says justfile is deprecated) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 37. ~~**Add a `nix run .#css` app** for recompiling demo CSS (currently requires manual `tailwindcss` invocation)~~ done — flake.nix
 38. ~~**Add `GOWORK=off` to the `coverage` nix app** (currently only in devShell + visual app)~~ done — .envrc
 39. **Pin the Chromium version in `flake.nix`** for visual test reproducibility (currently uses whatever nixpkgs provides)
@@ -174,14 +174,14 @@ I removed `.envrc` from `.gitignore` because my `.envrc` has no secrets (just tw
 
 40. ~~**Audit all `map[X]string` lookup maps for CSS completeness** — the CSS source scanning fix may have missed some~~ done — TestTailwindGoSourceScanning
 41. **Add `ContainerWidthIsValid` test for `ContainerWidthXL`** (`max-w-[90rem]`) — was Go-only before the fix
-42. **Verify `StackGapXL` (`space-y-8`) renders correctly** — was Go-only before the fix
+42. **Verify `StackGapXL` (`space-y-8`) renders correctly** — was Go-only before the fix **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 43. ~~**Add `@source` for `_test.go` files** — test assertions use Tailwind classes too (informational, not production-critical)~~ **Won't implement — wontfix.**
 44. ~~**Audit `forms/input_classes.go`** — `baseInputClass()` returns a hardcoded string, not a map; verify all classes are now in CSS~~ **Won't implement — wontfix.**
 
 ### Polish
 
 45. ~~**Add a `Makefile` target `make verify`** that runs the full verification suite (build + test + lint + visual + nix check)~~ **Won't implement — nix verify exists.**
-46. **Add a CI badge to README** for the visual regression job
+46. **Add a CI badge to README** for the visual regression job **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 47. ~~**Add `--race` to the visual test runner** (chromedp is concurrent)~~ done — visualtest/harness.go
 48. **Create a `CONTRIBUTING.md` section on visual tests** — how to add a new golden, when to use `-update`
 49. ~~**Add a `docs/testing-guide.md`** covering golden files, visual tests, compliance scanners, and drift guards~~ done — docs/testing-guide.md

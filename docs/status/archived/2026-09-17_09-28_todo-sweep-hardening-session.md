@@ -107,7 +107,7 @@
 42. ~~#154 keep prerendered wire view in sync if demo grows (event-gated).~~ done (duplicate of TODO_LIST #154)
 43. ~~#120 CSS-recompile false negative — re-open only if CI/local disagree again.~~ done (duplicate of TODO_LIST #120)
 44. ~~#119-note remove the bun shim at `~/.local/bin/node` (user-level pnpm fix).~~ done (duplicate of TODO_LIST #119-note)
-45. File the stale-gopls/templ-LSP diagnostics upstream (#199 residue, owner voice).
+45. File the stale-gopls/templ-LSP diagnostics upstream (#199 residue, owner voice). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 46. Fix or waive the gopls nilness/writestring warnings in visualtest (e-8).
 47. ~~AGENTS.md convention bullet for the poll helpers (e-7).~~ done (DONE 2026-09-17 evening - AGENTS chromedp-lessons bullet now mandates the pollBool/pollTrue/pollText helpers)
 48. Per-test kanban board instances instead of package globals (e-6).

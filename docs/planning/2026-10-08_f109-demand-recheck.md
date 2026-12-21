@@ -36,5 +36,5 @@ below is from primary sources (shadcn-templ llms.txt + docs, verified
   `tc` mirror), then built as plan task T20.
 - Everything else **holds**. The gate stays armed for MultiSelect, TreeView,
   FileDrop, Toast positions, and DateRangePicker-as-primitive.
-- Provenance: docs/status/2026-10-08_19-57 §f6 (trigger), #156 survey
+- Provenance: docs/status/archived/2026-10-08_19-57 §f6 (trigger), #156 survey
   (original verdict), docs/comparison.md (competitor profile).

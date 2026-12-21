@@ -90,50 +90,50 @@ Net: zero fucked-up state survived in the repo; cost was ~10 wasted tool rounds,
 4. **#190/#191**: kanban touch-drag + feature-scope Q1/Q2, then execute.
 5. **#123**: branch protection — decide, then wontfix formally instead of leaving it parked.
 6. Vision review provider key + cost approval for the 23-image flagged set (#80/#150/#162).
-7. Upstream or accept: annotate-script extensions + the /tmp tooling (b3/e2).
+7. Upstream or accept: annotate-script extensions + the /tmp tooling (b3/e2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Direct follow-ups from THIS session (small, this week)**
 8. **#203** lint baseline: drive the 8 named findings (gocognit ×6, golines, unused-nolint) to 0 or nolint-with-reason.
 9. **#204** extend minification guard to the two `templates/` targets (fold into the Go guard).
 10. **#205** single-source the compiled-CSS target list (release.sh ↔ guard test).
 11. **#206** disambiguate the two same-named `templ-components-theme.css` files.
-12. **#207** "committed artifact ⇒ named consumer" rule into CONTRIBUTING.md.
+12. **#207** "committed artifact ⇒ named consumer" rule into CONTRIBUTING.md. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 13. Re-trash the worktree `.out.css` litter (re-grown by hook cycles; confirmed at report time).
 14. Watch one full daemon cycle end-to-end: confirm litter stays git-invisible and the guard stays green (b3 watch).
-15. Run `scripts/ci-repro.sh --lint` before next push (c3).
-16. Run `nix run .#verify` once before the next release cut (c3).
+15. Run `scripts/ci-repro.sh --lint` before next push (c3). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+16. Run `nix run .#verify` once before the next release cut (c3). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 17. File/report the BuildFlow pre-commit **hook panic** observed in d3 (upstream issue material).
 18. Correct the CSS-audit report's c10 pointer (it cites the wrong 09-08 report; the ghost lives in `_22-36`) — one-line annotation.
 
 **Annotation/tooling continuation**
-19. Second unmatched pass (per #212 outcome).
-20. Archive-eligibility checker script (09-10 f6).
+19. Second unmatched pass (per #212 outcome). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+20. Archive-eligibility checker script (09-10 f6). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 21. Freshness scanner as a repo/skill script (09-10 f7).
 22. Migrate the 19-file verdict TSVs into a durable location for future re-verification.
 23. Reconcile AGENTS "display=43" vs SKILL per-package sums (CSS report f31) — guards cover totals; per-package headings need one pass.
 24. Audit remaining planning docs for `tc new` promises beyond cross-project-analysis (CSS report f32).
 
 **Quality/CI backlog (top of the standing queues)**
-25. **#208** post-tag consumer compile smoke in CI.
+25. **#208** post-tag consumer compile smoke in CI. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 26. **#209** hook-adoption guard (`core.hooksPath` check).
 27. **#210** `wire.DecodeForm` adoption: forms-pack + demo handlers.
 28. **#193** pollBool/pollText visualtest helpers.
 29. **#194–#196** route-golden dark/375px/RTL matrices.
 30. **#197** keyboard-only demo traversal.
-31. **#198/#199** kanban LSP-warning triage + gopls stale-diagnostics writeup.
-32. **#200** Datastar innerHTML-no-scripts fact into datastar doc.go.
-33. **#201** ci-repro changelog-guard parity.
+31. **#198/#199** kanban LSP-warning triage + gopls stale-diagnostics writeup. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+32. **#200** Datastar innerHTML-no-scripts fact into datastar doc.go. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+33. **#201** ci-repro changelog-guard parity. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 34. **#202** visualtest `.fail/` disk hygiene.
 35. BuildFlow upstream sprint: #93/#107/#108/#124/#125/#126 in one push (#40 of the 100-idea review).
 36. `*.out.css` skip-list upstream in BuildFlow's tailwind-build provider (now proven twice).
 
 **Feature/consumer backlog (already tracked — keep ranked)**
 37. **#189** kanban demo niceties (file-backed state, dashboard section).
-38. **#155** SimpleNav `Wire` candidate survey (D3 rule).
+38. **#155** SimpleNav `Wire` candidate survey (D3 rule). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 39. **#157** Calendar month-nav `Wire` survey.
 40. **#156** consumer adoption gaps: AppShell CSS-var theming/breakpoint, Minimal head-content.
-41. **#178** typed wire trigger language ADR.
-42. **#133** changelog-guard real-PR shakedown.
+41. **#178** typed wire trigger language ADR. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+42. **#133** changelog-guard real-PR shakedown. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 43. **#39** compound overlay API (ADR-0023) at v2.
 44. **#34/#33** testutil extraction + Validate() methods (deferred, keep parked).
 45. Push queued commits / reaffirm daemon-push as the norm.

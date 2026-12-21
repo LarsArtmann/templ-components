@@ -73,10 +73,10 @@
 11. Check the daemon's AGENTS.md edit (`b5043c85`) for overlap with #6 before editing.
 
 **Harness/test infrastructure**
-12. Extract `pinTheme` theme-pin helper (3rd duplication site).
+12. Extract `pinTheme` theme-pin helper (3rd duplication site). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 13. `ReducedMotion` capture option via cdproto `emulation.SetEmulatedMedia`.
 ~~14. Browser-level a11y probe: aria-busy queryable mid-move (e2e, not string-level).~~ done — kanban_e2e_test.go asserts aria-busy mid-move in chromedp
-15. Test-lens drift-guard idea: pipeline-bearing components must have bdd/a11y/example coverage.
+15. Test-lens drift-guard idea: pipeline-bearing components must have bdd/a11y/example coverage. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 16. Extract the flaky stall/fail board pattern into a reusable visualtest helper.
 ~~17. `chromedp.WithPollingTimeout` primer line in AGENTS.md's chromedp lessons (option-name trap, hit twice across sessions).~~ done — AGENTS.md kanban bullet documents it (18-10 annotation)
 18. "Goldens AFTER e2e for JS pipelines" one-liner in the skill + AGENTS.md.
@@ -95,8 +95,8 @@
 27. Pending-timeout escape hatch for hung servers (API shape: `Optimistic *bool` vs `PendingPolicy` enum).
 28. Pending ring color from `KanbanTone`/`@theme` tokens instead of hardcoded blues.
 29. Failed-flash duration (4s) as a CSS custom property.
-30. Alert copy surfacing the server's error message (go-error-family Why/Fix) when present.
-31. Focus restore to the initiating move button after a failed revert.
+30. Alert copy surfacing the server's error message (go-error-family Why/Fix) when present. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+31. Focus restore to the initiating move button after a failed revert. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 32. Datastar "still retrying" live-region announcements on `retrying` events.
 33. `hx-sync` guidance (drop vs queue) for rapid multi-move users in the recipe docs.
 ~~34. Document GlobalErrorHandling + inline revert as complementary (one paragraph, transport-wiring.md).~~ done — TODO_LIST #260 struck (transport-wiring interplay)
@@ -117,9 +117,9 @@
 **Long-tail hygiene**
 ~~46. `TestCompiledCSSInventory`/golden-count guards: confirm no prose pins the visual-golden count in a second place beyond the drift guard.~~ done — drift guard green; no stale prose counts (18-10 annotation)
 47. Consider `-count=1` hygiene note: visual goldens passed 3×; record the determinism recipe (frozen animation + theme pin) in `docs/visual-testing.md`.
-48. `TestDemoKanbanHTTPContracts` + parity re-run after any future demo-delay change (tripwire note, carryover).
-49. Post-landing demo smoke: `nix run .#shots` on the kanban section for a fresh human-visible pass.
-50. Archive/annotate this and the prior status report once the follow-ups land (docs-health ANNOTATE mode).
+48. `TestDemoKanbanHTTPContracts` + parity re-run after any future demo-delay change (tripwire note, carryover). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+49. Post-landing demo smoke: `nix run .#shots` on the kanban section for a fresh human-visible pass. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+50. Archive/annotate this and the prior status report once the follow-ups land (docs-health ANNOTATE mode). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF
 

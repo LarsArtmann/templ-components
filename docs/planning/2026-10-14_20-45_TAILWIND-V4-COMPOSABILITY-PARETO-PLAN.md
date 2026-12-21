@@ -1,7 +1,7 @@
 # Plan: TAILWIND-V4 CONSUMER-COMPOSABILITY PARETO PLAN
 
 **Created:** 2026-10-14 20:45 | **Scope:** all 50 work items from
-[`docs/status/2026-10-14_20-39_tailwind-deep-dive-session-status.md`](../status/2026-10-14_20-39_tailwind-deep-dive-session-status.md)
+[`docs/status/archived/2026-10-14_20-39_tailwind-deep-dive-session-status.md`](../status/2026-10-14_20-39_tailwind-deep-dive-session-status.md)
 (section f — the Tailwind deep-dive session's full action pool, which subsumes
 the 12 ranked opportunities in
 [`docs/research/2026-10-14_tailwindcss-deep-dive.html`](../research/2026-10-14_tailwindcss-deep-dive.html))

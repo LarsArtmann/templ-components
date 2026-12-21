@@ -117,22 +117,22 @@ All 7 modules build, test (race), and lint clean. All guards pass. The BuildFlow
 
 1. **Bump `utils.Version` to `2.0.0`** via `scripts/release.sh 2.0.0 "<summary>"` — this is the release cut
 2. **Test `scripts/release.sh` end-to-end** — the remove-at-release replace lifecycle and 7-module tagging have never been run
-3. **Add CSP integration test for HTMX self-host** — render Page with default props, assert `<script nonce="...">` contains `var htmx=function()`
+3. **Add CSP integration test for HTMX self-host** — render Page with default props, assert `<script nonce="...">` contains `var htmx=function()` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 4. **Add visual regression test for container-aware Grid** — screenshot in a constrained parent container
 5. **Verify the release commit is clean** — no `replace` directives, all 7 modules tagged, CHANGELOG heading correct
 
 ### High priority (before or during v2.0 release)
 
 6. **Add drift-guard test for documented module count** — assert AGENTS.md says "7-module" and actual go.mod count is 7
-7. **Wire per-module lint into pre-commit** — at minimum, lint changed modules (detect via `git diff --name-only`)
+7. **Wire per-module lint into pre-commit** — at minimum, lint changed modules (detect via `git diff --name-only`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 8. **Add AGENTS.md layout package description update** — mention `embed.go` + `static/htmx.min.js` in the package table
 9. **Add README "Modular adoption" section** — brief mention of per-module `go get` for icons/errorpage/echarts
-10. **Add consumer simulation CI job** — `go get github.com/larsartmann/templ-components@v2.0.0` from clean module
+10. **Add consumer simulation CI job** — `go get github.com/larsartmann/templ-components@v2.0.0` from clean module **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 11. ~~**Add visual regression test for container-aware Card** — screenshot with ContainerAware: true~~ done (visualtest/testdata/card goldens exist)
-12. **Add visual regression test for container-aware Split** — screenshot with ContainerAware: true
+12. **Add visual regression test for container-aware Split** — screenshot with ContainerAware: true **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 13. **Verify all golden files are fresh** — run `go test ./... -run TestGolden -update` and diff
-14. **Run `go mod tidy` on all 7 modules** — ensure go.sum entries are current
-15. **Verify `nix run .#verify` passes** — the Nix-based all-in-one verification
+14. **Run `go mod tidy` on all 7 modules** — ensure go.sum entries are current **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+15. **Verify `nix run .#verify` passes** — the Nix-based all-in-one verification **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 16. ~~**Update `docs/modularization/README.md`** — mention the remove-at-release replace lifecycle strategy~~ done (docs/modularization/README.md replace lifecycle)
 17. ~~**Add a `TestHTMXSelfHostRendersInlineScript` test** — unit test in layout package~~ done (layout/coverage_boost2_test.go asserts embedded htmx)
 18. **Add CSP test for the self-host path in `integration/csp_nonce_test.go`**
@@ -161,19 +161,19 @@ All 7 modules build, test (race), and lint clean. All guards pass. The BuildFlow
 35. **Add a recipe doc for HTMX self-host customization** — how to serve a custom HTMX version
 36. ~~**Update `docs/adr/0007-htmx-self-host.md`** (if exists) — reflect that self-host is now the default~~ done (docs/adr/0007-self-host-htmx-default.md exists)
 37. **Consider a `tc-htmx-version` variable in CSS** — for consumers who need to verify the embedded version
-38. **Add a benchmark for the self-host render path** — `htmxSelfHostComponent` writes ~51KB per render
+38. **Add a benchmark for the self-host render path** — `htmxSelfHostComponent` writes ~51KB per render **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 39. **Consider caching the self-host script component** — currently creates a new ComponentFunc per render
-40. **Update the visual testing docs** — mention the container-aware default flip may affect visual goldens
-41. **Review whether the `feedback` package still needs its own golden test for Alert/Toast** — the types changed
+40. **Update the visual testing docs** — mention the container-aware default flip may affect visual goldens **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+41. **Review whether the `feedback` package still needs its own golden test for Alert/Toast** — the types changed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 42. **Consider adding a `TestAlertPropsTypeIsFeedbackType` compile-time test** — assert the type didn't drift back
-43. **Review the `cmd/tc` CLI for v2.0 awareness** — does it need to know about ContainerAware defaults?
-44. **Update the website docs** — check all pages for stale ContainerResponsive/AlertType references
-45. **Add a `v2.0` changelog summary section** — high-level migration overview at the top of the v2.0 release notes
+43. **Review the `cmd/tc` CLI for v2.0 awareness** — does it need to know about ContainerAware defaults? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+44. **Update the website docs** — check all pages for stale ContainerResponsive/AlertType references **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+45. **Add a `v2.0` changelog summary section** — high-level migration overview at the top of the v2.0 release notes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 46. **Consider a `tc-version` HTTP header** — for debugging which embedded HTMX version a page uses
-47. **Review whether `datastar` needs a separate `go-datastar` MITRIC** — it imports `go-datastar/static`
-48. **Add a `TestModuleCountMatchesDocs` test** — assert AGENTS.md module count == actual go.mod count
+47. **Review whether `datastar` needs a separate `go-datastar` MITRIC** — it imports `go-datastar/static` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+48. **Add a `TestModuleCountMatchesDocs` test** — assert AGENTS.md module count == actual go.mod count **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 49. **Consider extracting the HTMX version into a `Version` struct** — not just a string constant
-50. **Party?** — only after the release is cut and all guards pass
+50. **Party?** — only after the release is cut and all guards pass **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ---
 

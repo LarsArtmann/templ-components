@@ -9,17 +9,17 @@
 
 ## 1. Summary
 
-| Area                                    | State                                                   |
-| --------------------------------------- | ------------------------------------------------------- |
-| Enumerate the result set                | DONE                                                    |
-| Download snapshots for review           | RESTARTED, in progress (2 / 417 on disk at report time) |
-| Read the current templ-components skill | DONE                                                    |
-| Map guards and constraints on `skill/`  | DONE                                                    |
-| Compile-probe harness (pinned binary)   | DONE (rebuilt, smoke-tested before the reboot)          |
-| Review the skills                       | NOT STARTED (24 reviewers were dispatched, all killed)  |
-| Verify candidate claims                 | NOT STARTED (a handful of informal probes only)         |
-| Write the integration                   | NOT STARTED                                             |
-| Verify guards after writing             | NOT STARTED                                             |
+| Area                                                                                                                  | State                                                       |
+| --------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| ~~Enumerate the result set~~ done — context row of this report (not re-verified at archive 2026-12-21)                | ~~DONE~~                                                    |
+| ~~Download snapshots for review~~ done — context row of this report (not re-verified at archive 2026-12-21)           | ~~RESTARTED, in progress (2 / 417 on disk at report time)~~ |
+| ~~Read the current templ-components skill~~ done — context row of this report (not re-verified at archive 2026-12-21) | ~~DONE~~                                                    |
+| ~~Map guards and constraints on `skill/`~~ done — context row of this report (not re-verified at archive 2026-12-21)  | ~~DONE~~                                                    |
+| ~~Compile-probe harness (pinned binary)~~ done — context row of this report (not re-verified at archive 2026-12-21)   | ~~DONE (rebuilt, smoke-tested before the reboot)~~          |
+| ~~Review the skills~~ done — context row of this report (not re-verified at archive 2026-12-21)                       | ~~NOT STARTED (24 reviewers were dispatched, all killed)~~  |
+| ~~Verify candidate claims~~ done — context row of this report (not re-verified at archive 2026-12-21)                 | ~~NOT STARTED (a handful of informal probes only)~~         |
+| ~~Write the integration~~ done — context row of this report (not re-verified at archive 2026-12-21)                   | ~~NOT STARTED~~                                             |
+| ~~Verify guards after writing~~ done — context row of this report (not re-verified at archive 2026-12-21)             | ~~NOT STARTED~~                                             |
 
 ---
 
@@ -51,19 +51,19 @@
 
 ### b) Partially done
 
-- **Snapshot download:** 2 / 417 at report time, running. Before the reboot 395 were valid; 21 were unobtainable: 16 well-known sources with no snapshot (smithery.ai ×10, skills.volces.com ×2, modelscope.cn, craftwork.design, nordhealth.design, ui.nuxt.com) and 5 GitHub skills whose repos were restructured. Six of the base 200 fell in that gap; all six are copies of skills that are in the corpus.
-- **Triage and batching:** logic rewritten (`batch.py`), not run on the new tree yet.
-- **Review brief:** rewritten, untested in the new location.
+- **Snapshot download:** 2 / 417 at report time, running. Before the reboot 395 were valid; 21 were unobtainable: 16 well-known sources with no snapshot (smithery.ai ×10, skills.volces.com ×2, modelscope.cn, craftwork.design, nordhealth.design, ui.nuxt.com) and 5 GitHub skills whose repos were restructured. Six of the base 200 fell in that gap; all six are copies of skills that are in the corpus. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- **Triage and batching:** logic rewritten (`batch.py`), not run on the new tree yet. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- **Review brief:** rewritten, untested in the new location. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
 
 ### c) Not started
 
-- The actual review of the skills (all 417).
-- Consolidation of nuggets into a candidate list with provenance.
-- Verification of each candidate against the pinned binary, repo source and docs.
-- Adopt / already-covered / reject decision per nugget.
-- Writing the integration (planned: a new `skill/references/tailwind-v4.md` plus pointers in SKILL.md, consumer-guide and authoring-guide, and trigger keywords in the description).
-- Post-write verification: `cd utils && GOWORK=off go test -run 'TestDocsCountDrift|TestVersionMatchesSkillStamp' -count=1`, line budgets, link integrity through the fan-out path.
-- CHANGELOG `[Unreleased]` entry (the repo convention wants one per change).
+- The actual review of the skills (all 417). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- Consolidation of nuggets into a candidate list with provenance. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- Verification of each candidate against the pinned binary, repo source and docs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- Adopt / already-covered / reject decision per nugget. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- Writing the integration (planned: a new `skill/references/tailwind-v4.md` plus pointers in SKILL.md, consumer-guide and authoring-guide, and trigger keywords in the description). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- Post-write verification: `cd utils && GOWORK=off go test -run 'TestDocsCountDrift|TestVersionMatchesSkillStamp' -count=1`, line budgets, link integrity through the fan-out path. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+- CHANGELOG `[Unreleased]` entry (the repo convention wants one per change). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
 
 ### d) Totally fucked up
 
@@ -82,25 +82,25 @@
 
 ### f) Next steps (in order)
 
-1. Confirm the download finished: 393 to 395 valid snapshots in `~/.cache/skills-tw-review/snap`.
-2. Fetch the two resolvable GitHub fallbacks (Evil Martians `agent-skills`, makerjackie) via `gh api`.
-3. Run `extract.py`, then `batch.py`; check batch count and sizes.
-4. Dispatch reviewers in waves of 6; verify after each wave that no repo file changed.
-5. Re-read the ~12 shortlisted core skills first-hand.
-6. Consolidate all reviewer files into one candidate matrix (claim, dimension, supporting skill ids, needs-verification flag).
-7. Probe every candidate with the pinned binary; write the emitted CSS next to each claim.
-8. Classify each candidate: adopt, already covered (link instead), or reject (with the reason).
-9. Draft `skill/references/tailwind-v4.md` from the adopted set, with a verification-status table (claim, status, how verified, date, binary version).
-10. Add pointers: the references table in SKILL.md, "Where to read deeper", consumer-guide and authoring-guide; add trigger keywords to the description if needed.
-11. Run `TestDocsCountDrift` and `TestVersionMatchesSkillStamp` (`-count=1`).
-12. Check SKILL.md stays under ~520 lines and the description under 1024 chars.
-13. Run `check-skill-links.sh` from the SKILLS repo over `skill/` for link integrity.
-14. Re-read the new reference through the fan-out path.
-15. Add the `[Unreleased]` CHANGELOG entry.
-16. Final critical re-read against `how-to-write-skills` (signal density, why over MUST).
-17. Record the skills.sh API facts (search cap, download endpoint, OIDC-gated v1 API) in the crush-config lessons, not in this repo.
-18. Report the 21 unobtainable skills by name.
-19. Report repo state found during the session (see section 4); do not fix it.
+1. Confirm the download finished: 393 to 395 valid snapshots in `~/.cache/skills-tw-review/snap`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+2. Fetch the two resolvable GitHub fallbacks (Evil Martians `agent-skills`, makerjackie) via `gh api`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+3. Run `extract.py`, then `batch.py`; check batch count and sizes. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+4. Dispatch reviewers in waves of 6; verify after each wave that no repo file changed. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+5. Re-read the ~12 shortlisted core skills first-hand. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+6. Consolidate all reviewer files into one candidate matrix (claim, dimension, supporting skill ids, needs-verification flag). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+7. Probe every candidate with the pinned binary; write the emitted CSS next to each claim. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+8. Classify each candidate: adopt, already covered (link instead), or reject (with the reason). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+9. Draft `skill/references/tailwind-v4.md` from the adopted set, with a verification-status table (claim, status, how verified, date, binary version). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+10. Add pointers: the references table in SKILL.md, "Where to read deeper", consumer-guide and authoring-guide; add trigger keywords to the description if needed. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+11. Run `TestDocsCountDrift` and `TestVersionMatchesSkillStamp` (`-count=1`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+12. Check SKILL.md stays under ~520 lines and the description under 1024 chars. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+13. Run `check-skill-links.sh` from the SKILLS repo over `skill/` for link integrity. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+14. Re-read the new reference through the fan-out path. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+15. Add the `[Unreleased]` CHANGELOG entry. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+16. Final critical re-read against `how-to-write-skills` (signal density, why over MUST). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+17. Record the skills.sh API facts (search cap, download endpoint, OIDC-gated v1 API) in the crush-config lessons, not in this repo. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+18. Report the 21 unobtainable skills by name. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+19. Report repo state found during the session (see section 4); do not fix it. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
 
 ### g) Environment findings (not touched, outside my scope)
 
@@ -112,6 +112,6 @@
 
 ### h) Questions I cannot answer myself
 
-1. **Is subagent `curl` for the public skills.sh JSON acceptable, or must every HTTP fetch go through the `download` tool from my side (417 calls)?** This decides whether the running downloader's output may be used.
-2. **Where should the skill edit be committed, given the main checkout is on a deleted branch with `bare = true`?** Options: fix the main checkout first, or apply the same edit in the `tc-signal-chip-repair` worktree on master. I will not touch git config either way.
-3. **Scope of the corpus:** the 200 skills from your exact URL only, or the 417 union of four queries? I planned the union; it roughly doubles review cost for 217 adjacent-only skills.
+1. **Is subagent `curl` for the public skills.sh JSON acceptable, or must every HTTP fetch go through the `download` tool from my side (417 calls)?** This decides whether the running downloader's output may be used. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+2. **Where should the skill edit be committed, given the main checkout is on a deleted branch with `bare = true`?** Options: fix the main checkout first, or apply the same edit in the `tc-signal-chip-repair` worktree on master. I will not touch git config either way. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**
+3. **Scope of the corpus:** the 200 skills from your exact URL only, or the 417 union of four queries? I planned the union; it roughly doubles review cost for 217 adjacent-only skills. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 04-21 Status: skills.sh Tailwind skill review — research pipeline rebuilt, i" row**

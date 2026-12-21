@@ -142,8 +142,8 @@ phases, and several build-system touchpoints remain un-updated.** Details below.
 10. ~~Write new ADR for the actual executed split (module boundaries, versioning, compat strategy)~~ done (docs/adr/0034-targeted-module-split.md exists)
 11. ~~Update `scripts/pre-commit.sh` — remove `GOWORK=off` or document why it stays~~ done (scripts/pre-commit.sh rewritten per-module (7-module loop))
 12. Update README.md — module structure section, installation instructions
-13. Update FEATURES.md — remove `internal/golden` references
-14. Update CONTEXT.md — module tree, import graph
+13. Update FEATURES.md — remove `internal/golden` references **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+14. Update CONTEXT.md — module tree, import graph **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 15. ~~Update skill/SKILL.md — `internal/svg` → `utils/svg` references~~ done (skill/SKILL.md uses utils/svg, no internal/svg)
 16. Refresh stale `docs/modularization/PROPOSAL.md` (2026-05-14 version)
 17. ~~Update `docs/modularization/DEPENDENCY_GRAPH.md` with current DAG~~ done (DEPENDENCY_GRAPH.md deleted; DAG documented in ADR-0034/AGENTS.md + docs/diagrams)
@@ -151,7 +151,7 @@ phases, and several build-system touchpoints remain un-updated.** Details below.
 ### Medium priority (polish + correctness)
 
 18. ~~Update `flake.nix` coverage app for multi-module coverage aggregation~~ done (flake.nix coverage app per-module (all modules))
-19. Add per-module `.golangci.yml` or verify inheritance works
+19. Add per-module `.golangci.yml` or verify inheritance works **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 20. ~~Verify Dockerfile pipeline works with multi-module (no Dockerfile exists currently, but~~ done (examples/demo/Dockerfile exists (AGENTS.md section accurate))
     ~~AGENTS.md describes a 3-stage pipeline — this may be stale doc)~~
 21. Update `docs/tailwind-v4-adoption-guide.md` if it references module structure
@@ -160,7 +160,7 @@ phases, and several build-system touchpoints remain un-updated.** Details below.
 24. ~~Add a DAG layer enforcement script (`scripts/check-module-layers.sh`)~~ done (scripts/check-module-layers.sh exists)
 25. ~~Add a module sync verification script~~ done (scripts/check-module-sync.sh exists)
 26. ~~Run full race-enabled test suite (`go test -race ./...`) per module~~ done (ci.yaml per-module GOWORK=off go test -race)
-27. Run visual regression tests to verify nothing visually broke
+27. Run visual regression tests to verify nothing visually broke **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 28. ~~Update CHANGELOG `[Unreleased]` section with the modularization changes~~ done (CHANGELOG.md ADR-0034 modularization entry)
 29. ~~Update ROADMAP.md — mark modularization as done, update next steps~~ done (ROADMAP.md Module structure row (ADR-0034))
 30. ~~Update TODO_LIST.md — add multi-module-specific tasks~~ done (TODO_LIST.md contains multi-module items)
@@ -171,23 +171,23 @@ phases, and several build-system touchpoints remain un-updated.** Details below.
 32. ~~Consider extracting `htmx` as its own module (thin, depends only on utils)~~ done (htmx/go.mod exists (extracted as module))
 33. ~~Consider extracting `datastar` as its own module (depends on utils/cdn + utils)~~ done (datastar/go.mod exists (extracted as module))
 34. ~~Document the module dependency DAG as a D2 diagram in docs/~~ done (docs/diagrams/*.d2 diagrams exist)
-35. Add a `Module Structure` section to README with a visual diagram
+35. Add a `Module Structure` section to README with a visual diagram **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 36. ~~Consider a `go.work` template for contributors (since it's gitignored)~~ done (docs/modularization/README.md documents go.work creation for contributors)
 37. ~~Add contributor docs for "how to add a new sub-module"~~ done (docs/modularization/README.md contributor setup)
 38. Verify `cmd/tc` CLI scaffolding tool works with multi-module structure
 39. ~~Update `cmd/tc/_sources/` template files to reference new import paths (done via sed, verify)~~ done (cmd/tc/_sources files import utils/svg (updated paths))
-40. Add a CI job that tests `go get` from a clean module (simulates external consumer)
-41. Evaluate: should `utils/golden` be a separate test-helpers module?
-42. Evaluate: should `internal/contract` move to a dedicated test module?
+40. Add a CI job that tests `go get` from a clean module (simulates external consumer) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+41. Evaluate: should `utils/golden` be a separate test-helpers module? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+42. Evaluate: should `internal/contract` move to a dedicated test module? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 43. Consider adding `// Deprecated` comments on old `internal/*` paths (if anyone used them)
 44. ~~Update `docs/testing-guide.md` — golden test paths changed~~ done (docs/testing-guide.md clean of internal/ refs)
 45. ~~Update `docs/visual-testing.md` — visualtest module setup unchanged but verify~~ done (docs/visual-testing.md clean of internal/ refs)
-46. Run `golangci-lint` with `--new-from-rev=origin/master` to verify only-clean diff
-47. Benchmark: measure if per-module `go test` is faster than monolith `go test ./...`
+46. Run `golangci-lint` with `--new-from-rev=origin/master` to verify only-clean diff **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+47. Benchmark: measure if per-module `go test` is faster than monolith `go test ./...` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 48. Document: how consumers select individual modules (icons-only, errorpage-only patterns)
 49. Evaluate: monorepo tagging vs independent semver for sub-modules (user chose shared, but
     document the tradeoff for future reference)
-50. Party? 🎉 (only after the compat shim is fixed and v2.0 is tagged)
+50. Party? 🎉 (only after the compat shim is fixed and v2.0 is tagged) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ---
 

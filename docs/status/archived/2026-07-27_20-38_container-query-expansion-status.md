@@ -130,7 +130,7 @@ The auto-commit daemon committed my changes under messages like "feat(visualtest
 2. ~~Add container query compliance test (`utils.TestContainerQueryCompliance`)~~ done — utils/container query compliance test.go
 3. ~~Add `tailwindcss` recompile to the pre-commit hook~~ done — scripts/pre-commit.sh
 4. ~~Add a `/container-queries` demo route with a resizable container~~ done — examples/demo
-5. Write a test that verifies all lookup maps with Tailwind classes live in `.templ` files (not `.go`)
+5. Write a test that verifies all lookup maps with Tailwind classes live in `.templ` files (not `.go`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 6. ~~Capture visual regression baselines for all 8 container-aware components~~ done — display/golden sweep layout test.go
 7. ~~Add `ContainerAware` mention to each component row in skill/SKILL.md tables~~ done — skill/SKILL.md
 8. ~~Add FormLayoutGrid's `sm:grid-cols-[auto...]` to a Tailwind safelist or `.templ` literal so it compiles~~ done — TestTailwindGoSourceScanning
@@ -140,11 +140,11 @@ The auto-commit daemon committed my changes under messages like "feat(visualtest
 ### Medium impact, medium effort
 
 11. Add `Container.ContainerAware` (padding adapts to container — candidate from planning doc M17)
-12. Add `Breadcrumbs.ContainerAware` (spacing `md:space-x-3` → `@md:space-x-3`)
-13. Add `EmptyState.ContainerAware` (padding `sm:py-16` → `@sm:py-16`)
+12. Add `Breadcrumbs.ContainerAware` (spacing `md:space-x-3` → `@md:space-x-3`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+13. Add `EmptyState.ContainerAware` (padding `sm:py-16` → `@sm:py-16`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 14. Add `NotFound404.ContainerAware` (grid `sm:grid-cols-2 lg:grid-cols-3` → `@sm:`/`@lg:`)
 15. Add `Footer.ContainerAware` (multi-column grid `md:grid-cols-4` → `@md:grid-cols-4`)
-16. Investigate `AppShell.ContainerAware` — the sidebar `hidden lg:block` pattern could be container-driven
+16. Investigate `AppShell.ContainerAware` — the sidebar `hidden lg:block` pattern could be container-driven **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 17. ~~Add `AppShell` container query test (was candidate F8.4 in the grid layout plan)~~ done — utils/container query compliance test.go
 18. Write a shared `containerAwareWrapper` sub-template to reduce the 8× boilerplate
 19. ~~Add container query size reference table to the main README (currently only in recipe doc)~~ done — docs/container-query-strategy.md
@@ -162,9 +162,9 @@ The auto-commit daemon committed my changes under messages like "feat(visualtest
 
 26. Add a test that renders each container-aware component inside a fixed-width `<div style="width: 300px">` wrapper and asserts the `@container` wrapper is present
 27. ~~Add golden file tests for container-aware variants of all 5 new components~~ done — display/golden sweep layout test.go
-28. Add a fuzz test for `SkeletonCardGridProps.Count` (negative, zero, large values)
-29. Add a test that verifies `utils.Lookup` fallback behavior for unknown enum values in container-aware maps
-30. Benchmark container-aware vs viewport rendering (should be identical — no runtime cost)
+28. Add a fuzz test for `SkeletonCardGridProps.Count` (negative, zero, large values) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+29. Add a test that verifies `utils.Lookup` fallback behavior for unknown enum values in container-aware maps **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+30. Benchmark container-aware vs viewport rendering (should be identical — no runtime cost) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Documentation
 
@@ -178,7 +178,7 @@ The auto-commit daemon committed my changes under messages like "feat(visualtest
 
 36. ~~Audit all `.templ` files for bracket-syntax arbitrary values (`[...]`) that Tailwind can't scan from Go strings~~ done — TestTailwindGoSourceScanning
 37. ~~Consider using `@source inline("...")` safelist for problematic bracket-syntax classes~~ **Won't implement — solved via css scanning.**
-38. Add container query variants for `@2xl:`, `@3xl:`, `@4xl:` if any component needs them
+38. Add container query variants for `@2xl:`, `@3xl:`, `@4xl:` if any component needs them **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 39. Verify `prefers-reduced-motion` doesn't interact badly with container query transitions
 40. Audit the demo CSS for unused container query classes (tree-shaking verification)
 
@@ -195,7 +195,7 @@ The auto-commit daemon committed my changes under messages like "feat(visualtest
 46. ~~Bump version (CHANGELOG, `utils/version.go`, FEATURES.md) — the three drift-guard files~~ done — CHANGELOG v1.3.0
 47. ~~Tag the release with container query extension summary~~ done — CHANGELOG v1.3.0
 48. ~~Write release notes highlighting the 5 new container-aware components~~ done — CHANGELOG v1.3.0
-49. Update the website docs (if the website repo mirrors this repo's docs)
+49. Update the website docs (if the website repo mirrors this repo's docs) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 50. ~~Announce the container query expansion in the README's "What's new" section~~ done — README.md
 
 ---

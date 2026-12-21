@@ -184,12 +184,12 @@ These are improvements surfaced by the consumer analysis but NOT yet implemented
 1. ~~Add golden test for `EndOfList` (`.golden` file)~~ done — navigation golden sweep
 2. Add BDD test for `EndOfList`
 3. ~~Add a11y test for `EndOfList` (role="status")~~ done — navigation/end of list test.go
-4. Add example test (`ExampleEndOfList`) for godoc
+4. Add example test (`ExampleEndOfList`) for godoc **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 5. ~~Add golden test for `Select` with Groups~~ done — forms/golden sweep test.go
-6. Add example test (`ExampleSelectWithGroups`) for godoc
-7. Add golden test for `Table` with clickable rows
+6. Add example test (`ExampleSelectWithGroups`) for godoc **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+7. Add golden test for `Table` with clickable rows **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 8. ~~Add a11y test for clickable rows (verify role/tabindex on `<tr>`)~~ done — display/table row href test.go
-9. Add example test (`ExampleTableWithHrefRows`) for godoc
+9. Add example test (`ExampleTableWithHrefRows`) for godoc **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 10. ~~Update README.md component catalogue with new features~~ done — TestDocsCountDrift
 11. ~~Update FEATURES.md with new components and status~~ done — TestDocsCountDrift
 
@@ -201,7 +201,7 @@ These are improvements surfaced by the consumer analysis but NOT yet implemented
 15. ~~Add snapshot test for `EndOfList` (composition with LoadMore + Pagination)~~ done — navigation golden sweep
 16. ~~Create a `theme-bridge.css` starter file consumers can `@import` (not just documentation)~~ done — templ-components-theme.css
 17. ~~Add `FilterBarProps` or HTMX-aware Form variant for filter-bar patterns~~ done — forms/filter input.templ
-18. Add `TableSelectable` pattern (checkbox column + select-all header)
+18. Add `TableSelectable` pattern (checkbox column + select-all header) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 19. ~~Consider `DataTable` composite component (empty state + table + pagination + end-of-list)~~ done — v0.17.0
 20. ~~Add edge-case test for EndOfList with empty Message + empty Class~~ done — edge cases test.go suites
 21. ~~Add edge-case test for Select Groups with empty group (no options)~~ done — edge cases test.go suites
@@ -214,12 +214,12 @@ These are improvements surfaced by the consumer analysis but NOT yet implemented
 
 26. ~~Add `EndOfList` to the `navigation/doc.go` package documentation~~ done — edge cases test.go suites
 27. Add `EndOfList` to the demo binary (`examples/demo`)
-28. Add `Select Groups` to the demo binary
+28. Add `Select Groups` to the demo binary **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 29. Add `Table Row.Href` to the demo binary
 30. Add `TrendWarn` to the demo binary (StatCard with warn trend)
 31. ~~Consider adding `TrendWarn` variant to other components that use TrendDirection~~ done (docs-health pass 2026-09-08)
 32. Add a `docs/adr/` for the clickable-row JS singleton pattern decision
-33. Add a `docs/adr/` for the Select Groups API design decision
+33. Add a `docs/adr/` for the Select Groups API design decision **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 34. ~~Consider whether `EndOfList` should have an `Icon` field (some apps use a checkmark or stop icon)~~ done (docs-health pass 2026-09-08)
 35. ~~Consider whether `EndOfList` should support a `templ.Component` slot for custom content~~ done (docs-health pass 2026-09-08)
 36. ~~Consider `LoadMore` + `EndOfList` composition helper~~ done (docs-health pass 2026-09-08)

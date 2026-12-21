@@ -168,12 +168,12 @@ Nothing catastrophic. No data loss, no broken state, no irreversible damage.
 2. ~~Add grep-based pre-commit guard for `sharedAllocCtx, allocCancel :=` in visualtest/doc.go~~ done — visualtest/doc.go
 3. ~~Update AGENTS.md regression counter: ".golangci.yml regression count: 5 → 6"~~ done — AGENTS.md
 4. Migrate `navigation/breadcrumbs.templ` from `encoding/json` to `encoding/json/v2`
-5. Run `nix run .#verify` to confirm flake-level verification passes
+5. Run `nix run .#verify` to confirm flake-level verification passes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 6. Run `go test -race ./...` to confirm the `test-race` BuildFlow step passes
 7. Re-run `govalid-generate` (or `buildflow -s govalid-generate`) to confirm the step passes
 8. Add a bidirectional sync check to `TestTemplGeneratedInSync` (generated imports not in source)
-9. Add a `TestEncodingJSONVersion` guard test: all `.templ` files must import `encoding/json/v2`
-10. Audit ALL `*_templ.go` files for json v1 vs v2 drift (not just breadcrumbs)
+9. Add a `TestEncodingJSONVersion` guard test: all `.templ` files must import `encoding/json/v2` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+10. Audit ALL `*_templ.go` files for json v1 vs v2 drift (not just breadcrumbs) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Medium Priority — Hardening
 
@@ -181,8 +181,8 @@ Nothing catastrophic. No data loss, no broken state, no irreversible damage.
 12. Consider a `.gitattributes` merge strategy for `.golangci.yml` to prevent silent overwrites
 13. Add a visualtest-specific compile guard to CI (currently only govalid-generate catches it)
 14. ~~Document the doc.go `:=` bug pattern in AGENTS.md visualtest section~~ done — AGENTS.md
-15. Review ALL commits from `102d69f` onward for other latent regressions
-16. Check if `visualtest/go.mod` was inadvertently modified by `go test` during this session
+15. Review ALL commits from `102d69f` onward for other latent regressions **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+16. Check if `visualtest/go.mod` was inadvertently modified by `go test` during this session **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 17. Add `go test -race` to the pre-commit hook (or a fast subset)
 18. ~~Consider committing `.golangci.yml` with a checksum guard file~~ **Won't implement — guard exists.**
 19. Run the full visual regression suite (`nix run .#visual`) to confirm no visual regressions
@@ -210,24 +210,24 @@ Nothing catastrophic. No data loss, no broken state, no irreversible damage.
 ### Documentation
 
 34. ~~Update AGENTS.md with this session's findings (6th regression, doc.go reintroduction)~~ done — AGENTS.md
-35. Document the `encoding/json` v1/v2 split decision in an ADR
-36. Update `docs/visual-testing.md` with the `:=` shadowing gotcha
+35. Document the `encoding/json` v1/v2 split decision in an ADR **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+36. Update `docs/visual-testing.md` with the `:=` shadowing gotcha **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 37. ~~Add a "known recurring regressions" section to AGENTS.md with prevention checklist~~ done — AGENTS.md
 38. ~~Update TODO_LIST.md with the BuildFlow daemon fix task~~ done — TODO LIST.md
-39. Review and update all status reports from 2026-07-28 onward for accuracy
+39. Review and update all status reports from 2026-07-28 onward for accuracy **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 40. Create a runbook for "BuildFlow test-race failed" common failures
 
 ### Code Quality
 
-41. Audit all `sync.Once` usage in the codebase for similar shadowing risks
+41. Audit all `sync.Once` usage in the codebase for similar shadowing risks **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 42. Check if any other package-level vars have `:=` shadowing bugs
 43. Review the `encoding/json/v2` migration completeness across all packages
-44. Run `nix flake check` to verify flake-level integrity
-45. Audit all pre-commit hooks for coverage gaps
+44. Run `nix flake check` to verify flake-level integrity **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+45. Audit all pre-commit hooks for coverage gaps **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 46. ~~Consider adding `gocritic`'s shadowcheck if available~~ done (docs-health pass 2026-09-08)
 47. ~~Review import ordering consistency across all `_templ.go` files~~ done (docs-health pass 2026-09-08)
 48. ~~Check if the `cmd/tc/_sources/navigation/breadcrumbs.templ` copy also needs json v2 migration~~ done (docs-health pass 2026-09-08)
-49. Audit the `.gitignore` BuildFlow `*_templ.go` interaction (documented gotcha)
+49. Audit the `.gitignore` BuildFlow `*_templ.go` interaction (documented gotcha) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 50. Review whether `govalid-generate` should be in the pre-commit hook vs CI-only
 
 ---

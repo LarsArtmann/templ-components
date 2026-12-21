@@ -259,7 +259,7 @@ test ✓ lint ✓ (0 issues each) — CI should be green.
 **Watch CI (now unblocked)**
 11. ~~Confirm master CI + Website + Tidy Probe workflows are green after the~~ done — ci green 09-08
 ~~go.sum refresh commit (first real exercise of tidy-probe).~~
-12. Run `scripts/ci-repro.sh --tidy --lint` now that tags propagate —
+12. Run `scripts/ci-repro.sh --tidy --lint` now that tags propagate — **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 should pass end-to-end for the first time this cycle.
 
 **Docs debt from this session**
@@ -279,20 +279,20 @@ slot — wins the cqrs-htmx adoption.
 20. ~~TODO #156b: `Minimal` head-content support — wins nsfw-classifier.~~ done — Minimal SEO N10
 21. TODO #157: Calendar month-nav as a Wire candidate (design first).
 22. TODO #155: SimpleNav links as next transport-symmetric Wire candidate.
-23. FilterDropdown DebounceMS parity (change events rarely need it —
+23. FilterDropdown DebounceMS parity (change events rarely need it — **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 decide and document rather than leave asymmetric).
 
 **Library polish**
-24. `FilterInput`: verify the `pe-8` padding is actually needed (webkit's
+24. `FilterInput`: verify the `pe-8` padding is actually needed (webkit's **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 native search-clear button) — if the button is inconsistently rendered
 across browsers, either normalize or drop the padding.
 25. DirtyGuard: an optional `data-tc-dirty-guard-clear` programmatic clear
 hook for auto-submit forms (FilterInput keeps the form dirty today).
 26. Wizard: consider extracting the region/step fragment pattern into a
 tiny helper after the second real consumer proves the shape.
-27. `wire.Action` Selector+Target mutual-exclusion lint/test (setting both
+27. `wire.Action` Selector+Target mutual-exclusion lint/test (setting both **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 is currently silently dialect-split — document or warn).
-28. Add `-fuzz` time-boxed campaigns to the pre-release checklist.
+28. Add `-fuzz` time-boxed campaigns to the pre-release checklist. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 29. Demo: `noStore` + rate-limit middleware for the demo endpoints (they
 currently only cap body size).
 30. Fix pre-existing gopls findings in `examples/demo/main.go`
@@ -301,11 +301,11 @@ prioritized.
 
 **Process/tooling**
 31. Release pre-flight script (see e-53) — biggest process win.
-32. GOCACHE disk monitor or relocation (98% full right now).
+32. GOCACHE disk monitor or relocation (98% full right now). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 33. Consider BuildFlow pause mechanism around releases (see e-56).
-34. Extend `TestDocsCountDrift` to FEATURES.md per-package rows (only
+34. Extend `TestDocsCountDrift` to FEATURES.md per-package rows (only **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 headings are guarded today).
-35. Wire benchmark into CI as a (soft) regression signal or a recorded
+35. Wire benchmark into CI as a (soft) regression signal or a recorded **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 baseline.
 36. Skill (SKILL.md): add the new components to the "By use case" table
 rows (search/filter, wizard, dirty-guard) — catalogue tables only list

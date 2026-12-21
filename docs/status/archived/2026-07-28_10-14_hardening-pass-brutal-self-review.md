@@ -167,13 +167,13 @@ The prior session's report flagged d.6: "The `.envrc` removal from `.gitignore` 
 ### Critical (process / CI)
 
 1. **Commit your own work with real messages.** 6-session pattern. Run `git commit` yourself.
-2. **Run `nix run .#verify` as the done-check** — not `go test ./...`. Every session.
+2. **Run `nix run .#verify` as the done-check** — not `go test ./...`. Every session. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 3. **Run `go test -race ./...`** — I never did. Thread-safety bugs may hide.
 4. **Investigate the daemon-revert mechanism** — `git reflog`, daemon logs. What command re-introduces stale `.golangci.yml`?
 5. **Human-eyeball the 4 overlay goldens** (dropdown light/dark, popover, contextmenu) — AI cannot read PNGs.
 6. **Add `TestGitignoreDoesNotIgnoreTrackedEnvrc`** — assert `.gitignore` doesn't re-ignore the tracked `.envrc`. (The split-brain is back.)
-7. **Write an `amend` commit with a real message** for the `.golangci.yml` + `doc.go` fixes — they're hidden behind daemon garbage.
-8. **Push** (after user approval) — origin is 25+ commits behind.
+7. **Write an `amend` commit with a real message** for the `.golangci.yml` + `doc.go` fixes — they're hidden behind daemon garbage. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+8. **Push** (after user approval) — origin is 25+ commits behind. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Prevention Guards (harden what we built)
 
@@ -209,7 +209,7 @@ The prior session's report flagged d.6: "The `.envrc` removal from `.gitignore` 
 ### Harness Improvements
 
 31. ~~**Calibrate `MaxMismatch` for overlays empirically** — run 10×, set at p99. Currently a guess (0.02).~~ done — navigation/golden test.go
-32. **Add `WaitForSelector` timeout configurability** — some components may need longer.
+32. **Add `WaitForSelector` timeout configurability** — some components may need longer. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 33. ~~**Add viewport presets** (iPhone SE, iPad, desktop) — item from ROADMAP v2.0.~~ done — visualtest/render.go
 34. **Support multiple children in `withChildren` helper** — currently single-child only.
 35. **Add `StateActive`** — capture `:active` paint (mousedown-held). Currently only hover/focus/click/context.
@@ -232,7 +232,7 @@ The prior session's report flagged d.6: "The `.envrc` removal from `.gitignore` 
 ### Polish
 
 45. ~~**Create a `docs/testing-guide.md`** — golden files, visual tests, compliance scanners, drift guards in one place.~~ done — docs/testing-guide.md
-46. **Add a CI badge for visual regression** — README.
+46. **Add a CI badge for visual regression** — README. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 47. ~~**Add `--race` to the visual test runner** — chromedp is concurrent.~~ done — visualtest/harness.go
 48. ~~**Plan a v1.3.0 release** with the hardened test infrastructure.~~ done — CHANGELOG v1.3.0
 49. ~~**Add a `nix run .#css` app** for recompiling demo CSS (item 37 from prior report).~~ done — flake.nix

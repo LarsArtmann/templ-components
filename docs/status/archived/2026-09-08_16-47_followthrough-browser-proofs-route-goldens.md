@@ -172,7 +172,7 @@ test. Freeze demo-data times; keep one live PolledRegion only.
 8. MobileMenu OPEN-state golden (StateClick on hamburger)
 9. recipes/dashboard at 375px mobile golden (the historic collapse page)
 ~~10. Dark variants: carousel-next, forms route, users route, index fold~~ done — route dark variants shipped (TODO_LIST #194 struck done)
-11. ContextMenu open RTL golden (dropdown/drawer covered)
+11. ContextMenu open RTL golden (dropdown/drawer covered) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 12. Combobox keyboard-nav e2e (arrow keys + Enter selection — JS string-pinned only)
 13. Tooltip Escape-dismiss browser proof (`data-tc-tooltip-dismissed`)
 14. Carousel RTL keyboard-direction e2e (ArrowLeft=next in RTL — string-pinned)
@@ -181,7 +181,7 @@ test. Freeze demo-data times; keep one live PolledRegion only.
 ~~17. Restructure [Unreleased]: TWO "### Added" sections exist — merge into one~~ done — releases shipped with unified sections (CHANGELOG v1.16.0+)
 ~~18. FormLayoutInline: document the added wrapper div as a selector-affecting change in release notes~~ done — CHANGELOG documents FormLayoutInline wrapper change
 ~~19. Audit FilterDropdown/FilterInput inside Inline forms (no FormFieldWrapper → no grouping; mixed row widths in demo)~~ done — visualtest/form_inline_width_e2e_test.go browser-proofs inline
-20. Container-aware Inline forms: group div has no @container variants — audit
+20. Container-aware Inline forms: group div has no @container variants — audit **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 21. Extract shared EnsureID-normalization helper (golden + prerender tests)
 ~~22. SKILL.md refresh: component count, htmx 9, route goldens, e2e suites, new harness options~~ done — SKILL.md actively maintained (2026-09-17 resolution)
 23. docs/visual-testing.md: document routes/, sweeps, ClickSelector/WaitExpr, e2e files
@@ -195,20 +195,20 @@ test. Freeze demo-data times; keep one live PolledRegion only.
 31. #128 upstream-watch real workflow_dispatch after push
 ~~32. #146 fold nixpkgs-go at next deliberate flake update~~ done — nixpkgs bumped (2026-09-17 resolution, #146)
 ~~33. Session-2 §f #38: worked example in external-dependency-bumps.md after first real bump~~ done — docs/external-dependency-bumps.md exists
-34. Session-2 §f #39: ci-repro --visual note in PR template
-35. Session-2 §f #40/#41: Calendar + SimpleNav Wire candidacy surveys (D3 rule)
-36. #152-ADR (now #178): typed interval/intersect triggers — ADR draft
+34. Session-2 §f #39: ci-repro --visual note in PR template **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+35. Session-2 §f #40/#41: Calendar + SimpleNav Wire candidacy surveys (D3 rule) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+36. #152-ADR (now #178): typed interval/intersect triggers — ADR draft **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 37. Route goldens: monitor repo-size impact of 8 full-page PNGs; consider fold-height caps
 38. Route-golden MaxMismatch audit after first CI run (full-page AA drift vs default 0.1%)
 ~~39. Add per-route dark sweep once dark toggle verified stable in CI chromium~~ done — dark variants for all swept routes (TODO_LIST #194)
-40. prerender parity: add /users?sort=... query variants
+40. prerender parity: add /users?sort=... query variants **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 41. upstream-watch: watch nixpkgs-chromium input (golden-drift early warning)
-42. waitExprAction reuse: Tabs/Accordion scroll-settle cases
+42. waitExprAction reuse: Tabs/Accordion scroll-settle cases **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 43. Guard the routes/ goldens against demo CSS staleness (route server embeds app.css — CSS recompile → regenerate routes too)
 44. AGENTS.md: add branch-check-at-start + trash-on-this-machine notes (e.2/e.4)
 ~~45. `nix run .#lint-file <path>` app for the lint-per-file reflex (e.3)~~ done — flake.nix #lint app
 ~~46. TestSkillComponentCount: consider making it fail (not log) once SKILL.md refreshed~~ done — TestDocsCountDrift enforces counts (utils/docs_count_test.go)
-47. e2e: PolledRegion with REAL endpoint swap (not SwapNone) once demo stats endpoint is deterministic
+47. e2e: PolledRegion with REAL endpoint swap (not SwapNone) once demo stats endpoint is deterministic **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 48. Wire Forms pack: add Inline-layout case (grouping regression at browser level)
 ~~49. CHANGELOG: mention StateFocus focusin fix in the visualtest entry (currently only in Added prose)~~ done — CHANGELOG documents focusin StateFocus fix (v1.16.0)
 ~~50. Session retrospective: this file's d/e items → harvest into TODO_LIST at next session start~~ done — TODO_LIST harvest sections carry f<nn> citations
