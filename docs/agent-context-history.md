@@ -664,3 +664,25 @@ not merge.
   and no commit was made; prefixing the pinned golangci-lint 2.15.0 store path to `PATH`
   ran the same BuildFlow hook in 52 s. Outside that path the host lint is 2.16.0 and the
   hook stops at the version-skew guard.
+
+- **A struck TODO row keeps its strike in the Task cell, and it is purged before it is
+  committed.** 203 rows carried the strike in the id cell, in several cells, or across a pipe
+  (dprint re-wraps a whole-line strike into per-cell partials); `docs-gates cadence` names
+  each one, and it counts an escaped `\|` as a cell boundary, so such a row needs wording or
+  `&#124;`. The purge pre-flight then refused the entry while 90 open report items were held
+  only by a token coincidence with the struck rows: route them first (to the weekly residue row
+  or to the report's own row), apply, and re-run `freshness --audit-all`, which found 61 more
+  once the rows were gone.
+- **Format before the first commit, and never format everything.** The hook's
+  `dprint-format:detect` refused a 103-file change with `exit status 20`. Run `dprint check`
+  on the changed files first. `dprint fmt` with an EMPTY file list formats the whole
+  repository (106 files here, 3 outside the change set), so assert the list is non-empty, and
+  give it relative paths: absolute ones answer "No files found".
+- **dprint deletes everything after a table row's closing pipe.** An arrow appended as
+  `| Low | S | Cleanup | **→ routed … row**` survived no format pass: 38 arrows vanished that
+  way and the audit noticed only some of them. A table-row arrow goes inside a cell (the last
+  cell is also safe next to a quoted title); re-run the audit after every format pass.
+- **A purge entry can shadow a count a guard reads first.** `TestDocsCountDrift` takes the
+  first `N groups at t=1` in `CHANGELOG.md`; a purged row's sentence with an old count sat
+  above the current baseline line and failed the guard. The purge lead entry names the one
+  reworded sentence.
