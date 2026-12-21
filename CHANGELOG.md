@@ -30,6 +30,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   at its row, and the items finished in the same session are struck there with
   their evidence. The lessons of the backlog purge live in
   `docs/agent-context-history.md`.
+- **The five status reports of 2026-12-01 are archived.** They turned 21
+  days old the day after the routing pass, the age at which the cadence gate
+  fails; every open item already named its TODO row (653 to 657), so each
+  report moved with a banner and a manifest row. Ten reports stay live.
 
 ### Fixed
 

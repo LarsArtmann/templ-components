@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-21 by the cadence ritual (routing pass, nothing re-verified).
+> Every unstruck table row and numbered item of this report carries a routed arrow to TODO_LIST.md
+> row 657 ("Harvested 2026-12-21", the "2026-12-01 16-17 Status: four open issues fixed in the working tree, uncommitted — 2026" row); items the report struck itself keep their
+> verdict, and nothing else was re-verified. Triage that row once, then strike it.
+
 # Status: four open issues fixed in the working tree, uncommitted — 2026-12-01 16:17
 
 **Scope line.** One session, branch `integrate/open-work`, HEAD `04c16eca`. The
