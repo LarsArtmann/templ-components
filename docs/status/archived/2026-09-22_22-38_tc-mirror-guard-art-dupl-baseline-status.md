@@ -117,7 +117,7 @@
 ~~17. Re-record per-threshold counts (-t 5/7/8) for ADR-0009 consequences; mark historical table as such.~~ done — TODO #291 struck (counts + re-record ritual)
 ~~18. Add "run `art-dupl check` before claiming dedup done" to `docs/plan-authoring-checklist.md`.~~ done — plan-authoring-checklist step 5 (#291)
 ~~19. Baseline-regeneration ritual documented (update ADR table first, then re-baseline) — link from release checklist.~~ done — TODO #291 struck; ADR re-record ritual
-20. Verify baseline determinism: two consecutive `check` runs produce identical results.
+20. Verify baseline determinism: two consecutive `check` runs produce identical results. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 21. File upstream issue on art-dupl (own repo): truncated/piped output lost ~19 of 39 groups in one capture; investigate flush/summary-line reliability.
 
 **Verification debt**

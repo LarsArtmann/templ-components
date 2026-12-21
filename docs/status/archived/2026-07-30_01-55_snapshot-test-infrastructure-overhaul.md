@@ -248,7 +248,7 @@ Only ran `golangci-lint` on `internal/golden/...`. Did NOT lint the new `golden_
 32. ~~Remove redundant substring tests where golden coverage is strictly more comprehensive~~ **Won't implement — policy documented.**
 33. ~~Keep substring tests only for targeted invariant checks (aria attributes, specific structural assertions)~~ done — AGENTS.md
 34. ~~Add a `TESTING.md` doc explaining the three-tier strategy with examples~~ done — docs/testing-guide.md
-35. Benchmark the normalization + diff pipeline on the largest golden file
+35. Benchmark the normalization + diff pipeline on the largest golden file **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 36. Consider using `htmlparse`/`golang.org/x/net/html` for structural normalization instead of regex
 37. Add fuzz test for `normalizeIDs` (random ID-like strings should not crash)
 38. Add fuzz test for `normalizeClasses` (malformed class attributes) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**

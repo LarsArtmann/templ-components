@@ -196,7 +196,7 @@ There should be a single source of truth (e.g., a file listing modules, or a
 18. Refactor all scripts to source `modules.sh` instead of hardcoding lists
 19. Add a CI step: "verify module count matches go.work `use` directives" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 20. ~~Consider extracting `htmx/` as a sub-module too (same pattern, same benefits)~~ done (htmx/go.mod exists)
-21. Consider a `go.work` CI check that verifies all `use` directives have corresponding go.mod
+21. Consider a `go.work` CI check that verifies all `use` directives have corresponding go.mod **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Testing
 

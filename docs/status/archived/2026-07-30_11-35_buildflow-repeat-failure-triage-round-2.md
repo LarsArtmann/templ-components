@@ -156,7 +156,7 @@ about the actual fixes (shadow bug, disabled linter removal, import sync). `git 
 
 ### Critical (root cause fixes)
 
-1. Fix BuildFlow daemon to generate commit messages from `git diff --stat` (repo: `larsartmann/buildflow`)
+1. Fix BuildFlow daemon to generate commit messages from `git diff --stat` (repo: `larsartmann/buildflow`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 2. Fix BuildFlow daemon to run `go test ./...` before committing (currently 60s budget, no tests)
 3. Fix BuildFlow daemon to increase budget beyond 60s for `go test ./...`
 4. ~~Add a `TestDocGoShadowGuard` test that asserts `visualtest/doc.go` line 76 uses `=` not `:=`~~ **Won't implement — nolint fix.**
@@ -220,7 +220,7 @@ about the actual fixes (shadow bug, disabled linter removal, import sync). `git 
 
 ### Process improvements
 
-41. Add a `make verify` / `nix run .#verify` step to the daemon's pre-commit (if possible)
+41. Add a `make verify` / `nix run .#verify` step to the daemon's pre-commit (if possible) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 42. Consider a Git hook that rejects commits with "Unknown Author" or generic messages
 43. Add a `CONTRIBUTING.md` section on the daemon commit loop and how to break it **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 44. Tag the BuildFlow issue in `larsartmann/buildflow` with all 7 regression incidents
@@ -228,7 +228,7 @@ about the actual fixes (shadow bug, disabled linter removal, import sync). `git 
 
 ### Nice-to-have
 
-46. Add `git config commit.template` with a structured message format for this repo
+46. Add `git config commit.template` with a structured message format for this repo **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 47. Add a `.git-blame-ignore-revs` file to hide pure-formatting daemon commits from blame **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 48. Add a CI badge for `test-race` specifically (separate from general test status)
 49. Consider a `renovate.json` or Dependabot config for templ version pin management

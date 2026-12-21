@@ -167,14 +167,14 @@ A generated file had an uncommitted change (json v2 → v1 regeneration) that I 
 
 ### Future-Proofing
 
-43. **Plan the Go 1.27 migration** — when json v2 is stable, remove GOEXPERIMENT everywhere
+43. **Plan the Go 1.27 migration** — when json v2 is stable, remove GOEXPERIMENT everywhere **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 44. **Consider vendoring a `.envrc` template for consumers** — they'll hit the same issue
 45. **Add a `doctor` check to BuildFlow** — `buildflow doctor` should detect missing GOEXPERIMENT **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 46. **Create a `Makefile`-equivalent in `flake.nix`** — `nix run .#buildflow` that wraps buildflow with correct env
 47. **Add GOEXPERIMENT to `go.toolchain` directives** — if Go supports it in `go.mod` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 48. **Review whether `encoding/json/v2` is worth the cost** — 1 package uses it; 5 packages fail without the flag; the entire dev experience depends on an experiment flag
 49. ~~**Document the decision: keep json v2 or revert to v1** — ADR with tradeoffs~~ **Won't implement — kept jsonv2.**
-50. **Celebrate that the root cause was found in <5 minutes** — the fix took longer than the diagnosis
+50. **Celebrate that the root cause was found in <5 minutes** — the fix took longer than the diagnosis **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ---
 

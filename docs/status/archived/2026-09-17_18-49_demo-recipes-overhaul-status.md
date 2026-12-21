@@ -142,7 +142,7 @@ Priority-tagged: 🔴 high, 🟡 medium, 🟢 nice-to-have. (Brainstorm per the 
 43. 🟢 Dashboard: add a second chart series (dashed comparison) to exercise multi-series legend rendering.
 44. 🟢 Explore `Sparkline`-in-`StatCard` composition for a richer dashboard. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 45. 🟢 Login demo: wire the OAuth buttons to a mock endpoint instead of `href="#"` (or explicitly document them as placeholder chrome).
-46. 🟢 Add a `DisableGuard`/DirtyGuard showcase to the settings forms (documented features, unused on recipes pages).
+46. 🟢 Add a `DisableGuard`/DirtyGuard showcase to the settings forms (documented features, unused on recipes pages). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 47. 🟢 Consider route goldens at a second width (e.g. 768px) to catch tablet-layout regressions.
 48. 🟢 Audit the four pages with the vision-review-agent (`scripts/vision-review-goldens.sh`) as a first-pass design QA.
 49. 🟢 Next demo section using recipes (e.g. a checkout or onboarding flow) to grow the recipe catalogue per the library's stated direction. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**

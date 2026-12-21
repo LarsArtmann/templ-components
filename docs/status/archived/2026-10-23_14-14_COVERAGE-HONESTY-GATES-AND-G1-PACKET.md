@@ -250,7 +250,7 @@ validation).
    floor when actual > floor + 5.
 3. Add `--json` output to `coverage-library.sh` for CI summaries. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-23 14-14 Status — coverage honesty, gate wiring, G1 packet refresh (2026-10-23 " row**
 4. Write the measurement to a tracked artifact (`reports/`) and reference it
-   from the CHANGELOG/TODO claims.
+   from the CHANGELOG/TODO claims. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-23 14-14 Status — coverage honesty, gate wiring, G1 packet refresh (2026-10-23 " row**
 5. Add a negative test: fake a 90 % profile, assert `--gate 94` exits 1.
 6. Add an unreadable-file scanner test (skip under root) to cover the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-23 14-14 Status — coverage honesty, gate wiring, G1 packet refresh (2026-10-23 " row**
    read-error branch.

@@ -163,7 +163,7 @@ I read that lesson. I then repeated the mistake. I rationalized: "today is 2026-
 
 ### Medium — BuildFlow / process (systemic)
 
-33. **Fix BuildFlow auto-commit messages** (`larsartmann/buildflow`) — 5+ sessions document this.
+33. **Fix BuildFlow auto-commit messages** (`larsartmann/buildflow`) — 5+ sessions document this. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 34. **Add lint verification to BuildFlow pre-commit** — it committed a `.golangci.yml` with 71 findings. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 35. **Consider a `docs-health` exception to "never commit"** — or disable the daemon during docs-health sessions. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 36. **Run `nix run .#visual`** — skipped 2 sessions; low risk but unverified. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**

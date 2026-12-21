@@ -149,7 +149,7 @@
 34. Bundle-diff report tool on pin bump (extract event names, diff vs runtime-facts doc)
 35. Audit writeup / blog post ("string tests vs counterparty tests")
 36. ~~Track upstream Datastar changelog for new `datastar-fetch` lifecycle types~~ done — .github/workflows/upstream-watch.yml
-37. Typed indicator-signal constants (collision prevention)
+37. Typed indicator-signal constants (collision prevention) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 38. `EnsureID` default for LiveRegion root (stable patch target) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 39. ~~Fuzz `actionExpr` escaping (backslash-quote sequences)~~ done — datastar/fuzz test.go
 40. CSP test for `<link rel=preconnect>` crossorigin sanity

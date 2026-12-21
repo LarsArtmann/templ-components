@@ -132,7 +132,7 @@ is complete with in-session verification (not just "wrote code, assume it works"
 **Library substance (ROADMAP fuel)**
 25. ~~`charts/` visual goldens (LineChart/PieChart/DonutChart/AreaChart have HTML goldens; pixel coverage for dark-mode strokes is thin).~~ done — visualtest/testdata/charts
 26. ~~Interaction-state (hover/focus) goldens for Dropdown/Popover/ContextMenu top-layer positioning — complements #80's static check.~~ done — overlay open state captures
-27. RTL visual goldens for the new components (Eyebrow/Scrollback are direction-agnostic, but PolledRegion/DataTable have RTL variants untested in pixels).
+27. RTL visual goldens for the new components (Eyebrow/Scrollback are direction-agnostic, but PolledRegion/DataTable have RTL variants untested in pixels). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 28. ~~`datastar.SSEErrorHandling` — a real chromedp test that dispatches a synthetic `datastar-fetch` event and asserts announcer textContent + toast DOM (the JS paths are only string-pinned today).~~ done — visualtest synthetic datastar
 29. ~~Same for `aria-busy` clearer script: dispatch `datastar-patch-elements` in chromedp and assert `removeAttribute` ran.~~ done — visualtest synthetic datastar
 30. LiveRegion: consider `aria-busy` interplay with `RetryAlways` reconnect cycles (busy re-assert on retry?) — design question.

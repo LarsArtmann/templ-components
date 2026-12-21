@@ -76,11 +76,11 @@
 4. [C] Decide golden typography: accept Inter/DejaVu deterministic fallbacks or vendor real font files (g/2).
 
 **Pipeline hardening**
-5. [N] Pin tailwindcss version in demo Dockerfile CSS stage (split-brain fix, e/1).
+5. [N] Pin tailwindcss version in demo Dockerfile CSS stage (split-brain fix, e/1). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 6. [N] Add demo `docker build` validation to PR-triggered Website runs (e/2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 7. [N] Add post-deploy `/health` smoke assertion to the deploy job (e/3).
 8. [N] Reference `scripts/verify-local.sh` in AGENTS.md Build & Test Commands (e/4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
-9. [N] Decide pnpm 11.x float policy in Docker (accept or exact-pin, e/5).
+9. [N] Decide pnpm 11.x float policy in Docker (accept or exact-pin, e/5). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 10. [N] Replace `gh run list --limit 1` watch pattern with `--commit <sha>` to kill the race (d/4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 11. [N] Consider a weekly scheduled workflow that builds the demo Dockerfile (base-image drift: `node:22-slim`, `golang:1.26` are moving tags).
 12. [N] Consider a scheduled dependency-audit run for the Docker CSS stage (tailwind/pnpm minor drift alerts).

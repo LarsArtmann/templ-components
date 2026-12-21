@@ -168,7 +168,7 @@ The prior session's report flagged d.6: "The `.envrc` removal from `.gitignore` 
 
 1. **Commit your own work with real messages.** 6-session pattern. Run `git commit` yourself.
 2. **Run `nix run .#verify` as the done-check** — not `go test ./...`. Every session. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
-3. **Run `go test -race ./...`** — I never did. Thread-safety bugs may hide.
+3. **Run `go test -race ./...`** — I never did. Thread-safety bugs may hide. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 4. **Investigate the daemon-revert mechanism** — `git reflog`, daemon logs. What command re-introduces stale `.golangci.yml`?
 5. **Human-eyeball the 4 overlay goldens** (dropdown light/dark, popover, contextmenu) — AI cannot read PNGs.
 6. **Add `TestGitignoreDoesNotIgnoreTrackedEnvrc`** — assert `.gitignore` doesn't re-ignore the tracked `.envrc`. (The split-brain is back.)
@@ -225,7 +225,7 @@ The prior session's report flagged d.6: "The `.envrc` removal from `.gitignore` 
 ### Component Quality
 
 41. ~~**Audit `map[X]string` lookup maps for CSS completeness** — the `bg-amber-50` root cause may have siblings.~~ done — TestTailwindGoSourceScanning
-42. **Verify the 4 remaining container-query exemptions quarterly** — I verified them once; they rot.
+42. **Verify the 4 remaining container-query exemptions quarterly** — I verified them once; they rot. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 43. ~~**Add `ContainerWidthIsValid` test for `ContainerWidthXL`** — was Go-only.~~ done — layout/container test.go
 44. **Pin the Chromium version in `flake.nix`** — visual test reproducibility (currently whatever nixpkgs provides).
 

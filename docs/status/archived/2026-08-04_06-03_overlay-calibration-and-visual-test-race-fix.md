@@ -262,7 +262,7 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 
 19. **#28 — `awesome-templ` PR submission** → TODO_LIST #28 (blocked).
 20. **#29 — `templ.guide` listing submission** → TODO_LIST #29 (blocked).
-21. **#93 — BuildFlow daemon honest commit messages** → TODO_LIST #93 (blocked).
+21. **#93 — BuildFlow daemon honest commit messages** → TODO_LIST #93 (blocked). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 22. **#33 — `Validate() error` methods** → TODO_LIST #33 (deferred). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 23. **#34 — Move test helpers to `internal/testutil/`** → TODO_LIST #34 (deferred).
 24. **#35 — Flip defaults** → TODO_LIST #35 (v2.0). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
@@ -274,14 +274,14 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 30. **Document the `@starting-style` transition timing in CSS** ← open (nice-to-have).
 31. **Consider `chromedp.WaitReady` vs `chromedp.WaitVisible`** ← open. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 32. **Add transition-duration constants to `display/shared.go`** → ROADMAP.
-33. **Profile the visual test suite** ← open (nice-to-have).
+33. **Profile the visual test suite** ← open (nice-to-have). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 34. **Add a `nix run .#visual-diff` app** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 35. **Consider Playwright as an alternative to chromedp** **Won't implement** — chromedp works well; migration cost far exceeds benefit.
 36. **Add visual regression for RTL layouts** ← partially done (RTL goldens exist for some components); expanding → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 37. **Add visual regression for responsive breakpoints** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 38. **Standardize `MaxMismatch` across all visual tests** ← open (audit).
 39. **Add a `visualtest.Benchmark` helper** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
-40. **Document the Chromium pinning strategy** ← open (nice-to-have).
+40. **Document the Chromium pinning strategy** ← open (nice-to-have). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 41. **Consider container queries for the visual test viewport** → ROADMAP.
 42. **Add a `tc visual` CLI subcommand** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 43. **Investigate flaky `unhandled node event` log messages** ← open (harmless noise). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**

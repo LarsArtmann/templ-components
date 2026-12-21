@@ -162,7 +162,7 @@
 26. ~~**Review and update `ROADMAP.md`** — verify v1.8.1 features are reflected.~~ done (docs-health pass 2026-09-08)
 27. ~~**Review and update `FEATURES.md`** — verify BarChart/SidebarNav enhancements are documented.~~ done (docs-health pass 2026-09-08)
 28. **Add ADR for two-phase `waitAnimationSettled`** — architectural decision worth recording.
-29. **Add ADR for hard visual CI gate** — records the decision to fail on skip.
+29. **Add ADR for hard visual CI gate** — records the decision to fail on skip. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### Testing improvements
 

@@ -123,7 +123,7 @@ Net: zero fucked-up state survived in the repo; cost was ~10 wasted tool rounds,
 31. **#198/#199** kanban LSP-warning triage + gopls stale-diagnostics writeup. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 32. **#200** Datastar innerHTML-no-scripts fact into datastar doc.go. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 33. **#201** ci-repro changelog-guard parity. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
-34. **#202** visualtest `.fail/` disk hygiene.
+34. **#202** visualtest `.fail/` disk hygiene. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 35. BuildFlow upstream sprint: #93/#107/#108/#124/#125/#126 in one push (#40 of the 100-idea review).
 36. `*.out.css` skip-list upstream in BuildFlow's tailwind-build provider (now proven twice).
 

@@ -85,7 +85,7 @@ Net assessment: zero fucked-up state survived the session; cost was ~12 wasted t
 13. ~~Clock injection for RelativeTime boundary tests (#46)~~ done (DONE 2026-09-13 wave2 - RelativeTime Now field for deterministic tests)
 14. ~~Fuzz `wire.Action.Attributes` + `DecodeForm` with adversarial inputs (#48)~~ done (DONE 2026-09-13 wave2 (M06 - FuzzDecodeForm 1.5M execs))
 15. Property tests for chart_geometry invariants (#47)
-16. Keyboard-only e2e sweep across all interactive components (#43)
+16. Keyboard-only e2e sweep across all interactive components (#43) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 17. ~~aria-live announcement assertions (#44)~~ done (DONE 2026-09-14 wave2 (F055 - TestAriaLivePoliteness bans assertive))
 18. Firefox visual lane for popover/field-sizing/base-select divergence (#49)
 19. 10k-row LazyRows stress test (#50) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
@@ -99,7 +99,7 @@ Net assessment: zero fucked-up state survived the session; cost was ~12 wasted t
 25. Convention linter (go/analysis): BaseProps embed, IsValid, typed map keys (#34) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 26. Zero-runtime-panics scanner test (#1)
 27. Class-override contract: pinning tests per component (#2)
-28. Version-support policy doc (#3) + invariants page (#4)
+28. Version-support policy doc (#3) + invariants page (#4) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 29. `nix run .#e2e` flake app (#35) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 30. Cache templ generate in CI (#36) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 31. Renovate for Actions pins + flake.lock (#38)

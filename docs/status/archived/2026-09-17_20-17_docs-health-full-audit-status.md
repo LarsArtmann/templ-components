@@ -136,7 +136,7 @@ verified).
 46. ROADMAP "Visual test coverage expansion" line should eventually list the pending-state captures once #248 lands (kept at the guarded 133 today).
 47. The 17:40 HTML dashboard is now doubly superseded (18-09 pointer + ROADMAP section) — candidate for a one-line header pointer inside the HTML itself.
 48. `docs/planning/2026-09-17_18-20_ERRORPAGE-VISUAL-PARITY-PARETO-PLAN.md` is fresh and unexecuted — its §f25 HARVEST step can be skipped: this pass already routed its M01/M02/M03/M06–M10 heads into #236/#246.
-49. When #236 lands: re-check errorpage demo section axe-cleanliness (source report f38) + the #264 security re-audit in the same edit.
+49. When #236 lands: re-check errorpage demo section axe-cleanliness (source report f38) + the #264 security re-audit in the same edit. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 50. Standing: keep `[Unreleased]` warm per commit — this pass added one Fixed entry; the next feature commit owes the next one. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF

@@ -93,7 +93,7 @@ This session continued work from a prior session that: dropped 5 stale git stash
 9. ~~**Add Dependabot config** (`.github/dependabot.yml`) for automated dependency alerts~~ done — github dependabot alerts
 10. **Add `CODEOWNERS` file** for review requirements **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 11. **Enable branch protection rules** on `master` (require CI pass, require review) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
-12. **Add security policy** (`SECURITY.md`)
+12. **Add security policy** (`SECURITY.md`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 13. **Pin `golangci-lint` version** in CI instead of `@latest` (reproducibility)
 14. **Add `go mod verify` step** to CI **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 15. **Add `govulncheck` step** to CI

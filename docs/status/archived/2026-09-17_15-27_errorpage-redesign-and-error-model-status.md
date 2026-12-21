@@ -102,7 +102,7 @@ _Brainstorm, not commitment — ROADMAP/TODO_LIST fuel. ★ = do soon._
 19. Coverage push: errorpage 71.5% → 75%+ (chips guards, fmt branch). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 20. Document `Code` open-enum policy (no IsValid by design?). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 21. Website docs page for errorpage package (none found). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
-22. Check `docs/recipes/server-rendered-htmx-error-feedback.md` for stale visuals references.
+22. Check `docs/recipes/server-rendered-htmx-error-feedback.md` for stale visuals references. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 23. Grep for leftover "Wix-style"/old-design phrasing anywhere.
 24. JSON `errorResponse` ↔ chips data parity guard.
 
@@ -139,8 +139,8 @@ _Brainstorm, not commitment — ROADMAP/TODO_LIST fuel. ★ = do soon._
 46. `ErrorPageProps.Validate()` could warn (not error) when StatusCode set without Title.
 47. Golden-file diff tooling: LCS line numbers already exist — expose in `-update` output summary.
 48. Demo: live error-page playground (pick family/status, render page). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
-49. Consider printing rendered-props table into errorpage package doc.go.
-50. Retire `errBlankNonRejection` alias indirection if still accurate (naming hygiene check).
+49. Consider printing rendered-props table into errorpage package doc.go. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+50. Retire `errBlankNonRejection` alias indirection if still accurate (naming hygiene check). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 ## g) Questions I cannot figure out myself
 

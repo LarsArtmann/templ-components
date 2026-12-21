@@ -85,7 +85,7 @@
 16. File CV issue: `TestSSEWire_DomainEventTriggersBroadcast` flake (SSE broadcast timing under parallel load)
 17. ~~Evaluate remaining raw buttons on A.Team (Validate) and ATS (Refresh/NewAnalysis — ruling-blocked) for `display.Button` swaps when surfaces reopen~~ **Won't implement — ats ruled do not invest.**
 18. Evaluate `stat-updated` SSE scalar → server-driven RelativeTime fragment (bigger refactor; needs SSE contract change)
-19. Add pipeline equivalence goldens (currently only ATS has one — the swaps had no golden safety net)
+19. Add pipeline equivalence goldens (currently only ATS has one — the swaps had no golden safety net) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 20. ~~C1: implement `SEOMeta` struct (NoIndex/Canonical/Alternates/JSONLD) on TC `layout.PageProps` + `Alternate` type~~ done — SEOMeta PR12
 21. ~~C1: render in `layout.Base` head + golden + unit + a11y tests~~ done — SEOMeta PR12
 22. ~~C1: CHANGELOG `[Unreleased]` + FEATURES.md + skill catalogue update~~ done — SEOMeta PR12
@@ -97,13 +97,13 @@
 28. ~~C4: `icons.Render(viewBox, paths, class, fill)` generic renderer + tests + consumer-set recipe (deletes CV's 3 hand-rolled SVG scaffolds later)~~ done — icons.Render PR14
 29. ~~C5: `docs/recipes/htmx-modal.md` (dialog shell + HTMX swap + open/close helpers)~~ done — docs/recipes/htmx-modal.md
 30. ~~C6: `docs/recipes/print-pdf.md` harvested from CV's print stack~~ done — docs/recipes/print-pdf.md
-31. D5: fix TC AGENTS.md "v2.0" vs `Version=1.14.0` drift (annotate, docs-health ANNOTATE discipline)
+31. D5: fix TC AGENTS.md "v2.0" vs `Version=1.14.0` drift (annotate, docs-health ANNOTATE discipline) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 32. D6.1: read `admin_page.templ` 760–1669 fully **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 33. D6.2: read `approvals_fragment.templ` 200–297 + `applications_fragment.templ` 200–313 fully **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 34. D6.3: read `dashboard_fragments.templ` 200–285 + `psychological_impact.templ` 80–247 fully **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 35. D7: HARVEST this report's section f into CV + TC `TODO_LIST.md`/`ROADMAP.md` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 36. TC: adopt `htmx.PolledRegion` internally in the demo where `HtmxCard`-style patterns exist (dogfood the recommendation given to CV)
-37. TC: consider documenting the A4 pattern (EmptyState + ActionAttrs JS hooks) as a recipe example
+37. TC: consider documenting the A4 pattern (EmptyState + ActionAttrs JS hooks) as a recipe example **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 38. ~~TC: RelativeTime docs — state the SSE/innerHTML limitation explicitly (library-side truth surfaced by CV)~~ done — facts N18
 39. CV: decide ateam Skills free-text vs `forms.TagsInput` (evaluation deferred from B1) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 40. CV: pipeline `Refresh` dead-portals button → `display.Button` (small follow-up to A7) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**

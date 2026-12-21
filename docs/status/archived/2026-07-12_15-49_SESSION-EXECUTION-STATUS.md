@@ -284,7 +284,7 @@ The AGENTS.md warns: "BuildFlow pre-commit `templ-generate` step re-appends `*_t
 46. **DataTable: add `HxGet`/`HxTarget` for server-side sort via HTMX** — currently sort links cause full page navigation
 47. **FilterDropdown: add `Groups` support** — like `SelectProps.Groups` for optgroup rendering
 48. **Rating: add half-star support** — common pattern in e-commerce ratings
-49. **Slider: add `ShowTicks` option** — display tick marks for discrete values
+49. **Slider: add `ShowTicks` option** — display tick marks for discrete values **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 50. ~~**Bump version to 0.17.0** — cut a release with all new components + bug fixes~~ done — v0.17.0
 
 ---

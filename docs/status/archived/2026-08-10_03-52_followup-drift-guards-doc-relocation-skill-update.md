@@ -177,7 +177,7 @@ I manually grepped `examples/demo/static/app.css` for `tc-fluid` and confirmed t
 
 ### Strategy doc & recipe polish (medium priority)
 
-6. **Add a "when NOT to use container queries" section to the strategy doc** — the recipe covers when to use them, but the strategy doc should document the anti-pattern cases.
+6. **Add a "when NOT to use container queries" section to the strategy doc** — the recipe covers when to use them, but the strategy doc should document the anti-pattern cases. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 7. **Add a density/spacing section to the strategy doc** — document the `cqi` units for gap/padding (item #20 from previous session's list, still not documented).
 8. **Cross-link `docs/container-query-strategy.md` from `docs/adr/0018-container-query-native-contract.md`** — the ADR should reference the strategy doc as the "how to leverage" companion.
 9. **Add the strategy doc to `docs/recipes/recipe-index.md`** under a "Strategy & Design" section (currently only recipes are listed).
@@ -213,7 +213,7 @@ I manually grepped `examples/demo/static/app.css` for `tc-fluid` and confirmed t
 27. **Add named container support** — `@container/sidebar` syntax in Tailwind v4 for nested container scenarios (AppShell sidebar + main).
 28. **Evaluate `container-type: size` (2D container queries)** — current components use `inline-size` only; Grid might benefit from block-size queries.
 29. **Prototype `--tc-density` CSS custom property** — when `@container style()` hits Baseline, components can react to a density signal.
-30. **Evaluate CSS `@scope`** — when Baseline, could provide scoped styling without Shadow DOM (the WC alternative).
+30. **Evaluate CSS `@scope`** — when Baseline, could provide scoped styling without Shadow DOM (the WC alternative). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Forward-looking research
 

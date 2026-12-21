@@ -245,7 +245,7 @@ specifically before marking the task done. `go test` is not enough.
 ### ⚪ Meta / tooling
 
 48. ~~**Add an AGENTS.md note** about LSP `unused` false positives on templ-called functions (lesson d.1).~~ done — AGENTS.md
-49. **Consider a pre-commit grep gate** that catches references to non-existent icons in `.md` recipe files (lesson d.2).
+49. **Consider a pre-commit grep gate** that catches references to non-existent icons in `.md` recipe files (lesson d.2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 50. ~~**Consider committing `examples/demo/static/app.css` regeneration** as part of the pre-commit hook when `.templ` files change.~~ done — TestCSSFreshness
 
 ---

@@ -133,7 +133,7 @@ The conversion itself is **real and shippable-quality on the code level**: every
 36. Reduced-motion: verify code-copy fade + pulse-dot respect `prefers-reduced-motion`.
 37. Consider moving GitHub star lookup to a scheduled workflow that commits a JSON (removes runtime API dependency + rate flakiness).
 38. Split `site.css` if it grows: docs.css separate with its own fingerprint.
-39. Add a `website/README.md` (build, layout, content editing, deploy).
+39. Add a `website/README.md` (build, layout, content editing, deploy). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **P3 — delight / next iteration**
 40. Search page as its own `/search` route (pagefind full UI) in addition to sidebar widget.
@@ -143,7 +143,7 @@ The conversion itself is **real and shippable-quality on the code level**: every
 44. Related-projects page: pull logo/description data into typed Go structs (drift-proof).
 45. Newsletter archive link + Buttondown styling pass. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 46. Add `lastmod` to docs pages' `<meta property="article:modified_time">`.
-47. Consider `Speculation Rules` API for hover-prefetch (replaces the dropped Astro prefetch properly).
+47. Consider `Speculation Rules` API for hover-prefetch (replaces the dropped Astro prefetch properly). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 48. Dark/light toggle transition animation (small fade) behind motion-reduce guard.
 49. Structured docs tests: every fence language maps to a known chroma lexer (no silent plain-text blocks).
 50. Retire `templLexer` hack if chroma merges a real templ lexer upstream (track chroma releases).

@@ -111,8 +111,8 @@
 ~~41. Website kanban docs page (demo prose is long enough to deserve one; the new PNGs are ready-made figures).~~ done — website/content/docs/guides/kanban-board.md shipped (TODO_LIST #222)
 42. Blog/recipe: "Optimistic UI with htmx and Datastar — one markup, two runtimes" using this as the case study.
 ~~43. `docs/javascript-guide.md` decision ladder: kanban register as the transport-event-driven worked example.~~ done — TODO_LIST #261 struck (js-guide worked example)
-44. pkg.go.dev rendering check of the new godoc (ADR-0041 references + example).
-45. Run the full verify twice back-to-back on a quiet tree (last-flake shakeout; carryover).
+44. pkg.go.dev rendering check of the new godoc (ADR-0041 references + example). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+45. Run the full verify twice back-to-back on a quiet tree (last-flake shakeout; carryover). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Long-tail hygiene**
 ~~46. `TestCompiledCSSInventory`/golden-count guards: confirm no prose pins the visual-golden count in a second place beyond the drift guard.~~ done — drift guard green; no stale prose counts (18-10 annotation)

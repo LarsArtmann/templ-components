@@ -93,8 +93,8 @@ No regressions, no broken builds, no data loss. All 16 packages pass `go test ./
 
 ### High priority (v1.3.0 release blockers)
 
-1. Finish #79: add visual goldens for Combobox, Tooltip, Carousel, Skeleton
-2. Finish #79: add visual goldens for ErrorPage, NotFound404
+1. Finish #79: add visual goldens for Combobox, Tooltip, Carousel, Skeleton **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+2. Finish #79: add visual goldens for ErrorPage, NotFound404 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 3. Finish #82: run each overlay visual test 10×, set MaxMismatch at p99
 4. Human-eyeball all 43 golden PNGs (especially dropdown/popover/contextmenu/modal/drawer) — AI cannot do this
 5. Run `golangci-lint run` on the full package list to zero findings (the gofumpt reformat may have introduced new ones)
@@ -112,7 +112,7 @@ No regressions, no broken builds, no data loss. All 16 packages pass `go test ./
 14. Convert `htmx/view_transitions_test.go` to use golden snapshots (4 assertions → 1 snapshot) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 15. Add a browser test for popover edge-flipping (position trigger near viewport edge, verify flip)
 16. Add a test for `StateHover` targeting the first interactive child (the fix has no dedicated test)
-17. Generate `packageDeps` automatically instead of maintaining a manual map in `cmd/tc/main.go`
+17. Generate `packageDeps` automatically instead of maintaining a manual map in `cmd/tc/main.go` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 18. Add `tc add <component> --list-deps --json` for machine-readable output
 19. Add `tc add <component> --copy-deps` to actually copy the sibling `.go` files too **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 20. Pin `templ` CLI version in `flake.nix` (currently uses nixpkgs `templ` which may drift from `go.mod` v0.3.1020) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
@@ -136,7 +136,7 @@ No regressions, no broken builds, no data loss. All 16 packages pass `go test ./
 35. Add `tc update <component>` to re-copy an updated version **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 36. Add a `Makefile` target for `nix run .#css` (for non-Nix users) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 37. Document the `nix run .#css` command in `CONTRIBUTING.md` and `docs/tailwind-v4-adoption-guide.md`
-38. Add CSS source map generation to `nix run .#css` (for dev debugging)
+38. Add CSS source map generation to `nix run .#css` (for dev debugging) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 39. Add `--watch` mode to `nix run .#css` (recompile on .templ change) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 40. Add `TestInteractionStateString` to the main test suite (currently only in `visualtest/options_test.go` — ensure it runs in CI) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 41. Add `TestViewportPresets` to verify preset dimensions match real device widths

@@ -154,7 +154,7 @@ These are from the 16-task Pareto plan in `docs/planning/2026-07-12_19-00_MODERN
 38. ~~**Add test for `prefers-reduced-motion`** — verify animations disabled~~ done — templates/custom.css
 39. **Add test for `prefers-reduced-transparency`** — verify backdrop opacity increases **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 40. ~~**Add test for RTL drawer** — verify `margin-inline` positioning mirrors correctly~~ done — display/rtl test.go
-41. **Add test for forced-colors mode** — verify dialog border visibility
+41. **Add test for forced-colors mode** — verify dialog border visibility **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 42. **Benchmark dialog render performance** vs old overlay div approach **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 43. **Add fuzz test for `overlayDialogJS`** — verify no JS injection via ID
 44. **Add test for multiple modals on same page** — singleton guard + multiple IIFEs

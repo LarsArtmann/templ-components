@@ -161,14 +161,14 @@
 37. `tc doctor` check for replace directives in sub-modules (consumer-side unaffected; library-side useful) — overlaps #1 but in the doctor UX.
 
 **Chrome for the new gates:**
-38. ci-repro.sh: add `--html` flag running the validation gate locally for full CI parity.
+38. ci-repro.sh: add `--html` flag running the validation gate locally for full CI parity. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 39. ci-repro.sh: add `--floors` flag for the coverage-floor step.
 40. Make check-coverage-floors.sh emit a ratchet-UP suggestion (print suggested new floor when actual > floor + 5) so floors crawl upward without manual math.
 
 **Test-debt observations from this session (quick wins):**
 41. ~~Toggle has no visual goldens at all — capture one light/dark pair (it now renders spans; pin it).~~ done (PARTIAL - sparkline/barchart/heatmap goldens captured since; Toggle still missing (routed to TODO_LIST #255))
 42. Sparkline/BarChart/Heatmap have no visual goldens either — same capture pass. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
-43. `layout.ThemeToggle` takes no Props struct — consider a Props-based signature in v2 (ADR candidate; listed so it's not forgotten).
+43. `layout.ThemeToggle` takes no Props struct — consider a Props-based signature in v2 (ADR candidate; listed so it's not forgotten). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 44. The `form action` omission should get a string-test pin (`AssertNotContains action=""`) so it can't regress — validation gate covers it, but a fast unit pin is cheaper.
 
 **Website:**

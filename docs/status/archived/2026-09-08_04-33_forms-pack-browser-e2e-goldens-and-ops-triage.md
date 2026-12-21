@@ -418,7 +418,7 @@ tooling output — confirm the pin is what runs).
 ~~devShell (the bun-shim workaround was needed again this session).~~
 
 **Watchlist**
-45. The lockfile-split regression class (see g2) — if it recurs a 4th time,
+45. The lockfile-split regression class (see g2) — if it recurs a 4th time, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 escalate to a structural fix.
 46. ~~The e2e suite under CI's runner (first real CI exercise is pending —~~ done — visual job green
 ~~local green ≠ runner green; watch the first Visual job after push).~~

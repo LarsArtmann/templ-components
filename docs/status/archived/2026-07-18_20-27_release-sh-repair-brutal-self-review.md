@@ -170,7 +170,7 @@ Empty. The release.sh I just fixed will **refuse to cut v0.19.0** until I add en
 20. **Flake `checks.lint`** — hermetic golangci-lint run.
 21. **Flake `checks.test`** — hermetic test run with race detector.
 22. **Convert `examples/demo` to a flake package** so `nix build .#demo` produces the binary.
-23. **Docker build via nix** (`flake.nix` `packages.dockerImage`) as an alternative to the 3-stage Dockerfile.
+23. **Docker build via nix** (`flake.nix` `packages.dockerImage`) as an alternative to the 3-stage Dockerfile. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 24. ~~**CI workflow uses `nix flake check`** instead of manual step list in `.github/workflows/ci.yaml`.~~ done — scripts/ci-repro.sh
 25. **Cascade the release.sh fixes to any sibling repos** that copied the script (check `cqrs-htmx`, `go-error-family`, etc.).
 
@@ -206,8 +206,8 @@ Empty. The release.sh I just fixed will **refuse to cut v0.19.0** until I add en
 44. **Update the v0.18.0 postmortem's "Resolution" appendix** to record that the gofmt/gofumpt conflict was found and fixed (once it is).
 45. **Add a `docs/release-engineering.md`** that consolidates release.sh docs, postmortems, and the one-commit convention.
 46. **Cross-repo release.sh template** — extract the fixed script into a shared `larsartmann/scripts` repo; symlink or vendor here.
-47. **Semver validation in release.sh** (reject `0.7` vs `0.7.0`, reject pre-release suffixes unless explicit flag).
-48. **Changelog cross-linker** — assert every `[X.Y.Z]` heading has a corresponding git tag.
+47. **Semver validation in release.sh** (reject `0.7` vs `0.7.0`, reject pre-release suffixes unless explicit flag). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
+48. **Changelog cross-linker** — assert every `[X.Y.Z]` heading has a corresponding git tag. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 49. **Tag signing key rotation doc** — the script says "same key as v0.5.0"; what happens when that key expires?
 50. ~~**Post-release `git push` checklist** — a `scripts/post-release-checklist.md` that the release manager signs off on (review commit, review tag, verify signature, push, announce).~~ done — docs/release-checklist.md
 

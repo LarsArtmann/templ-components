@@ -216,18 +216,18 @@ components had light-mode color classes without corresponding `dark:` variants.
 ### Pre-existing Working Tree Cleanup
 
 11. Separate the `errorpage/handler.go` `encoding/json/v2` change from this dark mode work before committing
-12. Check if `encoding/json/v2` is actually available in Go 1.26 (it's a Go 1.24+ experimental package — verify)
+12. Check if `encoding/json/v2` is actually available in Go 1.26 (it's a Go 1.24+ experimental package — verify) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### General Component Quality
 
 13. Fix the `progressbar.templ:54` templ hint: "if statement can be modernized using max" (pre-existing LSP diagnostic)
-14. Add a visual regression test that renders all components in both light and dark mode and compares screenshots
+14. Add a visual regression test that renders all components in both light and dark mode and compares screenshots **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 15. Add `dark:` variants to all remaining doc comments across the codebase
 16. Consider adding a `Theme` context value so components can programmatically know if they're rendering in dark mode
 17. Add a `prefers-reduced-transparency` media query for overlay components (Modal, Drawer) — separate from motion-reduce **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 18. Audit `ring-offset-*` classes for dark mode (ring-offset-white without dark:ring-offset-gray-900)
 19. Audit `shadow-*` classes for dark mode shadows
-20. Audit `backdrop-blur-*` opacity values for dark mode visibility
+20. Audit `backdrop-blur-*` opacity values for dark mode visibility **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Testing Infrastructure
 

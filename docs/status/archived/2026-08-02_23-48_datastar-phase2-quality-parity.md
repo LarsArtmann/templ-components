@@ -287,7 +287,7 @@ The working tree is clean and `nix run .#verify` passes end-to-end.
 47. **Add `datastar.Tooltip` variant** — signal-driven tooltip (currently pure CSS). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 48. **Create `docs/adr/0032-datastar-sse-lifecycle-pattern.md`** — document the recommended SSE handler pattern (context cancellation, client disconnect).
 49. **Add a `datastar.Debounce` helper** — render `data-on:input-debounce` or similar for debounced signal updates.
-50. **Add a test that verifies `datastar.Get`/`Post`/etc. produce valid Datastar expressions** by cross-referencing the Datastar runtime docs.
+50. **Add a test that verifies `datastar.Get`/`Post`/etc. produce valid Datastar expressions** by cross-referencing the Datastar runtime docs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ---
 
