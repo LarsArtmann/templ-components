@@ -70,7 +70,7 @@ Nothing catastrophic shipped. Honest list of session mistakes, all self-caught:
 11. ~~Address `AGENTS.md` 384 > 377 lines error from go-structure-linter (excess: 7)~~ done (AGENTS.md line budget respected)
 12. Resolve the gopls `stdversion` warnings (`jsontext.NewEncoder`/`json.MarshalEncode` "requires go1.27" under go1.26 + GOEXPERIMENT=jsonv2) — pre-existing, in `errorpage/handler.go` + tests
 13. Sweep remaining docs for 5-family prose (naming-review snapshot is historical; check living docs)
-14. Add orchestration-family golden/visual coverage for `ErrorPage` rendering (goldens exist for handler tests; confirm the family variant is swept)
+14. Add orchestration-family golden/visual coverage for `ErrorPage` rendering (goldens exist for handler tests; confirm the family variant is swept) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 15. Consider whether `FamilyOrchestration` should toast as `'warning'`/distinct type instead of `'error'` in HTMX UX terms
 16. Run `nix run .#visual` on this branch to close the pixel-safety loop **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 17. Consider a `FamilyStatusCode`-vs-`toast-type` consistency test (500-family → error toast, 503 → info, 4xx → warning)

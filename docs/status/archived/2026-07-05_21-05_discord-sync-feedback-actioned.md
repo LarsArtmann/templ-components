@@ -156,7 +156,7 @@ No reverts, no failed approaches, no broken builds. Every edit landed on the fir
 4. **Add `Body` slot to `feedback.SkeletonCardGrid`** — same pattern as Card.Body and Table.Body, allows custom skeleton layouts.
 5. ~~**Automate SKILL.md component count** — drift-guard test that counts `templ [A-Z]` definitions and asserts against the SKILL.md number.~~ done — utils/skill count test.go
 6. ~~**Adopt `display.Grid` in the demo app** — the feedback noted DiscordSync hand-rolls grids. The demo app should showcase `Grid` prominently so consumers discover it.~~ done — examples/demo/display demo.templ
-7. **Add `display.Table.Body` to the demo app** — show the custom-row pattern so consumers see it in action.
+7. **Add `display.Table.Body` to the demo app** — show the custom-row pattern so consumers see it in action. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
 8. ~~**Review whether `forms.Form` should accept a `Layout` enum** (`FormLayoutVertical` / `FormLayoutInline`) instead of relying on `props.Class` override. The feedback showed this is a real friction point. Maybe the recipe doc is enough, maybe not.~~ done — forms/form.templ
 9. ~~**Add a `docs/recipes/custom-table-rows.md`** recipe showing the `Table.Body` pattern with a real-world example (e.g., a message list with avatars and timestamps).~~ done — docs/recipes/custom-table-rows.md
 10. ~~**Audit all 83 components for `Body` slot opportunities** — Card and Table have it. Are there other components where a struct-based composition slot would help? (StatCard, SimpleCard, EmptyState, Modal?)~~ done — display/card.templ

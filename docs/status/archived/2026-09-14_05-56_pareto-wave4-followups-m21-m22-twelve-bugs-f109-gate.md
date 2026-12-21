@@ -135,7 +135,7 @@ Calendar e2e fixed for the new preventDefault reality (`dispatchEvent() && ''` �
 
 **M26 browser matrix (pull forward selectively per e6):**
 
-27. F118 Firefox lane spike (chromedp→playwright/webdriver decision + 3 pilot goldens) — now higher priority because of e6.
+27. F118 Firefox lane spike (chromedp→playwright/webdriver decision + 3 pilot goldens) — now higher priority because of e6. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 28. F119 Arabic RTL full-page e2e + long-string overflow test. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 29. F120 10k-row LazyRows stress with published numbers. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 30. F121 demo-server race CI job under e2e load.
@@ -151,7 +151,7 @@ Calendar e2e fixed for the new preventDefault reality (`dispatchEvent() && ''` �
 37. F128 blog post: Tailwind v4 dark-mode research. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 38. F129 playground spec + prototype route. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 39. F130 versioned docs (switcher + latest alias).
-40. F131 README component table with flagship screenshots.
+40. F131 README component table with flagship screenshots. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 41. F132 public roadmap page + adoption case study.
 
 **Carried runbooks / blocked:**

@@ -125,7 +125,7 @@ The prior session executed a 5-module workspace split (root, utils, icons, error
 17. ~~**Update `docs/visual-testing.md`** — mention that visualtest is now one of 6 modules (5 library + visualtest)~~ done (docs/visual-testing.md Why a separate Go module section)
 18. **Verify `cmd/tc` CLI scaffolding works** with multi-module structure
 19. **Run `golangci-lint --new-from-rev=origin/master`** to verify only-clean diff **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
-20. **Benchmark per-module `go test` vs monolith** — measure the CI time impact
+20. **Benchmark per-module `go test` vs monolith** — measure the CI time impact **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Lower priority (nice to have)
 

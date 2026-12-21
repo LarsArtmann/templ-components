@@ -202,8 +202,8 @@ integrity story. Roughly Pareto-ordered.
 43. Tag the BuildFlow issue for the daemon-no-tests root cause **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 44. Estimate effort to make BuildFlow run `nix run .#verify` in its hook **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 45. Review other daemon-committed files in `git log` for similar drift introductions
-46. Add a "drift heatmap" test logging which packages drift most often
-47. Make `TestTemplGeneratedInSync` output a machine-readable report for CI annotations
+46. Add a "drift heatmap" test logging which packages drift most often **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+47. Make `TestTemplGeneratedInSync` output a machine-readable report for CI annotations **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 48. Add CODEOWNERS-style ownership per package so drift pings the right person **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 49. Write an ADR on generated-file commit strategy for templ libraries (generalizes the `!*_templ.go` rule)
 50. Schedule a recurring audit (weekly) of `git log` for daemon commits that skip verification

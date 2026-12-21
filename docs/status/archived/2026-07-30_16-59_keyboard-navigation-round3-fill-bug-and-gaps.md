@@ -189,7 +189,7 @@ The fundamental tension: CSS `~` can only look forward in DOM. Correct arrow key
 35. ~~**Document the CSS `~` limitation** in an ADR — "why Rating can't have both correct arrow keys and cumulative fill with pure CSS."~~ done — forms/rating.templ
 36. **Update `docs/javascript-guide.md`** with the Rating fill case study.
 37. ~~**Update the skill SKILL.md** with the shared menu nav pattern.~~ done (docs-health pass 2026-09-08)
-38. **AGENTS.md: add a "CSS selector direction" warning** — always trace `~` and `+` combinators through all possible states before implementing.
+38. **AGENTS.md: add a "CSS selector direction" warning** — always trace `~` and `+` combinators through all possible states before implementing. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Demo / integration
 

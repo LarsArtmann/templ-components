@@ -87,7 +87,7 @@ All 13 harvested backlog items (#283–#295 = plan T3–T15), by design — this
 12. **Add the blast-radius/scanner pre-flight rule** to `docs/plan-authoring-checklist.md` (folds into T11).
 ~~13. **Watch CI on `5edbc051`** (gh run watch) and record the outcome (~5 min).~~ NOT-DO — superseded by v1.19.3/v1.19.4 releases
 14. **T12 (#292)** art-dupl upstream: piped-output truncation repro + fix (other repo).
-15. **T13 (#293)** art-dupl upstream: fingerprint-only baseline + config auto-discovery + help epilog.
+15. **T13 (#293)** art-dupl upstream: fingerprint-only baseline + config auto-discovery + help epilog. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 16. **T14 (#294)** small polish: `tc ls` footer count, ci-repro failure-output review, post-daemon re-verify note, `--min-lines` decision.
 17. **T15 (#295)** promote art-dupl check to blocking CI ⫱ after 2 green advisory runs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 18. **Amend-protocol note** in AGENTS.md daemon section (~6 min). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**

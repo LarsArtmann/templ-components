@@ -219,7 +219,7 @@ The `docs/status/2026-07-30_01-55_snapshot-test-infrastructure-overhaul.md` repo
 27. Audit substring tests for redundancy with golden tests
 28. Remove redundant substring tests where golden is strictly more comprehensive
 29. ~~Add a `TESTING.md` doc with examples and decision tree~~ done — docs/testing-guide.md
-30. Benchmark normalization + diff pipeline on largest golden file
+30. Benchmark normalization + diff pipeline on largest golden file **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Tier 4: Polish & Future-Proofing
 
@@ -241,7 +241,7 @@ The `docs/status/2026-07-30_01-55_snapshot-test-infrastructure-overhaul.md` repo
 
 ### Tier 5: Process & Tooling
 
-46. Fix BuildFlow daemon to generate commit messages from `git diff --stat` (requires `larsartmann/buildflow` change)
+46. Fix BuildFlow daemon to generate commit messages from `git diff --stat` (requires `larsartmann/buildflow` change) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 47. Add pre-push hook that runs `go test ./...` (not just pre-commit which has 60s budget)
 48. ~~Add CI check for golden file count trend (alert on sudden drops)~~ done — visualtest/coverage test.go
 49. Document the normalization pipeline design decisions in `docs/adr/` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**

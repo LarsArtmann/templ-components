@@ -116,7 +116,7 @@
 42. Write the chromedp/headless focus-event quirk into a shared note for future browser-test sessions. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 43. Verify `bun run test:e2e` package scripts still align with `nix run .#e2e` after the package.json type change.
 44. Review the weekly `flake-lock-drift` job output (nixpkgs-chromium + bun staleness feeds today's failure classes).
-45. Consider upstreaming the focus-event finding to chromedp docs (behavior is chromium's, but their docs could warn).
+45. Consider upstreaming the focus-event finding to chromedp docs (behavior is chromium's, but their docs could warn). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 46. TC: document the retag/recovery procedure from today in `docs/release-checklist.md` (it worked; it's only in this report).
 47. Add `--reporter=line` hint to CV's e2e app help text (`nix run .#help`).
 48. Sweep for other nested `package.json` files in CV that might silently create CJS scopes.

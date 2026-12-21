@@ -140,7 +140,7 @@ _Brainstorm per skill contract — most items below #10 are ROADMAP fuel, not co
 25. Drift-guard the AGENTS.md inventory bullet: guard test asserts the three artifact paths it names still exist (docs vs reality single-sourcing).
 
 **Daemon/BuildFlow (upstream)**
-26. Commit messages from `git diff --stat`, not templates (message-quality fix, upstream).
+26. Commit messages from `git diff --stat`, not templates (message-quality fix, upstream). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 27. No mid-edit snapshot commits: debounce + green-test gate before auto-commit (upstream).
 28. Stop re-appending `*_templ.go` to `.gitignore` on every pre-commit run (known, still open).
 29. Pin-flip suppression for manifest/lockfile pairs (from 2026-09-08 report; still relevant).
@@ -150,7 +150,7 @@ _Brainstorm per skill contract — most items below #10 are ROADMAP fuel, not co
 31. Reconcile component counts: AGENTS.md says display=43, SKILL.md catalogue says display=42 ("118 components" headline vs per-package sums) — same drift family the old `skill_count_test.go` watched; verify the daemon's merge into `docs_count_test.go` still covers it.
 32. Audit remaining planning docs for `tc new` promises (found 1 hit in cross-project-analysis; ROADMAP/planning dirs excluded from my sweep — one deliberate pass).
 33. Status-report archive policy: 144 files in `docs/status/`, growing ~10/day on daemon-heavy days; define prune/archive rule.
-34. FEATURES.md/ROADMAP: reflect the artifact-inventory decision (harvest will do part of this).
+34. FEATURES.md/ROADMAP: reflect the artifact-inventory decision (harvest will do part of this). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 35. README CSS section: decide whether to mention the pre-compiled artifacts at all (ties to #5). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **CLI/consumer surface**

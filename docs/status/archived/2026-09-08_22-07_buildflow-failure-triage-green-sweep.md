@@ -128,14 +128,14 @@ go-auto-upgrade, go-structure-linter, golangci-lint-config-verify, nix-build, es
 1. ~~Review + push master (10 commits ahead; all local gates green)~~ **Won't implement — daemon pushed.**
 2. ~~Reword the 10 generic daemon commit messages into semantic messages before push (history is unpushed — safe now, impossible later)~~ **Won't implement — daemon pushed.**
 3. Re-run the full `buildflow` pipeline; confirm exit 0 end-to-end **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
-4. Refresh the stale BuildFlow binary (preflight: built at `a3168a2`)
+4. Refresh the stale BuildFlow binary (preflight: built at `a3168a2`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 5. ~~Re-run the daemon-regression watch checks I skipped: `nix run .#css` byte-stability + `website/package.json` TS 6.x pin~~ done — pre cut checks 16-19
 6. Decide fate of `backup/reword-css` / `backup/pre-reword2` refs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 7. Update `docs/release-checklist.md`: the "commit with --no-verify for JS/TS" advice is obsolete post-skip_steps
 
 **Guards & CI (make today's fixes permanent)**
 8. Add config-file drift guards: `.codespellrc`, `.markdownlint.json`, `lychee.toml` must exist (utils guard-test pattern)
-9. Add an AGENTS.md ≤377-line guard test (currently only BuildFlow's local preflight checks it)
+9. Add an AGENTS.md ≤377-line guard test (currently only BuildFlow's local preflight checks it) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 10. Add a "no compiled binaries tracked" guard test (structure-linter runs locally only) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 11. Wire codespell + markdownlint + lychee + erraudit into CI so the configs are enforced, not advisory
 12. Extend `nix run .#verify` to loop the per-module `GOWORK=off` tests (complete test form) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
@@ -173,7 +173,7 @@ go-auto-upgrade, go-structure-linter, golangci-lint-config-verify, nix-build, es
 36. nix-build: scope to `.#checks.<currentSystem>` or discover the system (then remove my skip)
 37. eslint: scope to directories owning a config (TODO #108)
 38. Stop re-appending `*_templ.go` to `.gitignore` (TODO #124)
-39. Honest daemon commit messages from `git diff --stat` (TODO #93)
+39. Honest daemon commit messages from `git diff --stat` (TODO #93) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 40. CSS un-minify regression: provider flag or classifier (TODOs #125/#126)
 41. Preflight false-positive: GOEXPERIMENT=jsonv2 "redundant" claim (TODO #107)
 
@@ -183,8 +183,8 @@ go-auto-upgrade, go-structure-linter, golangci-lint-config-verify, nix-build, es
 44. Mirror the skip_steps decision into `website/flake.nix` sibling if it has the same structure (check) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Small cleanups**
-45. Delete or commit the leftover `/tmp` analysis files dependence — re-derive via commands in future sessions
-46. `git town status` after each sync (pending operations linger silently, as today's did)
+45. Delete or commit the leftover `/tmp` analysis files dependence — re-derive via commands in future sessions **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+46. `git town status` after each sync (pending operations linger silently, as today's did) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 47. Consider gitignore entries for other buildable binaries (`examples/demo/demo` and `/tc` already exist — audit for stragglers)
 48. Add the `docs/status/` naming convention note (`.md` vs the skill's `.html` default) to the status-report skill or crush config
 49. Evaluate `erraudit fix` subcommand against this repo (skill says it exists; untested here)

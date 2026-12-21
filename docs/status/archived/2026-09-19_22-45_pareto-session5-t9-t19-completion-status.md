@@ -236,7 +236,7 @@ site route goldens + axe sweep `ok`; HTML validation gate clean (262 goldens).
 31. Re-check `git status` for re-added `*_templ.go` gitignore lines after
 daemon commits (BuildFlow gotcha — none observed this session, keep
 watching).
-32. After push: verify GitHub autoclose keywords in any issue-closing commit
+32. After push: verify GitHub autoclose keywords in any issue-closing commit **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 texts (AGENTS convention).
 33. ~~Sweep legacy raw `chromedp.Poll` sites (~48, TODO #240) — untouched.~~ **Won't implement — duplicate of TODO_LIST #240.**
 34. ~~website.yml path filters: confirm `website/**` filter covers the new~~ done (folded into TODO_LIST #280)

@@ -148,7 +148,7 @@ messages throughout — expected per AGENTS.md; CSS defused via `nix run .#css`.
 11. ~~#176 DateRange block-vs-inline docs + adjacent-ranges golden~~ done — DateRange N14
 12. ~~#166 FormLayoutInline width contract (fix + guard or loud doc)~~ done — refuted N13
 13. ~~#173 CI demo smoke (build → serve → shots → assert captures + zero 500s)~~ done — demo smoke N5
-14. #133 changelog-guard policy decision (owner) + 2 throwaway PRs
+14. #133 changelog-guard policy decision (owner) + 2 throwaway PRs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 15. ~~#128 residual: run workflow_dispatch dry-run on GitHub after push~~ done — upstream-watch run 34391305391
 16. ~~#152 coverage: targeted missing-coverage tests OR owner-approved floor raise~~ done — coverage 72.0 N9
 17. ~~#146 fold nixpkgs-go into nixpkgs at next deliberate flake update~~ done — flake fold N21
@@ -161,12 +161,12 @@ messages throughout — expected per AGENTS.md; CSS defused via `nix run .#css`.
 24. #162 human eyeball progressbar/half_light.png (45% fill suspicion)
 25. #150(dup) human eyeball wire dual_transport goldens
 26. #123 branch protection + required checks on master (owner) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
-27. #93 BuildFlow honest commit messages (separate repo)
+27. #93 BuildFlow honest commit messages (separate repo) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 28. #124 BuildFlow stop re-appending *_templ.go to .gitignore
 29. #125 BuildFlow stop un-minifying committed CSS (recurred TODAY, live)
 30. #126 BuildFlow commit classifier for vetted artifacts
 31. #108 BuildFlow eslint-fix scoping
-32. #107 BuildFlow preflight jsonv2 scan fix
+32. #107 BuildFlow preflight jsonv2 scan fix **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 33. #28 awesome-templ PR submission (upstream approval)
 34. #29 templ.guide listing (upstream approval)
 35. AGENTS.md: add "lint after each file" + "guards fail loud" conventions (e)1/2) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**

@@ -95,7 +95,7 @@
 39. ~~Document the "keyword-immediately-before-#N" autoclose rule in a CONTRIBUTING/pr-template.~~ done — AGENTS.md
 40. ~~Re-run `TestDocsCountDrift` shape after next component addition (the guard is only as good as the doc numbers).~~ done (docs-health pass 2026-09-08)
 41. ~~Track first scheduled alert run outcome in TODO_LIST (append evidence).~~ done (docs-health pass 2026-09-08)
-42. Consider hourly alert only-when-red escalation (issue comment throttling).
+42. Consider hourly alert only-when-red escalation (issue comment throttling). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 43. Evaluate required-check list for branch protection (which jobs: CI 4 + Website 2?).
 44. Check whether `Master Red Alert` should also watch the `Dependency Graph` dynamic workflow.
 45. ~~Next release: confirm step 10b tidy produces zero diff (idempotence gate holds on real cut).~~ done — scripts/release.sh

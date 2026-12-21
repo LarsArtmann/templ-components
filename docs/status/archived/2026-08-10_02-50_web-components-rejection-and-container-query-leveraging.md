@@ -196,7 +196,7 @@ The fluid typography recipe explains the concept and shows code, but doesn't hav
 47. **Add a "fluid typography calculator" to the demo** — interactive slider showing `cqi` value → font size.
 48. **Add container query examples to the CLI scaffolding tool** — `tc add` could scaffold a container-aware component template.
 49. **Create a "container query cookbook"** — beyond the recipe, a collection of real-world patterns.
-50. **Evaluate CSS `@scope`** — when Baseline, could provide an alternative to container queries for scoped styling (without Shadow DOM).
+50. **Evaluate CSS `@scope`** — when Baseline, could provide an alternative to container queries for scoped styling (without Shadow DOM). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ---
 

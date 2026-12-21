@@ -143,7 +143,7 @@ All 7 modules build, test (race), and lint clean. All guards pass. The BuildFlow
 20. ~~**Update `docs/theming.md`** if it references semantic tokens as "optional"~~ done (docs/theming.md no optional hits)
 21. **Consider extracting `htmxSource` version as a compile-time constant** — currently the version is baked into the embedded file with no link to `HTMXVersion2_0_10`
 22. **Add a `// Deprecated` migration comment path** for consumers upgrading (grep-friendly)
-23. **Consider a `go.work.tmpl` checked-in template** for contributors
+23. **Consider a `go.work.tmpl` checked-in template** for contributors **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 24. ~~**Add pre-commit guard for CHANGELOG `[Unreleased]` warmth** — blocks commit if `[Unreleased]` has no body~~ done (scripts/check-changelog-guard.sh exists)
 25. ~~**Add a visual module structure diagram to docs** — D2 or Mermaid showing the 7-module DAG~~ done (docs/diagrams/current-architecture.d2 (+svg))
 26. ~~**Document `HTMXSelfHost` constant in AGENTS.md** — it's in the HTMX loading section but not in the constants list~~ done (AGENTS.md documents self-host default)
@@ -157,7 +157,7 @@ All 7 modules build, test (race), and lint clean. All guards pass. The BuildFlow
 31. **Consider a `go.work.sum` checked-in strategy** — currently gitignored, but consumers may need guidance
 32. **Add CI job for `go get` from clean module per sub-module** — simulates external consumer for icons-only/errorpage-only adoption
 33. **Document the `go-datastar/static` `// indirect` situation** — explain why tidy insists on indirect
-34. **Consider adding a `TestVersionEqualsModuleCount` drift guard** — assert documented count matches actual
+34. **Consider adding a `TestVersionEqualsModuleCount` drift guard** — assert documented count matches actual **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 35. **Add a recipe doc for HTMX self-host customization** — how to serve a custom HTMX version
 36. ~~**Update `docs/adr/0007-htmx-self-host.md`** (if exists) — reflect that self-host is now the default~~ done (docs/adr/0007-self-host-htmx-default.md exists)
 37. **Consider a `tc-htmx-version` variable in CSS** — for consumers who need to verify the embedded version

@@ -140,8 +140,8 @@ One honest callout: **I initially put `Refresh` and `ArrowPath` in the `defaultA
 28. Document interaction with Tailwind's `animate-*` utilities (potential conflicts)
 29. Consider a `tc-anim-delay` CSS custom property **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 30. Add a test matrix: browser support for individual transform properties (Baseline 2024)
-31. Consider adding the `view-transition-name` pattern for page-level icon transitions
-32. Explore whether `@property` can improve the animation type safety
+31. Consider adding the `view-transition-name` pattern for page-level icon transitions **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+32. Explore whether `@property` can improve the animation type safety **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 33. Add a kitchen-sink demo page showing all 10 animations side by side **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 34. Consider grouping animations by category (scale-based, translate-based, rotate-based, per-path) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 35. Add JSDoc-style comments to the CSS keyframes for editor hover support **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**

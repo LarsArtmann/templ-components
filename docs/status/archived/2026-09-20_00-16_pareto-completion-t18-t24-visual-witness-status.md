@@ -63,7 +63,7 @@ The sales-page Pareto plan is DONE except the push. This resume session executed
 11. TODO #278: verify demo CSS vs the `[&>details]:` classes (or prove demo routes don't use them). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 12. TODO #274: library grep `role="combobox"` input-type audit + policy call. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 13. TODO #277: repo sweep for `WriteString(literal + literal)`.
-14. TODO #281: ogshot × skip-stars verification + README note.
+14. TODO #281: ogshot × skip-stars verification + README note. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 15. TODO #216 (extended): prune the `media`-on-meta ignore class on the next vnu bump. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 16. ROADMAP "Counts truth table": one counter behind `build.CountStats` + `TestDocsCountDrift` + the docs' visual-goldens number.
 17. ROADMAP "gopls analyzer lint gates": evaluate writestring/prealloc in `.golangci.yml`.

@@ -155,7 +155,7 @@ Ordered roughly by impact × ease.
 39. Resolve the "never commit" vs "daemon misattribution" tension — decide on a docs-work commit exception or accept the cost. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 40. ~~Add a CI step that runs `nix run .#verify` (not just `go test ./...`).~~ done — .github/workflows/ci.yaml
 41. Add a CI step/matrix entry for `go test -race -count=N` nightly (flakes only show under repetition).
-42. Fix BuildFlow daemon commit messages (TODO #93 — separate repo `larsartmann/buildflow`).
+42. Fix BuildFlow daemon commit messages (TODO #93 — separate repo `larsartmann/buildflow`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 43. Add lint verification to BuildFlow pre-commit (separate repo). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### v2.0 preparation

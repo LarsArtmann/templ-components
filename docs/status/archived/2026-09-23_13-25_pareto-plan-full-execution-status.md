@@ -171,9 +171,9 @@ The one process wart: the auto-commit daemon raced me on every squash attempt; t
 17. Prune the 14 vnu ignore classes when nixpkgs html5validator bumps (#216).
 18. #282 follow-up: docs page showing an HTMXNone + Datastar-only demo composition.
 19. AGENTS.md is 389 lines (BuildFlow warns >377) — split recipes into docs/. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
-20. Re-verify the demo limiter under the axe sweep after any knob change (add a smoke assertion).
+20. Re-verify the demo limiter under the axe sweep after any knob change (add a smoke assertion). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 21. #271 follow-up: confirm production deploy actually carries `SITE_LIVE_STARS=1` after the next deploy.
-22. #281 sibling: ogshot golden — pin the OG card PNG too, not just the live capture.
+22. #281 sibling: ogshot golden — pin the OG card PNG too, not just the live capture. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 23. Add `-selftest` to the smoke tool for symmetry (#305 residue).
 24. Sweep docs/ for more hand-typed counts not yet drift-guarded. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 25. Extract the three tools' shared `serveDist` variants into internal/distserver (ogshot injects the OG card; partial duplication remains).
@@ -188,13 +188,13 @@ The one process wart: the auto-commit daemon raced me on every squash attempt; t
 34. Check whether the earlier identical-PNG result for the two single-transport goldens is expected (attribute-level differences only) and note it in the test comment.
 35. Reconcile `docs/planning/TEMPLATE.md` with the plan-authoring checklist step 5.
 36. #290 residue: sweep `templates/presets/*.css` against current custom.css for the same drift class. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
-37. Add `-parallel 4` hint to the CI visual job (matches the local lesson; CI runners are less loaded but cheap insurance).
+37. Add `-parallel 4` hint to the CI visual job (matches the local lesson; CI runners are less loaded but cheap insurance). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 38. Capture-tools integration test: run all three `-selftest`s in one CI step.
 39. Skill: document the session-CSRF middleware as the reference recipe for consumers adding CSRF to wired forms.
 40. ADR-0009: add the 2026-09-23 selftest-wiring entry (22) to the entry-count claims if any doc cites "21 entries".
-41. Prune `website/site.out.css`-style tracked artifacts if any lost their consumer (guard currently pins the set; re-audit).
+41. Prune `website/site.out.css`-style tracked artifacts if any lost their consumer (guard currently pins the set; re-audit). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 42. Run `buildflow` binary refresh (preflight warns HEAD moved past the installed binary).
-43. VACUUM the BuildFlow cache DB (1.34GB, preflight warning).
+43. VACUUM the BuildFlow cache DB (1.34GB, preflight warning). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 44. Fix `go-licenses` "not in devShell" BuildFlow warning (add to devShell).
 45. Deduplicate the three tools' remaining flag/usage scaffolding if a clean builder API emerges (else keep ADR entry 22).
 46. `docs/DOMAIN_LANGUAGE.md`: add session-CSRF, rate-limit, HTMXNone vocabulary.

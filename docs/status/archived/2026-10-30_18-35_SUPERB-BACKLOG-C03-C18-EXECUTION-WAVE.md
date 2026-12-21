@@ -191,7 +191,7 @@ commits must stay MANUAL per AGENTS — verify none were daemon-text-diff-driven
 pressure; prune list when nixpkgs vnu updates).
 30. Re-run `check-dupl-pin.sh` + the advisory lane in the final ci-repro (binary is built at /tmp/art-dupl-fork).
 31. Verify `visualtest/.gitignore` still ignores `.fail/` wholesale after main_test changes (committed state).
-32. Decide whether `TestRouteCaptureIsDeterministic` should ALSO cover a dark or RTL capture (cheap extra arm).
+32. Decide whether `TestRouteCaptureIsDeterministic` should ALSO cover a dark or RTL capture (cheap extra arm). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-30 18-35 Status Report — SUPERB Backlog Execution Wave: C03–C18 Done, C19 Mid-F" row**
 33. Consider promoting the `--html`+`--flake` lanes into the DEFAULT ritual command documented in AGENTS
 (currently the canonical line is `--lint --css --website`).
 

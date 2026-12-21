@@ -149,7 +149,7 @@ Implemented the **full Tier 1 (native SVG charts)** and **full Tier 2 (ECharts a
 11. **Add visual regression tests** for AreaChart (light + dark mode). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 12. **Add visual regression test** for DonutChart with center label.
 13. **Update `website/src/data/sections.ts`** with chart component entries.
-14. **Update README.md** with chart component mentions.
+14. **Update README.md** with chart component mentions. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 15. **Add chart component documentation to AGENTS.md** Code Conventions section. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 16. **Update SKILL.md Part 2** with chart authoring guidance. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
@@ -162,7 +162,7 @@ Implemented the **full Tier 1 (native SVG charts)** and **full Tier 2 (ECharts a
 21. **Add benchmarks** for LineChart rendering (full component render with 10 series x 100 points). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 22. **Add test for mismatched series lengths** in LineChart. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 23. **Add test for PieChart with mixed zero/positive slices** in golden sweep.
-24. **Add test for PieChart single slice (full circle)** — verify the full-circle SVG path renders correctly (already in golden, needs visual verification).
+24. **Add test for PieChart single slice (full circle)** — verify the full-circle SVG path renders correctly (already in golden, needs visual verification). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 25. **Add `ChartPadding` validation** — clamp negative values to 0.
 26. **Add `InnerRadius` validation** to PieChart — clamp to [0, 1].
 27. **Document ECharts dark mode bridge limitation** (shallow merge of axis options) in the ADR.

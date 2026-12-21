@@ -297,14 +297,14 @@ I read files in batches of 5 (parallel tool calls) and built the TODO_LIST.md at
 
 ### v1.0 preparation
 
-| #  | Task                                                        | Effort |
-| -- | ----------------------------------------------------------- | ------ |
-| 36 | Design `Validate() error` pattern (pick 3 pilot components) | 4h     |
-| 37 | Plan `internal/testutil/` migration (70+ files)             | 2h     |
-| 38 | Self-host htmx as default (ADR 0007)                        | 2h     |
-| 39 | Semantic token layer migration (ADR 0008, 256 color refs)   | 4h+    |
-| 40 | Icon RTL mirroring (`data-tc-dir-icon`)                     | 45m    |
-| 41 | Remove deprecated aliases (AlertType, ToastType)            | 30m    |
+| #  | Task                                                        | Effort                                                                                                            |
+| -- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 36 | Design `Validate() error` pattern (pick 3 pilot components) | 4h **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**  |
+| 37 | Plan `internal/testutil/` migration (70+ files)             | 2h                                                                                                                |
+| 38 | Self-host htmx as default (ADR 0007)                        | 2h                                                                                                                |
+| 39 | Semantic token layer migration (ADR 0008, 256 color refs)   | 4h+ **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** |
+| 40 | Icon RTL mirroring (`data-tc-dir-icon`)                     | 45m                                                                                                               |
+| 41 | Remove deprecated aliases (AlertType, ToastType)            | 30m                                                                                                               |
 
 ### New components
 

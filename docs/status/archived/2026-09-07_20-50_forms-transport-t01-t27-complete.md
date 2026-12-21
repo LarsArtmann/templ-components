@@ -300,7 +300,7 @@ currently only cap body size).
 prioritized.
 
 **Process/tooling**
-31. Release pre-flight script (see e-53) — biggest process win.
+31. Release pre-flight script (see e-53) — biggest process win. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 32. GOCACHE disk monitor or relocation (98% full right now). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 33. Consider BuildFlow pause mechanism around releases (see e-56).
 34. Extend `TestDocsCountDrift` to FEATURES.md per-package rows (only **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**

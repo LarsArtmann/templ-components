@@ -147,7 +147,7 @@ This session started with 3 critical fixes from the prior session's self-review 
 34. **Consider extracting `htmxSource` as a versioned constant** — currently the version is baked into the embedded file with no compile-time link to `HTMXVersion2_0_10`
 35. **Add a deprecation `// Deprecated` comment path** for consumers upgrading (even though the aliases are removed, a grep-friendly migration comment helps)
 36. ~~**Update `docs/theming.md`** if it references the old semantic tokens import as "optional"~~ done (docs/theming.md no optional hits)
-37. **Consider a `go.work.tmpl` checked-in template** for contributors
+37. **Consider a `go.work.tmpl` checked-in template** for contributors **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 38. ~~**Add pre-commit guard for CHANGELOG `[Unreleased]` warmth** — blocks commit if `[Unreleased]` has no body~~ done (file exists: scripts/check-changelog-guard.sh)
 39. ~~**Add the Dockerfile section removal from AGENTS.md** (stale, no Dockerfile exists)~~ **Won't implement — Dockerfile exists (examples/demo/Dockerfile); section already accurate.**
 40. **Party?** — only after CHANGELOG is updated and all doc references are fixed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**

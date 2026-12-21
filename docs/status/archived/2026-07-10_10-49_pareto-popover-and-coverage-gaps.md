@@ -84,7 +84,7 @@
 
 ### High value — testing & quality
 
-11. **BDD tests for all Popover-adjacent components** — Dropdown, Tooltip, Modal, Drawer all lack BDD specs despite the checklist requiring them
+11. **BDD tests for all Popover-adjacent components** — Dropdown, Tooltip, Modal, Drawer all lack BDD specs despite the checklist requiring them **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 12. ~~**Reassess the 80% coverage target** (TODO #12) — the 72-76% numbers are in generated templ error branches, not real logic. Write a targeted analysis rather than blindly adding tests.~~ done — reassessed v0.17.0 retro
 13. ~~**Add dark golden test variants for Popover** — `popover_dark.golden`~~ done — visualtest overlay goldens
 14. **Fuzz test for `PopoverPosition` validation** — match the `FuzzInputType`/`FuzzButtonHTMLType` pattern

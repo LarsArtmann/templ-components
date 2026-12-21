@@ -88,7 +88,7 @@ Nothing catastrophic this session. Honest ledger of my own mistakes:
 20. Audit `website/pnpm-lock.yaml` for other manifest/lockfile splits beyond typescript (same failure class).
 21. Sweep recent release commits for the same class of "bumped manifest, forgot lockfile/sum" regressions.
 22. ~~Document the visualtest sibling-pin policy (requires = latest release version) in `docs/modularization/README.md`.~~ done — docs/modularization/README.md
-23. Move "Verify no untracked changes" earlier in the CI Build & Test job (fail fast on go.sum drift, before tests).
+23. Move "Verify no untracked changes" earlier in the CI Build & Test job (fail fast on go.sum drift, before tests). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 24. ~~Add `visualtest` to `check-version-sync.sh` alongside `check-module-sync.sh`.~~ done — scripts/check-version-sync.sh
 25. ~~v1.12.0 cut when you say go (release.sh now needs item 4 first).~~ done — CHANGELOG v1.12.0
 26. ~~Re-check `.golangci.yml` for daemon regression after the next daemon commit (known 5× recurrence).~~ done (docs-health pass 2026-09-08)
@@ -103,7 +103,7 @@ Nothing catastrophic this session. Honest ledger of my own mistakes:
 35. ~~Verify the HTML-validation `<meta/>` warnings from the Website deploy are benign (job passed; warnings only).~~ done (docs-health pass 2026-09-08)
 36. ~~Confirm the demo (Cloud Run) `/health` after the deploy that ran this session.~~ done (docs-health pass 2026-09-08)
 37. Add `StatTone` to the demo dashboard recipe (`recipes/`) if dashboards should showcase it.
-38. Consider an `@example` for StatTone in package docs.
+38. Consider an `@example` for StatTone in package docs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 39. ~~Audit other closed-set enums added recently for missing `IsValid` (StatTone proves the review gap).~~ done (docs-health pass 2026-09-08)
 40. ~~Update AGENTS.md component counts if the catalogue drifted (118 claimed; informational guard only logs).~~ done (docs-health pass 2026-09-08)
 41. ~~GitGuardian passed — no action; keep monitoring.~~ done (docs-health pass 2026-09-08)

@@ -280,14 +280,14 @@ session — listed honestly:
 38. Ship the `#errors-playground` anchor link from the errorpage demo
     intro paragraph.
 39. Check gef bridge `Message()` against oops errors that have BOTH a
-    prefix and a Public() (test exists for plain errors only).
+    prefix and a Public() (test exists for plain errors only). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 40. Consider `FamilyDefaultTitle` exposure in the JSON `title` fallback
     (verify JSON path already benefits from M02 — it does via FromError;
     add a pin test).
 41. Route-golden matrix: consider `errors_playground` dark capture once
     the form gets real usage signals.
 42. `errorPlaygroundForm`: label `for`/`id` associations (a11y polish;
-    labels wrap inputs so technically valid — confirm with axe in dark).
+    labels wrap inputs so technically valid — confirm with axe in dark). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 43. Update `docs/external-dependency-bumps.md` checklist entry for
     go-datastar if/when the next bump happens (process doc freshness).
 44. Sweep for any remaining `.golden`/count claims in `skill/SKILL.md` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**

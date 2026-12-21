@@ -218,7 +218,7 @@ green under `GOWORK=off`; `nix run .#lint` **0 issues in every module**;
 20. GET search forms: `Method: MethodGet` + `ContentTypeForm` recipe (fields → query params, both dialects).
 
 **Contract hardening:**
-21. Fuzz `formWireAttributes` (nil/URL-less/unknown enums — cheap, closes the helper's edge space).
+21. Fuzz `formWireAttributes` (nil/URL-less/unknown enums — cheap, closes the helper's edge space). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 22. Add a wire benchmark for the form-expression path (`BenchmarkActionAttributes` sibling). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 23. Golden for `Validate + Wire` Datastar combo (documents that no Datastar validation attribute is emitted — the gate is runtime-native). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 24. `integration/composition_test.go`: Form + Input + Button + wire.Handler full-stack composition proof.
@@ -252,7 +252,7 @@ green under `GOWORK=off`; `nix run .#lint` **0 issues in every module**;
 46. Optimistic-toggle recipe (Toggle + wire PATCH) — the settings-page pattern. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 47. `ValidationSummary` + field-error linking under fragment swaps (id stability across re-renders).
 48. Rate-limit/debounce guidance for auto-submit filters (server-side guard recipe).
-49. CSP note: Datastar expressions need `'unsafe-eval'` — ensure the forms guide states it for wired forms.
+49. CSP note: Datastar expressions need `'unsafe-eval'` — ensure the forms guide states it for wired forms. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 50. Consumer-request sweep: grep consumer repos' AGENTS.md adoption tables (the skill's tip) for real-world forms gaps before designing FilterInput. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 ## g) Questions for the owner (cannot be figured out from the repo)

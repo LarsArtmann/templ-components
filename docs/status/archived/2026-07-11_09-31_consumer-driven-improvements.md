@@ -230,7 +230,7 @@ These are improvements surfaced by the consumer analysis but NOT yet implemented
 41. ~~Add test for Select Groups with Groups + Options both set (Options should be ignored)~~ done — edge cases test.go suites
 42. ~~Add test for Select Groups preserving Selected across normalization~~ done — edge cases test.go suites
 43. ~~Consider adding `data-tc-row-href` to the CSP nonce test as a data attribute check~~ done (docs-health pass 2026-09-08)
-44. Consider documenting the clickable-row JS API in SKILL.md Part 2
+44. Consider documenting the clickable-row JS API in SKILL.md Part 2 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 45. ~~Add test for TrendWarn rendering (amber class, arrow-right icon, sr-only text)~~ done — display/card test.go
 46. ~~Add test for TrendWarn with empty Change string (should not render trend section)~~ done — display/card test.go
 47. ~~Add snapshot test for StatCard with all 4 trend variants~~ done — stat card goldens

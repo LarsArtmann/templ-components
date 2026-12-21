@@ -202,7 +202,7 @@ I ran `nix run .#visual` once (found the 2 failures), tracked them as TODO #94, 
 
 ### Process / daemon (TODO #93)
 
-46. **Fix BuildFlow daemon commit messages** (TODO #93) — separate repo `larsartmann/buildflow`.
+46. **Fix BuildFlow daemon commit messages** (TODO #93) — separate repo `larsartmann/buildflow`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 47. **Investigate daemon-revert mechanism** — `git reflog`, daemon logs. What command re-introduces stale `.golangci.yml`?
 48. ~~**Add `golangci-lint run` to BuildFlow pre-commit** — separate repo.~~ done (docs-health pass 2026-09-08)
 

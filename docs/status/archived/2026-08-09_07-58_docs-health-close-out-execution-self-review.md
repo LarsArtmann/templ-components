@@ -254,7 +254,7 @@ multiple variants), but I asserted verification without doing the check.
 
 ### Lower Priority (debt cleanup)
 
-32. **Fix BuildFlow daemon commit messages (#93)** — blocked on `larsartmann/buildflow`
+32. **Fix BuildFlow daemon commit messages (#93)** — blocked on `larsartmann/buildflow` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 33. **Human-eyeball overlay PNGs (#80)** — blocked on human review
 34. **`awesome-templ` PR submission (#28)** — blocked on upstream
 35. **`templ.guide` listing submission (#29)** — blocked on upstream

@@ -69,7 +69,7 @@
 2. Watch a complete double-green CI + Website run end-to-end **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 3. ~~Answer v1.8.3-vs-v1.9.0 → cut release via `scripts/release.sh` (Card fix is on the proxy in v1.8.2 TODAY)~~ done (CHANGELOG.md 1.9.0 2026-08-21)
 4. templ.guide listing (verify criteria, then PR)
-5. M8: component manifest generator (name/signature/one-liner/package → MDX + sidebar)
+5. M8: component manifest generator (name/signature/one-liner/package → MDX + sidebar) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 6. M9: website docs pages — display (40 components) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 7. M10: website docs pages — forms (21) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 8. M11: website docs pages — feedback + layout + navigation **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**

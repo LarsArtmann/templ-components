@@ -159,7 +159,7 @@ real code. I should have mentally compiled it or written a scratch test.
 13. **`.github/workflows/ci.yaml` modified** in working tree — verify this doesn't conflict
 14. **`scripts/release.sh` modified** in working tree — verify **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 15. ~~**`cmd/tc/_sources/` files modified** — demo source templates changed~~ done (cmd/tc/_sources no longer exists)
-16. **Multiple feedback/display test files modified** in working tree — unclear if intentional
+16. **Multiple feedback/display test files modified** in working tree — unclear if intentional **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### go-datastar/static improvements (belong in that repo)
 
@@ -196,7 +196,7 @@ real code. I should have mentally compiled it or written a scratch test.
 35. Run `nix fmt` to ensure go.sum/go.mod formatting **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 36. ~~Check Dockerfile build works with the new module~~ done (examples/demo/Dockerfile copies all sub-module go.mods)
 37. Verify `visualtest` module still resolves (separate go.mod) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
-38. Consider whether `charts/echarts` could benefit from the same static-module pattern for echarts.js
+38. Consider whether `charts/echarts` could benefit from the same static-module pattern for echarts.js **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Architectural considerations
 

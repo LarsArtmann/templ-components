@@ -161,7 +161,7 @@ Sorted by **impact × urgency** (high first).
 15. ~~**Run `go test -race ./...`** to verify no race conditions in new components (N6).~~ done — status 2026-07-21 02-16
 16. **Reconcile the Flex audit counts** in ADR-0016 — either run a real scanner or hand-count precisely.
 17. ~~**Update `ROADMAP.md`** to mention grid-first direction + new layout primitives.~~ done — ROADMAP.md
-18. **Update `docs/SUPERB-FOR-PERSONAL-USE.md`** if it mentions component counts or layout capabilities.
+18. **Update `docs/SUPERB-FOR-PERSONAL-USE.md`** if it mentions component counts or layout capabilities. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 19. ~~**Add `Split` 3-column variant** (main + 2 asides) if a consumer asks. YAGNI for now.~~ **Won't implement — yagni.**
 20. ~~**Add `Stack` direction enum** (vertical/horizontal) if a consumer asks. Currently vertical-only by design.~~ **Won't implement — yagni.**
 21. **Add `Container.Width: ContainerWidthContent`** that emits no `max-w-*` (just padding) for consumers who want Container's padding without width constraint. Currently `ContainerWidthFull` does `max-w-full` which is close but not identical.

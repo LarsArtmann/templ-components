@@ -173,7 +173,7 @@ rigor). Ordered roughly by impact within tiers._
 21. #93: BuildFlow honest commit messages (diff-stat templates) — upstream PR draft
 22. #124: BuildFlow templ-gitignore re-append fix — upstream PR draft
 23. #125: tailwind-build un-minify provider flag — upstream PR draft
-24. #107: preflight jsonv2 scan fix (workspace-aware) — upstream PR draft
+24. #107: preflight jsonv2 scan fix (workspace-aware) — upstream PR draft **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 25. #108: eslint-fix scoping — upstream PR draft
 26. #126: commit classifier for vetted artifacts — upstream PR draft
 27. Consider: session-scoped "daemon stand-down" convention documented in AGENTS
@@ -194,7 +194,7 @@ output from `CountStats` (single-source the demo/site counts)
 36. Keyboard audit extension: assert every route's tab cycle RETURNS to body (cycle closes) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 37. Keyboard audit extension: focus-indicator visibility spot-check (`:focus-visible` styles)
 38. Visual suite: split the ~155-golden run into component vs route shards for faster CI **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
-39. Route goldens: consider above-the-fold for mobile to cut capture time (~4s each)
+39. Route goldens: consider above-the-fold for mobile to cut capture time (~4s each) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 40. `TestDemoInlineScriptsAreSyntaxValid`: also parse the prerendered `index.html` fixture
 41. Poll guard: extend to ban raw `chromedp.Evaluate` polling loops (sleep+retry patterns)
 42. `DemoServer.syncBuffer`: add a bounded-size ring to avoid unbounded log growth in long runs
@@ -206,7 +206,7 @@ output from `CountStats` (single-source the demo/site counts)
 46. ⫱ #233–#239: the ten pending decisions (flake nudge, recipes guard, npm pin, errorpage
 demo ratification now that routes shipped, sidebar default, kanban retry, pending
 escape hatch, touch-drag, CSS artifacts, annotation policy)
-47. #211: delete or document `templates/styles.css` + theme `.out.css`
+47. #211: delete or document `templates/styles.css` + theme `.out.css` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 48. #213–#215: CI wall-clock artifact, benchstat comment, gremlins pilot
 49. #33/#34/#39/#178: deferred v1/v2 slices (Validate scoping, testutil, ADR-0023, triggers)
 50. #216/#217/#119-note: event-gated tails (vnu re-triage cadence, demand check, bun shim)

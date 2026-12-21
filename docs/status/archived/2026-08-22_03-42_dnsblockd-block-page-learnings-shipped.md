@@ -166,7 +166,7 @@ rushing test-writing ahead of lint, and not reading-before-editing twice.
 11. Add `BenchmarkEyebrow` / `BenchmarkScrollback` to the display benchmark suite **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 12. ~~Add dark-golden variants for both components~~ done — visualtest/testdata/scrollback
 13. Decide tag-column width semantics: `min-w-12` (rem) vs dnsblockd's `6ch` (font-relative) — ch aligns with mono rhythm
-14. Consider `PageHeaderProps.Eyebrow string` (eyrow slot above title — dnsblockd's exact pattern)
+14. Consider `PageHeaderProps.Eyebrow string` (eyrow slot above title — dnsblockd's exact pattern) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 15. Consider `StatCard` eyebrow support (dnsblockd uses eyebrows on big numeric stats) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 16. Document self-hosted JetBrains Mono loading via `layout.Stylesheet` in the split-identity recipe (dnsblockd T1.2/T1.3)
 17. ~~Fix the Split-ratio imprecision in split-identity-page.md ("closest", plus when to use the arbitrary grid)~~ done — docs/recipes/split-identity-page.md

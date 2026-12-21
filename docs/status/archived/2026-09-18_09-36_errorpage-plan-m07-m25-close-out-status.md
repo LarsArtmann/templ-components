@@ -153,7 +153,7 @@ warm, tags for 1.18.0 present) but the CUT itself is ⫱ owner (TODO #270).
     from consumers (open question, no current demand).
 18. Route-golden matrix: add `errors_playground` light capture (form-only
     state) if the route list grows again.
-19. Docs: mention `MaxWidth` in the website error-pages guide.
+19. Docs: mention `MaxWidth` in the website error-pages guide. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 20. Sweep the remaining `//nolint:exhaustruct_v5` in errorpage for
     validity (lint config may have moved).
     ~~22. `TestErrorPageBranchCombos`: add `CopyCode` × `MaxWidth` interaction.~~ done — TestErrorPageBranchCombos covers CopyCode+MaxWidth
@@ -170,13 +170,13 @@ warm, tags for 1.18.0 present) but the CUT itself is ⫱ owner (TODO #270).
     exists in the demo README.
 26. Re-run `nix run .#coverage` after any generator change to refresh the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     FEATURES sentence honestly.
-27. `TestFeaturesEnumValuesExhaustive`: confirm the new enums' VALUES are
+27. `TestFeaturesEnumValuesExhaustive`: confirm the new enums' VALUES are **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     covered (guard is conservative — verify it actually parsed them).
 28. Review `familyStyleDefault` ActionButtonGhost for gray-family contrast
     in both themes (visual pass said fine; belt-and-suspenders).
 29. Consider `SecondaryWayOut` in `NotFound404` (currently ErrorPage-only). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 30. Website: link the new guide from the errorpage FEATURE rows' docs column. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
-31. Verify the flake `visual-update` app inside a clean CI run (locally
+31. Verify the flake `visual-update` app inside a clean CI run (locally **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     smoke-tested via flake check only).
 32. Track upstream templ release for the v0.3.1036 import-style drift
     (bump go.mod + devshell together when it lands).
