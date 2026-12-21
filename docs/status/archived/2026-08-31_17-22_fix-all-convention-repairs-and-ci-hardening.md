@@ -59,21 +59,21 @@
 3. ~~Cut v1.12.0 with the hardened release.sh (needs your go — also its first end-to-end exercise; watch step 10b/10c).~~ done — CHANGELOG v1.12.0
 4. ~~#109 — visual goldens: yellow/purple tones, success/info outline, light+dark.~~ done — visualtest/testdata/statcard
 5. ~~#110 — Eyebrow + Scrollback visual goldens + composition snapshot.~~ done — visualtest/testdata/eyebrow
-6. #123 — branch protection + required checks on master (owner decision).
+6. #123 — branch protection + required checks on master (owner decision). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 7. #113 — deflake visualtest CI step (GOPROXY fallback/retry) after the proxy INTERNAL_ERROR flake.
-8. #111 — move CI "Verify no untracked changes" before Test (fail fast on go.sum drift).
+8. #111 — move CI "Verify no untracked changes" before Test (fail fast on go.sum drift). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 9. ~~#112 — visualtest into `check-version-sync.sh` (module-sync twin already covers it).~~ done — scripts/check-version-sync.sh
 10. #114 — sweep website pnpm lockfile for more manifest/lockfile splits.
 11. ~~#116 — CI guard: PR touching components without CHANGELOG `[Unreleased]` diff.~~ done — scripts/check-changelog-guard.sh
 12. ~~#118 — `docs/release-checklist.md` from v1.9.0–v1.11.0 lessons.~~ done — docs/release-checklist.md
-13. #117 — decide CodeRabbit (rate-limited both PR #5 runs; zero reviews happened).
+13. #117 — decide CodeRabbit (rate-limited both PR #5 runs; zero reviews happened). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 14. #119 — fix local pnpm (bun shim lacks `node:sqlite`).
 15. ~~#122 — bump actions past Node-20 deprecation.~~ done — .github/workflows/ci.yaml
 16. ~~#115 — document visualtest sibling-pin policy in `docs/modularization/README.md`.~~ done — docs/modularization/README.md
 17. #124 — BuildFlow: stop re-appending `*_templ.go` to `.gitignore`.
 18. #93/#108 — BuildFlow honest commit messages + eslint scoping (external repo).
 19. Alert cadence: daily → every 6h if red-master tolerance demands (Q3).
-20. Add `-race` to the local per-module loop documented in AGENTS.md.
+20. Add `-race` to the local per-module loop documented in AGENTS.md. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 21. ~~Add "dispatch new workflows via `workflow_dispatch` in the landing session" to AGENTS.md CI conventions.~~ done (docs-health pass 2026-09-08)
 22. Red-path E2E for the alert script against a disposable test repo (or a temporarily-fake workflow name).
 23. ~~CHANGELOG policy decision → then backfill or consciously skip entries for the six tooling commits (Q1).~~ **Won't implement — policy decided 09-09.**
@@ -84,8 +84,8 @@
 28. #28/#29 — awesome-templ and templ.guide submissions (upstream approvals).
 29. #80 — human-eyeball the AI-generated overlay PNGs.
 30. ~~pkg.go.dev spot-check after v1.12.0 ships.~~ done (docs-health pass 2026-09-08)
-31. StatCard eyebrow support evaluation (dnsblockd pattern) → ROADMAP candidate.
-32. PageHeaderProps.Eyebrow consideration → ROADMAP candidate.
+31. StatCard eyebrow support evaluation (dnsblockd pattern) → ROADMAP candidate. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
+32. PageHeaderProps.Eyebrow consideration → ROADMAP candidate. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 33. GitHub Release notes postscript policy for imperfect tags (v1.10.0).
 34. ~~Verify tomorrow's 05:23 UTC cron actually fires (first scheduled run of the alert).~~ done (docs-health pass 2026-09-08)
 35. ~~Consider `workflow_dispatch` + `schedule` on future maintenance workflows by default.~~ done (docs-health pass 2026-09-08)

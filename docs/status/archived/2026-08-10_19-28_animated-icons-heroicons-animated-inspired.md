@@ -110,14 +110,14 @@ One honest callout: **I initially put `Refresh` and `ArrowPath` in the `defaultA
 4. ~~Add a Go-side guard in `AnimatedIconWithAnimation` that warns (via `data-tc-anim-needs-paths` attribute) when a per-path animation is used on a single-path icon~~ done (resolveAnimation falls back to AnimPulse on 1-path icons)
 5. Add golden snapshot test for `AnimatedIcon` output
 6. ~~Verify `Refresh` IS in `iconPathData` (I think it is — it's `ArrowPath` that's the alias — need to recheck)~~ done (Refresh path data present: icons/icon_paths.go)
-7. Add `BenchmarkAnimatedIcon` to `icons/benchmark_test.go`
+7. Add `BenchmarkAnimatedIcon` to `icons/benchmark_test.go` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 8. ~~Document the `<span>` wrapper caveat in `doc.go` and `docs/icons-only-adoption.md`~~ done (span wrapper caveat documented: icons/doc.go)
 
 ### Medium priority (coverage & polish)
 
 9. ~~Map more icons to thoughtful defaults (currently 35/102 explicitly mapped)~~ done (96/96 explicit HA=-commented mappings in icons/animation.go)
 10. Add animated icons to the demo page (`examples/demo/`)
-11. Add a visual regression test for at least the wrapper structure
+11. Add a visual regression test for at least the wrapper structure **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 12. Consider `@media (prefers-reduced-motion: no-preference)` refact or instead of the `!important` override block
 13. ~~Add `AnimatedIconRTL` variant~~ done (AnimatedIconRTL exists: icons/animated_icon.templ)
 14. Update `README.md` with animated icons mention
@@ -127,7 +127,7 @@ One honest callout: **I initially put `Refresh` and `ArrowPath` in the `defaultA
 18. Add per-path animation documentation explaining the 2-path requirement
 19. Consider a `tc-anim-duration` CSS custom property for consumer-configurable timing
 20. Test that animations work inside buttons, links, and other interactive containers
-21. Test animation behavior when the icon is inside a `<dialog>` or popover
+21. Test animation behavior when the icon is inside a `<dialog>` or popover **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 22. Verify `focus-within` works correctly when the icon is inside a focusable parent
 
 ### Lower priority (nice-to-have)
@@ -135,30 +135,30 @@ One honest callout: **I initially put `Refresh` and `ArrowPath` in the `defaultA
 23. ~~Backfill more verified-from-source animation assignments (fetch each overlapping `.tsx` and confirm)~~ done (all 96 mappings source-verified (HA= comments in icons/animation.go))
 24. Consider CSS `transition` for smoother hover-out on keyframe animations (currently they snap back)
 25. Add a `tc-anim-loop` variant for continuous (non-hover) animation
-26. Consider `prefers-reduced-data` for users on metered connections (icons are tiny, but principle)
+26. Consider `prefers-reduced-data` for users on metered connections (icons are tiny, but principle) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 27. ~~Add ARIA considerations — animated decorative icons should stay `aria-hidden`~~ done (animated svg renders aria-hidden=true (icons/animated_icon.templ))
 28. Document interaction with Tailwind's `animate-*` utilities (potential conflicts)
-29. Consider a `tc-anim-delay` CSS custom property
+29. Consider a `tc-anim-delay` CSS custom property **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 30. Add a test matrix: browser support for individual transform properties (Baseline 2024)
 31. Consider adding the `view-transition-name` pattern for page-level icon transitions
 32. Explore whether `@property` can improve the animation type safety
-33. Add a kitchen-sink demo page showing all 10 animations side by side
-34. Consider grouping animations by category (scale-based, translate-based, rotate-based, per-path)
-35. Add JSDoc-style comments to the CSS keyframes for editor hover support
+33. Add a kitchen-sink demo page showing all 10 animations side by side **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+34. Consider grouping animations by category (scale-based, translate-based, rotate-based, per-path) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+35. Add JSDoc-style comments to the CSS keyframes for editor hover support **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 36. Consider whether `will-change` should be set on animated SVG elements for performance
 37. Test with 100+ animated icons on a single page for performance impact
 38. Consider `content-visibility: auto` on off-screen animated icons
 39. Add a migration guide for consumers coming from the React heroicons-animated library
 40. Consider an icon-pack system where consumers can install additional animation sets
-41. Explore SMIL `<animate>` as a fallback for very old browsers (probably not worth it)
+41. Explore SMIL `<animate>` as a fallback for very old browsers (probably not worth it) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 42. Consider whether the `<span>` wrapper should be `<span role="img">` when the icon is meaningful
 43. Add a test that `AnimatedIcon` output is valid HTML (run through an HTML parser)
 44. Consider `print` media query to disable animations in print context
-45. Add interaction tests with HTMX loading states
+45. Add interaction tests with HTMX loading states **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 46. Consider whether animated icons should pause during HTMX requests
 47. Add tests for nested animated icons (icon inside an animated icon wrapper)
-48. Document the cubic-bezier values chosen for `AnimSpin` and `AnimSplit` (spring approximation)
-49. Consider standardizing all animation durations to a design-token scale
+48. Document the cubic-bezier values chosen for `AnimSpin` and `AnimSplit` (spring approximation) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+49. Consider standardizing all animation durations to a design-token scale **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 50. ~~Cut a release with the animated icons feature~~ done (released: CHANGELOG.md 1.8.4 Added section documents animated icons)
 
 ---

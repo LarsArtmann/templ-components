@@ -1,8 +1,8 @@
 # CORPUS-CLOSE-OUT DEFECT-FIX + FULL-BACKLOG PARETO PLAN
 
 **Date:** 2026-11-04 03:43 | **Owner:** Lars + agent sessions | **Status:** ACTIVE
-**Trigger:** the 2026-11-03/04 docs-health corpus sweep (`docs/status/2026-11-04_03-35…self-review`,
-`docs/status/2026-11-04_03-27…close-out`) left 3 verified defects + a routed backlog
+**Trigger:** the 2026-11-03/04 docs-health corpus sweep (`docs/status/archived/2026-11-04_03-35…self-review`,
+`docs/status/archived/2026-11-04_03-27…close-out`) left 3 verified defects + a routed backlog
 (TODO_LIST #488–#498) + two un-swept corpora. This plan covers **ALL** of it.
 
 > **Verschlimmbesserung guardrails (the "do no harm" contract):**

@@ -18,13 +18,13 @@ The 04:51 report said "nobody should `git add -A` here". At 05:03 a single commi
 **`ce967782` "feat: add Imprint and PrivacyPolicy legal-page recipes"**, landed all 102 pending files in one
 commit on `wip/legal-pages` and was **pushed to `origin/wip/legal-pages`**. It contains:
 
-| Bucket                          | Files (sampled, verified)                                                                                                                                                                                        | Consequence if this branch merges                                                                 |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| Legal-pages feature (intended)  | `recipes/legal_pages*`, goldens, `docs/recipes/legal-pages.md`, demo recipe files, `skill/SKILL.md` catalogue row                                                                                                | wanted                                                                                            |
-| **Pre-v1.28.0 release residue** | `utils/version.go` → `const Version = "1.27.2"`; `skill/SKILL.md` stamp `v1.27.2`; root `go.mod` with 7 replace directives re-added; CHANGELOG/FEATURES/README/ROADMAP/AGENTS.md at 1.27.2; all 7 `go.mod` files | **reverts the published v1.28.0 release** (its tags are live: root + 6 sub-modules at `d9fe2155`) |
-| Script self-tests reverted      | `scripts/test-release-assertions.sh` (−5), `scripts/test-settle-staged-go-format.sh` (−5)                                                                                                                        | undoes part of master commit `55b25f12`                                                           |
-| Regenerated artifacts           | ~40 route goldens, `templates/styles.css`, `examples/demo/static/app.css`, two class lists (+745 each), 3 `_templ.go`                                                                                            | unverified against master's toolchain                                                             |
-| Status reports                  | three files under `docs/status/` incl. both of today's                                                                                                                                                           | committed by someone else than the author, as predicted                                           |
+| Bucket                                                                                                        | Files (sampled, verified)                                                                                                                                                                                            | Consequence if this branch merges                                                                     |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| ~~Legal-pages feature (intended)~~ done — context row of this report (not re-verified at archive 2026-12-21)  | ~~`recipes/legal_pages*`, goldens, `docs/recipes/legal-pages.md`, demo recipe files, `skill/SKILL.md` catalogue row~~                                                                                                | ~~wanted~~                                                                                            |
+| ~~**Pre-v1.28.0 release residue**~~ done — context row of this report (not re-verified at archive 2026-12-21) | ~~`utils/version.go` → `const Version = "1.27.2"`; `skill/SKILL.md` stamp `v1.27.2`; root `go.mod` with 7 replace directives re-added; CHANGELOG/FEATURES/README/ROADMAP/AGENTS.md at 1.27.2; all 7 `go.mod` files~~ | ~~**reverts the published v1.28.0 release** (its tags are live: root + 6 sub-modules at `d9fe2155`)~~ |
+| ~~Script self-tests reverted~~ done — context row of this report (not re-verified at archive 2026-12-21)      | ~~`scripts/test-release-assertions.sh` (−5), `scripts/test-settle-staged-go-format.sh` (−5)~~                                                                                                                        | ~~undoes part of master commit `55b25f12`~~                                                           |
+| ~~Regenerated artifacts~~ done — context row of this report (not re-verified at archive 2026-12-21)           | ~~~40 route goldens, `templates/styles.css`, `examples/demo/static/app.css`, two class lists (+745 each), 3 `_templ.go`~~                                                                                            | ~~unverified against master's toolchain~~                                                             |
+| ~~Status reports~~ done — context row of this report (not re-verified at archive 2026-12-21)                  | ~~three files under `docs/status/` incl. both of today's~~                                                                                                                                                           | ~~committed by someone else than the author, as predicted~~                                           |
 
 Nothing is lost and `master` is untouched, so **no release damage**. But the branch's commit message lies about
 its content, and a PR from it as-is would revert v1.28.0. `.buildflow-baseline.json` and `.buildflow.yml` are
@@ -41,18 +41,18 @@ unchanged in `ce967782` (verified: empty diff), so the hook would have rejected 
 
 ## b) PARTIALLY DONE
 
-- **Snapshot corpus: 392 / 417 (94%).** 25 gaps in two classes:
+- **Snapshot corpus: 392 / 417 (94%).** 25 gaps in two classes: **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
   - 2 never downloaded, DNS failure for `skills.sh` (`nextlevelbuilder/…/ckmui-styling`, `secondsky/claude-skills/tailwind-v4-shadcn`).
   - 23 downloaded but with an empty `files` array after three attempts: 11 from `smithery.ai`, 2 `skills.volces.com`, `modelscope.cn`, `craftwork.design`, `ui.nuxt.com`, `nordhealth.design`, `uinaf`, `sjunepark`, 3 `blockmatic-icebox`, plus the two I already planned to fetch via `gh api`: `evilmartians/agent-skills/tailwind-best-practices` and `makerjackie/tailwind-design-system`.
-- **Main checkout is clean** (0 uncommitted entries) but only because everything was committed into one mixed commit.
+- **Main checkout is clean** (0 uncommitted entries) but only because everything was committed into one mixed commit. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
 
 ## c) NOT STARTED
 
 - Explode + dedupe (`extract.py`) → `tree/` has 0 entries; lane split (`batch.py`) → `batches/` holds only `BRIEF.md`; reviewer fan-out → `review/` has 0 files.
-- Reading, verifying, adopting or writing anything into `skill/`. No repo file under `skill/` was edited by this session (the `skill/` diff in `ce967782` is the legal-pages session's catalogue row plus the stale stamp).
-- Backfill of the 25 missing snapshots.
-- Un-mixing `ce967782`.
-- Baseline follow-ups from the 04:51 report (TODO row, CHANGELOG, AGENTS.md note, CI check of `d20c9aab`).
+- Reading, verifying, adopting or writing anything into `skill/`. No repo file under `skill/` was edited by this session (the `skill/` diff in `ce967782` is the legal-pages session's catalogue row plus the stale stamp). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+- Backfill of the 25 missing snapshots. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+- Un-mixing `ce967782`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+- Baseline follow-ups from the 04:51 report (TODO row, CHANGELOG, AGENTS.md note, CI check of `d20c9aab`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
 
 ## d) TOTALLY FUCKED UP
 
@@ -83,41 +83,41 @@ unchanged in `ce967782` (verified: empty diff), so the hook would have rejected 
 
 ## f) Next tasks (ranked by impact; 30 items)
 
-1. Un-mix `ce967782`: new branch off `master` carrying ONLY the legal-pages files; verify it builds and its tests pass; close `origin/wip/legal-pages` with `--force-with-lease` + your approval or leave it as an archive branch and say so in its name.
-2. Confirm the residue is truly redundant: `git diff master ce967782 -- utils/version.go go.mod */go.mod CHANGELOG.md` must show ONLY reversions; nothing unique may be lost.
-3. Identify the author process of `ce967782` (daemon log vs. sibling session) and record it in `docs/agent-context-history.md`.
-4. Add the "mixed tree in a daemon-watched checkout" rule to `AGENTS.md` single-writer protocol (≤ 220 lines).
-5. Split or baseline `recipes/legal_pages_test.go` and `examples/demo/recipes_demo.go` so the legal-pages branch passes the hook.
-6. CI check of `d20c9aab` (all lanes) and of the eventual legal-pages PR.
-7. TODO row: pay down `.buildflow-baseline.json` (54 oversized Go files), ratchet down only.
-8. `docs-health` pass over the 5 red docs-gates, then `buildflow baseline remove docs-gates:<rule>` per green gate.
-9. CHANGELOG `[Unreleased]`: baseline entry.
-10. `AGENTS.md` BuildFlow bullet: baseline + ratchet rule.
-11. Find the writer of `core.bare = true`; audit `scripts/release.sh` and the release self-tests for `git config`/`symbolic-ref` and the `test@example.com` identity.
-12. Fix `~/.cache/go-mod/cache` ownership; restart gopls in the main checkout.
-13. Fix dangling `docs/adr-001-tailwind-v4-standard.md` link in `AGENTS.md`.
-14. Fix `scripts/fleet-css-check.sh` "SKILL.md rule 2" citation (the rule is #3).
-15. Resolve the `search-pair` worktree (`~/.cache/worktrees/tc-search`); note ADR 0051 (search-pair) is now ALSO inside `ce967782`.
-16. Verify at BuildFlow source that docs-gates finding IDs embed the worktree path; file upstream if confirmed.
-17. Fleet sweep: other `~/projects/*` repos frozen by BuildFlow `a0d6341` exit 69.
-18. Remove the tracked 1 MB spike PNG or move to LFS; drop its baseline entry.
-19. Split the 5 largest baselined Go files (`wire_demo_test.go` 1156 lines, `csp_mode_e2e_test.go` 625, `display/shared.go` 521, `site_routes_test.go` 473, `conventions_test.go` 409).
-20. `buildflow doctor` stale nix hash (`nix-hash-fix`); golangci cache probe permission.
-21. actionlint warning `.github/workflows/tidy-probe.yml:62` (no committer identity): fix before it is promoted to error.
-22. Skills.sh: backfill `evilmartians/agent-skills` and `makerjackie` via `gh api`.
-23. Skills.sh: retry the 2 DNS failures once; fetch the 23 non-GitHub hosts from their skill pages or drop them as low-value and record the decision.
-24. Skills.sh: run `extract.py` (explode + near-dedupe) and `batch.py` (lanes core/ui/framework); inspect batch count and sizes.
-25. Skills.sh: dispatch reviewers in waves of 6–8 (`zai/glm-5.3-flash`, write access only to `review/batch-NN.md`); after each wave verify no repo file changed.
-26. Skills.sh: re-read the shortlist first-hand (lombiq, Evil Martians, ofershap, sergiodxa, huxy2023, a-tokyo, josiahsiegel, bmcszk go-htmx, gopherguides, flpbalada, hebrew-rtl).
-27. Skills.sh: consolidate `review/*.md` into a candidate matrix; collect doubtful claims separately.
-28. Skills.sh: probe every adopted claim with `probe/probe.sh` (pinned `tailwindcss v4.3.5`); record outputs.
-29. Skills.sh: write `skill/references/tailwind-v4.md` + pointer lines in SKILL.md, consumer-guide, authoring-guide; then run `TestDocsCountDrift` and `TestVersionMatchesSkillStamp`.
-30. Reconcile the docs' "Tailwind 4.3.3" claim with the pinned `v4.3.5` binary.
+1. Un-mix `ce967782`: new branch off `master` carrying ONLY the legal-pages files; verify it builds and its tests pass; close `origin/wip/legal-pages` with `--force-with-lease` + your approval or leave it as an archive branch and say so in its name. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+2. Confirm the residue is truly redundant: `git diff master ce967782 -- utils/version.go go.mod */go.mod CHANGELOG.md` must show ONLY reversions; nothing unique may be lost. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+3. Identify the author process of `ce967782` (daemon log vs. sibling session) and record it in `docs/agent-context-history.md`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+4. Add the "mixed tree in a daemon-watched checkout" rule to `AGENTS.md` single-writer protocol (≤ 220 lines). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+5. Split or baseline `recipes/legal_pages_test.go` and `examples/demo/recipes_demo.go` so the legal-pages branch passes the hook. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+6. CI check of `d20c9aab` (all lanes) and of the eventual legal-pages PR. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+7. TODO row: pay down `.buildflow-baseline.json` (54 oversized Go files), ratchet down only. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+8. `docs-health` pass over the 5 red docs-gates, then `buildflow baseline remove docs-gates:<rule>` per green gate. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+9. CHANGELOG `[Unreleased]`: baseline entry. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+10. `AGENTS.md` BuildFlow bullet: baseline + ratchet rule. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+11. Find the writer of `core.bare = true`; audit `scripts/release.sh` and the release self-tests for `git config`/`symbolic-ref` and the `test@example.com` identity. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+12. Fix `~/.cache/go-mod/cache` ownership; restart gopls in the main checkout. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+13. Fix dangling `docs/adr-001-tailwind-v4-standard.md` link in `AGENTS.md`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+14. Fix `scripts/fleet-css-check.sh` "SKILL.md rule 2" citation (the rule is #3). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+15. Resolve the `search-pair` worktree (`~/.cache/worktrees/tc-search`); note ADR 0051 (search-pair) is now ALSO inside `ce967782`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+16. Verify at BuildFlow source that docs-gates finding IDs embed the worktree path; file upstream if confirmed. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+17. Fleet sweep: other `~/projects/*` repos frozen by BuildFlow `a0d6341` exit 69. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+18. Remove the tracked 1 MB spike PNG or move to LFS; drop its baseline entry. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+19. Split the 5 largest baselined Go files (`wire_demo_test.go` 1156 lines, `csp_mode_e2e_test.go` 625, `display/shared.go` 521, `site_routes_test.go` 473, `conventions_test.go` 409). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+20. `buildflow doctor` stale nix hash (`nix-hash-fix`); golangci cache probe permission. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+21. actionlint warning `.github/workflows/tidy-probe.yml:62` (no committer identity): fix before it is promoted to error. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+22. Skills.sh: backfill `evilmartians/agent-skills` and `makerjackie` via `gh api`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+23. Skills.sh: retry the 2 DNS failures once; fetch the 23 non-GitHub hosts from their skill pages or drop them as low-value and record the decision. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+24. Skills.sh: run `extract.py` (explode + near-dedupe) and `batch.py` (lanes core/ui/framework); inspect batch count and sizes. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+25. Skills.sh: dispatch reviewers in waves of 6–8 (`zai/glm-5.3-flash`, write access only to `review/batch-NN.md`); after each wave verify no repo file changed. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+26. Skills.sh: re-read the shortlist first-hand (lombiq, Evil Martians, ofershap, sergiodxa, huxy2023, a-tokyo, josiahsiegel, bmcszk go-htmx, gopherguides, flpbalada, hebrew-rtl). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+27. Skills.sh: consolidate `review/*.md` into a candidate matrix; collect doubtful claims separately. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+28. Skills.sh: probe every adopted claim with `probe/probe.sh` (pinned `tailwindcss v4.3.5`); record outputs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+29. Skills.sh: write `skill/references/tailwind-v4.md` + pointer lines in SKILL.md, consumer-guide, authoring-guide; then run `TestDocsCountDrift` and `TestVersionMatchesSkillStamp`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+30. Reconcile the docs' "Tailwind 4.3.3" claim with the pinned `v4.3.5` binary. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
 
 ## g) Questions I can not answer myself
 
-1. **May I rewrite `origin/wip/legal-pages` (replace `ce967782` with a legal-pages-only commit on a fresh branch off `master`, then force-with-lease or delete the old branch)?** It is already on the remote, so this needs explicit approval. If not, should the branch stay as an archive?
-2. **Was `ce967782` the auto-commit daemon or one of your other agent sessions?** I cannot tell from the commit (author is you in both cases; the message is specific, which argues against the daemon). The answer decides whether item 3 is a daemon incident or a single-writer breach.
-3. **Skills.sh review: is a 392-skill corpus enough to start (backfilling the 25 in parallel), and may reviewer subagents use `curl` for the public skills.sh API, or must every fetch go through the `download` tool?**
+1. **May I rewrite `origin/wip/legal-pages` (replace `ce967782` with a legal-pages-only commit on a fresh branch off `master`, then force-with-lease or delete the old branch)?** It is already on the remote, so this needs explicit approval. If not, should the branch stay as an archive? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+2. **Was `ce967782` the auto-commit daemon or one of your other agent sessions?** I cannot tell from the commit (author is you in both cases; the message is specific, which argues against the daemon). The answer decides whether item 3 is a daemon incident or a single-writer breach. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
+3. **Skills.sh review: is a 392-skill corpus enough to start (backfilling the 25 in parallel), and may reviewer subagents use `curl` for the public skills.sh API, or must every fetch go through the `download` tool?** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row**
 
 _Written 2026-12-01 05:13 CET. This file is untracked in the main checkout and will be swept by the next automatic commit unless you tell me to commit it on its own branch. WAITING FOR INSTRUCTIONS._

@@ -69,10 +69,10 @@ Net assessment: zero fucked-up state survived the session; cost was ~12 wasted t
 **P0 — this week**
 
 1. Run the vision golden review with a real key; human-confirm SUSPECTs (closes #80/#150/#162)
-2. Post-tag consumer compile smoke job in CI (#15)
+2. Post-tag consumer compile smoke job in CI (#15) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 3. ~~Baseline per-module `golangci-lint run`; drive pre-existing findings to 0 or nolint-with-reason~~ done (DONE 2026-09-13 wave2 (M04 - pre-existing findings driven to 0/nolint))
 4. ~~Cut v1.17.0 (owner decision; Unreleased is warm)~~ done (DONE - v1.17.0 shipped 2026-09-13; v1.18.0 shipped 2026-09-17)
-5. BuildFlow upstream sprint — kill #93/#107/#108/#124/#125/#126 in one week (#40)
+5. BuildFlow upstream sprint — kill #93/#107/#108/#124/#125/#126 in one week (#40) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 6. ~~Branch protection decision — you said you don't care; then formally wontfix it in TODO #123 instead of leaving it open~~ done (DONE - #123 formally closed as wontfix (wave2 M13))
 7. Re-derive the report's stat-card labels (23 QW / 14 policy) or stamp "at generation time"
 
@@ -88,30 +88,30 @@ Net assessment: zero fucked-up state survived the session; cost was ~12 wasted t
 16. Keyboard-only e2e sweep across all interactive components (#43)
 17. ~~aria-live announcement assertions (#44)~~ done (DONE 2026-09-14 wave2 (F055 - TestAriaLivePoliteness bans assertive))
 18. Firefox visual lane for popover/field-sizing/base-select divergence (#49)
-19. 10k-row LazyRows stress test (#50)
+19. 10k-row LazyRows stress test (#50) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 20. Focus-preservation tests after HTMX swaps (#51)
-21. Arabic + long-string full-page RTL overflow e2e (#52)
+21. Arabic + long-string full-page RTL overflow e2e (#52) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 22. forced-colors / prefers-contrast / reduced-motion visual variants (#53)
-23. Race-detector job for demo server under e2e load (#56)
+23. Race-detector job for demo server under e2e load (#56) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 24. Unit-test utils/golden's LCS diff harness (#55)
 
 **P2 — CI/tooling (#25–#40 cluster)**
-25. Convention linter (go/analysis): BaseProps embed, IsValid, typed map keys (#34)
+25. Convention linter (go/analysis): BaseProps embed, IsValid, typed map keys (#34) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 26. Zero-runtime-panics scanner test (#1)
 27. Class-override contract: pinning tests per component (#2)
 28. Version-support policy doc (#3) + invariants page (#4)
-29. `nix run .#e2e` flake app (#35)
-30. Cache templ generate in CI (#36)
+29. `nix run .#e2e` flake app (#35) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+30. Cache templ generate in CI (#36) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 31. Renovate for Actions pins + flake.lock (#38)
-32. `tc doctor` consumer-setup checker (#39)
-33. Dedicated e2e CI job with own timeout (#27)
+32. `tc doctor` consumer-setup checker (#39) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+33. Dedicated e2e CI job with own timeout (#27) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 34. CI wall-clock budget + job durations published (#37)
-35. Coverage floor with ratchet (#30)
+35. Coverage floor with ratchet (#30) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 36. PR benchstat gate for 7 benchmark suites (#31)
-37. Mutation testing on utils + rotating package (#29)
+37. Mutation testing on utils + rotating package (#29) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 38. Flake policy: retry-once + auto-issue (#28)
-39. Proxy freshness ping post-release (#19)
-40. Weekly osv-scanner supply-chain job (#18)
+39. Proxy freshness ping post-release (#19) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+40. Weekly osv-scanner supply-chain job (#18) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **P3 — API/components (E/F clusters)**
 41. Ship compound overlay pattern (ADR-0023) (#57)
@@ -119,10 +119,10 @@ Net assessment: zero fucked-up state survived the session; cost was ~12 wasted t
 43. AppShell CSS-var theming + mobile breakpoint prop (#62)
 44. layout.Minimal head-content support (#63)
 45. DataTable server contract (#64) · URL-state helpers (#65) · typed wire triggers ADR (#60)
-46. Calendar/SimpleNav Wire-ification (#61) · wire.Handler demo on DecodeForm
+46. Calendar/SimpleNav Wire-ification (#61) · wire.Handler demo on DecodeForm **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 47. MultiSelect (#74) · DateRangePicker (#75) · FileDrop (#76) · Command palette (#73) — demand-check first
 48. Icon upstream sync pipeline + keyword metadata (#69)
-49. Single-source design tokens for 3 presets (#70)
+49. Single-source design tokens for 3 presets (#70) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 50. Blog posts: SSE-inert audit + Tailwind v4 dark-mode research (#99)
 
 ## g) Questions I cannot answer myself (max 3)

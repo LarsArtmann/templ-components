@@ -146,74 +146,74 @@ The LSP shows 10 typecheck errors on this file even though `go test` passes. Thi
 
 ### Code quality (highest priority)
 
-1. Extract `inputElement` sub-template in `input.templ` to eliminate duplication
+1. Extract `inputElement` sub-template in `input.templ` to eliminate duplication **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 2. Unify EnterKeyHint API between Input and Textarea
-3. Add golden test for Modal (dialog element)
-4. Add golden test for Drawer (dialog element)
-5. Add golden test for Stylable Select
+3. Add golden test for Modal (dialog element) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+4. Add golden test for Drawer (dialog element) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+5. Add golden test for Stylable Select **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 6. Add golden test for AutoGrow Textarea
-7. Add golden test for Search-wrapped Input
+7. Add golden test for Search-wrapped Input **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 8. Add golden test for LazyRows Table
 9. Add golden test for Image with SrcSet/Sizes
-10. Fix `.tc-content-auto` hardcoded 48px row height
+10. Fix `.tc-content-auto` hardcoded 48px row height **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### CSS refinement
 
 11. Trim stylable select CSS to minimal starter (~40 lines) with full version in a separate file or comment
-12. Add `.tc-content-auto-compact` variant for compact table rows
-13. Test stylable select CSS in Chrome 135+ to verify visual output
-14. Add `::backdrop` styling test for dialog in integration tests
-15. Add reduced-motion test for stylable select animations
+12. Add `.tc-content-auto-compact` variant for compact table rows **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+13. Test stylable select CSS in Chrome 135+ to verify visual output **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+14. Add `::backdrop` styling test for dialog in integration tests **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+15. Add reduced-motion test for stylable select animations **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Architecture & docs
 
-16. Write ADR 0014: Dialog migration (why native `<dialog>`, what JS was eliminated)
-17. Write ADR 0015: Stylable Select API (progressive enhancement, browser support matrix)
+16. Write ADR 0014: Dialog migration (why native `<dialog>`, what JS was eliminated) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+17. Write ADR 0015: Stylable Select API (progressive enhancement, browser support matrix) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 18. Write ADR 0016: Popover API blocked on Anchor Positioning (document why we didn't migrate)
-19. Update `docs/research/modern-browser-capabilities.md` to mark completed items
-20. Update `docs/research/what-we-are-missing.md` with new findings
-21. Add consumer migration guide for modern browser features
+19. Update `docs/research/modern-browser-capabilities.md` to mark completed items **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+20. Update `docs/research/what-we-are-missing.md` with new findings **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+21. Add consumer migration guide for modern browser features **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 22. Update `docs/javascript-guide.md` with stylable select and dialog findings
 23. Add AGENTS.md entry for `accent-color` CSS convention
 24. Add AGENTS.md entry for `.tc-content-auto` row height gotcha
 
 ### Demo & examples
 
-25. Add Modal/Drawer dialog examples to `examples/demo`
-26. Add Stylable Select example to `examples/demo`
+25. Add Modal/Drawer dialog examples to `examples/demo` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+26. Add Stylable Select example to `examples/demo` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 27. Add AutoGrow Textarea example to `examples/demo`
 28. Add LazyRows Table example to `examples/demo`
-29. Add `<search>` element example to `examples/demo`
+29. Add `<search>` element example to `examples/demo` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Testing & verification
 
 30. Add integration test verifying `<search>` element wraps search input
-31. Add test for `EnterKeyHintTypeIsValid` in enums_test.go (DONE but needs unification)
+31. Add test for `EnterKeyHintTypeIsValid` in enums_test.go (DONE but needs unification) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 32. Add test for Select Stylable + Groups combination
-33. Add test for Select Stylable + Disabled
+33. Add test for Select Stylable + Disabled **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 34. Add test for AutoGrow=false explicitly
-35. Add CSP nonce test for Stylable Select (no script should be emitted)
+35. Add CSP nonce test for Stylable Select (no script should be emitted) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 36. Add test that LazyRows doesn't affect Body slot rendering
-37. Add benchmark for Stylable Select vs regular Select
+37. Add benchmark for Stylable Select vs regular Select **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Future browser features (research)
 
-38. Investigate CSS Anchor Positioning (for Popover API migration of Dropdown/Tooltip)
+38. Investigate CSS Anchor Positioning (for Popover API migration of Dropdown/Tooltip) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 39. Investigate `<selectedcontent>` browser bugs (Chrome 135-140)
 40. Investigate `field-sizing: content` on Input (auto-width single-line inputs)
-41. Investigate `:has()` for Toggle/Checkbox state styling
-42. Investigate View Transitions for HTMX swap morphing
-43. Investigate Speculation Rules API for prerendering
+41. Investigate `:has()` for Toggle/Checkbox state styling **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+42. Investigate View Transitions for HTMX swap morphing **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+43. Investigate Speculation Rules API for prerendering **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 44. Investigate `light-dark()` CSS function for dark mode simplification
 45. Investigate `scroll-driven animations` for reading progress bars
-46. Investigate `container queries` for component-scoped responsive design
+46. Investigate `container queries` for component-scoped responsive design **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Polish
 
-47. Consider `SrcSetSizes` typed struct instead of two string fields
+47. Consider `SrcSetSizes` typed struct instead of two string fields **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 48. Consider `LazyRowsHeight int` field on TableProps instead of CSS-only approach
 49. Add godoc examples for Stylable Select, AutoGrow, LazyRows
-50. Commit all changes with a proper commit message following the release convention
+50. Commit all changes with a proper commit message following the release convention **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ---
 

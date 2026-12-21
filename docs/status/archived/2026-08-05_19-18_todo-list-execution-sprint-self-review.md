@@ -173,18 +173,18 @@ uncompilable code.
 
 ### Testing improvements
 
-| #      | Task                                                                                                                                                                                 | Why                                                    |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
-| 11     | Add fuzz test for `BuildSmoothPath` (Catmull-Rom spline) → ROADMAP chart ecosystem                                                                                                   | Complex math, untested with adversarial input          |
-| 12     | Add fuzz test for `BuildAreaPath` → ROADMAP chart ecosystem                                                                                                                          | Same class of math                                     |
-| ~~13~~ | ~~Add fuzz test for `SanitizeInnerRadius` edge cases (Inf, -Inf)~~ partial — NaN + boundary covered; Inf edge cases open.                                                            | I only tested NaN and boundary values                  |
-| 14     | Add unit tests for `computeChartRenderData()` → ROADMAP chart ecosystem                                                                                                              | New function with 12 params — needs direct tests       |
-| 15     | Add `FuzzSanitizeChartPadding` → ROADMAP chart ecosystem                                                                                                                             | Only table-driven tested; fuzzing may find edge cases  |
-| 16     | Add golden tests for chart shared sub-templates in isolation → ROADMAP                                                                                                               | Currently only tested via LineChart/AreaChart          |
-| ~~17~~ | ~~Add visual tests for BarChart vertical orientation~~ done — BarChart visual golden exists (v1.8.0); `Height` prop added (v1.9 unreleased).                                         | Only horizontal tested                                 |
-| 18     | Add visual tests for Heatmap with `ShowValues` → ROADMAP                                                                                                                             | Only `HighlightPeak` tested                            |
-| ~~19~~ | ~~Add visual dark-mode tests for ALL chart types~~ partial — LineChart/PieChart/DonutChart/AreaChart goldens shipped (v1.8.0); full dark coverage for all chart variants still open. | Charts have dark: variants but no dark goldens         |
-| 20     | Add RTL visual test for charts → ROADMAP                                                                                                                                             | Charts use logical SVG positioning but untested in RTL |
+| #                                                                                                                | Task                                                                                                                                                                                 | Why                                                    |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
+| 11                                                                                                               | Add fuzz test for `BuildSmoothPath` (Catmull-Rom spline) → ROADMAP chart ecosystem                                                                                                   | Complex math, untested with adversarial input          |
+| 12                                                                                                               | Add fuzz test for `BuildAreaPath` → ROADMAP chart ecosystem                                                                                                                          | Same class of math                                     |
+| ~~13~~                                                                                                           | ~~Add fuzz test for `SanitizeInnerRadius` edge cases (Inf, -Inf)~~ partial — NaN + boundary covered; Inf edge cases open.                                                            | I only tested NaN and boundary values                  |
+| 14                                                                                                               | Add unit tests for `computeChartRenderData()` → ROADMAP chart ecosystem                                                                                                              | New function with 12 params — needs direct tests       |
+| 15                                                                                                               | Add `FuzzSanitizeChartPadding` → ROADMAP chart ecosystem                                                                                                                             | Only table-driven tested; fuzzing may find edge cases  |
+| 16                                                                                                               | Add golden tests for chart shared sub-templates in isolation → ROADMAP                                                                                                               | Currently only tested via LineChart/AreaChart          |
+| ~~17~~                                                                                                           | ~~Add visual tests for BarChart vertical orientation~~ done — BarChart visual golden exists (v1.8.0); `Height` prop added (v1.9 unreleased).                                         | Only horizontal tested                                 |
+| 18 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add visual tests for Heatmap with `ShowValues` → ROADMAP                                                                                                                             | Only `HighlightPeak` tested                            |
+| ~~19~~                                                                                                           | ~~Add visual dark-mode tests for ALL chart types~~ partial — LineChart/PieChart/DonutChart/AreaChart goldens shipped (v1.8.0); full dark coverage for all chart variants still open. | Charts have dark: variants but no dark goldens         |
+| 20 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add RTL visual test for charts → ROADMAP                                                                                                                                             | Charts use logical SVG positioning but untested in RTL |
 
 ### Architecture / DRY
 
@@ -198,13 +198,13 @@ uncompilable code.
 
 ### Process hardening
 
-| #      | Task                                                                                                                                             | Why                                  |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
-| ~~26~~ | ~~Add `check-templ-sync.sh` to the `nix run .#verify` pipeline~~ done — runs in pre-commit + CI. Still not in `#verify` directly (low priority). | Currently only in pre-commit + CI    |
-| ~~27~~ | ~~Make BuildFlow auto-discover `scripts/check-*.sh` guards~~ → TODO_LIST #93 (blocked on `larsartmann/buildflow`).                               | Manual hook edits get overwritten    |
-| 28     | Add `actionlint` to CI                                                                                                                           | Validate GitHub Actions YAML         |
-| ~~29~~ | ~~Add a CI step that verifies no uncommitted golden PNGs exist~~ done — CSS freshness CI lane + visual CI lane cover commit-sync.                | Prevents "no golden yet" CI failures |
-| 30     | Add pre-push hook that runs `go test ./display/... -run TestGolden`                                                                              | Faster feedback than CI              |
+| #                                                                                                                | Task                                                                                                                                             | Why                                  |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------ |
+| ~~26~~                                                                                                           | ~~Add `check-templ-sync.sh` to the `nix run .#verify` pipeline~~ done — runs in pre-commit + CI. Still not in `#verify` directly (low priority). | Currently only in pre-commit + CI    |
+| ~~27~~                                                                                                           | ~~Make BuildFlow auto-discover `scripts/check-*.sh` guards~~ → TODO_LIST #93 (blocked on `larsartmann/buildflow`).                               | Manual hook edits get overwritten    |
+| 28 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add `actionlint` to CI                                                                                                                           | Validate GitHub Actions YAML         |
+| ~~29~~                                                                                                           | ~~Add a CI step that verifies no uncommitted golden PNGs exist~~ done — CSS freshness CI lane + visual CI lane cover commit-sync.                | Prevents "no golden yet" CI failures |
+| 30                                                                                                               | Add pre-push hook that runs `go test ./display/... -run TestGolden`                                                                              | Faster feedback than CI              |
 
 ### Documentation
 
@@ -238,13 +238,13 @@ uncompilable code.
 
 ### Stretch goals
 
-| #  | Task                                                                                     | Why                                                      |
-| -- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 46 | Add snapshot tests for `computeChartRenderData` output                                   | Struct-level regression guard                            |
-| 47 | Add property-based tests for chart math invariants (e.g., "all points within plot area") | Deeper than fuzz (asserts properties, not just no-panic) |
-| 48 | Benchmark `computeChartRenderData` in isolation                                          | Currently only benchmarked via full render               |
-| 49 | Add a `ChartTheme` type for centralized color management                                 | Currently colors are per-chart palette slices            |
-| 50 | Explore `content-visibility: auto` for large charts                                      | Performance optimization for many-series charts          |
+| #                                                                                                                | Task                                                                                     | Why                                                      |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| 46 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row** | Add snapshot tests for `computeChartRenderData` output                                   | Struct-level regression guard                            |
+| 47                                                                                                               | Add property-based tests for chart math invariants (e.g., "all points within plot area") | Deeper than fuzz (asserts properties, not just no-panic) |
+| 48                                                                                                               | Benchmark `computeChartRenderData` in isolation                                          | Currently only benchmarked via full render               |
+| 49                                                                                                               | Add a `ChartTheme` type for centralized color management                                 | Currently colors are per-chart palette slices            |
+| 50                                                                                                               | Explore `content-visibility: auto` for large charts                                      | Performance optimization for many-series charts          |
 
 ---
 

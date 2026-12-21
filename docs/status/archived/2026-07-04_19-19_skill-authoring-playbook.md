@@ -106,11 +106,11 @@ Ordered roughly by impact / effort ratio (highest first):
 
 1. Add a one-line pointer to `skill/SKILL.md` in `AGENTS.md` (under a "Skills" section or similar).
 2. Add a pointer in `README.md` Contributing section.
-3. Run the skill-creator description optimizer (`run_loop.py`) with a 20-query trigger eval set.
-4. Write `skill/evals/evals.json` with 2-3 realistic test prompts + assertions.
-5. Run a baseline comparison (with-skill vs without-skill subagents) for the test prompts.
+3. Run the skill-creator description optimizer (`run_loop.py`) with a 20-query trigger eval set. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
+4. Write `skill/evals/evals.json` with 2-3 realistic test prompts + assertions. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
+5. Run a baseline comparison (with-skill vs without-skill subagents) for the test prompts. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
 6. Create `skill/references/component-template.templ` — a copy-paste skeleton for new components.
-7. Create `skill/references/new-component-checklist.md` — the anatomy steps as a literal checklist.
+7. Create `skill/references/new-component-checklist.md` — the anatomy steps as a literal checklist. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
 8. ~~Audit "51 generated files" count in AGENTS.md against actual `*_templ.go` files.~~ done — utils/docs count test.go
 9. ~~Audit "73 components" count in README against actual exported components.~~ done — utils/skill count test.go
 10. ~~Audit "26 typed enums" / "101 icons" counts.~~ done — utils/docs count test.go
@@ -125,10 +125,10 @@ Ordered roughly by impact / effort ratio (highest first):
 19. Verify the skill's claim that "only `layout.PageProps` is the exception to BaseProps embedding" — scan for other exceptions.
 20. ~~Add a section to the skill on the `errorpage` package's go-error-family integration (currently only a pointer).~~ done — skill/SKILL.md
 21. ~~Add a section on the HTMX package's JS attachment patterns and retry/error-handling config.~~ done — skill/SKILL.md
-22. Run `nix run .#coverage` and capture the current coverage baseline for future comparison.
+22. Run `nix run .#coverage` and capture the current coverage baseline for future comparison. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
 23. ~~Schedule a periodic docs-freshness-check run against the skill's claims.~~ done — utils/docs count test.go
 24. ~~Consider a second skill: `templ-components-consumer` aimed at _using_ the library (vs authoring in it) — different audience, different triggers.~~ done — skill/SKILL.md
-25. Ask Lars whether the skill should auto-trigger on _every_ session in this repo (via `disable-model-invocation` / `user-invocable` metadata tuning).
+25. Ask Lars whether the skill should auto-trigger on _every_ session in this repo (via `disable-model-invocation` / `user-invocable` metadata tuning). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-06-29" row**
 
 ---
 

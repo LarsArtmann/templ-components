@@ -167,9 +167,9 @@ about the actual fixes (shadow bug, disabled linter removal, import sync). `git 
 ### Lint config hardening
 
 8. ~~Add a pre-commit hook that STRIPS disabled linters from `.golangci.yml` automatically~~ **Won't implement — disable list fix.**
-9. Add a `.golangci.yml` golden file test — compare current config against a known-good canonical version
+9. Add a `.golangci.yml` golden file test — compare current config against a known-good canonical version **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 10. Consider moving the disabled-linter list to a separate `.golangci-disabled.txt` that the hook enforces
-11. Add a CI step that fails if `.golangci.yml` changes without an updated regression count in AGENTS.md
+11. Add a CI step that fails if `.golangci.yml` changes without an updated regression count in AGENTS.md **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 12. Add `recvcheck` to the disabled list check (future-proof against new incompatible linters)
 
 ### Breadcrumbs / templ sync
@@ -192,14 +192,14 @@ about the actual fixes (shadow bug, disabled linter removal, import sync). `git 
 22. ~~Check if the daemon is re-applying a stale stash or cached working tree~~ done — status 2026-07-30 22-19
 23. Check if the daemon runs `templ generate` with the system binary (v0.3.1036) instead of nix (v0.3.1020)
 24. Consider disabling the daemon entirely until it's fixed (manual commits only)
-25. Add a `BUILDFLOW_COMMIT_PREFIX` env var so daemon commits are identifiable in `git log`
+25. Add a `BUILDFLOW_COMMIT_PREFIX` env var so daemon commits are identifiable in `git log` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Documentation
 
 26. ~~Update AGENTS.md "BuildFlow gotcha" section with the 7th regression incident~~ done — AGENTS.md
 27. ~~Add a "Known Repeat Regressions" table to AGENTS.md with counts and last-occurrence dates~~ done — AGENTS.md
-28. Update `docs/status/` README (if exists) with cross-references between related reports
-29. Write an ADR for the BuildFlow daemon commit message problem and proposed fix
+28. Update `docs/status/` README (if exists) with cross-references between related reports **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+29. Write an ADR for the BuildFlow daemon commit message problem and proposed fix **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 30. ~~Update FEATURES.md if any feature status changed (unlikely this session)~~ done — FEATURES.md n a
 
 ### Code quality (unrelated to this session's bugs, but noticed)
@@ -207,7 +207,7 @@ about the actual fixes (shadow bug, disabled linter removal, import sync). `git 
 31. ~~Run `nix run .#verify` to confirm the full pipeline is green at HEAD~~ done (docs-health pass 2026-09-08)
 32. ~~Run `nix run .#visual` to confirm visual regression tests pass~~ done — visualtest
 33. ~~Check if any other `*_templ.go` files have import drift (run full `templ generate` and diff)~~ done — utils/templ sync test.go
-34. Run `go test -race ./...` on the FULL suite (not just visualtest) to catch race conditions
+34. Run `go test -race ./...` on the FULL suite (not just visualtest) to catch race conditions **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 35. ~~Audit `visualtest/go.mod` — the daemon touched it (commit `ffbd9e8`); verify no unwanted deps~~ done (docs-health pass 2026-09-08)
 
 ### Test coverage gaps
@@ -215,21 +215,21 @@ about the actual fixes (shadow bug, disabled linter removal, import sync). `git 
 36. Add a fuzz test for `ensureAllocator` — concurrent calls should all get the same allocator
 37. Add a test for the case where `CHROMEDP_CHROME_PATH` points to a non-executable file
 38. Add a golden test for the breadcrumbs JSON-LD output (currently only string-tested)
-39. Add a test that `breadcrumbJSONLD` handles empty `items` slice gracefully
-40. Add a test that `resolveBreadcrumbURL` handles protocol-relative URLs (`//host/path`)
+39. Add a test that `breadcrumbJSONLD` handles empty `items` slice gracefully **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+40. Add a test that `resolveBreadcrumbURL` handles protocol-relative URLs (`//host/path`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Process improvements
 
 41. Add a `make verify` / `nix run .#verify` step to the daemon's pre-commit (if possible)
 42. Consider a Git hook that rejects commits with "Unknown Author" or generic messages
-43. Add a `CONTRIBUTING.md` section on the daemon commit loop and how to break it
+43. Add a `CONTRIBUTING.md` section on the daemon commit loop and how to break it **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 44. Tag the BuildFlow issue in `larsartmann/buildflow` with all 7 regression incidents
-45. Consider switching from daemon-based auto-commit to pre-push hooks only
+45. Consider switching from daemon-based auto-commit to pre-push hooks only **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Nice-to-have
 
 46. Add `git config commit.template` with a structured message format for this repo
-47. Add a `.git-blame-ignore-revs` file to hide pure-formatting daemon commits from blame
+47. Add a `.git-blame-ignore-revs` file to hide pure-formatting daemon commits from blame **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 48. Add a CI badge for `test-race` specifically (separate from general test status)
 49. Consider a `renovate.json` or Dependabot config for templ version pin management
 50. Write a postmortem ADR linking all 7 regression incidents and the proposed BuildFlow fix

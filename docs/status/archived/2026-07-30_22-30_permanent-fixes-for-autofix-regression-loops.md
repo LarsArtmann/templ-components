@@ -216,7 +216,7 @@ parsing should have been in the original test.
 5. ~~Update AGENTS.md with fatcontext #100 root cause and `//nolint` workaround~~ done — visualtest/doc.go
 6. ~~Document the `disable:` pattern for linter suppression in AGENTS.md~~ done — .golangci.yml
 7. ~~Document the section-aware test pattern in AGENTS.md~~ done — utils/lint config test.go
-8. Add the "autofix fighting anti-pattern" playbook to AGENTS.md
+8. Add the "autofix fighting anti-pattern" playbook to AGENTS.md **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 9. ~~Bump regression counts in AGENTS.md~~ done — AGENTS.md
 10. ~~Update/reconcile the two earlier status reports from this session~~ done (docs-health pass 2026-09-08)
 
@@ -232,16 +232,16 @@ parsing should have been in the original test.
 ### Upstream
 
 17. Monitor golangci-lint-auto-configure feedback for response
-18. Check if fatcontext #43 has been fixed upstream
+18. Check if fatcontext #43 has been fixed upstream **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 19. Consider contributing a PR to fatcontext (check `TypesInfo.Uses` before converting)
 20. Consider adding `godoclint`/`testableexamples` to `NeverAutoEnableLinters` in golangci-lint-auto-configure
-21. File feedback to BuildFlow about YAML corruption on repair
+21. File feedback to BuildFlow about YAML corruption on repair **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Testing improvements
 
 22. ~~Add a test verifying `.golangci.yml` `disable:` list contains the 3 linters~~ done — utils/lint config test.go
 23. ~~Add a test verifying `//nolint:fatcontext` is present on the allocator line~~ **Won't implement — comment is the guard.**
-24. Add an integration test that runs a simulated BuildFlow repair cycle
+24. Add an integration test that runs a simulated BuildFlow repair cycle **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 25. Consider a `.golangci.yml` schema validation test (catches YAML corruption)
 
 ### Process improvements
@@ -257,9 +257,9 @@ parsing should have been in the original test.
 31. ~~Audit all `//nolint` comments in the codebase for correctness~~ done (docs-health pass 2026-09-08)
 32. ~~Audit all `.golangci.yml` entries for potential repair conflicts~~ done (docs-health pass 2026-09-08)
 33. ~~Consider whether other linters in the enable list are incompatible with templ~~ done (docs-health pass 2026-09-08)
-34. Review whether the repair tools can be configured to be less aggressive
-35. Consider a templ-project preset for golangci-lint-auto-configure
-36. Review if BuildFlow can exclude `.golangci.yml` from repair steps
+34. Review whether the repair tools can be configured to be less aggressive **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+35. Consider a templ-project preset for golangci-lint-auto-configure **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+36. Review if BuildFlow can exclude `.golangci.yml` from repair steps **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 37. Consider adding a `.golangci-lint-auto-configure.yml` sidecar for policy enforcement
 38. Update the feedback file if the `disable:` workaround proves effective
 39. Check if the YAML corruption is a known bug in golangci-lint-auto-configure

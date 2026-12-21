@@ -78,8 +78,8 @@ All 13 harvested backlog items (#283–#295 = plan T3–T15), by design — this
 ~~3. **T3 (#283)** mirror hardening: list-sync guard, pair-completeness test, `tc add` smoke ×2 (~60 min).~~ done — TestMirroredPackagesListsMatch/TestTypesFilesHaveTemplTwin/TestAddSmoke exist
 ~~4. **T4 (#284)** guard self-test script, 6 scenarios (~80 min).~~ done — scripts/test-tc-sources-guard.sh + ci.yaml:113 lane
 ~~5. **T5 (#285)** packageDeps/packageImports audit ×22 (~60 min).~~ done — TestPackageDepsCoverPackageFiles (deps_coverage_test.go)
-6. **T6 (#286)** art-dupl advisory lane in ci-repro + provisioning + determinism (~80 min).
-7. **T7 (#287)** browser-proof kanban e2e + build-all + website tests (~75 min).
+6. **T6 (#286)** art-dupl advisory lane in ci-repro + provisioning + determinism (~80 min). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
+7. **T7 (#287)** browser-proof kanban e2e + build-all + website tests (~75 min). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 8. **T8 (#288)** `tc new` sweep + coverage claims + CHANGELOG `### Fixed` reframe of the 22-file rescue (~80 min).
 ~~9. **T9 (#289)** `TC_SKIP_SYNC` opt-out + guard runtime measurement + message polish (~45 min).~~ done — TC_SKIP_SYNC + measured runtime in guard
 ~~10. **T10 (#290)** starter/ dead-CSS delete-or-wire ⫱ (~45 min).~~ done — TestStarterCSSMatchesTemplates (starter re-synced)
@@ -89,8 +89,8 @@ All 13 harvested backlog items (#283–#295 = plan T3–T15), by design — this
 14. **T12 (#292)** art-dupl upstream: piped-output truncation repro + fix (other repo).
 15. **T13 (#293)** art-dupl upstream: fingerprint-only baseline + config auto-discovery + help epilog.
 16. **T14 (#294)** small polish: `tc ls` footer count, ci-repro failure-output review, post-daemon re-verify note, `--min-lines` decision.
-17. **T15 (#295)** promote art-dupl check to blocking CI ⫱ after 2 green advisory runs.
-18. **Amend-protocol note** in AGENTS.md daemon section (~6 min).
+17. **T15 (#295)** promote art-dupl check to blocking CI ⫱ after 2 green advisory runs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
+18. **Amend-protocol note** in AGENTS.md daemon section (~6 min). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 19. **Ratify or override D1/D2/D3** (owner) — they shape T6/T15 and any future threshold policy.
 ~~20. **Release cadence decision** (owner): the 22-component `tc add` rescue + counter fixes are user-facing; v1.19.3 soon vs. accumulate.~~ done — v1.19.3 cut 2026-09-24 (CHANGELOG)
 

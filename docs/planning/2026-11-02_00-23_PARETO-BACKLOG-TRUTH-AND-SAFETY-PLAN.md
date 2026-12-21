@@ -223,7 +223,7 @@ Arithmetic note: nodes inside the 1% subgraph are the only must-run-now items; a
 verification for each of the 21 tasks, plus the honest gaps: T18 gate-probe
 only — no vision API key; T15's registry leg skipped — no recorded URL;
 art-dupl advisory unclassified at ritual time) lives in
-`docs/status/2026-11-02_16-27_PARETO-PLAN-FULL-EXECUTION-AND-CORRECTIONS.md`.
+`docs/status/archived/2026-11-02_16-27_PARETO-PLAN-FULL-EXECUTION-AND-CORRECTIONS.md`.
 Read that report, not this plan, for what actually shipped.
 
 Follow-through executed later the same day (from the report's §f list, in a

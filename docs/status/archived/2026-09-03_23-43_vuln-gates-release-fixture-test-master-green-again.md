@@ -79,15 +79,15 @@ _Brainstorm per the status-report skill; `[TODO]` = bounded/actionable, `[ROADMA
 3. `[TODO]` `[NEW]` Extract the govulncheck step's duration from run b770ab2's Build & Test job; record it in the workflow comment; demote to a scheduled job if >2 min.
 4. ~~`[TODO]` `[NEW]` Run `nix run .#lint` end-to-end (post-actionlint sanity, 2 min).~~ done — ci lint green subsequent
 5. ~~`[TODO]` `[NEW]` Confirm Master Red Alert's first post-push run (2026-09-04 ~05:50) stays silent — the real negative-case exercise.~~ done — master red alert success
-6. `[TODO]` `[NEW]` ANNOTATE the 21:03 v1.12.0 report (its c-section items 1–5 completed today).
+6. `[TODO]` `[NEW]` ANNOTATE the 21:03 v1.12.0 report (its c-section items 1–5 completed today). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 7. `[TODO]` `[NEW]` Review `website/pnpm-workspace.yaml`'s auto-added `minimumReleaseAgeExclude: astro@7.3.1`; decide whether pnpm may auto-weaken the gate.
 8. `[TODO]` `[NEW]` Add "run the mutated negative control" to the fixture-test docstring as a maintenance contract.
 
 **Owner decisions pending (blocked until answered):**
 
 9. `[ROADMAP]` release.sh `--resume-from=<step>`: build the resumable-steps refactor, or accept fixture-test + documented manual recovery (asked twice).
-10. `[ROADMAP]` Dependabot npm: disable security-updates (its runs no-op here), keep as backstop, or auto-merge its PRs (asked twice).
-11. `[ROADMAP]` Daemon push cadence: narrow in BuildFlow or leave (asked twice; it sat 6 commits/hours today).
+10. `[ROADMAP]` Dependabot npm: disable security-updates (its runs no-op here), keep as backstop, or auto-merge its PRs (asked twice). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
+11. `[ROADMAP]` Daemon push cadence: narrow in BuildFlow or leave (asked twice; it sat 6 commits/hours today). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 12. `[ROADMAP]` Branch protection + required checks on master (TODO #123) — would have capped every red-master window; repo-owner settings.
 
 **Still-open harvested TODO_LIST backlog (#128–#155, minus closed 127/140):**
@@ -128,7 +128,7 @@ _Brainstorm per the status-report skill; `[TODO]` = bounded/actionable, `[ROADMA
 43. `[ROADMAP]` BuildFlow upstream family: honest commit messages (#93), CSS un-minify (#125), vetted-artifact classifier (#126), `*_templ.go` gitignore re-append (#124), eslint scoping (#108), jsonv2 preflight false-claim (#107).
 44. `[ROADMAP]` Upstream go-sse feature request only if `CloseFromHTTP`-style helper is genuinely wanted (verify-before-filing).
 45. `[ROADMAP]` Interaction-state (hover/focus) goldens for top-layer positioning (complements #80).
-46. `[ROADMAP]` RTL visual goldens for PolledRegion/DataTable direction variants.
+46. `[ROADMAP]` RTL visual goldens for PolledRegion/DataTable direction variants. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 47. `[ROADMAP]` Recipe: computing SRI hashes for self-hosted bundles.
 48. `[ROADMAP]` Demo: reconnection UX showcase for `LiveRegionProps.Retry`.
 49. `[ROADMAP]` Human eyeball of agent-generated PNGs (#80, now ~20 PNGs).

@@ -127,36 +127,36 @@
 11. Add keyboard interaction test for MobileMenu (Escape closes, focus management)
 12. Add keyboard interaction test for Tooltip (Escape dismisses)
 13. Add HTMX interaction test for Dropdown (Enter on `<a hx-get>` triggers AJAX, not navigation)
-14. Add golden test variants with Nonce set to capture JS output
+14. Add golden test variants with Nonce set to capture JS output **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 15. ~~Add ContextMenu keyboard golden tests after implementing keyboard support~~ done (docs-health pass 2026-09-08)
 
 ### Medium priority (code quality)
 
 16. ~~Extract shared keyboard nav utility (RTL arrow detection, focus cycling)~~ done — display/shared.go
-17. Extract shared "first focusable element" selector constant
+17. Extract shared "first focusable element" selector constant **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 18. ~~Consolidate keyboard documentation into a single AGENTS.md section~~ done (docs-health pass 2026-09-08)
-19. Add `aria-live` region for Carousel slide changes
+19. Add `aria-live` region for Carousel slide changes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 20. Review PageUp/PageDown value for small Dropdown menus
-21. Add Tab key trap prevention audit for all overlay components (Modal, Drawer, Dropdown)
-22. Verify focus restoration after Modal/Drawer close works with keyboard activation
-23. Audit Combobox keyboard nav against WAI-ARIA combobox pattern
-24. Audit Tabs keyboard nav against WAI-ARIA tabs pattern (already good, verify)
-25. Audit TagsInput keyboard nav (Enter to add, Backspace to remove)
+21. Add Tab key trap prevention audit for all overlay components (Modal, Drawer, Dropdown) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+22. Verify focus restoration after Modal/Drawer close works with keyboard activation **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+23. Audit Combobox keyboard nav against WAI-ARIA combobox pattern **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+24. Audit Tabs keyboard nav against WAI-ARIA tabs pattern (already good, verify) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+25. Audit TagsInput keyboard nav (Enter to add, Backspace to remove) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Lower priority (polish)
 
-26. Add keyboard shortcut help text to demo page
-27. Document keyboard shortcuts in component docs
-28. Add `accesskey` support to Button/Link components
-29. Add inert attribute support for background content during modal open
-30. Audit scroll-behavior: smooth respects motion-reduce
-31. Add focus trap utility for custom modal-like components
-32. Verify all form controls work with Enter key submission
-33. Add keyboard navigation to Pagination (already has arrow buttons, verify keyboard)
-34. Add keyboard navigation to Accordion (native `<details>` — verify Enter/Space)
-35. Audit Sidebar nav for keyboard accessibility
-36. Add keyboard test for CopyButton (Enter/Space to copy)
-37. Add keyboard test for LoadMore button
+26. Add keyboard shortcut help text to demo page **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+27. Document keyboard shortcuts in component docs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+28. Add `accesskey` support to Button/Link components **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+29. Add inert attribute support for background content during modal open **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+30. Audit scroll-behavior: smooth respects motion-reduce **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+31. Add focus trap utility for custom modal-like components **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+32. Verify all form controls work with Enter key submission **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+33. Add keyboard navigation to Pagination (already has arrow buttons, verify keyboard) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+34. Add keyboard navigation to Accordion (native `<details>` — verify Enter/Space) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+35. Audit Sidebar nav for keyboard accessibility **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+36. Add keyboard test for CopyButton (Enter/Space to copy) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+37. Add keyboard test for LoadMore button **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 38. Verify Table sortable headers are keyboard accessible
 39. ~~Add keyboard support for TableRow href navigation (Enter on focused row)~~ done — display/table.templ
 40. Verify Nav menu keyboard accessibility (tab order, Enter activation)
@@ -164,11 +164,11 @@
 42. Audit that `prefers-reduced-motion` doesn't break keyboard navigation
 43. Add keyboard shortcut to toggle theme (Ctrl+Shift+L or similar)
 44. Test all components in screen reader (NVDA/VoiceOver) for correct announcements
-45. Add `role="application"` audit for Carousel (currently `role="region"`)
+45. Add `role="application"` audit for Carousel (currently `role="region"`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 46. Consider `aria-activedescendant` pattern for Combobox instead of `aria-owns`
-47. Add keyboard test for Stylable Select (Enter to open, arrow keys, Enter to select)
-48. Add keyboard test for Calendar/DatePicker if it exists
-49. Verify Slider keyboard support (arrow keys, Home, End)
+47. Add keyboard test for Stylable Select (Enter to open, arrow keys, Enter to select) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+48. Add keyboard test for Calendar/DatePicker if it exists **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+49. Verify Slider keyboard support (arrow keys, Home, End) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 50. Add keyboard navigation end-to-end test in demo application
 
 ---

@@ -114,13 +114,13 @@
 ### BuildFlow fixes (systemic, cross-repo)
 
 8. **Fix BuildFlow auto-commit messages** — they're hallucinated garbage across 4+ sessions now.
-9. **Fix BuildFlow to use user's git config for author** — still "Unknown Author" sometimes.
-10. **Add lint verification to BuildFlow pre-commit** — it committed a broken `.golangci.yml` (71 findings) in the v1.2.0 release range.
+9. **Fix BuildFlow to use user's git config for author** — still "Unknown Author" sometimes. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+10. **Add lint verification to BuildFlow pre-commit** — it committed a broken `.golangci.yml` (71 findings) in the v1.2.0 release range. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Living-doc health
 
-11. **Derive README component/enum counts from code** — hardcoded counts rot silently. A `TestReadmeCountDrift` test would catch it.
-12. **Add a "Planned section drift" test** — FEATURES.md "Planned" section contradicted ROADMAP for multiple releases. A test asserting no DONE item appears in "Planned" would prevent this.
+11. **Derive README component/enum counts from code** — hardcoded counts rot silently. A `TestReadmeCountDrift` test would catch it. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+12. **Add a "Planned section drift" test** — FEATURES.md "Planned" section contradicted ROADMAP for multiple releases. A test asserting no DONE item appears in "Planned" would prevent this. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 13. ~~**Audit AGENTS.md for the GOWORK gotcha** — add a one-line note about parent `go.work` interference.~~ done — AGENTS.md
 14. ~~**Update AGENTS.md** with any new patterns from the concurrent visualtest work (if it introduced new conventions).~~ done — AGENTS.md
 
@@ -128,13 +128,13 @@
 
 15. ~~**Verify `docs/DOMAIN_LANGUAGE.md`** terms against actual code symbols — I read it exists but didn't cross-check every term.~~ done — status 2026-07-28 15-29
 16. ~~**Check `docs/recipes/` links** resolve — recipes were added across sessions; verify no broken links.~~ done — status 2026-07-28 15-29
-17. **Add ADR-0016 to an ADR index** if one exists — prior session flagged this as missed.
+17. **Add ADR-0016 to an ADR index** if one exists — prior session flagged this as missed. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 18. **Update `docs/research/popover-api.md`** to cross-reference ADR-0017 revision — prior session flagged this as B3 drift.
 
 ### Testing
 
 19. **Add `TestReadmeCountDrift`** — assert README component count == FEATURES count == `TestSkillComponentCount` actual.
-20. **Add `TestPlannedSectionNotDone`** — assert no item in FEATURES.md "Planned" section has a corresponding DONE entry in ROADMAP.
+20. **Add `TestPlannedSectionNotDone`** — assert no item in FEATURES.md "Planned" section has a corresponding DONE entry in ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 21. ~~**Add a test that validates `.golangci.yml` disable list** — prevent the d417814 regression (prior session recommendation #15).~~ done — utils/lint config test.go
 22. ~~**Convert feedback assertion tests to golden files** (TODO #73 continuation).~~ done — feedback/golden test.go
 23. ~~**Convert forms assertion tests to golden files** (TODO #73 continuation).~~ done — forms/golden test.go
@@ -162,15 +162,15 @@
 36. ~~**Add `layout.ContainerWidthIsValid` test** — prior session #48.~~ done — layout/container test.go
 37. ~~**Add container-aware variant to `display.Grid` golden** — prior session #28.~~ done — visualtest/testdata
 38. ~~**Add `recipes.AuthLayout`** (split + form + OAuth slots) — prior session #31.~~ done — recipes/auth layout.templ
-39. **Add `recipes.EmptyState`** (Card + EmptyState + action slot) — prior session #32.
+39. **Add `recipes.EmptyState`** (Card + EmptyState + action slot) — prior session #32. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 40. ~~**Add `tc version` command** — prior session #20.~~ done — cmd/tc/main.go
 41. ~~**Add `tc add --list-deps <component>` flag** — prior session #21.~~ done — cmd/tc/main.go
-42. **Add `goreleaser` config for the `tc` binary** — prior session #29.
-43. **Add a Nix flake output for `tc`** (`nix run .#tc`) — prior session #30.
+42. **Add `goreleaser` config for the `tc` binary** — prior session #29. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+43. **Add a Nix flake output for `tc`** (`nix run .#tc`) — prior session #30. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 44. ~~**Add Playwright smoke test for overlay components** — blocked on Node.js (TODO #13) but highest-value test gap.~~ done — visualtest/testdata
 45. **Add `TestRecipesA11y`** — landmark + heading order checks for Dashboard/SettingsLayout/LoginCard.
 46. ~~**Add `BenchmarkValidate`** to `errorpage/benchmark_test.go` — prior session #14.~~ done — errorpage/benchmark test.go
-47. **Add recipes benchmarks** — `recipes/` has no benchmark file.
+47. **Add recipes benchmarks** — `recipes/` has no benchmark file. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 48. ~~**Stress-test `--tc-sidebar-w` `:root` fallback** for consumer CSS load-order conflicts.~~ done (docs-health pass 2026-09-08)
 49. ~~**Add edge-flipping to the popover positioner** — when preferred position clips, flip to opposite side (prior session B1).~~ done (docs-health pass 2026-09-08)
 50. ~~**Run `go test -coverprofile=coverage.out`** and verify the 70% CI threshold — never checked this session.~~ done — flake.nix

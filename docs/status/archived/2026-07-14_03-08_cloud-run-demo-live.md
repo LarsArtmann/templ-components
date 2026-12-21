@@ -100,27 +100,27 @@ expansion, CI/CD, docs audit), (2) Cloud Run deployment of the demo.
 
 ### Critical — Do before declaring "public"
 
-| # | Task                                          | Est.   | Why                                                 |
-| - | --------------------------------------------- | ------ | --------------------------------------------------- |
-| 1 | `git push origin master`                      | 1 min  | Nothing is live on GitHub. All work is local.       |
-| 2 | Watch CI run, fix any failures                | 10 min | Workflows are completely untested.                  |
-| 3 | Watch website workflow run, fix failures      | 10 min | Docker build + Cloud Run deploy never tested in CI. |
-| 4 | Whitelist Namecheap API IP, `terraform apply` | 10 min | Custom domain is the #1 credibility signal.         |
-| 5 | Verify DNS + SSL + custom domain loads        | 10 min | End-to-end verification.                            |
+| #                                                                                                               | Task                                          | Est.   | Why                                                 |
+| --------------------------------------------------------------------------------------------------------------- | --------------------------------------------- | ------ | --------------------------------------------------- |
+| 1 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | `git push origin master`                      | 1 min  | Nothing is live on GitHub. All work is local.       |
+| 2                                                                                                               | Watch CI run, fix any failures                | 10 min | Workflows are completely untested.                  |
+| 3                                                                                                               | Watch website workflow run, fix failures      | 10 min | Docker build + Cloud Run deploy never tested in CI. |
+| 4 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Whitelist Namecheap API IP, `terraform apply` | 10 min | Custom domain is the #1 credibility signal.         |
+| 5 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Verify DNS + SSL + custom domain loads        | 10 min | End-to-end verification.                            |
 
 ### High — Meaningful improvement to first impression
 
-| #  | Task                                                          | Est.   | Why                                 |
-| -- | ------------------------------------------------------------- | ------ | ----------------------------------- |
-| 6  | Map custom domain to Cloud Run (or upgrade Firebase to Blaze) | 15 min | Cloud Run URL is ugly.              |
-| 7  | Add cold-start warning or min-instances=1                     | 5 min  | First visitor gets 2-3s blank page. |
-| 8  | Verify OG images render correctly (fetch `home.png`)          | 5 min  | Never visually inspected.           |
-| 9  | Add `/health` endpoint to demo binary                         | 5 min  | Proper Cloud Run health checks.     |
-| 10 | Set GCP budget alert ($5/mo)                                  | 5 min  | Avoid surprise costs.               |
-| 11 | Add Docker image tagging with git SHA in CI                   | 10 min | Rollback capability.                |
-| 12 | Submit sitemap to Google Search Console                       | 5 min  | SEO.                                |
-| 13 | Add demo link to Starlight docs sidebar                       | 5 min  | Discoverability.                    |
-| 14 | Add "Edit on GitHub" links to docs pages                      | 10 min | Community contribution friction.    |
+| #                                                                                                                | Task                                                          | Est.   | Why                                 |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- | ------ | ----------------------------------- |
+| 6                                                                                                                | Map custom domain to Cloud Run (or upgrade Firebase to Blaze) | 15 min | Cloud Run URL is ugly.              |
+| 7                                                                                                                | Add cold-start warning or min-instances=1                     | 5 min  | First visitor gets 2-3s blank page. |
+| 8                                                                                                                | Verify OG images render correctly (fetch `home.png`)          | 5 min  | Never visually inspected.           |
+| 9                                                                                                                | Add `/health` endpoint to demo binary                         | 5 min  | Proper Cloud Run health checks.     |
+| 10 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Set GCP budget alert ($5/mo)                                  | 5 min  | Avoid surprise costs.               |
+| 11 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add Docker image tagging with git SHA in CI                   | 10 min | Rollback capability.                |
+| 12 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Submit sitemap to Google Search Console                       | 5 min  | SEO.                                |
+| 13                                                                                                               | Add demo link to Starlight docs sidebar                       | 5 min  | Discoverability.                    |
+| 14                                                                                                               | Add "Edit on GitHub" links to docs pages                      | 10 min | Community contribution friction.    |
 
 ### Medium — Polish and completeness
 

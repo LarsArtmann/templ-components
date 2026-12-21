@@ -121,7 +121,7 @@
 
 **Verification debt**
 48. Run the full verify twice back-to-back on a quiet worktree to shake out the last flake (`TestPrerenderMatchesLiveServer`).
-49. Re-run `TestDemoKanbanHTTPContracts` + parity after any future demo-delay change (they're the tripwire).
+49. Re-run `TestDemoKanbanHTTPContracts` + parity after any future demo-delay change (they're the tripwire). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 50. ~~After the next release cut: confirm the committed `*_templ.go` + goldens for kanban survive the release script's replace-strip dance (v1.17.0 lesson).~~ done — v1.18.0 (`511d3ed6`) shipped with all goldens + generated files intact (release session verified the tagged tree consumer-clean)
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF

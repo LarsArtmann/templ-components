@@ -142,22 +142,22 @@ real code. I should have mentally compiled it or written a scratch test.
 2. ~~Update `AGENTS.md` module structure table datastar description~~ done (AGENTS.md module table)
 3. ~~Add drift-guard test: `TestDatastarVersionMatchesStatic`~~ done (datastar/version_test.go exists)
 4. ~~Add CHANGELOG `[Unreleased]` entry~~ done (CHANGELOG.md go-datastar/static entry)
-5. Check FEATURES.md datastar section for stale SDK references
+5. Check FEATURES.md datastar section for stale SDK references **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 6. Run `go test ./...` (excluding pre-existing layout failures) to verify no regressions
-7. Verify `go.sum` has exactly 2 new lines (static module hash)
+7. Verify `go.sum` has exactly 2 new lines (static module hash) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Research doc cleanup
 
 8. Add banner to `docs/research/datastar-integration-analysis.md` noting it predates go-datastar
 9. Update line 194: `starfederation/datastar-go` → `go-datastar`
-10. Update line 446: "consumer opts in by adding datastar-go" → "go-datastar"
-11. Update line 480: replace upstream link with go-datastar link
+10. Update line 446: "consumer opts in by adding datastar-go" → "go-datastar" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+11. Update line 480: replace upstream link with go-datastar link **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Pre-existing issues noticed (not caused by this session)
 
 12. **layout/base.templ test failures** — `TestBaseUserGetsCompleteHTMLPage` and friends fail with "write inline htmx script: %!w(<nil>)". The working tree has uncommitted changes to `layout/base.templ`, `layout/embed.go`, `layout/static/` that look like an in-progress HTMX embedding refactor. These need investigation.
 13. **`.github/workflows/ci.yaml` modified** in working tree — verify this doesn't conflict
-14. **`scripts/release.sh` modified** in working tree — verify
+14. **`scripts/release.sh` modified** in working tree — verify **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 15. ~~**`cmd/tc/_sources/` files modified** — demo source templates changed~~ done (cmd/tc/_sources no longer exists)
 16. **Multiple feedback/display test files modified** in working tree — unclear if intentional
 
@@ -169,8 +169,8 @@ real code. I should have mentally compiled it or written a scratch test.
 
 ### Datastar package feature roadmap (from research doc)
 
-20. Datastar-native `Combobox` (signal-driven, zero singleton JS)
-21. Datastar-native `TagsInput` (signal-driven)
+20. Datastar-native `Combobox` (signal-driven, zero singleton JS) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+21. Datastar-native `TagsInput` (signal-driven) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 22. Datastar-native `MultiStepForm` (step state via signals)
 23. `LiveActivityFeed` — SSE-powered infinite scroll feed
 24. ~~Demo endpoint: mock SSE stream for `LiveRegion` in `examples/demo`~~ done (examples/demo/datastar_demo.templ LiveRegion demo endpoint)
@@ -179,23 +179,23 @@ real code. I should have mentally compiled it or written a scratch test.
 ### Documentation
 
 26. Update `docs/javascript-guide.md` rung 7 (Datastar) to mention go-datastar
-27. Add datastar section to README.md if/when it has more components
+27. Add datastar section to README.md if/when it has more components **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 28. Consider a "self-hosting" recipe covering both HTMX and Datastar
-29. ROADMAP.md — check if datastar Phase 2 items are listed
+29. ROADMAP.md — check if datastar Phase 2 items are listed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Testing hardening
 
 30. ~~Add contract test for `datastar.SDKScript` version/CDN/Src interactions~~ done (datastar/sdk_script_test.go (TestSDKScriptNonce, TestSDKScriptCDNWithNonce))
 31. ~~Add fuzz test for `actionExpr` (URL injection vectors)~~ done (FuzzActionExpr in datastar/fuzz_test.go)
 32. ~~Add CSP nonce integration test for `SDKScript`~~ done (TestSDKScriptCDNWithNonce in datastar/sdk_script_test.go)
-33. Benchmark `datastar.SDKScript` rendering
+33. Benchmark `datastar.SDKScript` rendering **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Cross-cutting
 
-34. Verify `nix run .#verify` passes with the new dependency
-35. Run `nix fmt` to ensure go.sum/go.mod formatting
+34. Verify `nix run .#verify` passes with the new dependency **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+35. Run `nix fmt` to ensure go.sum/go.mod formatting **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 36. ~~Check Dockerfile build works with the new module~~ done (examples/demo/Dockerfile copies all sub-module go.mods)
-37. Verify `visualtest` module still resolves (separate go.mod)
+37. Verify `visualtest` module still resolves (separate go.mod) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 38. Consider whether `charts/echarts` could benefit from the same static-module pattern for echarts.js
 
 ### Architectural considerations
@@ -208,9 +208,9 @@ real code. I should have mentally compiled it or written a scratch test.
 ### Cleanup
 
 43. Remove the `nolint:exhaustruct` comments if they're no longer needed
-44. Verify all golden files still match after the `.templ` comment changes
+44. Verify all golden files still match after the `.templ` comment changes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 45. Check if `live_region_templ.go` needs the comment regeneration verified
-46. Run `golangci-lint run` on the full project (not just datastar/)
+46. Run `golangci-lint run` on the full project (not just datastar/) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 47. Verify `scripts/check-lint-config.sh` still passes
 48. Check `.golangci.yml` doesn't need `go-datastar/static` in the depguard allow-list
 49. Update `docs/adr/0030` — the "104 components" count is stale (now 112+)

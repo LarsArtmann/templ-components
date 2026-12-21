@@ -204,14 +204,14 @@ components had light-mode color classes without corresponding `dark:` variants.
 
 1. Add `utils.TestDarkModeCompliance` — scan all `.templ` files for neutral color classes without `dark:` variants
 2. Add `utils.TestDarkModeSemanticColors` — scan for `bg-blue-600`/`bg-red-600`/`text-blue-600` etc. without `dark:` variants
-3. Document the dark mode convention in AGENTS.md: "`-600` in light → `-500` in dark for primary/action colors; `-400` for text"
-4. Update doc comments in `htmx/loading.templ` and `feedback/loading.templ` to include `dark:` variants in example code
-5. Add a dark mode integration test that renders components with `.dark` class wrapper and asserts `dark:` classes appear in output
+3. Document the dark mode convention in AGENTS.md: "`-600` in light → `-500` in dark for primary/action colors; `-400` for text" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+4. Update doc comments in `htmx/loading.templ` and `feedback/loading.templ` to include `dark:` variants in example code **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+5. Add a dark mode integration test that renders components with `.dark` class wrapper and asserts `dark:` classes appear in output **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 6. Verify WCAG AA contrast ratios for all dark mode color combinations (gray-400 on gray-900, blue-400 on gray-800, etc.)
-7. Add a `darkMode` prop to the demo page so you can toggle between light/dark previews
+7. Add a `darkMode` prop to the demo page so you can toggle between light/dark previews **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 8. Consider adding `prefers-color-scheme` support as a fallback when `.dark` class is absent
-9. Audit all `hover:` variants for missing `dark:hover:` counterparts (separate from this audit which focused on base colors)
-10. Audit all `focus:` variants for missing `dark:focus:` counterparts
+9. Audit all `hover:` variants for missing `dark:hover:` counterparts (separate from this audit which focused on base colors) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+10. Audit all `focus:` variants for missing `dark:focus:` counterparts **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Pre-existing Working Tree Cleanup
 
@@ -224,7 +224,7 @@ components had light-mode color classes without corresponding `dark:` variants.
 14. Add a visual regression test that renders all components in both light and dark mode and compares screenshots
 15. Add `dark:` variants to all remaining doc comments across the codebase
 16. Consider adding a `Theme` context value so components can programmatically know if they're rendering in dark mode
-17. Add a `prefers-reduced-transparency` media query for overlay components (Modal, Drawer) — separate from motion-reduce
+17. Add a `prefers-reduced-transparency` media query for overlay components (Modal, Drawer) — separate from motion-reduce **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 18. Audit `ring-offset-*` classes for dark mode (ring-offset-white without dark:ring-offset-gray-900)
 19. Audit `shadow-*` classes for dark mode shadows
 20. Audit `backdrop-blur-*` opacity values for dark mode visibility
@@ -232,26 +232,26 @@ components had light-mode color classes without corresponding `dark:` variants.
 ### Testing Infrastructure
 
 21. Add a test that asserts every component with `BaseProps` propagates `dark:` classes from `props.Class`
-22. Add a contract test that every props struct with a `Color` field includes dark mode guidance in its godoc
-23. Add a golden test variant that renders with `.dark` parent class
+22. Add a contract test that every props struct with a `Color` field includes dark mode guidance in its godoc **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+23. Add a golden test variant that renders with `.dark` parent class **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 24. Add a test for the toast JS-created toast (currently only templ-rendered toasts are golden-tested)
 25. Benchmark dark mode class resolution (tailwind-merge-go may have different performance with longer class strings)
 
 ### Documentation
 
-26. Update AGENTS.md with the dark mode convention documentation
-27. Add a `docs/dark-mode-guide.md` explaining the `-600`→`-500` pattern and gray-only palette rule
-28. Update `README.md` dark mode section with the complete convention
-29. Update `SKILL.md` Part 2 with dark mode checklist for new components
-30. Add an ADR for the dark mode color shade convention
+26. Update AGENTS.md with the dark mode convention documentation **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+27. Add a `docs/dark-mode-guide.md` explaining the `-600`→`-500` pattern and gray-only palette rule **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+28. Update `README.md` dark mode section with the complete convention **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+29. Update `SKILL.md` Part 2 with dark mode checklist for new components **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+30. Add an ADR for the dark mode color shade convention **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Accessibility
 
-31. Verify screen reader behavior with `dark:` color changes (should be no-op since SR ignores CSS)
+31. Verify screen reader behavior with `dark:` color changes (should be no-op since SR ignores CSS) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 32. Add `color-scheme: dark` CSS property to the `.dark` class (improves native form controls in dark mode)
-33. Audit native form controls (checkbox, radio, select) for `color-scheme` support
+33. Audit native form controls (checkbox, radio, select) for `color-scheme` support **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 34. Add `scrollbar-color` CSS for dark mode (default scrollbars are jarring on dark backgrounds)
-35. Verify `::selection` colors work in dark mode (already handled in `base.templ` BodyClass)
+35. Verify `::selection` colors work in dark mode (already handled in `base.templ` BodyClass) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Component-Specific
 
@@ -259,15 +259,15 @@ components had light-mode color classes without corresponding `dark:` variants.
 37. `CountBadge` — verify `ring-white dark:ring-gray-800` is sufficient (the ring is the badge border on the parent)
 38. `Tooltip` — verify tooltip arrow border colors work in dark mode (already has `dark:border-*-gray-700`)
 39. `Table` — audit `hover:bg-gray-50` for `dark:hover:bg-gray-800` (may already be done — verify)
-40. `Nav` — verify the mobile menu slide animation is visible in dark mode
+40. `Nav` — verify the mobile menu slide animation is visible in dark mode **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Build & Release
 
-41. Commit the dark mode fixes (after separating `handler.go`)
+41. Commit the dark mode fixes (after separating `handler.go`) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 42. Bump `utils.Version` and add CHANGELOG entry for the dark mode audit
-43. Add a release note highlighting the dark mode improvements
-44. Tag a patch release (this is a bug fix, not a feature)
-45. Update `FEATURES.md` to note full dark mode compliance
+43. Add a release note highlighting the dark mode improvements **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+44. Tag a patch release (this is a bug fix, not a feature) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+45. Update `FEATURES.md` to note full dark mode compliance **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Future-Proofing
 
@@ -275,7 +275,7 @@ components had light-mode color classes without corresponding `dark:` variants.
 47. Consider a CSS-first approach using `@custom-variant dark` + CSS variables instead of per-class `dark:` variants
 48. Explore Tailwind v4's `@theme` dark mode tokens for a more maintainable approach
 49. Consider adding a `Theme` enum (Light/Dark/Auto) to `layout` for more granular control
-50. Add a pre-commit hook that checks for missing `dark:` variants (like the motion-reduce check)
+50. Add a pre-commit hook that checks for missing `dark:` variants (like the motion-reduce check) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ## g) Top 2 Questions I Cannot Answer Myself
 

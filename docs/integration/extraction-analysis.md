@@ -8,7 +8,7 @@ This document is the consumer-side runbook produced by the four-project
 extraction analysis (DiscordSync, mr-sync, nsfw-classifier, dnsblockd). Every
 load-bearing claim below was verified at source (E1–E7 in the plan); the
 session report lives at
-`docs/status/2026-10-10_05-51_extraction-analysis-four-projects.md`.
+`docs/status/archived/2026-10-10_05-51_extraction-analysis-four-projects.md`.
 
 Two architectural decisions came out of this analysis and shape everything
 below: [ADR-0044](../adr/0044-semantic-accent-tokens.md) (semantic accent

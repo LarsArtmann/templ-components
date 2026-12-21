@@ -136,8 +136,8 @@ Ordered roughly by impact × ease.
 26. ~~Expand visual goldens to Combobox, Tabs, Table, Accordion (TODO #79) — highest regression risk.~~ done — visualtest/testdata
 27. Human-eyeball the 4 AI-generated overlay PNGs (TODO #80).
 28. ~~Calibrate `MaxMismatch` for overlays empirically (TODO #82).~~ done — visualtest/visual test.go
-29. Fix `StateHover` to target first interactive child (TODO #83).
-30. Pin Chromium version in `flake.nix` (TODO #85).
+29. Fix `StateHover` to target first interactive child (TODO #83). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+30. Pin Chromium version in `flake.nix` (TODO #85). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 31. ~~Visualtest API: `*bool` tri-state + viewport presets + `State.String()` (TODO #84).~~ done — visualtest/render.go
 
 ### Components & tooling
@@ -152,11 +152,11 @@ Ordered roughly by impact × ease.
 
 ### Process / prevention
 
-39. Resolve the "never commit" vs "daemon misattribution" tension — decide on a docs-work commit exception or accept the cost.
+39. Resolve the "never commit" vs "daemon misattribution" tension — decide on a docs-work commit exception or accept the cost. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 40. ~~Add a CI step that runs `nix run .#verify` (not just `go test ./...`).~~ done — .github/workflows/ci.yaml
 41. Add a CI step/matrix entry for `go test -race -count=N` nightly (flakes only show under repetition).
 42. Fix BuildFlow daemon commit messages (TODO #93 — separate repo `larsartmann/buildflow`).
-43. Add lint verification to BuildFlow pre-commit (separate repo).
+43. Add lint verification to BuildFlow pre-commit (separate repo). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### v2.0 preparation
 
@@ -167,7 +167,7 @@ Ordered roughly by impact × ease.
 ### Lower priority
 
 47. ~~Rename `Grid.ContainerResponsive` → `Grid.ContainerAware` (breaking — defer to v2.0).~~ done — display/grid.templ
-48. Add `Container.ContainerAware`, `Breadcrumbs.ContainerAware`, `Footer.ContainerAware` candidates (ROADMAP).
+48. Add `Container.ContainerAware`, `Breadcrumbs.ContainerAware`, `Footer.ContainerAware` candidates (ROADMAP). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 49. Write shared `containerAwareWrapper` sub-template (8 components hand-write it).
 50. Spike: can tailwind-merge-go run deterministically? (sort output / disable LRU — would make ordered assertions safe again).
 

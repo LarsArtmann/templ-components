@@ -82,10 +82,10 @@
 11. Demo: file-backed board state across restarts (nice-to-have)
 12. Scope decision: within-column keyboard reorder (move up/down)
 13. Scope decision: card create/delete wiring via `Wire` (add-card button per column)
-14. Candidate prop: column WIP limit (count badge turns red over limit)
-15. Candidate prop: card tone/priority accent border
-16. Candidate prop: column accent tone
-17. Add KanbanBoard to the Dashboard recipe (or a dedicated recipe)
+14. Candidate prop: column WIP limit (count badge turns red over limit) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+15. Candidate prop: card tone/priority accent border **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+16. Candidate prop: column accent tone **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+17. Add KanbanBoard to the Dashboard recipe (or a dedicated recipe) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 18. ~~`docs/DOMAIN_LANGUAGE.md` entries for kanban terms~~ done — DOMAIN LANGUAGE M6
 19. ~~Record the rejected ContainerAware-for-Kanban decision in `docs/container-query-strategy.md` (full-width scroller; preempts future re-litigation)~~ done — container query reject M6
 20. ~~Audit OTHER hover-revealed controls for the same coarse-pointer gap (#1 generalization)~~ done — coarse pointer audit M7

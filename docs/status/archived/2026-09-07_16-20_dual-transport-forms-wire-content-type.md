@@ -196,12 +196,12 @@ green under `GOWORK=off`; `nix run .#lint` **0 issues in every module**;
 
 1. Extend `visualtest/wire_e2e_test.go`: fill + submit the dual-transport form in real Chromium under the locally-served Datastar bundle; assert the verdict region updates.
 2. Run the missed `visualtest` compile check; `go mod tidy` (GOWORK=off) there if it shares the staleness.
-3. Close/update TODO_LIST.md #153 (Form shipped; next survey candidate: SimpleNav links).
+3. Close/update TODO_LIST.md #153 (Form shipped; next survey candidate: SimpleNav links). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 4. Add the Form-adoption entry to `docs/wire-gates-d1-d2-d3.md` (D3 case record, tests+goldens cited).
-5. One-shot `nix run .#verify` for the canonical done-check.
+5. One-shot `nix run .#verify` for the canonical done-check. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 6. Check `examples/demo/prerender.go` output freshness (TODO #154 interplay — prerender uses the default both-view my section changed).
-7. Check whether `visualtest` wire PNGs render the demo section and regenerate if stale (TODO #150 family).
-8. AGENTS.md: document the templ auto-import collision gotcha.
+7. Check whether `visualtest` wire PNGs render the demo section and regenerate if stale (TODO #150 family). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+8. AGENTS.md: document the templ auto-import collision gotcha. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Forms × transports — the actual product surface:**
 9. `docs/recipes/server-side-validation.md` — POST handler re-renders form fragment with `Input.Error`/`ValidationSummary`; htmx default swap vs `wire.Handler` for Datastar; 422 semantics.
@@ -219,41 +219,41 @@ green under `GOWORK=off`; `nix run .#lint` **0 issues in every module**;
 
 **Contract hardening:**
 21. Fuzz `formWireAttributes` (nil/URL-less/unknown enums — cheap, closes the helper's edge space).
-22. Add a wire benchmark for the form-expression path (`BenchmarkActionAttributes` sibling).
-23. Golden for `Validate + Wire` Datastar combo (documents that no Datastar validation attribute is emitted — the gate is runtime-native).
+22. Add a wire benchmark for the form-expression path (`BenchmarkActionAttributes` sibling). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+23. Golden for `Validate + Wire` Datastar combo (documents that no Datastar validation attribute is emitted — the gate is runtime-native). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 24. `integration/composition_test.go`: Form + Input + Button + wire.Handler full-stack composition proof.
 25. Consider `wire.Action` deep-copy semantics docs (shared Action across Button+Form — the no-mutation test exists; document the guarantee as contract).
 26. ADR: "wire common subset extension — ContentType" (or fold into an ADR-0036 addendum).
 
 **Accessibility & UX polish:**
-27. a11y test: wired form submit result announced (aria-live region pattern) — demo uses `aria-live="polite"` div; pin it in forms tests.
+27. a11y test: wired form submit result announced (aria-live region pattern) — demo uses `aria-live="polite"` div; pin it in forms tests. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 28. BDD lens for Form wire behavior (`bdd_test.go` addition).
-29. godoc `ExampleForm_wire` runnable example in `forms/example_test.go`.
+29. godoc `ExampleForm_wire` runnable example in `forms/example_test.go`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 30. Dirty-form guard ("unsaved changes") — CSP-safe singleton, `beforeunload` + interceptor; classic forms gap.
 31. Multi-step form / Stepper recipe (compose `StepIndicator` + per-step fragments).
 32. Enter-key behavior audit for wired forms under both runtimes (htmx implicit submit vs Datastar preventDefault) — document or pin.
 
 **Docs & meta:**
 33. DOMAIN_LANGUAGE.md: add "ContentType (wire)", "form encoding", "response-driven targeting".
-34. Website `api-reference.mdx`: verify the wire API table matches the new field.
+34. Website `api-reference.mdx`: verify the wire API table matches the new field. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 35. Website sections.ts label "typed string enums" actually counts IsValid methods (confusing); align the label or the number semantics.
-36. SKILL.md quick-start: add the dual-transport form snippet.
+36. SKILL.md quick-start: add the dual-transport form snippet. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 37. `docs/recipes/datastar-integration.md`: link the new Forms section.
 38. javascript-guide.md decision ladder: note form submission as the zero-JS path that wire now covers.
 39. Single-source the IsValid/enums counts (codegen or test-generated badge) to kill the README/sections.ts coupling.
 40. CI job: post-propagation tidy probe (auto-detect stale sub-module go.sums after a release; the v1.11/v1.12/v1.13 lesson, automated).
 41. AGENTS.md: record the session's templ-LSP stale-diagnostics recurrence for cross-module edits (already a lesson; add the templ-file variant).
-42. Release v1.13.3 cut when the e2e proof lands (`scripts/release.sh`; remember post-release tidy + tag lockstep).
+42. Release v1.13.3 cut when the e2e proof lands (`scripts/release.sh`; remember post-release tidy + tag lockstep). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Bigger forms surface (survey first):**
 43. Typed server-side form decoder decision (parse r.PostForm into typed structs — evaluate html/forms-style libs against the "no new deps" rule; likely a recipe, not a dependency).
 44. `TagsInput`/`Combobox` hidden-input semantics under Datastar form serialization (they submit via hidden inputs — verify round-trip).
-45. `Calendar`/`DatePicker` dual-transport navigation (currently server-side links).
-46. Optimistic-toggle recipe (Toggle + wire PATCH) — the settings-page pattern.
+45. `Calendar`/`DatePicker` dual-transport navigation (currently server-side links). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+46. Optimistic-toggle recipe (Toggle + wire PATCH) — the settings-page pattern. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 47. `ValidationSummary` + field-error linking under fragment swaps (id stability across re-renders).
 48. Rate-limit/debounce guidance for auto-submit filters (server-side guard recipe).
 49. CSP note: Datastar expressions need `'unsafe-eval'` — ensure the forms guide states it for wired forms.
-50. Consumer-request sweep: grep consumer repos' AGENTS.md adoption tables (the skill's tip) for real-world forms gaps before designing FilterInput.
+50. Consumer-request sweep: grep consumer repos' AGENTS.md adoption tables (the skill's tip) for real-world forms gaps before designing FilterInput. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 ## g) Questions for the owner (cannot be figured out from the repo)
 

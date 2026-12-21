@@ -171,16 +171,16 @@
 
 ### Testing
 
-| #  | Task                                                             | Impact | Effort |
-| -- | ---------------------------------------------------------------- | ------ | ------ |
-| 18 | Add fuzz test for `gridAutoFitClass()` with edge-case widths     | Low    | 10min  |
-| 19 | Add fuzz test for `GridColsAutoFit` + `MinColWidth` combinations | Low    | 10min  |
-| 20 | Add test: `Card.Header` + `Card.Body` both set renders both      | Low    | 5min   |
-| 21 | Add test: `CardPaddingNone` + `Card.Body` slot works correctly   | Low    | 5min   |
-| 22 | Add test: `CardPaddingNone` + `Card.Header` slot works correctly | Low    | 5min   |
-| 23 | Add dark mode golden test for `GridColsAutoFit`                  | Low    | 10min  |
-| 24 | Add dark mode golden test for `Card.Header` slot                 | Low    | 10min  |
-| 25 | Benchmark `gridAutoFitClass` string concatenation                | Low    | 5min   |
+| #                                                                                                                | Task                                                             | Impact | Effort |
+| ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------ | ------ |
+| 18                                                                                                               | Add fuzz test for `gridAutoFitClass()` with edge-case widths     | Low    | 10min  |
+| 19                                                                                                               | Add fuzz test for `GridColsAutoFit` + `MinColWidth` combinations | Low    | 10min  |
+| 20                                                                                                               | Add test: `Card.Header` + `Card.Body` both set renders both      | Low    | 5min   |
+| 21                                                                                                               | Add test: `CardPaddingNone` + `Card.Body` slot works correctly   | Low    | 5min   |
+| 22 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Add test: `CardPaddingNone` + `Card.Header` slot works correctly | Low    | 5min   |
+| 23 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Add dark mode golden test for `GridColsAutoFit`                  | Low    | 10min  |
+| 24 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Add dark mode golden test for `Card.Header` slot                 | Low    | 10min  |
+| 25 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Benchmark `gridAutoFitClass` string concatenation                | Low    | 5min   |
 
 ### Architecture / Type Model
 

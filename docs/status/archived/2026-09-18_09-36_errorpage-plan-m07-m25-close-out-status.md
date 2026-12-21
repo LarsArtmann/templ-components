@@ -130,10 +130,10 @@ warm, tags for 1.18.0 present) but the CUT itself is ⫱ owner (TODO #270).
 
 1. ⫱ Push `feat/bridge-classified-error-message` + file the gef PR (TODO #269).
    ~~2. ⫱ Go/no-go on cutting v1.19.0 (TODO #270) — readiness verified.~~ done — CHANGELOG v1.19.0 released
-2. Re-check CI (lint lane) after the daemon lands this session's commits.
+2. Re-check CI (lint lane) after the daemon lands this session's commits. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 3. Vision-model pass over the new errorpage goldens (`scripts/vision-review-goldens.sh`)
    to eyeball-verify detail/alert/secondary/neutral captures.
-4. `.fail/` artifact naming convention + CI cleanup step (ROADMAP).
+4. `.fail/` artifact naming convention + CI cleanup step (ROADMAP). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 5. setup-hooks fresh-clone assertion in CI/doctor (ROADMAP).
 6. MaxMismatch/viewport audit for errorpage captures (ROADMAP).
 7. BuildFlow go-structure-linter rule-level config upstream (TODO #231/#93).
@@ -141,15 +141,15 @@ warm, tags for 1.18.0 present) but the CUT itself is ⫱ owner (TODO #270).
 9. Consider `ErrorHandlerConfig.HeadContent` hook so standalone error
    routes can use the library HTMLShell with styles (ROADMAP candidate
    from the M03 redesign discovery).
-10. Website error-pages guide: add the playground URL to the demo links.
+10. Website error-pages guide: add the playground URL to the demo links. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 11. Wire `CopyCode` into the demo full-model route (currently only the
     prop is documented + golden-pinned).
 12. Keyboard focus-order test for the primary + secondary action pair.
 13. `WayOutAction` adoption in the demo link-card grid (typed path showcase).
-14. Extend `TestChipsJSONParity` to cover `context` map ↔ context table.
-15. Benchmark the JSON path (`writeJSONError`) and record numbers.
-16. Fuzz `sanitizeErrorMessage` (length/control-char handling).
-17. Add ErrorAlert `Neutral`-equivalent if inline-alert feedback arrives
+14. Extend `TestChipsJSONParity` to cover `context` map ↔ context table. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+15. Benchmark the JSON path (`writeJSONError`) and record numbers. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+16. Fuzz `sanitizeErrorMessage` (length/control-char handling). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+17. Add ErrorAlert `Neutral`-equivalent if inline-alert feedback arrives **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     from consumers (open question, no current demand).
 18. Route-golden matrix: add `errors_playground` light capture (form-only
     state) if the route list grows again.
@@ -163,19 +163,19 @@ warm, tags for 1.18.0 present) but the CUT itself is ⫱ owner (TODO #270).
     needs it (goBackScript precedent documented in shared.templ).
     ~~25. Annotate AGENTS.md with the " promoted-field-in-literal" recurrence~~ done — trap documented (AGENTS + docs/tailwind-v4-adoption-guide.md)
     (hit twice this session) if it keeps biting.
-23. Snapshot the gef bridge probe results into the gef PR body when filed.
+23. Snapshot the gef bridge probe results into the gef PR body when filed. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 24. Check whether `check-html-valid.sh` ignore list can shrink after the
     next vnu upgrade (14 classes currently).
-25. Add `/errors/playground` to `docs/` demo endpoints inventory if one
+25. Add `/errors/playground` to `docs/` demo endpoints inventory if one **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     exists in the demo README.
-26. Re-run `nix run .#coverage` after any generator change to refresh the
+26. Re-run `nix run .#coverage` after any generator change to refresh the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
     FEATURES sentence honestly.
 27. `TestFeaturesEnumValuesExhaustive`: confirm the new enums' VALUES are
     covered (guard is conservative — verify it actually parsed them).
 28. Review `familyStyleDefault` ActionButtonGhost for gray-family contrast
     in both themes (visual pass said fine; belt-and-suspenders).
-29. Consider `SecondaryWayOut` in `NotFound404` (currently ErrorPage-only).
-30. Website: link the new guide from the errorpage FEATURE rows' docs column.
+29. Consider `SecondaryWayOut` in `NotFound404` (currently ErrorPage-only). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+30. Website: link the new guide from the errorpage FEATURE rows' docs column. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 31. Verify the flake `visual-update` app inside a clean CI run (locally
     smoke-tested via flake check only).
 32. Track upstream templ release for the v0.3.1036 import-style drift

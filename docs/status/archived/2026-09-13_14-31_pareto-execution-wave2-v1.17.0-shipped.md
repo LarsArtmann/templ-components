@@ -151,7 +151,7 @@ Concurrent session shipped the harness, sweep, baseline ledger, positive control
 **Wire chain:**
 6. ~~M15: `SimpleNav`/NavLink `Wire *wire.Action` support (#155) — tests + goldens + e2e via the calendar harness pattern.~~ done (DONE 2026-09-14 wave3 (M15 NavLink Wire shipped v1.18.0))
 7. ~~Convention-linter check 4: root renders props.ID (the class the Calendar bug proved real).~~ done (DONE 2026-09-14 wave3 (check-4))
-8. DataTable contract (M23/F107): typed sort/filter/paginate request↔response types + demo.
+8. DataTable contract (M23/F107): typed sort/filter/paginate request↔response types + demo. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Guarantees/trust follow-ups:**
 9. ~~M17: vnu.jar HTML validation over the golden corpus (F075–F076).~~ done (DONE 2026-09-14 wave3 (M17 html-validation gate))
@@ -167,15 +167,15 @@ Concurrent session shipped the harness, sweep, baseline ledger, positive control
 17. Fuzz `wire.Action.Attributes` (adversarial URLs/methods/events).
 18. Fuzz `DecodeForm` (deep structs, weird tags, huge values).
 19. chart_geometry property tests (monotonic ticks, bounds).
-20. Focus-preservation e2e (SwapOOB/LoadMore).
-21. utils/golden LCS diff unit tests.
+20. Focus-preservation e2e (SwapOOB/LoadMore). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+21. utils/golden LCS diff unit tests. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **A11y (M21):**
-22. forced-colors audit + rules.
-23. prefers-contrast pass.
+22. forced-colors audit + rules. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+23. prefers-contrast pass. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 24. 44px touch-target audit (375px viewport).
-25. Skip-to-content + AppShell slot.
-26. 200/400% zoom reflow presets.
+25. Skip-to-content + AppShell slot. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+26. 200/400% zoom reflow presets. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 27. aria-live politeness policy + toast assertive→polite decision.
 
 **Adoption-driven (M22):**
@@ -185,25 +185,25 @@ Concurrent session shipped the harness, sweep, baseline ledger, positive control
 
 **API depth (M23):**
 31. ADR-0023 compound overlays implementation plan.
-32. Typed wire triggers ADR (#178).
+32. Typed wire triggers ADR (#178). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 33. URL-state helpers (ActiveTabID/open-sections/overlay state).
 
 **Component packs (M24/M25) — after demand-check:**
 34. F109 demand-check gate re-read.
 35. MultiSelect (Combobox+chips).
 36. DateRangePicker (typed Range + the new MonthNav!).
-37. FileDrop (Wire+multipart).
-38. Command palette (⌘K).
+37. FileDrop (Wire+multipart). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+38. Command palette (⌘K). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 39. Toast positions/stacking.
 40. TreeView (ARIA tree).
-41. Popover-vs-Dropdown deprecation audit.
+41. Popover-vs-Dropdown deprecation audit. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Docs & reach (M26/M27):**
-42. docs/reviews index page.
+42. docs/reviews index page. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 43. pkg.go.dev Example funcs (10 flagship).
-44. README screenshot table.
-45. Firefox visual lane spike (M26).
-46. 10k-row LazyRows stress numbers.
+44. README screenshot table. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+45. Firefox visual lane spike (M26). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+46. 10k-row LazyRows stress numbers. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 47. Heroicons sync script + keyword metadata.
 48. Public roadmap page + case study.
 49. v1.18.0 cut when the M14–M16 wave settles (drift guards: README badge + counts must move together — release.sh now owns all of it).

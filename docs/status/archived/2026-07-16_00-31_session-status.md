@@ -131,23 +131,23 @@ This report captures the current session's work, what was found, what is clean, 
 33. ~~Add dashboard layout recipe in `docs/recipes/`.~~ done — docs/recipes dashboard login settings
 34. ~~Add login page layout recipe in `docs/recipes/`.~~ done — docs/recipes dashboard login settings
 35. ~~Add settings page layout recipe in `docs/recipes/`.~~ done — docs/recipes dashboard login settings
-36. Improve newsletter UX with a success message and privacy note.
+36. Improve newsletter UX with a success message and privacy note. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 37. Move newsletter inline JavaScript to an external script file for CSP.
-38. Add a per-component `README.md` usage example generator.
-39. Add a website page for the new `Newsletter` component.
-40. Improve website SEO with per-component pages.
+38. Add a per-component `README.md` usage example generator. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
+39. Add a website page for the new `Newsletter` component. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
+40. Improve website SEO with per-component pages. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 
 ### Long-term/quality-of-life
 
 41. Refactor test helpers into `internal/testutil/` to reduce exported surface.
 42. Add property-based tests for class merging edge cases.
-43. Add a benchmark CI job that fails on regression.
-44. Evaluate `go-composable-business-types` for branded IDs.
+43. Add a benchmark CI job that fails on regression. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
+44. Evaluate `go-composable-business-types` for branded IDs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 45. ~~Add a Nix flake check for `nix build` and `nix flake check`.~~ done — flake.nix checks
 46. ~~Add a Docker smoke test that builds the demo image.~~ done — website workflow
 47. ~~Add a release note generator script.~~ done — release.sh auto notes
 48. ~~Add a contribution guide for new components.~~ done (docs-health pass 2026-09-08)
-49. Translate the website into at least one additional language.
+49. Translate the website into at least one additional language. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 50. ~~Add an automated `TODO_LIST.md` builder from the Pareto plan and status reports.~~ **Won't implement — manual todo rebuilds.**
 
 ---

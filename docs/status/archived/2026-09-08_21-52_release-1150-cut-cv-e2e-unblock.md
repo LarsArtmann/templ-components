@@ -74,7 +74,7 @@
 4. ~~Harvest this report's (f) list into `TODO_LIST.md` (docs-health HARVEST).~~ done (docs-health pass 2026-09-08)
 5. Add the "programmatic focus fires no events in headless" lesson to templ-components AGENTS.md (currently only CHANGELOG + code comment).
 6. Review `docs/visual-testing.md` for StateFocus/harness documentation drift after the focusAction change.
-7. Grep all docs for any residue of the disproven `EventTopLayerElementsUpdated` theory.
+7. Grep all docs for any residue of the disproven `EventTopLayerElementsUpdated` theory. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 8. ~~Verify `CHANGELOG.md` `[Unreleased]` is re-warm (empty after the release cut — convention says keep it warm).~~ done — changelog unreleased warm
 9. Make `release.sh` snapshot tag messages to a file before creating tags (today's recovery gap).
 10. Automate the post-propagation tidy: a script that polls `go list -m …@<ver>` then runs the GOWORK=off sweep (was manual today, twice-documented lesson).
@@ -83,7 +83,7 @@
 13. BuildFlow upstream: suppress manifest edits that diverge from lockfiles (website/package.json class).
 14. BuildFlow upstream: skip-list `website/package.json` + `*.out.css` from auto-commits unless tests are green.
 15. Unit-test the visual harness itself: assert focusAction dispatches focus+focusin (harness JS is currently only exercised incidentally).
-16. Decide + document policy: fix-vs-skip for broken visual tests (today's fix-over-skip is the right precedent — write it down).
+16. Decide + document policy: fix-vs-skip for broken visual tests (today's fix-over-skip is the right precedent — write it down). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 17. Document the nixpkgs-chromium pin vs chromedp compat expectations in one place (the disproven theory shows we confabulate here under pressure).
 18. Website: watch for `astro check` TS7-native-compiler support, then lift the typescript 6.x pin deliberately.
 19. Consider making Website a required status check on master (relates to advisory-only TODO #123).
@@ -91,29 +91,29 @@
 21. ~~Next release content scan: what's in `[Unreleased]`/TODO_LIST for 1.16.0.~~ **Won't implement — answered v1.16.0.**
 22. Re-verify `nix run .#css` byte-stability now that the daemon minified compiled artifacts mid-flight (ec19920 vs b6632b5 vs b544bcd churn).
 23. Consider CI: run visual regression on release tags, not just master pushes.
-24. visualtest: combobox aria-expanded state golden (open state sets aria-expanded=true — string-pinned only today).
+24. visualtest: combobox aria-expanded state golden (open state sets aria-expanded=true — string-pinned only today). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 25. Re-check `TestSkillComponentCount` drift-guard output after the release (informational, but review the log).
 
 **CV:**
-26. Triage the 7 pipeline e2e failures — genuine regressions vs known-incomplete specs.
+26. Triage the 7 pipeline e2e failures — genuine regressions vs known-incomplete specs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 27. Apply the documented Datastar inner-mode lesson: server step machines must accept unexpectedly non-empty fields; specs must clear fields explicitly before submitting (likely fix for several of the 7).
-28. Round-trip adoption: bump feat branch to templ-components v1.15.0 and adopt SEO head, PersistState, icons.Render.
+28. Round-trip adoption: bump feat branch to templ-components v1.15.0 and adopt SEO head, PersistState, icons.Render. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 29. Regenerate `assets/css/tc-safelist.css` + `bun run css:build` after the bump.
 30. Verify the 4 changed admin-hub baseline PNGs (`5a271d74`) are intentional golden updates.
 31. Explain why admin-hub baselines changed while admin-hub visual tests were skipped in this session's runs (provenance unknown).
-32. Wire the e2e suite into CV CI — it was broken locally for days with nothing noticing.
+32. Wire the e2e suite into CV CI — it was broken locally for days with nothing noticing. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 33. Guard `tests/e2e/package.json` `"type": "module"` with a flake-check drift guard (today's burn).
-34. Investigate the missing `test-results/results.json` after the first chromium run (json reporter × bun).
+34. Investigate the missing `test-results/results.json` after the first chromium run (json reporter × bun). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 35. Add a fail-loud guard: e2e run must produce results.json, else exit non-zero (silent-reporter trap).
-36. Decide firefox/webkit project viability on NixOS or scope the config to chromium explicitly.
+36. Decide firefox/webkit project viability on NixOS or scope the config to chromium explicitly. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 37. Confirm the 7 failures are unrelated to the N07 rate limiter (SSE-heavy specs share the analysis bucket).
 38. Revisit `docs/status/2026-09-08_15-35_plan-execution-cv-adoption.md` section (f) backlog against today's state.
-39. Plan the feat-branch merge: rebase `feat/templ-components-adoption` onto today's master before continuing.
-40. Prioritize the pipeline failures per the owner's surface-value ruling (pipeline dashboard is a maintained, high-value surface — unlike chat/ATS).
+39. Plan the feat-branch merge: rebase `feat/templ-components-adoption` onto today's master before continuing. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+40. Prioritize the pipeline failures per the owner's surface-value ruling (pipeline dashboard is a maintained, high-value surface — unlike chat/ATS). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Cross/tooling:**
-41. Trash the repro scratch dirs: `/tmp/chromedp-repro`, `/tmp/pw-bun-repro`, `~/tmp/pw-bun-repro2`.
-42. Write the chromedp/headless focus-event quirk into a shared note for future browser-test sessions.
+41. Trash the repro scratch dirs: `/tmp/chromedp-repro`, `/tmp/pw-bun-repro`, `~/tmp/pw-bun-repro2`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+42. Write the chromedp/headless focus-event quirk into a shared note for future browser-test sessions. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 43. Verify `bun run test:e2e` package scripts still align with `nix run .#e2e` after the package.json type change.
 44. Review the weekly `flake-lock-drift` job output (nixpkgs-chromium + bun staleness feeds today's failure classes).
 45. Consider upstreaming the focus-event finding to chromedp docs (behavior is chromium's, but their docs could warn).
@@ -121,7 +121,7 @@
 47. Add `--reporter=line` hint to CV's e2e app help text (`nix run .#help`).
 48. Sweep for other nested `package.json` files in CV that might silently create CJS scopes.
 49. ~~Review whether templ-components' `utils.TestDocsCountDrift` should also pin the goldens count in FEATURES.md (the 66→114 fix was manual — the guard doesn't check FEATURES' golden count).~~ done — goldens drift guard
-50. Take a pass over both repos' daemon-created commits from today for anything that needs reverting (spot-audit, owner-gated).
+50. Take a pass over both repos' daemon-created commits from today for anything that needs reverting (spot-audit, owner-gated). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 ## g) QUESTIONS I CANNOT FIGURE OUT MYSELF
 

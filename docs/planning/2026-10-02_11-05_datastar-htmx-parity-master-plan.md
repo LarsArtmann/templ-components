@@ -4,7 +4,7 @@
 **Repo:** `github.com/larsartmann/templ-components` (7-module workspace + visualtest + website)
 **Owner goal:** _Full, first-class support for BOTH HTMX and Datastar — get the BEST out of each._
 **Author's lane:** planning only. No code is changed by this document; execution is gated on owner go-ahead.
-**Supersedes / builds on:** `docs/status/2026-10-02_11-03_datastar-htmx-parity-full-report.md` (this session's work + 50-item backlog).
+**Supersedes / builds on:** `docs/status/archived/2026-10-02_11-03_datastar-htmx-parity-full-report.md` (this session's work + 50-item backlog).
 
 ---
 

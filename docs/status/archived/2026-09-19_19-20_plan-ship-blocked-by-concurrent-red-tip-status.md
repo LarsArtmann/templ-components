@@ -68,13 +68,13 @@
 7. Execute M3 docs pass (byte-identical recipe, glossary, JS-injection rule).
 8. Execute M4 robustness (negative fixture, data-driven regex, `--fix` exit 0, DismissButton golden — remember the golden-count bump in the same commit).
 9. Execute M5 sweeps (demo smoke, website suite, art-dupl delta, shell enumeration, wire/composition audits).
-10. Re-run M6 gate + push any M1–M5 commits (same ritual).
+10. Re-run M6 gate + push any M1–M5 commits (same ritual). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **P2 — process/protocol (small, from this session's bruises):**
-11. Add quiescence-first + pathspec-commit + backlog-tripwire to AGENTS.md (BuildFlow gotcha section).
+11. Add quiescence-first + pathspec-commit + backlog-tripwire to AGENTS.md (BuildFlow gotcha section). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 12. Add the heredoc anti-pattern to `skill/SKILL.md` anti-patterns verbatim.
-13. Annotate the 17:27 and this report as superseded-by-plan-execution when M1 lands (docs-health ANNOTATE).
-14. Cross-session push-claim convention (one TODO_LIST row or `.git/push-claim`-style note) — propose before next dual-session day.
+13. Annotate the 17:27 and this report as superseded-by-plan-execution when M1 lands (docs-health ANNOTATE). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+14. Cross-session push-claim convention (one TODO_LIST row or `.git/push-claim`-style note) — propose before next dual-session day. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 15. Cheap-gates-first flag for `ci-repro` (script option or documented subset) for churn windows.
 ~~16. Verify `d4c233a7`..HEAD content once the other session finishes: their website pages regen + layout fix must arrive together (they split across commits today — the split IS the red-tip mechanism).~~ NOT-DO — superseded: later tips verified green (22-45/00-16)
 17. Post-push: monitor CI (Build & Test, Lint, HTML validation, Website) for the 36+ commit range — first push in hours ships everyone's work.
@@ -86,7 +86,7 @@
 21–30. M1 micro-tasks 1–6 (TODO_LIST rows, ADR-0009 note, decision records, evaluated/rejected records, process notes, glossary check).
 31–38. M2–M3 micro-tasks 7–18 (guard script+wire+plant-test, CSP check, visual witness, recipe into AGENTS+SKILL, glossary, JS rule, invariants prose, gotcha generalization).
 39–45. M4–M5 micro-tasks 19–36 (regex data-driven, negative fixture, exemptions constant, message alignment, --fix exit 0, DismissButton golden, demo smoke, website tests, dedup delta, shell enumeration, chevron asymmetry, wire audit, composition audit, modularization README, dismiss phrasing, wsl evaluation, daemon litter, icons doc).
-46. M6 micro-tasks 37–40 + 46 (CHANGELOG warmth, fetch, ci-repro, push, lane decision).
+46. M6 micro-tasks 37–40 + 46 (CHANGELOG warmth, fetch, ci-repro, push, lane decision). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 47. ⫱ M7/M8 seeds 41–45 (arrow unification, copy primitive, Button API, FillIcon attrs, recipe screen) — only after owner answers.
 ~~48. Record f37/f49/f50 leftovers (CHANGELOG warmth re-check at push, no history rewrite, view-before-edit discipline).~~ NOT-DO — retro residue; G2 + CHANGELOG warmth verified landed
 49. After M1: annotate both 2026-09-19 status reports DONE-sourced (staleness rule).

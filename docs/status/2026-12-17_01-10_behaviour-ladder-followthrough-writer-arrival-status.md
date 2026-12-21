@@ -51,22 +51,22 @@ M1–M27). **Branch:** `fix/todo-521-lint-followup`.
   CSP nonce rules, and a shared MutationObserver that replays registered
   rebinders (`__tcRebindRegister(name, fn)`) over every added subtree —
   transport-agnostic arrival for script-bearing components (a Datastar patch
-  fragment carries no executable script and fires no htmx event).
+  fragment carries no executable script and fires no htmx event). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 - Carousel, RelativeTime (AutoRefresh), Tooltip (aria sync) migrated; their
   `htmx:afterSettle`-only listeners DROPPED. Rebinders are idempotent
   (relative-time formatting, hasAttribute-guarded aria propagation,
-  dataset-guarded track binding).
+  dataset-guarded track binding). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 - Contract ratchets: `TestSingletonScriptsArriveThroughTheWriter` (migrated
   set grows, never shrinks) and `TestHtmxSubscriptionRatchet` (no new htmx
   subscriptions under display/forms/navigation/feedback; baseline: kanban.go,
-  shared.go table-row-href).
+  shared.go table-row-href). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 - `visualtest.TestLibraryCarouselArrivesThroughDatastarPatch`: a REAL
   `display.Carousel` patched in over a real SSE `datastar-patch-elements`
   stream gets its track bound and dots synced on a native scroll. Full
-  acceptance for the pre-writer inert-fragment gap.
+  acceptance for the pre-writer inert-fragment gap. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 - Writer unit tests + utils guard; display goldens regenerated (2 tooltip
   files); `templates/templ-components-classes.txt` + `cmd/tc/_sources`
-  twins re-synced; CHANGELOG [Unreleased] + docs/javascript-guide updated.
+  twins re-synced; CHANGELOG [Unreleased] + docs/javascript-guide updated. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 
 ## Honest gaps (open rows)
 
@@ -75,16 +75,16 @@ M1–M27). **Branch:** `fix/todo-521-lint-followup`.
   Side-find: the crossbrowser spike pins were found rewritten to
   playwright-core 1.66.0 (lockstep guard failed); restored to 1.64.1 —
   origin unknown (no session claims it; the guard message names "an npm
-  install").
+  install"). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 - **M12 tcSearch/relative-time helper probes** not run (page-level helpers in
-  expressions still stand-in-proven only for the matcher shape).
+  expressions still stand-in-proven only for the matcher shape). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 - **M22–M27 pilots remain ⫱ owner-gated** per the memo (D1/D2): attribute
   dialect pilots (dismiss behind opt-in `AttrDismiss`, image fallback,
   tabs/slider, filter/relative-time, theme) do not start before the tiers
   above are green; ADR-0037 stays "defined, idle" (D4) pending the owner's
-  ratify/drop call.
+  ratify/drop call. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 - Remaining 26 singleton scripts stay on the old spelling; the ratchet only
-  moves one way.
+  moves one way. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 01-10 Behaviour-Ladder Follow-Through — Session Status (2026-12-17)" row**
 
 ## Verification
 

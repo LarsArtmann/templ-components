@@ -236,7 +236,7 @@ CI enforces 70% coverage. I added ~400 lines of new code (recipes, Validate, CLI
 12. ~~Add dark-golden variants for migrated components (`popover_bottom_dark.golden`, etc.).~~ done — visualtest/testdata
 13. ~~Update `skill/SKILL.md` + `website/src/data/sections.ts` component counts (drift-guard is fragile).~~ done — utils/docs count test.go
 14. ~~Add `BenchmarkValidate` and `BenchmarkDashboard` etc.~~ done — errorpage/benchmark test.go
-15. Call `Validate()` from the `errorpage` handler (opt-in via `ErrorHandlerConfig.Validate: true`).
+15. Call `Validate()` from the `errorpage` handler (opt-in via `ErrorHandlerConfig.Validate: true`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 
 ### Medium (skipped plan items)
 
@@ -257,26 +257,26 @@ CI enforces 70% coverage. I added ~400 lines of new code (recipes, Validate, CLI
 27. ~~Add `recipes` to the demo's Tailwind `@source` scanning path (if not already covered by `../../**/*.templ`).~~ done — examples/demo
 28. ~~Add a container-aware variant to `display.Grid` golden (`grid_container_responsive.golden`).~~ done — visualtest/testdata
 29. Add `TestRecipesA11y` — landmarks, heading order in Dashboard/SettingsLayout/LoginCard.
-30. Add a `Validate()` call to the demo's error handler to show the pattern.
+30. Add a `Validate()` call to the demo's error handler to show the pattern. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 31. ~~Document the `tc` CLI in README.md (currently only `docs/cli.md`).~~ **Won't implement — already exists.**
 32. ~~Add a `tc version` command.~~ **Won't implement — already exists.**
-33. Add a `tc add --all` flag (copies every component — for full-fork consumers).
-34. Add `goreleaser` config for the `tc` binary (cross-compile + archive).
-35. Add a Nix flake output for `tc` (`nix run .#tc`).
+33. Add a `tc add --all` flag (copies every component — for full-fork consumers). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+34. Add `goreleaser` config for the `tc` binary (cross-compile + archive). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+35. Add a Nix flake output for `tc` (`nix run .#tc`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 36. ~~Run `go test -coverprofile=coverage.out` and verify the 70% CI threshold still passes.~~ done — nix coverage app
 37. ~~Add `Validate()` benchmarks to `errorpage/benchmark_test.go`.~~ done — errorpage/benchmark test.go
 38. ~~Add `dashboardContent`/`settingsMain`/`loginBody` sub-template tests (currently only the public API is tested).~~ done — recipes/recipes test.go
 39. ~~Add a `recipes.AuthLayout` (split + form + OAuth slots) — the pattern is established.~~ done — recipes/auth layout.templ
-40. Add a `recipes.EmptyState` (Card + EmptyState + action slot) — common dashboard pattern.
+40. Add a `recipes.EmptyState` (Card + EmptyState + action slot) — common dashboard pattern. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 41. ~~Migrate `examples/demo/forms_section.templ` to also show `Layout: FormLayoutGrid` (the demo only shows Stack + Inline).~~ done — examples/demo
 42. ~~Add a `forms.FormProps.Validate` method (mirrors `ErrorPageProps.Validate`).~~ **Won't implement — todo33 validate policy.**
-43. Add `navigation.Footer.ContainerAware` (footer columns collapse by container width).
+43. Add `navigation.Footer.ContainerAware` (footer columns collapse by container width). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 44. ~~Document the "Component-level Class override" headless alternative in `docs/theming.md` (ADR-0021 option C).~~ done (docs-health pass 2026-09-08)
-45. Add `recipes.DashboardProps.MobileHeaderActions` slot (common pattern: mobile shows fewer actions).
+45. Add `recipes.DashboardProps.MobileHeaderActions` slot (common pattern: mobile shows fewer actions). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 46. ~~Update `docs/icons-only-adoption.md` to mention that the `tc` CLI can extract a single icon's `.templ`.~~ done (docs-health pass 2026-09-08)
 47. ~~Add `htmx.SwapStyleIsValid` (currently `SwapStyle` has no `IsValid` — drift from convention).~~ done (docs-health pass 2026-09-08)
 48. ~~Add `layout.ContainerWidthIsValid` (same drift).~~ done — layout/container test.go
-49. Add `layout.SidebarWidthIsValid` test for `SidebarWidthAuto` (currently only SM/MD/LG tested).
+49. Add `layout.SidebarWidthIsValid` test for `SidebarWidthAuto` (currently only SM/MD/LG tested). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 50. ~~Run `nix fmt` + `nix flake check` — never run this session.~~ done — status 2026-07-27 21-16
 
 ---

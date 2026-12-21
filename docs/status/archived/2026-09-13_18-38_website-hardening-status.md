@@ -80,38 +80,38 @@ Nothing shipped broken — the final tree is verified (build, tests, lint, vet, 
 1. ~~Run the new website tests in CI: add `go test ./...` step to `website.yml` (currently only build+lint — the integrity test is not enforced yet).~~ done (routed to TODO_LIST #241 (website.yml go-test step))
 2. Make the CSP firebase.json check fail the CI build explicitly (it already fails `build.sh` — verify the workflow surfaces it).
 3. Deploy to a Firebase **preview channel**; verify cleanUrls (`/slug` → `slug.html`), CSP header delivery, and 404 handling live.
-4. Decide + execute production deploy (site currently still serves the old Astro build until Firebase picks up the new dist).
+4. Decide + execute production deploy (site currently still serves the old Astro build until Firebase picks up the new dist). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 5. ~~Add CSP `report-uri`/`report-to` telemetry (or at least document how to inspect violations).~~ done (routed to ROADMAP (CSP violation telemetry))
 6. Replace the Node `html-validate` CI step (continue-on-error) with either a blocking run or a Go-based validator; delete the Node step if the Go checker suffices.
-7. Wire `scripts/ci-repro.sh` website step to also run website tests (parity with CI).
-8. Run `nix run .#visual` full suite + `scripts/ci-repro.sh --lint` once before the next push (not done this session).
+7. Wire `scripts/ci-repro.sh` website step to also run website tests (parity with CI). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+8. Run `nix run .#visual` full suite + `scripts/ci-repro.sh --lint` once before the next push (not done this session). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 9. Post-deploy smoke: hit `https://templcomponents.lars.software` + `/health` demo endpoint in CI after deploy.
 10. ~~Re-check daemon same-day regressions after these commits land (CSS minification, config flips — historical pattern) + confirm CI green.~~ done (SUPERSEDED - the 09-14 mr-status session + 09-17 release session handled the daemon regressions)
 
 **Website features**
 11. Go OG-image generator (per-page PNGs) replacing the static preserved `public/og/*`.
-12. Mobile docs navigation: expose the sidebar in the mobile menu panel (currently hidden below `lg`).
+12. Mobile docs navigation: expose the sidebar in the mobile menu panel (currently hidden below `lg`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 13. Search: `/` + `Ctrl+K` focus shortcut; Escape-to-blur; result count; "no results" suggestions.
 14. Search: fuzzy/typo tolerance; show section breadcrumb in hit subtitle.
-15. Search: browser-verify at mobile viewport (panel inside open menu) + debounce + index prefetch on focus.
+15. Search: browser-verify at mobile viewport (panel inside open menu) + debounce + index prefetch on focus. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 16. Wire NotFound404's `SearchAction` to the new search (or remove the form).
 17. Docs pages: emit BreadcrumbList JSON-LD + `rel="prev"/"next"` links (SEO + a11y).
 18. Docs TOC scroll-spy active state.
-19. Header "Docs" nav link active state on docs pages.
+19. Header "Docs" nav link active state on docs pages. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 20. Newsletter form: inline validation + success/error feedback (currently bare buttondown embed).
-21. RSS/Atom feed for the changelog page.
-22. `search-index.json` Cache-Control (short TTL — fixed name, must not be immutable).
+21. RSS/Atom feed for the changelog page. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+22. `search-index.json` Cache-Control (short TTL — fixed name, must not be immutable). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 23. Content-hashed asset filenames so app.css/app.js changes don't fight the 1-year immutable cache.
 24. Lighthouse CI with perf/a11y/SEO budgets.
 25. Accessibility sweep of the site using the library's existing axe tooling (`visualtest/axe.go`) against real dist pages.
-26. Contrast check for search dropdown + `mark` styling in both themes.
+26. Contrast check for search dropdown + `mark` styling in both themes. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 27. OG-image existence check in the integrity test (every `OGImage` path exists in dist).
-28. Full read-through of remaining docs pages for stale claims (numeric grep ≠ content audit).
-29. Sitemap: homepage `lastmod`, verify `robots.txt` in dist, decide `sitemap-index` vs direct reference.
+28. Full read-through of remaining docs pages for stale claims (numeric grep ≠ content audit). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+29. Sitemap: homepage `lastmod`, verify `robots.txt` in dist, decide `sitemap-index` vs direct reference. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 30. Code blocks: language label / filename support in the md renderer.
-31. `nix run .#website` flake app + `.#siteshots` flake app (mirror `.#shots`).
-32. Document siteshots usage in `docs/visual-testing.md`.
-33. Consider persisting siteshots captures as PR artifacts for visual review.
+31. `nix run .#website` flake app + `.#siteshots` flake app (mirror `.#shots`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+32. Document siteshots usage in `docs/visual-testing.md`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+33. Consider persisting siteshots captures as PR artifacts for visual review. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Library/QA adjacent (noticed this session)**
 34. Golden-test every docs page from real content (string tests + fixture goldens let the `continue` bug survive two sessions).
@@ -124,10 +124,10 @@ Nothing shipped broken — the final tree is verified (build, tests, lint, vet, 
 
 **Docs/housekeeping**
 41. ~~Annotate `docs/status/2026-09-13_12-33_astro-to-templ-conversion-status.md` P0 items as resolved (docs-health ANNOTATE).~~ done (DONE - annotations executed in the 2026-09-17 evening docs-health pass)
-42. Harvest this report's items into `TODO_LIST.md` / `ROADMAP.md` (docs-health HARVEST).
-43. Update `docs/visual-testing.md` + README docs section for the website (search + CSP + tests are user-visible facts).
+42. Harvest this report's items into `TODO_LIST.md` / `ROADMAP.md` (docs-health HARVEST). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+43. Update `docs/visual-testing.md` + README docs section for the website (search + CSP + tests are user-visible facts). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 44. ~~Move `[Unreleased]` entries into the next release cut when ready (release.sh flow, tag set for all modules).~~ done (DONE - v1.18.0 shipped 2026-09-17 (511d3ed6))
-45. Run `-race` on website tests once (repo standard for library tests).
+45. Run `-race` on website tests once (repo standard for library tests). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 46. Measure search-index.json size trend as docs grow (14 docs now; revisit client-side approach at ~50).
 47. Font audit: confirm the 5 self-hosted woff2 cover all used weights (600 for headings?) and preloads match first paint.
 48. Prune `docs/planning/2026-09-13_11-15` plan doc status line to reflect hardening completion (point-in-time doc, annotate only).

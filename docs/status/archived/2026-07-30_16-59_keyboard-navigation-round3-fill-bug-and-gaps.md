@@ -136,7 +136,7 @@ The fundamental tension: CSS `~` can only look forward in DOM. Correct arrow key
 ### Keyboard testing infrastructure
 
 5. ~~**Build chromedp keyboard test harness** in `visualtest/` — `input.DispatchKeyEvent` helpers, one test per interactive component.~~ done — visualtest/kanban e2e test.go
-6. **Add keyboard event simulation tests** for Dropdown, ContextMenu, Carousel, MobileMenu, Tooltip, Tabs.
+6. **Add keyboard event simulation tests** for Dropdown, ContextMenu, Carousel, MobileMenu, Tooltip, Tabs. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 7. ~~**CSP nonce propagation test for ContextMenu** — verify the Shift+F10 script has `nonce`.~~ done (docs-health pass 2026-09-08)
 8. ~~**Integration test: ContextMenu Shift+F10 opens menu and first menuitem gets focus.**~~ done (docs-health pass 2026-09-08)
 
@@ -150,16 +150,16 @@ The fundamental tension: CSS `~` can only look forward in DOM. Correct arrow key
 
 ### Rating improvements
 
-14. **Rating: add hover-fill preview** (highlight stars up to the hovered one) — requires JS or a different CSS approach.
+14. **Rating: add hover-fill preview** (highlight stars up to the hovered one) — requires JS or a different CSS approach. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 15. ~~**Rating: add keyboard `Home`/`End` support** (jump to 1 star / max stars).~~ done (docs-health pass 2026-09-08)
 16. ~~**Rating: the `required` attribute is on radio value=1 only** — verify this is sufficient for HTML constraint validation across browsers.~~ done (docs-health pass 2026-09-08)
-17. **Rating: consider half-star support** (common in review UIs).
+17. **Rating: consider half-star support** (common in review UIs). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 18. ~~**Rating: the `sr-only` span says "N star(s)" — verify screen reader announces the radiogroup correctly with the label.**~~ done (docs-health pass 2026-09-08)
 
 ### Carousel improvements
 
-19. **Carousel: add `aria-live="polite"`** to announce slide changes to screen readers.
-20. **Carousel: pause auto-advance on hover/focus** (if auto-advance is ever added).
+19. **Carousel: add `aria-live="polite"`** to announce slide changes to screen readers. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+20. **Carousel: pause auto-advance on hover/focus** (if auto-advance is ever added). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 21. ~~**Carousel: the focus ring uses `ring-offset` — verify the offset color works on dark backgrounds.**~~ done (docs-health pass 2026-09-08)
 22. ~~**Carousel: arrow buttons should also have `focus-visible` styling** (they're absolutely positioned, may overlap the ring).~~ done (docs-health pass 2026-09-08)
 
@@ -178,11 +178,11 @@ The fundamental tension: CSS `~` can only look forward in DOM. Correct arrow key
 
 ### Testing improvements
 
-30. **Add fuzz test for ContextMenu** — arbitrary item counts, disabled states, empty items.
+30. **Add fuzz test for ContextMenu** — arbitrary item counts, disabled states, empty items. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 31. **Add contract test: all `role="menu"` containers** use the shared keyboard nav helper.
-32. **Golden test for ContextMenu WITH nonce** — the current golden has empty nonce so the script isn't captured.
+32. **Golden test for ContextMenu WITH nonce** — the current golden has empty nonce so the script isn't captured. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 33. ~~**Add `TestMotionReduceCompliance` exemption check for new focus-visible rings** (they use transitions).~~ done (docs-health pass 2026-09-08)
-34. **Benchmark the shared menu nav JS** — ensure the singleton guard is fast.
+34. **Benchmark the shared menu nav JS** — ensure the singleton guard is fast. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Documentation improvements
 

@@ -7,7 +7,7 @@ marked **verified** (with source + date) or **blocked/demoted** (with reason). O
 
 **Companion docs:** ADR draft `docs/adr/0048-ui-testing-tooling-adoption.md` · coverage map
 `docs/testing/demo-coverage-map.md` · research status
-`docs/status/2026-10-14_23-59_ui-testing-tool-research-status.md`.
+`docs/status/archived/2026-10-14_23-59_ui-testing-tool-research-status.md`.
 
 ---
 

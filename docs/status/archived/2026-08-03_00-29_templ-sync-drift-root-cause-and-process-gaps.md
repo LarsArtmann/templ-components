@@ -173,38 +173,38 @@ integrity story. Roughly Pareto-ordered.
 14. ~~Add a pre-push hook running the full verify~~ → ROADMAP.
 15. Document the "daemon may re-drift" failure mode in AGENTS.md T-section
 16. Create `docs/runbooks/recurring-templ-drift.md` so the next session resolves it in 2 minutes, not 20
-17. Run `nix run .#verify` in CI as the single source of truth (generate+build+test+lint)
-18. Add a flake check (`nix flake check`) that runs the sync guard
+17. Run `nix run .#verify` in CI as the single source of truth (generate+build+test+lint) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+18. Add a flake check (`nix flake check`) that runs the sync guard **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 19. Investigate whether `templ generate` can emit a manifest/hash file for tamper detection
-20. Add a `make sync-check` / flake app equivalent for manual quick checks
+20. Add a `make sync-check` / flake app equivalent for manual quick checks **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 21. Scan for other v1/v2 inconsistencies across the codebase (breadcrumbs + tests noted; are there more?)
 22. Standardize the JSON package choice across ALL packages in one sweep (eliminate the "both coexist" caveat)
 23. Add a linter rule (golangci-lint `depguard`) restricting `encoding/json` vs `encoding/json/v2` to the chosen one
-24. Benchmark: does v2 give breadcrumbs any measurable benefit? (informs E2)
+24. Benchmark: does v2 give breadcrumbs any measurable benefit? (informs E2) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 25. Add a fuzz test for breadcrumbs JSON-LD generation under both json versions
-26. Pin the exact `templ` binary version in CI to match go.mod (v0.3.1020) via a version-assert step
-27. Add `templ version` assertion to CI (fail if system templ != go.mod templ)
-28. Document the templ-version-pin gotcha more prominently (it's buried in AGENTS.md)
+26. Pin the exact `templ` binary version in CI to match go.mod (v0.3.1020) via a version-assert step **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+27. Add `templ version` assertion to CI (fail if system templ != go.mod templ) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+28. Document the templ-version-pin gotcha more prominently (it's buried in AGENTS.md) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 29. Consider committing a `templ.sum` or generated-file manifest to detect daemon tampering
-30. Add a "what broke and why" line to the next CHANGELOG `[Unreleased]` for this fix
+30. Add a "what broke and why" line to the next CHANGELOG `[Unreleased]` for this fix **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 31. Verify the visual test suite still passes (`nix run .#visual`) — regenerated files can shift DOM
 32. Run golden tests with `-update` check to ensure no snapshot needs refreshing after regen
-33. Add a test asserting breadcrumbs golden file matches current output (if not present)
-34. Review whether the `encoding/json` usage in breadcrumbs is even needed (could it be templ-native?)
+33. Add a test asserting breadcrumbs golden file matches current output (if not present) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+34. Review whether the `encoding/json` usage in breadcrumbs is even needed (could it be templ-native?) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 35. Check the `examples/demo` breadcrumbs rendering still works post-fix
-36. Add this drift class to the `docs/research/` failure-mode catalog
+36. Add this drift class to the `docs/research/` failure-mode catalog **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 37. Create a "templ generate CI matrix" testing regen on multiple templ versions
 38. Add a CONTRIBUTING note: "after editing any .templ, run templ generate ./... AND go build ./..."
-39. Self-review: stop ending responses with "Done" before build passes (process discipline)
+39. Self-review: stop ending responses with "Done" before build passes (process discipline) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 40. Add a session checklist file for templ edits (regen → build → test → lint → commit gen files)
 41. Consider a git hook that BLOCKS commits touching `*.templ` without corresponding `*_templ.go` changes
 42. Add a `pre-receive` server-side hook for the same (defense in depth)
-43. Tag the BuildFlow issue for the daemon-no-tests root cause
-44. Estimate effort to make BuildFlow run `nix run .#verify` in its hook
+43. Tag the BuildFlow issue for the daemon-no-tests root cause **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+44. Estimate effort to make BuildFlow run `nix run .#verify` in its hook **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 45. Review other daemon-committed files in `git log` for similar drift introductions
 46. Add a "drift heatmap" test logging which packages drift most often
 47. Make `TestTemplGeneratedInSync` output a machine-readable report for CI annotations
-48. Add CODEOWNERS-style ownership per package so drift pings the right person
+48. Add CODEOWNERS-style ownership per package so drift pings the right person **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 49. Write an ADR on generated-file commit strategy for templ libraries (generalizes the `!*_templ.go` rule)
 50. Schedule a recurring audit (weekly) of `git log` for daemon commits that skip verification
 

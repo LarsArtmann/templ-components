@@ -210,27 +210,27 @@ Nothing is irrevocably broken. But here's what I did poorly:
 
 ### Critical (do first)
 
-1. Add regression tests for the 18 untested Round-2 fixes
-2. Verify `grid-rows-[0fr]` produces `grid-template-rows: 0fr` in compiled Tailwind CSS
+1. Add regression tests for the 18 untested Round-2 fixes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+2. Verify `grid-rows-[0fr]` produces `grid-template-rows: 0fr` in compiled Tailwind CSS **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 3. Add sr-only "Loading…" text to `InlineLoadingOverlay` (parity with LoadingIndicator)
-4. Consolidate CHANGELOG "Round 1" / "Round 2" into a single `### Fixed` section
+4. Consolidate CHANGELOG "Round 1" / "Round 2" into a single `### Fixed` section **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 5. Resolve CopyButton preventDefault question (copy-only vs copy+navigate)
 
 ### High priority
 
 6. Fix `FromError` to return `FamilyCorruption` (→500) for unknown errors instead of `FamilyInfrastructure` (→503)
 7. Add `CSRFTokenName` field to `FormProps` (default: `"csrf_token"`)
-8. Add `<main>` landmark to ErrorPage and NotFound404 standalone HTML
+8. Add `<main>` landmark to ErrorPage and NotFound404 standalone HTML **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 9. Fix mobile menu double-prefix (`tc-mobile-menu-tc-mobile-menu-...`)
-10. Add regression test for breadcrumb URL protocol-relative handling
+10. Add regression test for breadcrumb URL protocol-relative handling **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 11. Add regression test for ThemeToggle querySelectorAll multi-instance
 12. Add regression test for htmx LoadingButton `[.htmx-request_&]:hidden`
-13. Add regression test for htmx retry counter clearing from elt
+13. Add regression test for htmx retry counter clearing from elt **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 14. Add regression test for htmx catch-all else branch
 15. Add regression test for htmx ConfirmDelete conditional hx-confirm
-16. Add regression test for htmx SwapOOB empty Selector
-17. Add regression test for errorpage ErrorAlert empty message guard
-18. Add regression test for navigation LoadMore aria-label on button
+16. Add regression test for htmx SwapOOB empty Selector **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+17. Add regression test for errorpage ErrorAlert empty message guard **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+18. Add regression test for navigation LoadMore aria-label on button **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Medium priority
 
@@ -238,35 +238,35 @@ Nothing is irrevocably broken. But here's what I did poorly:
 20. Fix ValidationSummary SanitizeID mismatch (document convention or remove SanitizeID)
 21. Add RadioGroup error ARIA attrs to individual radio inputs
 22. Fix htmx retry `.click()` to use `htmx.trigger()` for non-click triggers
-23. Deduplicate mobile menu script (render once, not per Nav)
+23. Deduplicate mobile menu script (render once, not per Nav) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 24. Add CurrentPath auto-detection to Breadcrumbs
 25. Fix Footer to accept `FooterProps` with BaseProps
-26. Fix layout stale aria-checked after htmx swap
-27. Add browser testing infrastructure (playwright or similar)
-28. Fix Combobox SanitizeID collision risk
-29. Add `role="alert"` to all dynamic error rendering paths (audit)
+26. Fix layout stale aria-checked after htmx swap **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+27. Add browser testing infrastructure (playwright or similar) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+28. Fix Combobox SanitizeID collision risk **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+29. Add `role="alert"` to all dynamic error rendering paths (audit) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 30. Add `aria-busy` to forms during HTMX submission
 
 ### Lower priority
 
-31. Release v0.10.0 (after consolidating CHANGELOG)
+31. Release v0.10.0 (after consolidating CHANGELOG) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 32. Add benchmarks for new code paths (ErrorPageProps.StatusCode, RadioGroup Required)
 33. Audit `examples/demo` for completeness after all fixes
 34. Add integration test for full error handling flow (HTMX error → toast → announcer)
-35. Add fuzz test for breadcrumb URL resolver
-36. Add contract test for Footer BaseProps compliance (after fix)
+35. Add fuzz test for breadcrumb URL resolver **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+36. Add contract test for Footer BaseProps compliance (after fix) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 37. Add test for multiple ThemeToggle instances on same page
 38. Add test for localStorage QuotaExceededError graceful degradation
-39. Add test for SRI integrity attribute conditional rendering
+39. Add test for SRI integrity attribute conditional rendering **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 40. Review all `role="region"` additions for correctness (region is a weak landmark)
 41. Consider `role="alert"` instead of `role="region"` for ErrorPage
-42. Audit all components for landmark completeness
+42. Audit all components for landmark completeness **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 43. Add CSP nonce test for InlineLoadingOverlay (it has no nonce parameter)
 44. Consider extracting shared loading overlay pattern (LoadingIndicator + InlineLoadingOverlay)
 45. Add test for accordion grid-rows JS toggle behavior
-46. Add test for dropdown RTL keyboard after fix
+46. Add test for dropdown RTL keyboard after fix **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 47. Add test for tabs resolveActiveTabID defaulting to first tab
-48. Update SKILL.md component count if any new types were added
+48. Update SKILL.md component count if any new types were added **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 49. Review demo page for accuracy after all component changes
 50. Consider adding a `CHANGELOG.md` lint check to CI (assert single `### Fixed` section)
 

@@ -1,9 +1,9 @@
 # Fleet Usage Pareto Plan — templ-components consumers
 
 **Date:** 2026-10-12 17:31
-**Scope:** ALL todos from the 2026-10-12 consumer-usage deep review (the 50-item list in `docs/status/2026-10-12_17-15_consumer-usage-deep-review-status.md` §f, which includes harvested TODO_LIST #405–#408) plus their prerequisites. Nothing else — no re-litigating decided ADRs, no scope creep into unrelated repos.
+**Scope:** ALL todos from the 2026-10-12 consumer-usage deep review (the 50-item list in `docs/status/archived/2026-10-12_17-15_consumer-usage-deep-review-status.md` §f, which includes harvested TODO_LIST #405–#408) plus their prerequisites. Nothing else — no re-litigating decided ADRs, no scope creep into unrelated repos.
 **Goal (the "result" being Pareto-measured):** every consumer renders correctly under its CSP (zero dead inline scripts), builds locally, pins a current release tag, and the library's top sharp edges (#405/#406/#407) are closed.
-**Source docs:** `docs/reviews/2026-10-12_consumer-usage-review.md`, `docs/status/2026-10-12_17-15_….md`, TODO_LIST #402–#408.
+**Source docs:** `docs/reviews/2026-10-12_consumer-usage-review.md`, `docs/status/archived/2026-10-12_17-15_….md`, TODO_LIST #402–#408.
 
 ---
 

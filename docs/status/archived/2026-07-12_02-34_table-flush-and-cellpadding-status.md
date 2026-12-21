@@ -134,12 +134,12 @@ Nothing in this session. All 7 commits are clean, BuildFlow passed on every comm
 
 ### Cross-component improvements
 
-| #  | Task                                                                                                                             | Impact | Effort |
-| -- | -------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ |
-| 15 | Unify `DensityLevel` enum across Card, Table, Badge, Avatar (compact/comfortable/spacious)                                       | Medium | High   |
-| 16 | Add `SharedBorderClass` constant — the `border border-gray-200 dark:border-gray-700` string is duplicated between Card and Table | Low    | Low    |
-| 17 | Extract `overflowXAutoClass` shared constant — currently inline in Table wrapper                                                 | Low    | Low    |
-| 18 | Add `Card.BodyFlush` — alias for `CardPaddingNone` with clearer naming for table-in-card use case                                | Low    | Low    |
+| #                                                                                                                | Task                                                                                                                             | Impact | Effort |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ |
+| 15 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Unify `DensityLevel` enum across Card, Table, Badge, Avatar (compact/comfortable/spacious)                                       | Medium | High   |
+| 16 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Add `SharedBorderClass` constant — the `border border-gray-200 dark:border-gray-700` string is duplicated between Card and Table | Low    | Low    |
+| 17 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Extract `overflowXAutoClass` shared constant — currently inline in Table wrapper                                                 | Low    | Low    |
+| 18                                                                                                               | Add `Card.BodyFlush` — alias for `CardPaddingNone` with clearer naming for table-in-card use case                                | Low    | Low    |
 
 ### Testing improvements
 
@@ -175,12 +175,12 @@ Nothing in this session. All 7 commits are clean, BuildFlow passed on every comm
 
 ### Type model improvements
 
-| #  | Task                                                                                                                                                  | Impact | Effort |
-| -- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ |
-| 36 | Make `TableHeader.SortDirection` use `SortDirection` type (currently uses the same type but no `SortDirectionIsValid` on the struct)                  | Low    | Low    |
-| 37 | Add `TableColumnWidth` typed enum (auto/fixed/narrow/wide)                                                                                            | Low    | Medium |
-| 38 | Consider `TableRowAction` struct for row-level action buttons (edit/delete)                                                                           | Medium | Medium |
-| 39 | Add `TableColumn` struct with `Header`, `Width`, `Align`, `Sortable` — replace parallel `Headers`/`TypedHeaders` with unified `Columns []TableColumn` | High   | High   |
+| #                                                                                                                | Task                                                                                                                                                  | Impact | Effort |
+| ---------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------ | ------ |
+| 36 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Make `TableHeader.SortDirection` use `SortDirection` type (currently uses the same type but no `SortDirectionIsValid` on the struct)                  | Low    | Low    |
+| 37 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row** | Add `TableColumnWidth` typed enum (auto/fixed/narrow/wide)                                                                                            | Low    | Medium |
+| 38                                                                                                               | Consider `TableRowAction` struct for row-level action buttons (edit/delete)                                                                           | Medium | Medium |
+| 39                                                                                                               | Add `TableColumn` struct with `Header`, `Width`, `Align`, `Sortable` — replace parallel `Headers`/`TypedHeaders` with unified `Columns []TableColumn` | High   | High   |
 
 ### Infrastructure
 

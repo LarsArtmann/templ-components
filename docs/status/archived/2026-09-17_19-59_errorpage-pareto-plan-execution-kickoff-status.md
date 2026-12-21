@@ -140,7 +140,7 @@ cause: batching the interrupt report before the run, against the
 
 **M04 — docs/guard housekeeping:**
 
-20. AGENTS.md guard-table row for `TestFeaturesEnumValuesExhaustive`.
+20. AGENTS.md guard-table row for `TestFeaturesEnumValuesExhaustive`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 21. Same row in skill SKILL.md (repo copy + installed copy).
     ~~22. Rewrite `ExampleErrorPage` to the full model (incl. Trace).~~ done — example_test.go:30 renders Trace
 22. Sync skill + FEATURES ErrorPage one-liners ("status/code/trace chips").

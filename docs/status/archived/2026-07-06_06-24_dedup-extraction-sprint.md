@@ -167,8 +167,8 @@ AGENTS.md was updated in a prior session turn to reference ADR 0009. The referen
 21. ~~**Go source duplication scan** — Run `art-dupl` on `*.go` files at t=10+~~ done — .art-dupl-baseline.json
 22. ~~**Consolidate demo clones** — Consider data-driven demo (table of component props) to eliminate structural repetition~~ done — examples/demo/demo.templ
 23. ~~**ADR 0010: Document the sub-template extraction pattern** — Formalize when to extract (2+ callers, 5+ lines shared, clear domain name)~~ done — docs/adr/0010-sub-template-extraction-pattern.md
-24. **Review `feedback.skeletonContainer` API** — Should `layoutClass` be a typed enum like `GridCols`?
-25. **Evaluate `errorpage.errorHeader` for promotion to `utils`** — If other packages (feedback, display) need error-style headers, promote
+24. **Review `feedback.skeletonContainer` API** — Should `layoutClass` be a typed enum like `GridCols`? **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+25. **Evaluate `errorpage.errorHeader` for promotion to `utils`** — If other packages (feedback, display) need error-style headers, promote **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ---
 

@@ -158,28 +158,28 @@ The one process wart: the auto-commit daemon raced me on every squash attempt; t
 4. #312 decide public `HeadingTag` export (owner gate; recommendation: keep private).
 5. #224 build the sorted-view 422 demo endpoint, then the e2e.
 6. #189 file-backed kanban demo state + recipe section.
-7. Daemon pause-file mechanism (hook ↔ daemon coordination) — kills the race class.
+7. Daemon pause-file mechanism (hook ↔ daemon coordination) — kills the race class. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 8. Daemon commit messages: fix at source (`larsartmann/buildflow`) — still hallucinated titles.
 9. #292/#293 art-dupl upstream: stable fingerprints + actionable-vs-raw counts (separate repo).
 10. Flake-pin the art-dupl fork (`nix run .#dupl`) once its detector stabilizes.
 11. Wire the Lighthouse lane into CI after 5 stable local runs (budgets asserted).
 12. HMAC-bind the demo session CSRF cookie (real-app shape) if the demo keeps evolving.
-13. Exempt static assets from the demo limiter explicitly (currently safe via burst; make it structural).
+13. Exempt static assets from the demo limiter explicitly (currently safe via burst; make it structural). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 14. Migrate remaining ~48 raw `chromedp.Poll` sites to the poll helpers (#240).
-15. #250 sibling: audit other poll-less assertions in visualtest (grep `chromedp.Text` after clicks).
-16. Load-aware visual wrapper (`nix run .#visual-auto`) reading /proc/loadavg.
+15. #250 sibling: audit other poll-less assertions in visualtest (grep `chromedp.Text` after clicks). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
+16. Load-aware visual wrapper (`nix run .#visual-auto`) reading /proc/loadavg. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 17. Prune the 14 vnu ignore classes when nixpkgs html5validator bumps (#216).
 18. #282 follow-up: docs page showing an HTMXNone + Datastar-only demo composition.
-19. AGENTS.md is 389 lines (BuildFlow warns >377) — split recipes into docs/.
+19. AGENTS.md is 389 lines (BuildFlow warns >377) — split recipes into docs/. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 20. Re-verify the demo limiter under the axe sweep after any knob change (add a smoke assertion).
 21. #271 follow-up: confirm production deploy actually carries `SITE_LIVE_STARS=1` after the next deploy.
 22. #281 sibling: ogshot golden — pin the OG card PNG too, not just the live capture.
 23. Add `-selftest` to the smoke tool for symmetry (#305 residue).
-24. Sweep docs/ for more hand-typed counts not yet drift-guarded.
+24. Sweep docs/ for more hand-typed counts not yet drift-guarded. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 25. Extract the three tools' shared `serveDist` variants into internal/distserver (ogshot injects the OG card; partial duplication remains).
 26. Resolve the `TestPrerenderMatchesLiveServer` structure — the retry loop helps, but per-route subtests re-fetch; consider one client, table-driven retries.
 27. Record the daemon-race squash recipe that finally worked (clean tree + calm window + single command) in AGENTS.md.
-28. Split `scripts/ci-repro.sh` (now ~350 lines) — one file per lane, shared lib.
+28. Split `scripts/ci-repro.sh` (now ~350 lines) — one file per lane, shared lib. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 29. T60 follow-up: nix app `.#lighthouse` (chromium + npx pinned) so the skeleton is reproducible.
 30. #305 residue: `--selftest` for `smoke`.
 31. Add the demo limiter + session middleware to `visualtest/demo_flows_e2e_test.go` coverage (429 path untested).
@@ -187,7 +187,7 @@ The one process wart: the auto-commit daemon raced me on every squash attempt; t
 33. website/go.mod `ignore dist` — verify CI tidy-check still green after the directive edit.
 34. Check whether the earlier identical-PNG result for the two single-transport goldens is expected (attribute-level differences only) and note it in the test comment.
 35. Reconcile `docs/planning/TEMPLATE.md` with the plan-authoring checklist step 5.
-36. #290 residue: sweep `templates/presets/*.css` against current custom.css for the same drift class.
+36. #290 residue: sweep `templates/presets/*.css` against current custom.css for the same drift class. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 37. Add `-parallel 4` hint to the CI visual job (matches the local lesson; CI runners are less loaded but cheap insurance).
 38. Capture-tools integration test: run all three `-selftest`s in one CI step.
 39. Skill: document the session-CSRF middleware as the reference recipe for consumers adding CSRF to wired forms.

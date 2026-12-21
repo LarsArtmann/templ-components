@@ -274,13 +274,13 @@ The AGENTS.md warns: "BuildFlow pre-commit `templ-generate` step re-appends `*_t
 ### Polish and hardening
 
 38. ~~**Demo: add DataTable, FilterDropdown, Slider, Rating to the main demo page** (`demo.templ`) — currently only on `/forms`~~ done — examples/demo
-39. **Recipe: DataTable with server-side sort** — `docs/recipes/datatable-server-sort.md`
+39. **Recipe: DataTable with server-side sort** — `docs/recipes/datatable-server-sort.md` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 40. ~~**Recipe: HTMX filter bar with FilterDropdown** — `docs/recipes/htmx-filter-bar.md` (currently just a stub)~~ done — recipes/horizontal-filter-bar.md
 41. ~~**Integration test: CSP nonce on all new components** — `integration/csp_nonce_test.go` should render FilterDropdown (has no nonce currently, but verify)~~ **Won't implement — moot no inline script.**
 42. ~~**Fuzz test: RatingSize, Slider Min/Max** — verify no panics on arbitrary input~~ done — forms/fuzz test.go
-43. **Benchmark: DataTable sort URL generation** — ensure no allocation regression
-44. **Breadcrumbs: handle trailing slash** — `/users/` should match `/users`
-45. **HTMX retry: handle compound triggers** — `change delay:500ms` should fire `change`, not `change delay:500ms`
+43. **Benchmark: DataTable sort URL generation** — ensure no allocation regression **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+44. **Breadcrumbs: handle trailing slash** — `/users/` should match `/users` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+45. **HTMX retry: handle compound triggers** — `change delay:500ms` should fire `change`, not `change delay:500ms` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 46. **DataTable: add `HxGet`/`HxTarget` for server-side sort via HTMX** — currently sort links cause full page navigation
 47. **FilterDropdown: add `Groups` support** — like `SelectProps.Groups` for optgroup rendering
 48. **Rating: add half-star support** — common pattern in e-commerce ratings

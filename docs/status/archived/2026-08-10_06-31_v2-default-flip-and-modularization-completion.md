@@ -115,16 +115,16 @@ This session started with 3 critical fixes from the prior session's self-review 
 
 ### High priority (before v2.0 release)
 
-11. **Rename test functions** — `TestGridContainerResponsive*` → `TestGridContainerAware*`
+11. **Rename test functions** — `TestGridContainerResponsive*` → `TestGridContainerAware*` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 12. ~~**Verify `cmd/tc _sources` are correct** after the sed replacements~~ done (cmd/tc/_sources no longer exists)
-13. **Verify visual golden PNGs** — container-aware default flip may change rendered layouts
+13. **Verify visual golden PNGs** — container-aware default flip may change rendered layouts **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 14. **Bump `utils.Version` to `2.0.0`** and update CHANGELOG/FEATURES to match (via `scripts/release.sh`)
 15. ~~**Add ADR-0022 `Changed` section entries to CHANGELOG** with clear before/after descriptions~~ done (CHANGELOG.md v2.0 removal entries)
 16. ~~**Update AGENTS.md `PageProps.HTMXCDN` description** — it's no longer the primary mechanism (HTMXSrc is default)~~ done (AGENTS.md documents HTMXCDN/HTMXSelfHost)
 17. **Add `layout/embed.go` to the AGENTS.md layout package description**
 18. ~~**Verify `datastar/` changes** — the git diff shows datastar files were modified (likely by BuildFlow daemon); verify they're correct~~ done (datastar/version.go derives from static.Version)
 19. ~~**Update the AGENTS.md import graph** to show HTMX embed dependency~~ done (AGENTS.md root-to-htmx + embed documented)
-20. **Run `go mod tidy` on all 5 modules** to ensure go.sum files are current
+20. **Run `go mod tidy` on all 5 modules** to ensure go.sum files are current **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Medium priority (polish)
 
@@ -133,16 +133,16 @@ This session started with 3 critical fixes from the prior session's self-review 
 23. **Update docs/DOMAIN_LANGUAGE.md** — may reference old terms
 24. ~~**Update docs/adr/0018-container-query-native-contract.md** — references `ContainerResponsive`~~ done (docs/adr/0018 v2.0 update note)
 25. ~~**Consider adding a `TestHTMXSelfHost` test** — verify the inline script contains `var htmx=function()`~~ done (layout/coverage_boost2_test.go asserts embedded htmx)
-26. **Add CSP integration test for self-hosted HTMX** — verify nonce is present on the inline script tag
+26. **Add CSP integration test for self-hosted HTMX** — verify nonce is present on the inline script tag **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 27. **Update `examples/demo` to explicitly handle the new defaults** — may need `ContainerAware: false` on some grids
-28. **Run golden file update** (`go test ./... -update`) if any golden files are stale from the default flip
-29. **Verify `nix run .#verify` passes** with all changes
+28. **Run golden file update** (`go test ./... -update`) if any golden files are stale from the default flip **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+29. **Verify `nix run .#verify` passes** with all changes **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 30. ~~**Update `docs/modularization/README.md`** — mention v2.0 replace-removal strategy~~ done (docs/modularization/README.md replace lifecycle)
 
 ### Lower priority
 
-31. **Add CI job for `go get` from clean module** — simulates external consumer
-32. **Add visual module structure diagram to README**
+31. **Add CI job for `go get` from clean module** — simulates external consumer **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+32. **Add visual module structure diagram to README** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 33. ~~**Document `HTMXSelfHost` constant in AGENTS.md**~~ done (AGENTS.md documents self-host default)
 34. **Consider extracting `htmxSource` as a versioned constant** — currently the version is baked into the embedded file with no compile-time link to `HTMXVersion2_0_10`
 35. **Add a deprecation `// Deprecated` comment path** for consumers upgrading (even though the aliases are removed, a grep-friendly migration comment helps)
@@ -150,7 +150,7 @@ This session started with 3 critical fixes from the prior session's self-review 
 37. **Consider a `go.work.tmpl` checked-in template** for contributors
 38. ~~**Add pre-commit guard for CHANGELOG `[Unreleased]` warmth** — blocks commit if `[Unreleased]` has no body~~ done (file exists: scripts/check-changelog-guard.sh)
 39. ~~**Add the Dockerfile section removal from AGENTS.md** (stale, no Dockerfile exists)~~ **Won't implement — Dockerfile exists (examples/demo/Dockerfile); section already accurate.**
-40. **Party?** — only after CHANGELOG is updated and all doc references are fixed
+40. **Party?** — only after CHANGELOG is updated and all doc references are fixed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ---
 

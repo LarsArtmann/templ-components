@@ -133,25 +133,25 @@ Implemented the **full Tier 1 (native SVG charts)** and **full Tier 2 (ECharts a
 
 ### Critical (Must do before release)
 
-1. **Recompile demo CSS** — `examples/demo/static/app.css` is stale. Run the Tailwind build pipeline so chart classes are included.
+1. **Recompile demo CSS** — `examples/demo/static/app.css` is stale. Run the Tailwind build pipeline so chart classes are included. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 2. **Add ECharts CSP nonce test to `integration/csp_nonce_test.go`** — scan the EChart component output for nonce attributes.
 3. **Fix remaining `mnd` lint warnings** in `chart_geometry.go` and `pie_chart.go`.
 4. **Fix `wsl_v5` lint warnings** in test files.
-5. **Remove dead code**: `lineChartFormatFloat`, `areaChartFillOpacityMul`.
-6. **Run full `golangci-lint run` and verify 0 new findings** on the changed files.
+5. **Remove dead code**: `lineChartFormatFloat`, `areaChartFillOpacityMul`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+6. **Run full `golangci-lint run` and verify 0 new findings** on the changed files. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### High Priority
 
 7. **Extract shared chart palette constants** to `shared.go` or a new `chart_shared.go` — decouple `pie_chart.go` from `line_chart.go`.
 8. **Extract shared LineChart/AreaChart axis rendering** into a sub-template (`chartAxes` or `chartFrame`).
-9. **Add visual regression tests** for LineChart (light + dark mode).
-10. **Add visual regression tests** for PieChart (light + dark mode).
-11. **Add visual regression tests** for AreaChart (light + dark mode).
+9. **Add visual regression tests** for LineChart (light + dark mode). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+10. **Add visual regression tests** for PieChart (light + dark mode). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+11. **Add visual regression tests** for AreaChart (light + dark mode). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 12. **Add visual regression test** for DonutChart with center label.
 13. **Update `website/src/data/sections.ts`** with chart component entries.
 14. **Update README.md** with chart component mentions.
-15. **Add chart component documentation to AGENTS.md** Code Conventions section.
-16. **Update SKILL.md Part 2** with chart authoring guidance.
+15. **Add chart component documentation to AGENTS.md** Code Conventions section. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+16. **Update SKILL.md Part 2** with chart authoring guidance. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### Medium Priority
 
@@ -159,38 +159,38 @@ Implemented the **full Tier 1 (native SVG charts)** and **full Tier 2 (ECharts a
 18. **Add fuzz tests** for `ComputeNiceTicks` (NaN, Inf, zero range, negative range).
 19. **Add fuzz tests** for `computeArcPath` (zero radius, negative radius, full circle edge case).
 20. **Add benchmarks** for PieChart arc computation (`computeSliceAngles` + `computeArcPath` for 100 slices).
-21. **Add benchmarks** for LineChart rendering (full component render with 10 series x 100 points).
-22. **Add test for mismatched series lengths** in LineChart.
+21. **Add benchmarks** for LineChart rendering (full component render with 10 series x 100 points). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+22. **Add test for mismatched series lengths** in LineChart. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 23. **Add test for PieChart with mixed zero/positive slices** in golden sweep.
 24. **Add test for PieChart single slice (full circle)** — verify the full-circle SVG path renders correctly (already in golden, needs visual verification).
 25. **Add `ChartPadding` validation** — clamp negative values to 0.
 26. **Add `InnerRadius` validation** to PieChart — clamp to [0, 1].
 27. **Document ECharts dark mode bridge limitation** (shallow merge of axis options) in the ADR.
-28. **Add ECharts adapter to the import graph documentation** in AGENTS.md.
+28. **Add ECharts adapter to the import graph documentation** in AGENTS.md. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 29. **Add chart components to the `recipes.Dashboard` demo** — show charts filling the `Charts []templ.Component` slots.
-30. **Add a "Tier 1 vs Tier 2" decision guide** to the main README or docs index.
+30. **Add a "Tier 1 vs Tier 2" decision guide** to the main README or docs index. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### Lower Priority
 
 31. **Extract `niceStepForNormalized` to use a lookup map** instead of a switch (consistent with the "maps not switches" convention).
-32. **Add `ContainerAware` option to LineChart** for container-query-responsive sizing.
-33. **Add stacked area chart support** (stacked values, overlapping fills).
-34. **Add horizontal LineChart variant** (swap axes).
+32. **Add `ContainerAware` option to LineChart** for container-query-responsive sizing. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+33. **Add stacked area chart support** (stacked values, overlapping fills). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+34. **Add horizontal LineChart variant** (swap axes). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 35. **Add `BarChart` variant using SVG geometry** (for consistent styling with LineChart/PieChart).
 36. **Add scatter plot component** using the same geometry helpers.
-37. **Add candlestick chart** (would need ECharts — good Tier 2 showcase).
-38. **Add radar chart** (would need ECharts).
-39. **Add gauge chart** (would need ECharts).
+37. **Add candlestick chart** (would need ECharts — good Tier 2 showcase). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+38. **Add radar chart** (would need ECharts). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+39. **Add gauge chart** (would need ECharts). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 40. **Add Treemap component** (SVG-based, could be Tier 1).
 41. **Add Funnel chart component** (SVG-based, could be Tier 1).
 42. **Document the chart color palette** as overridable via `@theme` (like other components).
 43. **Add animation support to SVG charts** (stroke-dashoffset draw-in animation, with `motion-reduce` guard).
 44. **Add `DownloadAsSVG` helper** — since charts are pure SVG, consumers can offer download.
 45. **Add `PrintFriendly` option** — ensure charts render correctly in print CSS.
-46. **Add data label support to LineChart** — value labels above each data point.
+46. **Add data label support to LineChart** — value labels above each data point. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 47. **Add data label support to PieChart** — value/percentage inside each slice.
 48. **Add hover highlight to PieChart** — CSS `:hover` scaling on individual slices.
-49. **Add tooltip support to SVG charts** — pure CSS tooltip on hover showing data value.
+49. **Add tooltip support to SVG charts** — pure CSS tooltip on hover showing data value. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 50. **Add `Href` support to PieChart slices** — clickable slices linking to detail pages.
 51. **Consider a `Chart` interface** — `type Chart interface { Render() templ.Component }` for polymorphic chart rendering in `recipes.Dashboard.Charts`.
 

@@ -149,8 +149,8 @@ Empty. The release.sh I just fixed will **refuse to cut v0.19.0** until I add en
 
 6. **Commit a negative-fixture test** for the drift guard (`utils/testdata/broken_release.sh` + table-driven case). ~15 min.
 7. **Add `release.sh --dry-run` mode** (print would-be commit msg + mutated CHANGELOG to stdout; skip verify/commit/tag). Integration-testable. ~45 min.
-8. **Update planning md** — mark P0 batch as DONE, record f1a2592 as evidence, close Q3. ~5 min.
-9. **Visually inspect the 2 D2 SVGs** in a browser or `feh`/`xdg-open`. ~2 min.
+8. **Update planning md** — mark P0 batch as DONE, record f1a2592 as evidence, close Q3. ~5 min. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
+9. **Visually inspect the 2 D2 SVGs** in a browser or `feh`/`xdg-open`. ~2 min. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 10. **Deduplicate README GOEXPERIMENT** — either reference Requirements from Quick Start or inline-once. ~3 min.
 11. **Benchmark `nix build .#checks.x86_64-linux.format`** wall-clock; record in AGENTS.md if material. ~5 min.
 
@@ -179,7 +179,7 @@ Empty. The release.sh I just fixed will **refuse to cut v0.19.0** until I add en
 26. **CONTRIBUTING.md: document `nix fmt` and `nix flake check`** in the dev workflow.
 27. **CONTRIBUTING.md: reference the new `--notes-file` flow** for release managers.
 28. ~~**CONTRIBUTING.md: add a "Cutting a release" section** that points at the fixed release.sh.~~ done — docs/release-checklist.md
-29. **ROADMAP.md: note treefmt-nix adoption as a completed Q3-2026 infra item.**
+29. **ROADMAP.md: note treefmt-nix adoption as a completed Q3-2026 infra item.** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 30. **README "Requirements" section: clarify GOEXPERIMENT timeline** (Go 1.27 stabilizes it).
 31. ~~**docs/icons-only-adoption.md: audit the full doc for any other stale counts** (I only checked 2 spots).~~ done — corrected 2026-07-18
 
@@ -194,9 +194,9 @@ Empty. The release.sh I just fixed will **refuse to cut v0.19.0** until I add en
 
 36. **`release.sh --check`** — non-destructive mode that just validates preconditions (clean tree, on master, version bumps, [Unreleased] warm) without committing.
 37. **`release.sh` reads `CRUSH_MODEL` from `crush_info`** if the env var is unset (auto-detection).
-38. **Color output in release.sh** (green OK / red error) when stdout is a TTY.
-39. **`release.sh` logs to `docs/status/<version>-release-log.md`** automatically.
-40. **`.github/workflows/release.yml`** triggers `scripts/release.sh` on tag push for auditability.
+38. **Color output in release.sh** (green OK / red error) when stdout is a TTY. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
+39. **`release.sh` logs to `docs/status/<version>-release-log.md`** automatically. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
+40. **`.github/workflows/release.yml`** triggers `scripts/release.sh` on tag push for auditability. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**
 
 ### P7 — Far future
 

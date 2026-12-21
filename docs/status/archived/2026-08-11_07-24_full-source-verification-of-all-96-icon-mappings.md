@@ -259,7 +259,7 @@ themselves.
 
 ### Testing
 
-4. **Add all 96 icons to `TestDefaultAnimation`** — currently 27 are tested,
+4. **Add all 96 icons to `TestDefaultAnimation`** — currently 27 are tested, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
    69 are only implicitly covered by `TestCompleteAnimationCoverage`
 5. **Run `nix run .#visual`** — verify no visual regressions from mapping changes
 6. **Run per-module isolation tests** for all 6 sub-modules (`GOWORK=off`)
@@ -274,8 +274,8 @@ themselves.
    re-runnable when heroicons-animated updates
 10. **Add a comment to `defaultAnimations` with the verification date and
     heroicons-animated commit hash** — "Verified 2026-08-11 against
-    heroicons-animated@<commit>"
-11. **Pin heroicons-animated version** in docs — document which commit we
+    heroicons-animated@<commit>" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+11. **Pin heroicons-animated version** in docs — document which commit we **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
     verified against
 12. **Consider a code generator** — parse heroicons-animated source and
     auto-suggest mappings for new icons
@@ -286,7 +286,7 @@ themselves.
     JS, 11 presets vs 316 bespoke, source verification methodology)
 14. ~~**Update `SKILL.md`** — verify the animation preset count and API surface~~ done (skill/SKILL.md lists animation API + All 11 animation presets)
     ~~are accurate~~
-15. **Add animation examples to the demo** — even static icons with a "hover me"
+15. **Add animation examples to the demo** — even static icons with a "hover me" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
     hint
 16. **Document the name mapping table** — our 15+ icon names that differ from
     heroicons-animated filenames (search→magnifying-glass, etc.)
@@ -300,7 +300,7 @@ themselves.
 
 ### Code Quality
 
-20. **Consider extracting animation source comments** to a separate file — the
+20. **Consider extracting animation source comments** to a separate file — the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
     inline comments make the map dense
 21. **Consider whether `AnimJump` should be removed** — zero icons use it; YAGNI
 22. **Audit `iconPathData` for multi-path opportunities** — Bookmark, Chart,
@@ -319,11 +319,11 @@ themselves.
     95/96 are now verified
 26. **Regenerate goldens if needed** — no golden tests exist for animated icons
     yet (T4 was deferred); if added, they'd need to match new mappings
-27. **Add `Animation` type to any enum drift-guard tests** — verify
+27. **Add `Animation` type to any enum drift-guard tests** — verify **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
     `AnimationIsValid` is in the enum IsValid sweep
 28. **Consider `AnimFlip` preset** — several source icons use flip/3D patterns
     not covered by the 11 presets (rotateY-based: book-open, cube-transparent)
-29. **Add benchmark for `AnimatedIcon` rendering** — establish baseline
+29. **Add benchmark for `AnimatedIcon` rendering** — establish baseline **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 30. **Move the `/tmp/heroicons-animated` clone** — it's in `/tmp`, will be lost
     on reboot; if we want to keep it for reference, clone to a project-local
     `.external/` dir (gitignored)

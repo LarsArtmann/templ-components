@@ -111,8 +111,8 @@ Nothing catastrophic this session. Honest ledger of my own mistakes:
 43. Track how often proxy.golang.org flakes recur; if >rare, cache module zips in CI.
 44. Post-v1.12.0: consider whether `visualtest` should join the release tag set (currently excluded by design — revisit if consumers ask).
 45. ~~Clean `docs/status/archived/` policy — confirm old reports route there via docs-health.~~ done (docs-health pass 2026-09-08)
-46. The `errorpage` family-drift report (`62642d7`) content is in master — confirm its TODO items were harvested (docs-health HARVEST).
-47. Add tone-variant entries to `docs/recipes/` if a dashboard recipe exists.
+46. The `errorpage` family-drift report (`62642d7`) content is in master — confirm its TODO items were harvested (docs-health HARVEST). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
+47. Add tone-variant entries to `docs/recipes/` if a dashboard recipe exists. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 48. ~~Consider a `utils.Lookup`-based `statTileLookup` accessor audit (already used — confirm unknown-tone fallback tested).~~ done — display/enums test.go
 49. ~~Re-run the full `nix run .#verify` once on master as a single-command sanity gate.~~ done (docs-health pass 2026-09-08)
 50. ~~Schedule the next session's first action: items 1–3 of this list (they close the merge's loose ends).~~ done — 08-31 17-22 report

@@ -147,7 +147,7 @@
 **P4 — docs & release hygiene**
 36. ~~HARVEST this report's (f) list into `TODO_LIST.md` (P0/P1) and `ROADMAP.md` (P2+ ideas) — per docs-health HARVEST mode. **Awaiting go-ahead.**~~ done — harvested 07-35
 37. ~~Warm `CHANGELOG [Unreleased]` when the P0 fixes land (repo convention: entry in the same commit).~~ done — changelog warmed 05-31
-38. AGENTS.md "Demo Infrastructure" section: add the known-issues list or link to this report until fixed.
+38. AGENTS.md "Demo Infrastructure" section: add the known-issues list or link to this report until fixed. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 39. ~~SKILL.md component-count line (118) → align with canonical source.~~ done — skill counts 102
 40. ~~Consider an "empty-slot contract" note for AppShell in `docs/` (what happens when Sidebar/Header/MobileNav are nil) — today's dashboard collapse proves the contract was implicit.~~ done — appshell docs #172
 

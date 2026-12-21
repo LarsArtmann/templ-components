@@ -57,7 +57,7 @@ Nothing catastrophic shipped. Honest list of session mistakes, all self-caught:
 
 ## f) Next up to 50 things (session-derived, impact-sorted)
 
-1. Push `af2f565` to `origin/fix/errorpage-orchestration-status`
+1. Push `af2f565` to `origin/fix/errorpage-orchestration-status` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 2. Open the PR (GitHub URL already printed by the push)
 3. Build the family-enumeration drift-guard: a test that derives the family set from `familyStyleMap` and asserts every other enumeration (status map, fromerror switch, htmx golden output) contains exactly that set
 4. Replace the htmx hand-copied `tcFamilyToastMap` with server-side injection (single source of truth)
@@ -65,14 +65,14 @@ Nothing catastrophic shipped. Honest list of session mistakes, all self-caught:
 6. Add `dprint` to the flake devShell (BuildFlow failure #1)
 7. Add `tsc` to the flake devShell (failure #2, or drop the step — no TS in the lib)
 8. Add `vulnix`/`go-licenses` to the devShell or exclude the steps (failures #3-4)
-9. Fix BuildFlow's golangci output parsing ("0 issues." ≠ warning finding)
+9. Fix BuildFlow's golangci output parsing ("0 issues." ≠ warning finding) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 10. Fix BuildFlow's `.gitignore` re-append of `*_templ.go` (documented in AGENTS.md, lives in `larsartmann/buildflow`)
 11. ~~Address `AGENTS.md` 384 > 377 lines error from go-structure-linter (excess: 7)~~ done (AGENTS.md line budget respected)
 12. Resolve the gopls `stdversion` warnings (`jsontext.NewEncoder`/`json.MarshalEncode` "requires go1.27" under go1.26 + GOEXPERIMENT=jsonv2) — pre-existing, in `errorpage/handler.go` + tests
 13. Sweep remaining docs for 5-family prose (naming-review snapshot is historical; check living docs)
 14. Add orchestration-family golden/visual coverage for `ErrorPage` rendering (goldens exist for handler tests; confirm the family variant is swept)
 15. Consider whether `FamilyOrchestration` should toast as `'warning'`/distinct type instead of `'error'` in HTMX UX terms
-16. Run `nix run .#visual` on this branch to close the pixel-safety loop
+16. Run `nix run .#visual` on this branch to close the pixel-safety loop **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 17. Consider a `FamilyStatusCode`-vs-`toast-type` consistency test (500-family → error toast, 503 → info, 4xx → warning)
 18. Check `docs/research/ui-library-design-research.md` family mentions for staleness
 19. Add the "fallback-masking" anti-pattern to AGENTS.md code conventions (assert map presence, not just output, when a fallback exists)

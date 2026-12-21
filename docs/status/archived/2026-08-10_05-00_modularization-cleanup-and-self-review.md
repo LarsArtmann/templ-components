@@ -124,30 +124,30 @@ The prior session executed a 5-module workspace split (root, utils, icons, error
 16. **Update `docs/tailwind-v4-adoption-guide.md`** if it references module structure
 17. ~~**Update `docs/visual-testing.md`** — mention that visualtest is now one of 6 modules (5 library + visualtest)~~ done (docs/visual-testing.md Why a separate Go module section)
 18. **Verify `cmd/tc` CLI scaffolding works** with multi-module structure
-19. **Run `golangci-lint --new-from-rev=origin/master`** to verify only-clean diff
+19. **Run `golangci-lint --new-from-rev=origin/master`** to verify only-clean diff **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 20. **Benchmark per-module `go test` vs monolith** — measure the CI time impact
 
 ### Lower priority (nice to have)
 
 21. ~~**Document module dependency DAG as a D2 diagram** in docs/~~ done (docs/diagrams/*.d2 architecture diagrams exist)
-22. **Add visual module structure section to README** with diagram
+22. **Add visual module structure section to README** with diagram **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 23. **Consider extracting `utils/svg` as its own module** (zero deps, pure data)
 24. ~~**Consider extracting `htmx` as its own module** (thin, depends only on utils)~~ done (htmx/go.mod exists (htmx extracted as module))
 25. ~~**Consider extracting `datastar` as its own module** (depends on utils/cdn + utils)~~ done (datastar/go.mod exists (datastar extracted as module))
-26. **Add CI job that tests `go get` from a clean module** (simulates external consumer)
-27. **Evaluate: should `utils/golden` be a separate test-helpers module?**
-28. **Evaluate: should `internal/contract` move to a dedicated test module?**
-29. **Add `// Deprecated` comments** on old `internal/*` paths (if anyone used them — unlikely due to Go internal rule)
+26. **Add CI job that tests `go get` from a clean module** (simulates external consumer) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+27. **Evaluate: should `utils/golden` be a separate test-helpers module?** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+28. **Evaluate: should `internal/contract` move to a dedicated test module?** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+29. **Add `// Deprecated` comments** on old `internal/*` paths (if anyone used them — unlikely due to Go internal rule) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 30. **Document: how consumers select individual modules** (icons-only, errorpage-only patterns)
-31. **Evaluate: monorepo tagging vs independent semver** for sub-modules
-32. **Add a pre-commit guard that verifies `go.work` is NOT committed** (it's in .gitignore but a stray `git add -f` could break things)
-33. **Consider a `make work` or `nix run .#work` command** to regenerate go.work
+31. **Evaluate: monorepo tagging vs independent semver** for sub-modules **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+32. **Add a pre-commit guard that verifies `go.work` is NOT committed** (it's in .gitignore but a stray `git add -f` could break things) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+33. **Consider a `make work` or `nix run .#work` command** to regenerate go.work **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 34. ~~**Update FEATURES.md** to mention multi-module structure as a feature~~ done (FEATURES.md documents the module split (ADR-0034))
-35. **Update README.md installation section** to show icons-only and errorpage-only `go get` patterns
+35. **Update README.md installation section** to show icons-only and errorpage-only `go get` patterns **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 36. ~~**Add a `CONTRIBUTING.md`** or update existing contributor docs for multi-module workflow~~ done (CONTRIBUTING.md documents multi-module workflow + sub-module tagging)
-37. **Verify `nix flake check` passes** with the new module structure
-38. **Verify `nix fmt` handles all 5 modules** (treefmt scope)
-39. **Consider adding `.golangci.yml` to each sub-module** (currently inherits root config via directory walk; may have edge cases)
+37. **Verify `nix flake check` passes** with the new module structure **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+38. **Verify `nix fmt` handles all 5 modules** (treefmt scope) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
+39. **Consider adding `.golangci.yml` to each sub-module** (currently inherits root config via directory walk; may have edge cases) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 40. ~~**Document the replace-directive lifecycle** — when to remove them (at publish time? after tagging?)~~ done (docs/modularization/README.md documents replace-directive lifecycle)
 41. ~~**Add a version drift test across modules** — Go test that verifies all go.mod files reference the same shared version~~ done (utils/module_surface_test.go + scripts/check-version-sync.sh exist)
 42. **Party? 🎉** — only after AGENTS.md heading is fixed and v2.0 is tagged

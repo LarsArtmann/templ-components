@@ -83,7 +83,7 @@ This session continued work from a prior session that: dropped 5 stale git stash
 
 ### BuildFlow Fixes (systemic)
 
-5. **Fix BuildFlow author** — it should use `git config user.name` / `user.email`, not "Unknown Author"
+5. **Fix BuildFlow author** — it should use `git config user.name` / `user.email`, not "Unknown Author" **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 6. **Fix BuildFlow commit messages** — they should describe actual changes, not hallucinate
 7. **Consider disabling BuildFlow auto-commit** — let the agent/user craft commits manually
 8. **Fix BuildFlow `.gitignore` re-append** — it re-adds `*_templ.go` on every run (documented gotcha)
@@ -91,11 +91,11 @@ This session continued work from a prior session that: dropped 5 stale git stash
 ### CI / Security
 
 9. ~~**Add Dependabot config** (`.github/dependabot.yml`) for automated dependency alerts~~ done — github dependabot alerts
-10. **Add `CODEOWNERS` file** for review requirements
-11. **Enable branch protection rules** on `master` (require CI pass, require review)
+10. **Add `CODEOWNERS` file** for review requirements **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+11. **Enable branch protection rules** on `master` (require CI pass, require review) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 12. **Add security policy** (`SECURITY.md`)
 13. **Pin `golangci-lint` version** in CI instead of `@latest` (reproducibility)
-14. **Add `go mod verify` step** to CI
+14. **Add `go mod verify` step** to CI **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 15. **Add `govulncheck` step** to CI
 
 ### Documentation Health
@@ -113,9 +113,9 @@ This session continued work from a prior session that: dropped 5 stale git stash
 23. **Switch treefmt `gofmt` → `gofumpt`** in `flake.nix` (TODO #67) to match `.golangci.yml`
 24. ~~**Convert assertion-based tests to golden files** in navigation/feedback/forms (Pareto 4% tier)~~ done — navigation/golden test.go
 25. ~~**Audit all `IsValid()` methods** — ensure every enum has one (31 documented, verify current count)~~ done — utils/docs count test.go
-26. **Run `golangci-lint run` with `--fix`** to auto-fix any remaining lint issues
+26. **Run `golangci-lint run` with `--fix`** to auto-fix any remaining lint issues **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 27. ~~**Add integration test** that renders every component to verify no panics~~ done — internal/contract
-28. **Review error handling consistency** across all packages
+28. **Review error handling consistency** across all packages **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 29. ~~**Audit CSP nonce propagation** — ensure every inline script has `nonce={}`~~ done — integration/csp nonce test.go
 
 ### Testing
@@ -139,7 +139,7 @@ This session continued work from a prior session that: dropped 5 stale git stash
 40. ~~**Add `pre-commit` framework config** (`.pre-commit-config.yaml`) for non-BuildFlow users~~ done — scripts/pre-commit.sh
 41. **Add `flake.nix` `devShell` documentation** to CONTRIBUTING.md
 42. ~~**Create `Makefile` target aliases** for non-Nix users (delegates to `nix run .#...`)~~ **Won't implement — flake only build.**
-43. **Add VS Code workspace settings** (`.vscode/settings.json`) with Go + templ extensions
+43. **Add VS Code workspace settings** (`.vscode/settings.json`) with Go + templ extensions **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 44. ~~**Add `direnv` config** (`.envrc`) for automatic `nix develop` shell entry~~ done — .envrc
 
 ### Polish

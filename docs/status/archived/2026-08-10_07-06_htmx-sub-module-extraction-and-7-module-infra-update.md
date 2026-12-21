@@ -156,7 +156,7 @@ The **release.sh gap** (section b-1) is the closest thing to "fucked up" — it 
 8. ~~**Check Dockerfile** for multi-module awareness (does `go build` from Docker context resolve sub-modules correctly?).~~ done (AGENTS.md multi-module Docker build documented)
 9. **Add `TestModuleLayerGuard`** — extend `utils/` drift-guard tests to assert check-module-layers.sh covers all modules in check-module-sync.sh MODULE_PATHS.
 10. **Run `nix run .#verify`** to validate flake.nix changes work end-to-end (not just ad-hoc Go commands).
-11. **Update `docs/status/2026-08-10_06-46_datastar-sub-module-extraction.md`** — mark its "CRITICAL — must fix before commit" items as done or carry forward.
+11. **Update `docs/status/2026-08-10_06-46_datastar-sub-module-extraction.md`** — mark its "CRITICAL — must fix before commit" items as done or carry forward. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 12. **Investigate layout test failures** from prior session (`"write inline htmx script: %!w(<nil>)"`) — pre-existing working-tree changes to `layout/base.templ`, `layout/embed.go`, `layout/static/`.
 13. **Consider proactively extracting more packages** — `feedback/` and `forms/` are Layer 1 candidates (depend only on utils/icons) but may have test-import circular deps like htmx did.
 14. **Update `.dockerignore`** if it needs to exclude/include new module directories.

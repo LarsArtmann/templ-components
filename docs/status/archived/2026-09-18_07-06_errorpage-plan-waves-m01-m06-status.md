@@ -210,11 +210,11 @@ plan; final `nix run .#verify` + per-module loop.
 32. ⫱ M05: push `feat/bridge-classified-error-message` (gef `5988569`) + file
     the upstream PR — body already drafted in the commit message.
     ~~33. ⫱ M20: release go/no-go.~~ done — CHANGELOG v1.18.1 + v1.19.0 released
-33. ⫱ M17: filing the BuildFlow issue externally.
+33. ⫱ M17: filing the BuildFlow issue externally. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Queue hygiene:**
 
-35. Re-run the full axe sweep end-to-end after the M03/M06 demo changes.
+35. Re-run the full axe sweep end-to-end after the M03/M06 demo changes. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 36. Verify `TestDemoInlineScriptsAreSyntaxValid` covers the new
     `errorRoutePage` (it renders Base → ThemeToggle script).
 37. Confirm `goldenStats`/CountStats picked up no drift from the demo section

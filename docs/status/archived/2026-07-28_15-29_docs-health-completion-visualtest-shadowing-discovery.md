@@ -137,9 +137,9 @@ I ran `nix run .#visual` once (found the 2 failures), tracked them as TODO #94, 
 ### Critical (fix what this session exposed)
 
 1. ~~**Fix 2 latent visual test failures** (TODO #94) — `drawer/right_light` (100% blank), `modal/open_light` (9.86%). Investigate `<dialog Open=true>` + `showModal()`.~~ done — visualtest/visual test.go
-2. **Add Chromium to `.#verify` runtimeInputs** so visualtest tests actually run, not skip. (§e.B.5)
-3. **Add `TestReadmeCountDrift`** — derive counts from code, fail on drift. (§e.A.2)
-4. **Fix `TestVisualCoverage.countComponents` undercount** (74→98). (§e.A.3)
+2. **Add Chromium to `.#verify` runtimeInputs** so visualtest tests actually run, not skip. (§e.B.5) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+3. **Add `TestReadmeCountDrift`** — derive counts from code, fail on drift. (§e.A.2) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+4. **Fix `TestVisualCoverage.countComponents` undercount** (74→98). (§e.A.3) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 5. **Add `TestVisualtestCompiles` to main module** — catches separate-module compile errors locally. (§e.B.6)
 
 ### Prevention guards
@@ -165,10 +165,10 @@ I ran `nix run .#visual` once (found the 2 failures), tracked them as TODO #94, 
 21. ~~**Add visual test for Spinner** — zero coverage.~~ done — visualtest/visual test.go
 22. ~~**Add visual test for Skeleton** — zero coverage.~~ done — visualtest/visual test.go
 23. ~~**Add visual test for Modal/Drawer open state** (after TODO #94 fix).~~ done — visualtest/visual test.go
-24. **Calibrate `MaxMismatch` for overlays empirically** (TODO #82) — run 10×, set at p99.
-25. **Fix `StateHover` to target first interactive child** (TODO #83).
+24. **Calibrate `MaxMismatch` for overlays empirically** (TODO #82) — run 10×, set at p99. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+25. **Fix `StateHover` to target first interactive child** (TODO #83). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 26. ~~**Visualtest API: tri-state `*bool` + viewport presets + `State.String()`** (TODO #84).~~ done — visualtest/render.go
-27. **Pin Chromium version in `flake.nix`** (TODO #85).
+27. **Pin Chromium version in `flake.nix`** (TODO #85). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Golden file conversion (TODO #73)
 
@@ -184,7 +184,7 @@ I ran `nix run .#visual` once (found the 2 failures), tracked them as TODO #94, 
 
 35. **Add popover edge-flipping to `popoverPositionJS`** (TODO #86) — mirror ContextMenu clamping.
 36. ~~**Add `recipes.AuthLayout`** (TODO #87) — centered card + side-panel split.~~ done — recipes/auth layout.templ
-37. **Add `recipes.EmptyState`** (TODO #87) — icon+title+action composition.
+37. **Add `recipes.EmptyState`** (TODO #87) — icon+title+action composition. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Tooling (TODO #88-89, #92)
 
@@ -196,9 +196,9 @@ I ran `nix run .#visual` once (found the 2 failures), tracked them as TODO #94, 
 
 41. ~~**Write `docs/migration/skeletoncardgrid-api-change.md`** (TODO #90).~~ done — docs/migration/skeletoncardgrid-api-change.md
 42. ~~**Add "Testing" section to README + write `docs/testing-guide.md`** (TODO #91).~~ done — docs/testing-guide.md
-43. **Audit `CONTRIBUTING.md`** for stale claims — never opened this session.
-44. **Audit `docs/adr/` cross-references** — 24 ADR files, only 6 checked.
-45. **Add visual regression CI badge to README.**
+43. **Audit `CONTRIBUTING.md`** for stale claims — never opened this session. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+44. **Audit `docs/adr/` cross-references** — 24 ADR files, only 6 checked. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+45. **Add visual regression CI badge to README.** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 
 ### Process / daemon (TODO #93)
 

@@ -171,7 +171,7 @@ I manually grepped `examples/demo/static/app.css` for `tc-fluid` and confirmed t
 
 1. **Extend `TestCustomCSSUtilities` to scan `.go` files** — mirror `TestTailwindGoSourceScanning`'s approach for `tc-*` classes hidden in Go map literals.
 2. **Add a test asserting `examples/demo/static/app.css` contains all `tc-fluid-*` class definitions** — catches CSS recompilation that drops custom utilities.
-3. **Categorize `cssClassExceptions`** — split into `jsStateHooks`, `elementIDs`, `externalDefinitions` for clarity.
+3. **Categorize `cssClassExceptions`** — split into `jsStateHooks`, `elementIDs`, `externalDefinitions` for clarity. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 4. **Search `what-we-are-missing.md` for all DSD/Web Components/shadow references** — update any remaining stale mentions with ADR-0033 cross-reference.
 5. **Add `TestCustomCSSUtilities` to the CI workflow's guard list** — ensure it runs even when BuildFlow daemon commits bypass the pre-commit hook.
 
@@ -181,14 +181,14 @@ I manually grepped `examples/demo/static/app.css` for `tc-fluid` and confirmed t
 7. **Add a density/spacing section to the strategy doc** — document the `cqi` units for gap/padding (item #20 from previous session's list, still not documented).
 8. **Cross-link `docs/container-query-strategy.md` from `docs/adr/0018-container-query-native-contract.md`** — the ADR should reference the strategy doc as the "how to leverage" companion.
 9. **Add the strategy doc to `docs/recipes/recipe-index.md`** under a "Strategy & Design" section (currently only recipes are listed).
-10. **Write a `docs/recipes/fluid-spacing.md` recipe** — `.tc-fluid-gap-*` utilities for density-aware spacing (item #20 from previous session).
+10. **Write a `docs/recipes/fluid-spacing.md` recipe** — `.tc-fluid-gap-*` utilities for density-aware spacing (item #20 from previous session). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Component integration (high value)
 
 11. **Apply `.tc-fluid-h1` to `display.PageHeader`** — the page title is the natural candidate for fluid display sizing.
 12. **Apply `.tc-fluid-display` to `display.StatCard` value** — the `$4.2M` metric number should scale with its container.
 13. **Apply `.tc-fluid-display` to `errorpage.NotFound404` hero numeral** — the `text-[8rem]` should be fluid for embedded 404s.
-14. **Evaluate `.tc-fluid-h2` on `Accordion` summary text** — accordion in a sidebar should have proportional headings.
+14. **Evaluate `.tc-fluid-h2` on `Accordion` summary text** — accordion in a sidebar should have proportional headings. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 15. **Evaluate `.tc-fluid-h3` on `Card` title** — container-aware card titles should scale.
 
 ### Testing infrastructure
@@ -204,7 +204,7 @@ I manually grepped `examples/demo/static/app.css` for `tc-fluid` and confirmed t
 21. **Add `docs/container-query-strategy.md` to FEATURES.md** — mention it as a design reference.
 22. **Update `docs/tailwind-v4-adoption-guide.md`** — mention `.tc-fluid-*` as part of the custom CSS layer.
 23. ~~**Add fluid typography to FEATURES.md "Modern Web Standards" table** — currently lists container queries, not `cqi` units specifically.~~ done (FEATURES.md documents cqi + .tc-fluid-*)
-24. **Add a `@container` + HTMX interaction note** — document that `cqi` recalculates when HTMX swaps content into a container.
+24. **Add a `@container` + HTMX interaction note** — document that `cqi` recalculates when HTMX swaps content into a container. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 25. **Document `@container` + `@theme` interaction** — how fluid typography interacts with consumer theme overrides.
 
 ### Architecture
@@ -218,15 +218,15 @@ I manually grepped `examples/demo/static/app.css` for `tc-fluid` and confirmed t
 ### Forward-looking research
 
 31. **Monitor `@container style()` Baseline status** — Chrome-only currently; when it hits Baseline, prototype `Density` prop on `AppShell`.
-32. **Monitor CSS Anchor Positioning Baseline** — when it lands, Dropdown/Popover/Tooltip/ContextMenu can eliminate positioning JS.
+32. **Monitor CSS Anchor Positioning Baseline** — when it lands, Dropdown/Popover/Tooltip/ContextMenu can eliminate positioning JS. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 33. **Evaluate `cqmin`/`cqmax` for responsive icon sizing** — icons in constrained containers could scale via `min(cqi, cqh)`.
-34. **Research `interpolate-size: allow-keywords` adoption** — the library already ships it in `custom.css`; verify it's actually used by any component.
+34. **Research `interpolate-size: allow-keywords` adoption** — the library already ships it in `custom.css`; verify it's actually used by any component. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 35. **Evaluate `light-dark()` CSS function** — could simplify the dark mode color convention (currently hardcoded `dark:` variants).
 
 ### Code quality
 
 36. ~~**Run `TestCustomCSSUtilities` with `-race`** — verify no concurrent map access in the scanner.~~ done (CI runs per-module go test -race (.github/workflows/ci.yaml))
-37. **Add benchmarks for the CSS scanner** — ensure it stays fast as the library grows.
+37. **Add benchmarks for the CSS scanner** — ensure it stays fast as the library grows. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 38. **Lint the `.tc-fluid-*` scale for consistency** — verify the cqi coefficients are monotonically decreasing (display: 5cqi, h1: 4cqi, h2: 3.5cqi, h3: 2.5cqi, h4: 2cqi, lead: 1.75cqi).
 39. **Consider a `tc-fluid-*` Go helper** — `utils.FluidClass(size string)` for type safety (may be over-engineering).
 40. **Document the fluid typography design rationale** — why these specific clamp formulas? (They approximate the Tailwind type scale at boundaries.)
@@ -236,7 +236,7 @@ I manually grepped `examples/demo/static/app.css` for `tc-fluid` and confirmed t
 41. **Add "check for stale LSP diagnostics" to the workflow** — after rewriting a file that had lint issues, always verify via CLI (`golangci-lint run`), not LSP diagnostics which can lag.
 42. **Add "grep the full document for related terms" to the doc-update workflow** — when updating one section of a large doc, search for related terms throughout to catch other stale references.
 43. **Consider a pre-commit hook for Markdown table formatting** — catch missing `|` delimiters before commit.
-44. **Add "verify all internal links after doc moves" step** — use a link checker on the docs tree after any `git mv`.
+44. **Add "verify all internal links after doc moves" step** — use a link checker on the docs tree after any `git mv`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-10" row**
 
 ### Broader library improvements
 

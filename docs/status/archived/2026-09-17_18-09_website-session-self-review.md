@@ -73,7 +73,7 @@ Carried backlog (12 items, detailed in the 17:40 HTML report §03): OG-image gen
 1. ~~Trigger/verify the next `website.yml` run is green end-to-end (Build **and** the demo-deploy job that failed at 13:25).~~ done 16:24 (run `35246357974`); re-opened 16:28 by daemon drift, repaired
 2. ~~Confirm production serves "60 (tested IsValid)" after that deploy; then docs-health ANNOTATE the 15:27 + 17:40 reports with the outcome.~~ production confirmed via the 16:24 deploy; annotations executed in the 2026-09-17 evening docs-health pass (this file, 15:27, 18-10; the 17:40 HTML dashboard left as a snapshot with this pointer)
 3. ~~Re-check daemon same-day regressions after these commits (historical pattern: CSS minify, config flips).~~ done — found the 16:28 `website/go.mod` + `base_templ.go` flip; repaired (CHANGELOG Fixed entry)
-4. `scripts/ci-repro.sh --lint` full single-command pass before the next push (carried, never completed as one verdict). ← untouched = still open
+4. `scripts/ci-repro.sh --lint` full single-command pass before the next push (carried, never completed as one verdict). ← untouched = still open **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Structural (biggest recurrence-killers)**
 

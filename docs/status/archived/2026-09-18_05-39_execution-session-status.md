@@ -157,7 +157,7 @@ rigor). Ordered roughly by impact within tiers._
 7. M19: file-backed kanban demo state (JSON persistence, restart semantics) (#189)
 8. M19b: Dashboard-recipe kanban section wired to that state (#189)
 9. M20: sorted-view demo board exercising the advisory-index contract (#224)
-10. M20b: 422-rejection e2e, both transports (#224)
+10. M20b: 422-rejection e2e, both transports (#224) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 11. `scripts/lint-changed.sh` fast lane (lint exactly the files about to be committed)
 ~~12. `nix run .#visual-update <pattern>` flake app (#267) — kills the wrong-env capture trap~~ done — flake.nix visual-update app; CHANGELOG v1.18.1
 13. Visualtest harness warning when capturing outside the flake font env
@@ -165,7 +165,7 @@ rigor). Ordered roughly by impact within tiers._
 15. #258: `?transport=` single-view screenshots of the kanban section on Cloud Run
 16. #262: extract `newFlakyBoardPair` helper from the ADR-0041 e2e
 ~~17. #250: pin the prerender-vs-live test's clock (minute-boundary flake)~~ done — CHANGELOG v1.19.3 wall-clock normalization
-18. Apply `-count=1` to all remaining file-reading guard tests (3 sites)
+18. Apply `-count=1` to all remaining file-reading guard tests (3 sites) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 19. AGENTS line pointing M08/M09 leftovers at #246 (the todo/todolist split-brain cleanup)
 
 **Tier 2 — daemon/process hardening**
@@ -181,7 +181,7 @@ rigor). Ordered roughly by impact within tiers._
 **Tier 3 — website + docs**
 28. #253 follow-through: run `check-tc-sources-sync.sh --fix` from pre-commit hook context
 (currently the hook fails the commit; auto-fix variant could self-heal)
-29. #254 follow-through: also derive the CHANGELOG "components=123" line in site build
+29. #254 follow-through: also derive the CHANGELOG "components=123" line in site build **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 output from `CountStats` (single-source the demo/site counts)
 30. Website docs page for the pending register visuals (embed the two PNGs in kanban-board.md)
 31. Site search index check for the new kanban page (verify it indexes + ranks)
@@ -190,10 +190,10 @@ output from `CountStats` (single-source the demo/site counts)
 34. Sitemap: add the kanban page to any hand-maintained listing (related-projects/PKG docs)
 
 **Tier 4 — quality/verification**
-35. #250 sibling: grep for other time-of-day-dependent tests (`time.Now` in assertions)
-36. Keyboard audit extension: assert every route's tab cycle RETURNS to body (cycle closes)
+35. #250 sibling: grep for other time-of-day-dependent tests (`time.Now` in assertions) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+36. Keyboard audit extension: assert every route's tab cycle RETURNS to body (cycle closes) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 37. Keyboard audit extension: focus-indicator visibility spot-check (`:focus-visible` styles)
-38. Visual suite: split the ~155-golden run into component vs route shards for faster CI
+38. Visual suite: split the ~155-golden run into component vs route shards for faster CI **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 39. Route goldens: consider above-the-fold for mobile to cut capture time (~4s each)
 40. `TestDemoInlineScriptsAreSyntaxValid`: also parse the prerendered `index.html` fixture
 41. Poll guard: extend to ban raw `chromedp.Evaluate` polling loops (sleep+retry patterns)

@@ -127,33 +127,33 @@ go-auto-upgrade, go-structure-linter, golangci-lint-config-verify, nix-build, es
 
 1. ~~Review + push master (10 commits ahead; all local gates green)~~ **Won't implement — daemon pushed.**
 2. ~~Reword the 10 generic daemon commit messages into semantic messages before push (history is unpushed — safe now, impossible later)~~ **Won't implement — daemon pushed.**
-3. Re-run the full `buildflow` pipeline; confirm exit 0 end-to-end
+3. Re-run the full `buildflow` pipeline; confirm exit 0 end-to-end **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 4. Refresh the stale BuildFlow binary (preflight: built at `a3168a2`)
 5. ~~Re-run the daemon-regression watch checks I skipped: `nix run .#css` byte-stability + `website/package.json` TS 6.x pin~~ done — pre cut checks 16-19
-6. Decide fate of `backup/reword-css` / `backup/pre-reword2` refs
+6. Decide fate of `backup/reword-css` / `backup/pre-reword2` refs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 7. Update `docs/release-checklist.md`: the "commit with --no-verify for JS/TS" advice is obsolete post-skip_steps
 
 **Guards & CI (make today's fixes permanent)**
 8. Add config-file drift guards: `.codespellrc`, `.markdownlint.json`, `lychee.toml` must exist (utils guard-test pattern)
 9. Add an AGENTS.md ≤377-line guard test (currently only BuildFlow's local preflight checks it)
-10. Add a "no compiled binaries tracked" guard test (structure-linter runs locally only)
+10. Add a "no compiled binaries tracked" guard test (structure-linter runs locally only) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 11. Wire codespell + markdownlint + lychee + erraudit into CI so the configs are enforced, not advisory
-12. Extend `nix run .#verify` to loop the per-module `GOWORK=off` tests (complete test form)
+12. Extend `nix run .#verify` to loop the per-module `GOWORK=off` tests (complete test form) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 13. Add `scripts/ci-repro.sh --lint` to the pre-push ritual for docs/tooling changes (not just code)
 
 **Tooling understanding**
 14. Investigate erraudit CLI-vs-BuildFlow rule divergence (0 vs 33 findings); pin the canonical invocation
 15. Verify BuildFlow's markdown-lint actually reads `.markdownlint.json` under its own invocation
 16. Test whether buildflow's erraudit honors `//nolint:erraudit` (suppression escape hatch unknown)
-17. Write the erraudit/golangci error-ignore decision table into AGENTS.md or the go-error-modernization skill (§e.3)
+17. Write the erraudit/golangci error-ignore decision table into AGENTS.md or the go-error-modernization skill (§e.3) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 18. Update the `go-error-modernization` skill: document the observed `context_loss`/`ignored` rule names and the name-in-format-string heuristic
 19. Check whether newer erraudit versions change the `_ =`/plain-call/nolint behavior (tool is fast-moving)
 
 **Code quality follow-ups from this session's files**
-20. Add an explicit byte-identity test for `renderShellToBuffer` output (goldens pass; a fixed-string test would pin the contract)
+20. Add an explicit byte-identity test for `renderShellToBuffer` output (goldens pass; a fixed-string test would pin the contract) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 21. Test `writeBody` actually logs on write failure (slog capture test)
 22. Test prerender error messages contain `outPath`/`outputDir` (the fix this session is behavior)
-23. Test `rejectErrorPage` (HTTP ≥400 refusal) in shots — the tool has no tests at all
+23. Test `rejectErrorPage` (HTTP ≥400 refusal) in shots — the tool has no tests at all **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 24. ~~visualtest: clear the wrapcheck backlog (~20, all in e2e tests) or nolint with reasons~~ done — visualtest lint zero N4
 25. ~~visualtest: mnd magic numbers → named constants (widths 1280/900, timeout 120s, quality 92, file modes)~~ done — visualtest lint zero N4
 26. ~~visualtest: forbidigo exclusion for `tools/` (a CLI tool that prints is the point)~~ done — visualtest lint zero N4
@@ -161,11 +161,11 @@ go-auto-upgrade, go-structure-linter, golangci-lint-config-verify, nix-build, es
 28. ~~visualtest: decide whether to add it to a lint gate at all (it isn't today)~~ done — visualtest waiver N4
 
 **Docs & hygiene**
-29. README installation section (structure-linter info finding)
+29. README installation section (structure-linter info finding) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 30. Sweep lychee across all BuildFlow inputs (16 inputs / 45 findings incl. website/)
 31. Verify the 4 replaced links from CI (lychee job) once, then forget them
 32. AGENTS.md headroom policy: 367/377 — decide what routes to docs/ vs stays inline
-33. Annotate older open status reports (docs-health ANNOTATE) with today's resolutions
+33. Annotate older open status reports (docs-health ANNOTATE) with today's resolutions **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 34. ~~Harvest this report's (f) list into TODO_LIST/ROADMAP (docs-health HARVEST)~~ done (docs-health pass 2026-09-08)
 35. Document the Nix 2.34 `builtins.currentSystem` pure-eval removal as a gotcha (it will bite the next person who tries this fix)
 
@@ -180,7 +180,7 @@ go-auto-upgrade, go-structure-linter, golangci-lint-config-verify, nix-build, es
 **Flake/platform**
 42. Decide the darwin-check story: darwin CI runner, `--all-systems` in a Mac cron, or drop darwin checks
 43. Consider `nix flake check` in CI (linux) as the enforced format gate BuildFlow no longer provides via nix-build
-44. Mirror the skip_steps decision into `website/flake.nix` sibling if it has the same structure (check)
+44. Mirror the skip_steps decision into `website/flake.nix` sibling if it has the same structure (check) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **Small cleanups**
 45. Delete or commit the leftover `/tmp` analysis files dependence — re-derive via commands in future sessions

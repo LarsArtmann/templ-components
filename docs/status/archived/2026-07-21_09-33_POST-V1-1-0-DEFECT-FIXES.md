@@ -359,14 +359,14 @@ lines. The repo convention is 5-15 lines. I over-narrated again.
 ### Medium (polish + prior backlog)
 
 11. ~~Document `cmd/tc/_sources/` naming convention in AGENTS.md (C5).~~ done — AGENTS.md
-12. Run `lsp_restart` after `templ generate` to clear stale typecheck cache (C6).
+12. Run `lsp_restart` after `templ generate` to clear stale typecheck cache (C6). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 13. ~~Execute Phase 4.1.2–4.1.5 — move test helpers to `internal/testutil/` (C1).~~ done (docs-health pass 2026-09-08)
-14. Execute Phase 4.4.2 — update AGENTS.md "Release Script" section (TODO #65, C2).
-15. Execute Phase 4.4.3 — update AGENTS.md "Release Convention" section (TODO #66, C2).
+14. Execute Phase 4.4.2 — update AGENTS.md "Release Script" section (TODO #65, C2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+15. Execute Phase 4.4.3 — update AGENTS.md "Release Convention" section (TODO #66, C2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 16. ~~Execute Phase 4.4.4 — switch treefmt `gofmt` → `gofumpt` in flake.nix (TODO #67, C2).~~ done (docs-health pass 2026-09-08)
-17. Add `recipes` benchmarks to `recipes/benchmark_test.go`.
+17. Add `recipes` benchmarks to `recipes/benchmark_test.go`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 18. ~~Add `BenchmarkValidate` to `errorpage/benchmark_test.go`.~~ done — errorpage/benchmark test.go
-19. Add `TestRecipesA11y` — landmark + heading order checks.
+19. Add `TestRecipesA11y` — landmark + heading order checks. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 20. ~~Add `tc version` command.~~ done — cmd/tc/main.go
 21. ~~Add `tc add --list-deps <component>` flag.~~ done — cmd/tc/main.go
 22. ~~Add negative CSP assertions for Popover/Dropdown (verify nonce present on~~ done — integration/csp nonce test.go
@@ -381,31 +381,31 @@ lines. The repo convention is 5-15 lines. I over-narrated again.
 
 26. ~~Add `PopoverPositionIsValid` golden coverage (switch-based, no map).~~ done — display/enums go.go
 27. ~~Rename `cmd/tc/_sources/` to `cmd/tc/embedded_sources/` (self-documenting).~~ **Won't implement — documented not renamed.**
-28. Add a `tc add --all` flag (copies every component).
-29. Add `goreleaser` config for the `tc` binary.
-30. Add a Nix flake output for `tc` (`nix run .#tc`).
+28. Add a `tc add --all` flag (copies every component). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+29. Add `goreleaser` config for the `tc` binary. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+30. Add a Nix flake output for `tc` (`nix run .#tc`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 31. ~~Add `recipes.AuthLayout` (split + form + OAuth slots).~~ done — recipes/auth layout.templ
-32. Add `recipes.EmptyState` (Card + EmptyState + action slot).
+32. Add `recipes.EmptyState` (Card + EmptyState + action slot). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 33. Add `forms.FormProps.Validate` method (mirrors `ErrorPageProps.Validate`).
 34. ~~Add `navigation.Footer.ContainerAware`.~~ **Won't implement — already exists.**
 35. ~~Document the "Component-level Class override" headless alternative in~~ **Won't implement — already exists.**
     ~~`docs/theming.md` (ADR-0021 option C).~~
-36. Add `htmx.SwapStyleIsValid`.
-37. Add `layout.ContainerWidthIsValid`.
-38. Add `layout.SidebarWidthIsValid` test for `SidebarWidthAuto`.
+36. Add `htmx.SwapStyleIsValid`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+37. Add `layout.ContainerWidthIsValid`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+38. Add `layout.SidebarWidthIsValid` test for `SidebarWidthAuto`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 39. ~~Add `recipes.DashboardProps.MobileHeaderActions` slot.~~ done (docs-health pass 2026-09-08)
 40. ~~Migrate demo forms_section to show `Layout: FormLayoutGrid`.~~ done — examples/demo
-41. Add `Validate()` call to demo error handler.
-42. Document `tc` CLI in README.md.
+41. Add `Validate()` call to demo error handler. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
+42. Document `tc` CLI in README.md. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 43. ~~Update `docs/icons-only-adoption.md` to mention `tc` CLI extraction.~~ done (docs-health pass 2026-09-08)
 44. ~~Run `nix flake check` (never run this session beyond `nix fmt`).~~ done — status 2026-07-27 21-16
 45. ~~Add `dashboardContent`/`settingsMain`/`loginBody` sub-template tests.~~ done — recipes/recipes test.go
 46. ~~Shorten the 3 new commit messages (retroactive amend if not pushed —~~ **Won't implement — history immutable.**
     ~~they're not pushed).~~
-47. Add a `tc init --recipe <name>` flag (scaffold from a recipe).
+47. Add a `tc init --recipe <name>` flag (scaffold from a recipe). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 48. ~~Add container-aware variant to `display.Grid` golden.~~ done — visualtest/testdata
 49. Add `PopoverPosition` fuzz test (verify no panic on arbitrary input).
-50. Add a "how to verify overlay fixes without a browser" doc (SSR + JS unit).
+50. Add a "how to verify overlay fixes without a browser" doc (SSR + JS unit). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-20" row**
 
 ---
 

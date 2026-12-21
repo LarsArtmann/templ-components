@@ -221,7 +221,7 @@ multiple variants), but I asserted verification without doing the check.
 5. ~~**Archive the prior status report** (`docs/status/2026-08-09_07-10_*.md` → `archived/`)~~ done — docs/status/archived/2026-08-09 07-10
 6. ~~**Fix the empty TODO_LIST Open section** — remove it or note "No open items"~~ done — 08-36 report item16
 7. ~~**Test `check-version-sync.sh` edge cases**: empty `[Unreleased]` body, pre-release semver, missing FEATURES.md `**Version:**` line~~ done — 08-36 report item2
-8. **Verify the pre-commit hook works** — make a small change, try to commit, confirm Guard 3 runs
+8. **Verify the pre-commit hook works** — make a small change, try to commit, confirm Guard 3 runs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### High Value (prevents future drift)
 
@@ -229,27 +229,27 @@ multiple variants), but I asserted verification without doing the check.
 10. ~~**Add `nix run .#visual` to the post-commit verification** or make it a mandatory CI gate on `.templ` changes~~ done — .github/workflows/ci.yaml
 11. **Add `shellcheck` alongside `actionlint`** in CI for full `run:` block coverage
 12. **Extend `check-version-sync.sh` to check `website/src/data/sections.ts`** version badge if it has one
-13. **Add a `scripts/check-docs-archived.sh` guard** — fails if `docs/status/` or `docs/planning/` has files older than 7 days that aren't archived
+13. **Add a `scripts/check-docs-archived.sh` guard** — fails if `docs/status/` or `docs/planning/` has files older than 7 days that aren't archived **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 14. ~~**Add CHANGELOG `[Unreleased]` linter** — fails if `[Unreleased]` is missing `### Added` or `### Fixed` section when there are unreleased commits~~ done — scripts/check-changelog-guard.sh
 
 ### Medium Value (quality of life)
 
 15. ~~**Push the 5 commits to origin** — they're verified but only local~~ done — 08-36 report item19
-16. **Add `FuzzBuildPolylinePath`** — the third geometry builder, currently unfuzzed
+16. **Add `FuzzBuildPolylinePath`** — the third geometry builder, currently unfuzzed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 17. ~~**Visual test: ContextMenu open state** (dropped M6d)~~ done — visualtest/testdata/contextmenu
 18. ~~**Visual test: Badge variants — pill, dot, success, error** (dropped M6e)~~ done — visualtest/testdata/badge
 19. ~~**Visual test: BarChart** — has golden dir but verify it covers new Tooltip/ValueLabel props~~ done — visualtest/testdata/barchart
-20. **Visual test: SidebarNav** — new collapsible sections + header slot have no golden
+20. **Visual test: SidebarNav** — new collapsible sections + header slot have no golden **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 21. ~~**Visual test: Heatmap `ShowValues`** — tracked in ROADMAP~~ done — visualtest/testdata/heatmap
-22. **RTL visual test for charts** — tracked in ROADMAP
+22. **RTL visual test for charts** — tracked in ROADMAP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 23. **Unit tests for `computeChartRenderData()`** — tracked in ROADMAP chart ecosystem
 24. ~~**ADR for `computeChartRenderData` pattern** — TODO_LIST (quality)~~ done — docs/adr/0010-sub-template-extraction-pattern.md
 25. **Sparkline `EmptyMessage` field** — ROADMAP chart ecosystem
 26. ~~**Heatmap `ColorVar` default** — TODO_LIST (quality)~~ done — display/heatmap.go
-27. **Sparkline chart type** (mini area chart variant) — ROADMAP
-28. **Radial/Gauge chart type** — ROADMAP
+27. **Sparkline chart type** (mini area chart variant) — ROADMAP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+28. **Radial/Gauge chart type** — ROADMAP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 29. **Treemap chart type** — ROADMAP
-30. **Candlestick chart type** — ROADMAP
+30. **Candlestick chart type** — ROADMAP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 31. ~~**Compound component pattern for overlays (Trigger/Content/Close)** — TODO_LIST #39 (v2.0)~~ **Won't implement — TODO 39 deferred v2.0.**
 
 ### Lower Priority (debt cleanup)
@@ -258,11 +258,11 @@ multiple variants), but I asserted verification without doing the check.
 33. **Human-eyeball overlay PNGs (#80)** — blocked on human review
 34. **`awesome-templ` PR submission (#28)** — blocked on upstream
 35. **`templ.guide` listing submission (#29)** — blocked on upstream
-36. **`go-structure-linter` findings** — TODO_LIST (quality)
-37. **`gomod-check` findings** — TODO_LIST (quality)
+36. **`go-structure-linter` findings** — TODO_LIST (quality) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+37. **`gomod-check` findings** — TODO_LIST (quality) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 38. ~~**Pre-push hook** — ROADMAP~~ done — scripts/ci-repro.sh
 39. **`nix run .#release` automation** — ROADMAP
-40. **`.github/workflows/release.yaml`** — ROADMAP
+40. **`.github/workflows/release.yaml`** — ROADMAP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 41. ~~**`release verify` flake target** — ROADMAP~~ done — scripts/release.sh
 42. ~~**Visual testing infrastructure improvements (7 items)** — ROADMAP~~ done — visualtest/testdata
 43. **`Validate() error` methods on remaining props structs (#33)** — Deferred v1.0
@@ -270,9 +270,9 @@ multiple variants), but I asserted verification without doing the check.
 45. ~~**Flip defaults: self-host HTMX + semantic tokens (#35)** — Deferred v2.0~~ done — docs/adr/0022-v2-default-flip-migration.md
 46. ~~**Remove `AlertType`/`ToastType` aliases (#38)** — Deferred v2.0~~ done — docs/adr/0022-v2-default-flip-migration.md
 47. ~~**Add `@container` support to remaining components** — ROADMAP~~ **Won't implement — evaluated rejected ADR-0018.**
-48. **Datastar expand/collapse pattern** — ROADMAP
+48. **Datastar expand/collapse pattern** — ROADMAP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 49. ~~**CSP nonce propagation audit for HTMX partials** — verify nonces survive OOB swaps~~ done — csp nonce integration test
-50. **Consumer integration test** — a minimal external project that `go get`s the library and renders a component, caught in CI
+50. **Consumer integration test** — a minimal external project that `go get`s the library and renders a component, caught in CI **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ---
 

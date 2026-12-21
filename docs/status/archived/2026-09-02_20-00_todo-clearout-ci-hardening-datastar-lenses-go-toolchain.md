@@ -100,7 +100,7 @@ is complete with in-session verification (not just "wrote code, assume it works"
 
 **Ship & verify (highest impact)**
 
-1. Human eyeball of all 16 new PNGs + the 5 overlay sets (blocked #80) — 10 minutes, closes #80.
+1. Human eyeball of all 16 new PNGs + the 5 overlay sets (blocked #80) — 10 minutes, closes #80. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-31" row**
 2. ~~Audit the 21 daemon commits diff-by-diff (`git diff a62c6ca..HEAD --stat` per commit) before anything is pushed; enshrined-stale-file check per AGENTS.md.~~ **Won't implement — moot — the daemon had already pushed; targeted reviews of the suspicious commits happened in the 2026-09-03 sessions.**
 3. ~~Cut **v1.12.0** via release.sh (release-checklist pre-push audit included) — ships StatTone-era leftovers + this session.~~ done at `c35bdf5`
 4. ~~Post-push 24-hour watch per checklist: CI/Website green, per-module tidy clean, proxy + pkg.go.dev resolution.~~ done — b770ab2 7of7 green

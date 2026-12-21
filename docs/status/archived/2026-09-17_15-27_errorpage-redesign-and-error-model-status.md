@@ -95,13 +95,13 @@ _Brainstorm, not commitment — ROADMAP/TODO_LIST fuel. ★ = do soon._
 12. Configurable card width (`max-w-*`) for context-heavy pages.
 13. ErrorDetail neutral/accent-bar variant for parity with ErrorPage.
 14. Copy-button composition for `Code` chip (debugging UX).
-15. Unify ErrorPage/NotFound404 button-class construction into a shared constant.
+15. Unify ErrorPage/NotFound404 button-class construction into a shared constant. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 16. Consider typed `WayOutAction` struct (text+href pair) replacing two loose strings.
 17. Fuzz test for `ParseFamily`.
-18. Benchmark for `ErrorPage` render if missing.
-19. Coverage push: errorpage 71.5% → 75%+ (chips guards, fmt branch).
-20. Document `Code` open-enum policy (no IsValid by design?).
-21. Website docs page for errorpage package (none found).
+18. Benchmark for `ErrorPage` render if missing. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+19. Coverage push: errorpage 71.5% → 75%+ (chips guards, fmt branch). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+20. Document `Code` open-enum policy (no IsValid by design?). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+21. Website docs page for errorpage package (none found). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 22. Check `docs/recipes/server-rendered-htmx-error-feedback.md` for stale visuals references.
 23. Grep for leftover "Wix-style"/old-design phrasing anywhere.
 24. JSON `errorResponse` ↔ chips data parity guard.
@@ -113,18 +113,18 @@ _Brainstorm, not commitment — ROADMAP/TODO_LIST fuel. ★ = do soon._
 28. ~~Investigate daemon/templ-watcher race that resurrects `base_templ.go` import flips (BuildFlow upstream).~~ routed → owner gate TODO_LIST #232; RECURRED 16:28 same day (website `base_templ.go` + go.mod), repaired — see CHANGELOG `[Unreleased]`.
 29. ~~Extend check-templ-sync.sh to assert website module generated files explicitly.~~ routed → TODO_LIST #252 (the 16:28 drift proves the gap).
 30. ~~Consider single-sourcing the golden count (3 docs carry 250) behind the guard only.~~ RESOLVED — `TestDocsCountDrift` already re-derives every doc count from the repo; the copies are guarded, not hand-maintained.
-31. Add before/after screenshot pairs to visual-test failure artifacts naming convention. ← untouched = still open
+31. Add before/after screenshot pairs to visual-test failure artifacts naming convention. ← untouched = still open **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Docs**
 32. ~~AGENTS.md "26+ props structs" phrasing vs 121-component reality — refresh stale counts prose.~~ DONE 2026-09-17 evening — the stale floor-count phrasing replaced with a count-free durable claim.
 33. ~~docs/DOMAIN_LANGUAGE.md: add Family/CauseItem/ContextPair/WayOut terms if absent.~~ DONE 2026-09-17 evening — Error Family, Cause Chain, Context Pair, Way Out (+ Pending Register) rows added.
 34. ~~Skill SKILL.md ErrorPage one-liner: mention status chip + redesign.~~ DONE 2026-09-17 evening — component-table row now cites the chip row + redesign.
-35. ROADMAP: route (f) items through docs-health HARVEST with routing rigor.
+35. ROADMAP: route (f) items through docs-health HARVEST with routing rigor. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Repo hygiene noticed this session (not researched further, per scope)**
-36. templ-LSP QF1003 infos in `collapsible_section.templ`/`animated_icon.templ` — recurring noise, either fix or suppress.
+36. templ-LSP QF1003 infos in `collapsible_section.templ`/`animated_icon.templ` — recurring noise, either fix or suppress. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 37. `docs_count_test` claims vs FEATURES "72.3% coverage" line — recompute at next release.
-38. Confirm errorpage demo section stays axe-clean after any demo restructuring (#3).
+38. Confirm errorpage demo section stays axe-clean after any demo restructuring (#3). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 39. Verify pre-commit hook installed on fresh clones (`scripts/setup-hooks.sh`) post-daemon churn.
 40. Read `docs/release-checklist.md` before next cut; CHANGELOG `[Unreleased]` is warm.
 
@@ -138,7 +138,7 @@ _Brainstorm, not commitment — ROADMAP/TODO_LIST fuel. ★ = do soon._
 45. Consider `aria-describedby` wiring from chips to fix card (screen-reader grouping).
 46. `ErrorPageProps.Validate()` could warn (not error) when StatusCode set without Title.
 47. Golden-file diff tooling: LCS line numbers already exist — expose in `-update` output summary.
-48. Demo: live error-page playground (pick family/status, render page).
+48. Demo: live error-page playground (pick family/status, render page). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 49. Consider printing rendered-props table into errorpage package doc.go.
 50. Retire `errBlankNonRejection` alias indirection if still accurate (naming hygiene check).
 

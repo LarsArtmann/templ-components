@@ -208,13 +208,13 @@ comparison table, and "43" in another table — none of which match the actual
 1. **ANNOTATE all 11 `2026-08-*` historical reports.** Resolve every numbered
    "Next Steps" item inline with `done at <hash>` or `NOT-DO/DUPLICATE — <reason>`.
    This is the unfinished work from this session.
-2. **Fix README.md stale counts.** Enums: 51/47/43 → 52 (49 with IsValid).
+2. **Fix README.md stale counts.** Enums: 51/47/43 → 52 (49 with IsValid). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
    Visual goldens: 31 → 49. HTML goldens: 102 → 175. At least 4 locations.
 3. **Fix orphaned `### Enums` section in FEATURES.md** (line 145 — `GridGap`
    alone in a duplicate section).
 4. **Run `golangci-lint run`** to verify my edits introduced no lint findings.
-5. **Run `nix flake check`** to verify formatting compliance.
-6. **Run `nix fmt`** to auto-format my edited markdown files.
+5. **Run `nix flake check`** to verify formatting compliance. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+6. **Run `nix fmt`** to auto-format my edited markdown files. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### High Priority — Fix-on-sight items I punted
 
@@ -223,17 +223,17 @@ comparison table, and "43" in another table — none of which match the actual
 8. **Add `"charts/echarts"` to the package list** in
    `utils/docs_count_test.go:43`. This bumps the drift-guard count from 110 → 112.
    Must update FEATURES.md + AGENTS.md + SKILL.md + sections.ts counts to match.
-9. **Add README.md to `TestDocsCountDrift`** — extend the drift guard to check
+9. **Add README.md to `TestDocsCountDrift`** — extend the drift guard to check **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
    README counts so they can't silently drift again.
 
 ### Testing gaps (from TODO #95–#99)
 
-10. Add visual regression tests for LineChart (light + dark).
-11. Add visual regression tests for PieChart (light + dark).
-12. Add visual regression tests for AreaChart (light + dark).
-13. Add dark-mode visual variants for Combobox, Tooltip, Carousel, Skeleton,
+10. Add visual regression tests for LineChart (light + dark). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+11. Add visual regression tests for PieChart (light + dark). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+12. Add visual regression tests for AreaChart (light + dark). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+13. Add dark-mode visual variants for Combobox, Tooltip, Carousel, Skeleton, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
     ErrorPage, NotFound404.
-14. Add visual tests for CollapsibleSection, Heatmap, Sparkline, BarChart,
+14. Add visual tests for CollapsibleSection, Heatmap, Sparkline, BarChart, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
     ExternalLink, PolledRegion, DataTable.
 15. Add fuzz tests for `ScalePoints` (NaN, Inf, negative ranges).
 16. Add fuzz tests for `ComputeNiceTicks` (NaN, Inf, zero range).
@@ -248,12 +248,12 @@ comparison table, and "43" in another table — none of which match the actual
 ### Drift prevention (from TODO #102–#105)
 
 21. Write `scripts/check-templ-sync.sh` pre-commit guard.
-22. Add CSS freshness CI check (compile + diff against committed).
-23. Add CI lane with Chromium for visual regression tests.
+22. Add CSS freshness CI check (compile + diff against committed). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+23. Add CI lane with Chromium for visual regression tests. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### Architecture / DRY (from TODO #108–#109)
 
-24. Extract shared LineChart/AreaChart sub-template (~100 lines duplication).
+24. Extract shared LineChart/AreaChart sub-template (~100 lines duplication). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 25. Add benchmarks for PieChart arc computation (100 slices).
 
 ### Code cleanup
@@ -265,19 +265,19 @@ comparison table, and "43" in another table — none of which match the actual
 
 ### Documentation
 
-29. Update SKILL.md (the templ-components skill, not the crush skill) with
+29. Update SKILL.md (the templ-components skill, not the crush skill) with **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
     chart component patterns and datastar package info.
 30. Add chart components to `examples/demo/recipes_demo.templ`.
-31. Add `recipes.AuthLayout` to demo showcase.
-32. Document `nix run .#css` in README.
-33. Write migration guide for chart components (SVG vs ECharts adoption).
+31. Add `recipes.AuthLayout` to demo showcase. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+32. Document `nix run .#css` in README. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+33. Write migration guide for chart components (SVG vs ECharts adoption). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### Historical docs management
 
 34. **Archive fully-resolved planning docs** — the datastar Pareto plan and
     the SVG charts plan describe fully-shipped work. Move to
     `docs/planning/archived/`.
-35. **Audit which status reports can be archived** — reports where every
+35. **Audit which status reports can be archived** — reports where every **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
     numbered item is resolved should move to `docs/status/archived/`.
 36. Consider a `docs/runbook.md` capturing recurring process lessons (always
     run `go test ./...` before commit, `templ generate` after .templ edits).
@@ -286,21 +286,21 @@ comparison table, and "43" in another table — none of which match the actual
 
 37. Consider cutting v1.7.1 patch (breadcrumbs fix + dependency bumps are in
     `[Unreleased]`).
-38. Wire `go test ./...` into pre-commit path (BuildFlow daemon fix).
-39. Fix BuildFlow daemon commit message quality (#93).
+38. Wire `go test ./...` into pre-commit path (BuildFlow daemon fix). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+39. Fix BuildFlow daemon commit message quality (#93). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 40. Add pre-push hook running full verify suite.
 
 ### Future chart ecosystem (ROADMAP-scale)
 
-41. Add `BarChart` with SVG geometry variant.
+41. Add `BarChart` with SVG geometry variant. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 42. Add scatter plot component.
 43. Add animation support to SVG charts (stroke-dashoffset, motion-reduce guard).
-44. Add data labels to LineChart + PieChart.
+44. Add data labels to LineChart + PieChart. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 45. Add `DownloadAsSVG` helper.
 46. Add `Href` support to PieChart slices.
-47. Add tooltip support to SVG charts (pure CSS).
+47. Add tooltip support to SVG charts (pure CSS). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 48. Add `PrintFriendly` option for print CSS.
-49. Add `ContainerAware` to LineChart.
+49. Add `ContainerAware` to LineChart. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 50. Consider a `Chart` interface for polymorphic chart rendering.
 
 ---

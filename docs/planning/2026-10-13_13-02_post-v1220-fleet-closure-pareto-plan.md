@@ -4,7 +4,7 @@
 **Supersedes for execution:** the unexecuted tail of
 `docs/planning/2026-10-12_17-31_fleet-usage-pareto-plan.md` (P13–P30). Executed already:
 that plan's Tier 0–2 (v1.22.0 shipped, 12 consumers bumped, #405/#406/#407 landed — see
-`docs/status/2026-10-12_22-00_pareto-execution-status.md` and the
+`docs/status/archived/2026-10-12_22-00_pareto-execution-status.md` and the
 `2026-10-13_12-12` retrospective).
 **Goal (the measured result):** every consumer renders correctly under CSP (zero known
 dead scripts), builds locally, pins the CURRENT release (v1.22.0), and the library's docs,

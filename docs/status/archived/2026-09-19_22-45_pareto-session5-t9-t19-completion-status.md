@@ -242,7 +242,7 @@ texts (AGENTS convention).
 34. ~~website.yml path filters: confirm `website/**` filter covers the new~~ done (folded into TODO_LIST #280)
 ~~`build.sh` env var behavior (deploy uses live stars — no change needed,~~
 ~~just verify).~~
-35. `visualtest/tools/siteshots` search smoke: confirm it still passes with
+35. `visualtest/tools/siteshots` search smoke: confirm it still passes with **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 `type=text` search input (behavior unchanged; one smoke run would prove).
 36. ~~Add `TestSiteSalesCopyButton` to any documented e2e inventory (docs/testing~~ **Won't implement — no FEATURES.md e2e inventory exists to update; the test gets its docs home via TODO_LIST #275.**
 ~~or FEATURES test-coverage lines mention suites; the new test should be~~
@@ -274,7 +274,7 @@ texts (AGENTS convention).
 ~~(`guides/theming` content markdown).~~
 49. Keep an eye on chroma upgrades for `PreventSurroundingPre` behavior
 (pinned by go.mod; behavior verified at v2.27.0).
-50. Celebrate, then start the NEXT Pareto planning cycle from the harvested
+50. Celebrate, then start the NEXT Pareto planning cycle from the harvested **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 TODO_LIST.
 
 ## g) QUESTIONS FOR YOU (cannot answer myself)

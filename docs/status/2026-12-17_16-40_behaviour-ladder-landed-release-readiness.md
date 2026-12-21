@@ -22,35 +22,35 @@ checkout `/home/lars/projects/templ-components` holds only foreign residue now
 
 ## a) Fully done
 
-| Item                                                                           | Evidence                                                                                                                                                                                                                       |
-| ------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Whole session landed as 8 new commits on a branch rebuilt from `origin/master` | `git log --oneline origin/master..HEAD`: evidence, browser suites, writer, palette cleanup, runner + ratchet, docs, release notes, stylesheet                                                                                  |
-| Singleton-script writer (TODO 523/526)                                         | `utils.SingletonScriptComponent`: page guard, nonce rules through the canonical writer, one shared MutationObserver replaying registered rebinders; the name is validated as an identifier at render time (`ErrSingletonName`) |
-| Carousel, RelativeTime, Tooltip migrated; their htmx-only listeners dropped    | ratchets `TestSingletonScriptsArriveThroughTheWriter` + `TestHtmxSubscriptionRatchet`                                                                                                                                          |
-| Arrival proof for ALL THREE migrated scripts in a real browser                 | `visualtest/arrival_e2e_test.go` (carousel bound, dots synced), `arrival_more_e2e_test.go` (arrived + stale `<time>` formatted, tooltip aria propagated, each within a 3 s bound that excludes the 30 s refresh interval)      |
-| Runtime facts pinned in the browser (TODO 530/531)                             | `datastar_behaviour_e2e_test.go` (+ its harness file), `htmx_nonce_e2e_test.go`                                                                                                                                                |
-| Real helpers and teardown (TODO 532)                                           | `datastar_helpers_e2e_test.go`: the real `tcSearch` inside `data-show`/`data-text` with asserted scores; an interval action stops after a patch removes its element                                                            |
-| New consumer fact                                                              | `data-model` does not exist in the pinned runtime (v1 renamed it `data-bind`); found by the helper test, source-checked in the bundle, recorded in the facts sheet and the release notes                                       |
-| Evidence, second probe pack, note, memo (TODO 529/533)                         | `docs/research/evidence/datastar-behaviour-probe/` (14 pages, runner, checksums, README), review §6.2/§6.3 + §7 status block                                                                                                   |
-| Clone-runnable probe (M18)                                                     | `scripts/runtime-probe.sh` (Chromium from env, PATH or a Nix shell); sixth plan-authoring checklist item; the daemon data point recorded                                                                                       |
-| Sleep ratchet (TODO 528)                                                       | `TestLiteralSleepRatchet`: the 19 literal-duration sleeps are a ceiling                                                                                                                                                        |
-| Dead `open-restore` listener deleted (half of TODO 525)                        | commit `11df201e`, 7 palette goldens regenerated, CHANGELOG `Removed`                                                                                                                                                          |
-| Docs for the writer                                                            | JavaScript guide, transport-wiring arrival paragraph, DOMAIN_LANGUAGE (Singleton Script Writer, Rebinder), FEATURES row, skill index + catalogue + authoring guide + guard list                                                |
-| Bookkeeping                                                                    | TODO rows 528–533 closed with what shipped, 525/534 annotated; plan execution-status block; release notes draft extended; AGENTS.md at 217 lines with the isolated-worktree recipe                                             |
-| Main checkout cleaned of my duplicates                                         | `git status --short` there lists only the foreign files; a full backup of what was removed is `~/.cache/tc-behaviour-transfer/{mine.patch,untracked.tgz}`                                                                      |
+| Item                                                                                                                                                                       | Evidence                                                                                                                                                                                                                           |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Whole session landed as 8 new commits on a branch rebuilt from `origin/master`~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21) | ~~`git log --oneline origin/master..HEAD`: evidence, browser suites, writer, palette cleanup, runner + ratchet, docs, release notes, stylesheet~~                                                                                  |
+| ~~Singleton-script writer (TODO 523/526)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                         | ~~`utils.SingletonScriptComponent`: page guard, nonce rules through the canonical writer, one shared MutationObserver replaying registered rebinders; the name is validated as an identifier at render time (`ErrSingletonName`)~~ |
+| ~~Carousel, RelativeTime, Tooltip migrated; their htmx-only listeners dropped~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)    | ~~ratchets `TestSingletonScriptsArriveThroughTheWriter` + `TestHtmxSubscriptionRatchet`~~                                                                                                                                          |
+| ~~Arrival proof for ALL THREE migrated scripts in a real browser~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                 | ~~`visualtest/arrival_e2e_test.go` (carousel bound, dots synced), `arrival_more_e2e_test.go` (arrived + stale `<time>` formatted, tooltip aria propagated, each within a 3 s bound that excludes the 30 s refresh interval)~~      |
+| ~~Runtime facts pinned in the browser (TODO 530/531)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                             | ~~`datastar_behaviour_e2e_test.go` (+ its harness file), `htmx_nonce_e2e_test.go`~~                                                                                                                                                |
+| ~~Real helpers and teardown (TODO 532)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                           | ~~`datastar_helpers_e2e_test.go`: the real `tcSearch` inside `data-show`/`data-text` with asserted scores; an interval action stops after a patch removes its element~~                                                            |
+| ~~New consumer fact~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                                              | ~~`data-model` does not exist in the pinned runtime (v1 renamed it `data-bind`); found by the helper test, source-checked in the bundle, recorded in the facts sheet and the release notes~~                                       |
+| ~~Evidence, second probe pack, note, memo (TODO 529/533)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                         | ~~`docs/research/evidence/datastar-behaviour-probe/` (14 pages, runner, checksums, README), review §6.2/§6.3 + §7 status block~~                                                                                                   |
+| ~~Clone-runnable probe (M18)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                                     | ~~`scripts/runtime-probe.sh` (Chromium from env, PATH or a Nix shell); sixth plan-authoring checklist item; the daemon data point recorded~~                                                                                       |
+| ~~Sleep ratchet (TODO 528)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                                       | ~~`TestLiteralSleepRatchet`: the 19 literal-duration sleeps are a ceiling~~                                                                                                                                                        |
+| ~~Dead `open-restore` listener deleted (half of TODO 525)~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                        | ~~commit `11df201e`, 7 palette goldens regenerated, CHANGELOG `Removed`~~                                                                                                                                                          |
+| ~~Docs for the writer~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                                            | ~~JavaScript guide, transport-wiring arrival paragraph, DOMAIN_LANGUAGE (Singleton Script Writer, Rebinder), FEATURES row, skill index + catalogue + authoring guide + guard list~~                                                |
+| ~~Bookkeeping~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                                                    | ~~TODO rows 528–533 closed with what shipped, 525/534 annotated; plan execution-status block; release notes draft extended; AGENTS.md at 217 lines with the isolated-worktree recipe~~                                             |
+| ~~Main checkout cleaned of my duplicates~~ done — recorded under FULLY DONE in this report (not re-verified at archive 2026-12-21)                                         | ~~`git status --short` there lists only the foreign files; a full backup of what was removed is `~/.cache/tc-behaviour-transfer/{mine.patch,untracked.tgz}`~~                                                                      |
 
 ## b) Partially done
 
-1. **Publication.** The branch is local until pushed; the PR and its checks are
+1. **Publication.** The branch is local until pushed; the PR and its checks are **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    the next step (this report is committed first so the tip it names exists).
-2. **The remaining singleton scripts (24 of 29)** stay on the old spelling. The
+2. **The remaining singleton scripts (24 of 29)** stay on the old spelling. The **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    ratchet allows migrating them one by one; nothing is silently broken: they
    work at page load and under htmx exactly as before.
-3. **M16 cross-engine** was not run. Every Datastar fact in the repository is
+3. **M16 cross-engine** was not run. Every Datastar fact in the repository is **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    Chromium-proven only. It stays a findings lane (ADR-0048); row 534 says so.
-4. **The `tc:<component>:<verb>` event convention** (TODO 525) is untouched: a
+4. **The `tc:<component>:<verb>` event convention** (TODO 525) is untouched: a **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    design decision with no consumer asking for it yet.
-5. **Foreign residue in the main checkout** is preserved, not resolved: eight
+5. **Foreign residue in the main checkout** is preserved, not resolved: eight **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    `go.mod` files whose sibling pins equal the LOCAL release master
    (`c6d5ca68`, v1.30.0) while `origin/master` is at v1.29.0, `flake.lock`
    (same minute, 2026-12-16 23:44), the css-companion WIP
@@ -61,7 +61,7 @@ checkout `/home/lars/projects/templ-components` holds only foreign residue now
 
 - M23 to M27 attribute-dialect pilots and ADR-0037 ratify-or-drop: the memo
   (`docs/research/behaviour-ladder-decisions.md`, D1/D2) gates them on the
-  owner; nothing was implemented against them.
+  owner; nothing was implemented against them. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
 
 ## d) Totally fucked up
 
@@ -117,46 +117,46 @@ checkout `/home/lars/projects/templ-components` holds only foreign residue now
 
 ## f) Next, in order
 
-1. Push `feat/behaviour-ladder-arrival`, open the PR, read all checks green
+1. Push `feat/behaviour-ladder-arrival`, open the PR, read all checks green **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    (`gh pr checks --watch`).
-2. Merge with `gh pr merge <n> --rebase --delete-branch` once green (owner or
+2. Merge with `gh pr merge <n> --rebase --delete-branch` once green (owner or **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    delegated).
-3. Resolve the release state (next section), then cut v1.30.0 from the pushed
+3. Resolve the release state (next section), then cut v1.30.0 from the pushed **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    master tip.
-4. Migrate `tableRowHref` (`display/shared.go`) onto the writer; shrink the
+4. Migrate `tableRowHref` (`display/shared.go`) onto the writer; shrink the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    htmx-subscription baseline to one file.
-5. Migrate the kanban arrival hook; baseline empty.
-6. Migrate the forms and navigation singleton scripts (combobox, tags input,
+5. Migrate the kanban arrival hook; baseline empty. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
+6. Migrate the forms and navigation singleton scripts (combobox, tags input, **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    mobile menu, …), each with an arrival assertion where arrival matters.
-7. Run M16 (30-minute box) or write the Chromium-only waiver into the facts
+7. Run M16 (30-minute box) or write the Chromium-only waiver into the facts **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    sheet; close TODO 534 either way.
-8. Decide the `tc:<component>:<verb>` convention (TODO 525) with a consumer
+8. Decide the `tc:<component>:<verb>` convention (TODO 525) with a consumer **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    use case in hand, or close it as "no demand".
-9. Add the isolated retry to the site-route golden harness.
-10. Document the Datastar e2e typing idiom in the visualtest doc comment.
-11. Decide ADR-0037 (ratify as fallback or drop) together with the pilots.
-12. Pilot the dismiss behaviour behind opt-in `AttrDismiss` (M23) once the
+9. Add the isolated retry to the site-route golden harness. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
+10. Document the Datastar e2e typing idiom in the visualtest doc comment. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
+11. Decide ADR-0037 (ratify as fallback or drop) together with the pilots. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
+12. Pilot the dismiss behaviour behind opt-in `AttrDismiss` (M23) once the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
     owner opens the gate.
-13. Remove the css-companion WIP from the main checkout into its own worktree
+13. Remove the css-companion WIP from the main checkout into its own worktree **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
     (PR #112's branch already exists).
-14. Reconcile local `master` with `origin/master` so no session re-derives the
+14. Reconcile local `master` with `origin/master` so no session re-derives the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
     v1.30.0 confusion.
-15. After the release: bump the sibling pins in the consumer repos
+15. After the release: bump the sibling pins in the consumer repos **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
     (go-ecosystem-upgrade), the owner's standing post-release step.
 
 ## g) Questions I cannot answer myself
 
-1. **Merge authority:** may this branch be merged into master by the agent
+1. **Merge authority:** may this branch be merged into master by the agent **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    once the PR checks are green (the documented flow), or do you want to merge
    it yourself?
-2. **The local release state:** local `master` (`c6d5ca68`) carries the
+2. **The local release state:** local `master` (`c6d5ca68`) carries the **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    v1.30.0 release commit and seven LOCAL, unpushed tags, while
    `origin/master` has moved seven commits past that cut without it. By the
    repo's own rule the tag must sit on the pushed tip, so the cut has to be
    redone. Do you want the agent to prepare that (reset local master to
    `origin/master`, delete the seven unpushed local tags, re-run
    `release.sh`), or will you?
-3. **The foreign `go.mod`/`flake.lock` sync of 2026-12-16 23:44 in the main
+3. **The foreign `go.mod`/`flake.lock` sync of 2026-12-16 23:44 in the main **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-12-17 16-40 Behaviour-Ladder Landed, Release Readiness (2026-12-17 16:40)" row**
    checkout:** was that yours (a session syncing to the local release master)?
    If it is debris, the main checkout can be reset to `origin/master` once the
    branch is merged; if it was intentional, it needs its own commit.
@@ -172,12 +172,12 @@ heading), and the release notes draft carries this branch's items.
 
 **Master is not yet in a releasable state, and that predates this work:**
 
-| Fact                                              | State                                                                                                                                          |
-| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Local `master` (worktree `tc-signal-chip-repair`) | `c6d5ca68` = `2d150cfc` + release commit `ec396d47` ("release: 1.30.0") + `c6d5ca68` (re-add replace directives)                               |
-| `origin/master`                                   | `9871c2ab` = `2d150cfc` + 7 later commits, WITHOUT the release commit; `utils.Version` 1.29.0                                                  |
-| Tags `v1.30.0` + 6 sub-modules                    | exist locally only (`git ls-remote --tags` shows none), all pointing at `ec396d47`                                                             |
-| The 2026-12-16 14:33 status report on master      | "v1.30.0 cut locally … push pending owner decision" and "If more PRs land before the push, re-cut or rebase so the tag sits on the pushed tip" |
+| Fact                                                                                                                            | State                                                                                                                                              |
+| ------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ~~Local `master` (worktree `tc-signal-chip-repair`)~~ done — context row of this report (not re-verified at archive 2026-12-21) | ~~`c6d5ca68` = `2d150cfc` + release commit `ec396d47` ("release: 1.30.0") + `c6d5ca68` (re-add replace directives)~~                               |
+| ~~`origin/master`~~ done — context row of this report (not re-verified at archive 2026-12-21)                                   | ~~`9871c2ab` = `2d150cfc` + 7 later commits, WITHOUT the release commit; `utils.Version` 1.29.0~~                                                  |
+| ~~Tags `v1.30.0` + 6 sub-modules~~ done — context row of this report (not re-verified at archive 2026-12-21)                    | ~~exist locally only (`git ls-remote --tags` shows none), all pointing at `ec396d47`~~                                                             |
+| ~~The 2026-12-16 14:33 status report on master~~ done — context row of this report (not re-verified at archive 2026-12-21)      | ~~"v1.30.0 cut locally … push pending owner decision" and "If more PRs land before the push, re-cut or rebase so the tag sits on the pushed tip"~~ |
 
 Seven commits landed after that cut, so by the repository's own rule the cut is
 void and must be redone from the final tip (after this PR merges):

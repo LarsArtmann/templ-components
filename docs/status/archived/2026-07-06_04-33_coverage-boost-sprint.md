@@ -246,7 +246,7 @@ Tests: 152 new test functions, all passing
 1. ~~Fix pre-existing `goconst` lint issue in `errorpage/constructors.go` (1-line fix)~~ done — errorpage/notfound404 types.go
 2. ~~Test `htmx` package: GlobalErrorHandling, ConfirmDelete, SwapOOB, CSRFToken branches~~ done — htmx/coverage boost test.go
 3. ~~Test `internal/golden` package: `-update` flag codepath, CSS normalization edge cases~~ done — utils/golden/golden coverage test.go
-4. Target `display` package sub-50% functions: `statCardInner` (65.9%), `statCardFigures` (69.2%)
+4. Target `display` package sub-50% functions: `statCardInner` (65.9%), `statCardFigures` (69.2%) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 5. ~~Target `forms/input_templ.go:Input` (67.1%) — the lowest-coverage form component~~ done — forms/coverage boost3 test.go
 
 ### Medium impact (mechanical, would move coverage 1-2%)
@@ -273,7 +273,7 @@ Tests: 152 new test functions, all passing
 19. ~~Update CHANGELOG with test coverage improvements~~ done — CHANGELOG.md
 20. Update AGENTS.md with coverage strategy note (75% ceiling for templ-generated code)
 21. ~~Write CONTRIBUTING.md section on "how to write coverage tests" (read source → grep names → use Default\*Props)~~ done — README.md
-22. Add coverage badge to README.md
+22. Add coverage badge to README.md **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### v1.0 preparation
 

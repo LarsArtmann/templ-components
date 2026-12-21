@@ -113,7 +113,7 @@
 4. Post-tag: module-proxy propagation check + `go get` smoke from a throwaway consumer module (new APIs: builders, Tabs Wire, UseViewTransitions, Throttle/Interval/Reveal). **→ routed to TODO_LIST Harvested 2026-12-16, the "Datastar–HTMX parity series residue" row (#553) (module-proxy + `go get` smoke)**
 5. Post-deploy smoke of the live demo: click one Datastar button on the PRODUCTION URL (the CSP/firebase layer is a different environment than the harness — verify 'unsafe-eval' survives the firebase header path). **→ routed to TODO_LIST Harvested 2026-12-16, the "Datastar–HTMX parity series residue" row (#553) (live smoke)**
 6. Verify the firebase.json override actually deploys (the CSP fix is only live after the next website deploy). **→ routed to TODO_LIST Harvested 2026-12-16 — cadence archive batch (status reports dated before 2026-11-01), the "Demo MPA + Firebase/Cloud Run residue**" row (#550) (deploy checks)**
-7. SSE-through-Hosting caveat: re-check whether the LiveRegion canonical-URL hang got worse/better; document current status. **→ routed to TODO_LIST Blocked — External dependencies & owner decisions, the "SSE through the Firebase Hosting `/demo/**` rewrite never streams" row (#329)**
+7. SSE-through-Hosting caveat: re-check whether the LiveRegion canonical-URL hang got worse/better; document current status. **→ routed to TODO_LIST Blocked — External dependencies & owner decisions, the "rewrite never streams" row (#329)**
 ~~8. Witness `nix run .#visual` + `ci-repro` at the EXACT release commit (ritual M03).~~ done — witnessed — `nix run .#visual` exit 0 + `ci-repro.sh --lint --website` PASS (this report's header)
 
 **Test-debt / correctness (9–20)**

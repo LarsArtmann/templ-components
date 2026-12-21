@@ -51,14 +51,14 @@ Nothing destructive this session. Two honest misses, both caught in self-critiqu
 
 **P0 — decisions unblocking the cycle**
 
-1. Answer §g: daemon-history record (q1), violet keep (q2), release cut (q3).
+1. Answer §g: daemon-history record (q1), violet keep (q2), release cut (q3). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 2. ~~If release approved: `scripts/release.sh <ver> "<summary>"` — verify-before-strip, tag all 7 modules, `check-release-tags.sh`, manual push after review.~~ **Won't implement — answered by cuts.**
 3. ~~Post-propagation `GOWORK=off go mod tidy` sweep in all 7 modules + visualtest after tags hit the proxy (v1.12.0 lesson); confirm master CI + Website green.~~ done — sweeps routine
 
 **P1 — highest-value bounded work (harvested as TODO #158–177)**
 4. ~~#163 page-level visual goldens for the 7 demo routes (would have caught the dashboard collapse).~~ done — route goldens N11
 5. ~~#169 CSS-var integrity: pin `--ds-brand-rgb` via compiled-CSS parse test; heatmap `dark.png` golden; repo sweep for undefined `var(--…)` in rendered HTML.~~ done — css var guards #169
-6. #164 golden-coverage sweep — AppShell + LoadingButton pixel goldens first.
+6. #164 golden-coverage sweep — AppShell + LoadingButton pixel goldens first. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 7. ~~#165 demo copy drift-guard (user-visible numbers from single constants).~~ done — hero counts guard
 8. **Audit f31 (un-routed miss):** persist the triage screenshot set (trimmed gallery in `docs/`) or document /tmp-only retention — owner call.
 9. ~~#166 `FormLayoutInline` width contract: design + fix + guard test.~~ done — refuted N13

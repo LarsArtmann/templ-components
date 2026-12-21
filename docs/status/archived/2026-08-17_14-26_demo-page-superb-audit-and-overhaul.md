@@ -86,7 +86,7 @@
 4. ~~`nix run .#test` — includes new `TestHeroCountsMatchFeatures` + `TestCSSFreshness`~~ done (all module tests pass (15-14 report))
 5. ~~`nix run .#lint`~~ done (lint clean across 7 modules (15-14 report))
 6. ~~Re-run live route probe (all 17 old paths + `/users` + `/recipes/auth` + new API endpoints)~~ done (all 19 routes return 200 (15-14 report))
-7. `nix run .#verify` as the single done-check
+7. `nix run .#verify` as the single done-check **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 8. ~~Add CHANGELOG `[Unreleased]` entry (demo overhaul + new routes)~~ done (CHANGELOG.md Unreleased entry added)
 9. ~~Kill the stale process squatting on :8080~~ done (port 8080 free per 15-14 report)
 10. ~~Check `.gitignore` for BuildFlow's re-appended `*_templ.go` line (documented gotcha; new files `users_demo_templ.go`, `echarts_demo_templ.go` must be tracked — verify with `git ls-files`)~~ done (.gitignore !*_templ.go unignore intact)
@@ -94,42 +94,42 @@
 **Coverage gaps still open:**
 11. ~~Add `/users` to `prerender.go`~~ done (users/index.html in prerender.go pages list)
 12. Demo `forms.Select{Stylable: true}` (customizable `<select>` API — shipped, not shown)
-13. Demo `layout.Minimal` (static/PDF shell)
-14. Demo `layout.Script`/`Stylesheet` CSP helpers explicitly
+13. Demo `layout.Minimal` (static/PDF shell) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+14. Demo `layout.Script`/`Stylesheet` CSP helpers explicitly **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 15. Demo `htmx.SwapOOB` with a live trigger (button that returns an OOB swap) — currently static display only
 16. Demo `display.Table` `LazyRows` (content-visibility) with a 100+ row table
 17. Demo `TableRow.Href` clickable rows on `/users`
-18. Demo `Table.Caption`
+18. Demo `Table.Caption` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 19. Demo `StatCard.Href` already used — add `TrendWarn`/`TrendNone` legend explanation
 20. Demo `display.Image` `SrcSet`/`Sizes` responsive delivery
-21. Demo `feedback.Skeleton` remaining variants (7 exist, ~4 shown)
+21. Demo `feedback.Skeleton` remaining variants (7 exist, ~4 shown) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 22. Demo `forms.Textarea` `AutoGrow` + `EnterKeyHint` explicitly labeled
-23. Demo `Input.EnterKeyHint` variants
+23. Demo `Input.EnterKeyHint` variants **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 24. Demo `display.CollapsibleSection` `StorageKey` persistence
 25. Demo `icons.AnimatedIcon` / all 11 animation presets (only referenced in docs, not shown!)
-26. Demo `Badge` all 7 types (5 shown)
+26. Demo `Badge` all 7 types (5 shown) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 27. Demo `Button` loading state + icon-only variants
-28. Demo `Modal` other 4 sizes + `Drawer` left side
-29. Demo `Tooltip` left/right positions + Escape dismiss behavior note
+28. Demo `Modal` other 4 sizes + `Drawer` left side **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+29. Demo `Tooltip` left/right positions + Escape dismiss behavior note **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 30. Demo `errorpage.ErrorHandler` JSON mode + `WriteError` via a `/api/error` endpoint
 31. Demo `datastar` Indicator with a real fetching action (currently wired, untested)
 32. Demo `AppShell` `MobileNav` slot (drawer on mobile)
-33. Demo `Nav.ContainerAware` hamburger-by-container-width
+33. Demo `Nav.ContainerAware` hamburger-by-container-width **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 34. Demo fluid typography `.tc-fluid-*` remaining classes
 35. Demo `Pagination` ellipsis edge cases (page 1/last)
 
 **Quality/infra:**
-36. Write the "every demo'd URL resolves" test (see e.1) — biggest ROI item on this list
+36. Write the "every demo'd URL resolves" test (see e.1) — biggest ROI item on this list **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 37. Extend drift-guard: demo section count vs `demoSection(` call count vs TOC entries (anchor existence test)
 38. ~~Investigate/remove `demo.out.css` if dead~~ done (examples/demo/demo.out.css removed)
-39. Add visual-test goldens for `/users` and `/recipes/auth`
-40. Dark-mode + mobile screenshot sweep of new sections
-41. Update AGENTS.md "Demo Infrastructure" with new routes/pages
+39. Add visual-test goldens for `/users` and `/recipes/auth` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+40. Dark-mode + mobile screenshot sweep of new sections **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
+41. Update AGENTS.md "Demo Infrastructure" with new routes/pages **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 42. ~~Update SKILL.md/README if they reference demo routes~~ done (SKILL.md/README contain no demo-route references (nothing to update))
 43. Lighthouse/a11y pass (focus order on new pages, heading hierarchy — `/users` has h1→Card title hierarchy worth checking)
 44. Consider a `/api/error` 500 endpoint to _intentionally_ demo GlobalErrorHandling's toast (today it only fires on real bugs)
 45. Add `<noscript>` notice? (library is server-rendered-first; HTMX bits degrade — worth stating on the demo)
-46. Hero: link "116 Components" stat to the catalogue section; wire stat cards to anchors
+46. Hero: link "116 Components" stat to the catalogue section; wire stat cards to anchors **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-17" row**
 47. Prerender output → serve as static preview on the website (docs synergy)
 48. Dedupe: `componentOr500` in main.go vs error handling in renderPage — minor, but same pattern twice
 49. Consider extracting demo mock-data (`demoUsers`) into a fixture shared with tests

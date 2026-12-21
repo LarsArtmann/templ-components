@@ -104,30 +104,30 @@ The conversion itself is **real and shippable-quality on the code level**: every
 
 **P1 — complete the "better" promises**
 11. Go OG-image generator (pure-Go, current branding, per page + home).
-12. `nix run .#website` flake app + wire into `nix flake check`.
+12. `nix run .#website` flake app + wire into `nix flake check`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 13. Lighthouse run (perf/a11y/SEO/best-practices) and fix anything red.
 14. Code-block chrome in docs: filename header + language label (parity with expressiveCode frames).
 15. Newsletter success state (currently silent after popup — add inline confirmation).
 16. Add `cache: go` setup-go caching to website.yml build job.
 17. Move `site.out.css`/stray-artifact defense: extend the CSS inventory guard to website/ (daemon resurrected strays twice this session).
-18. `robots.txt`: keep sitemap-index URL but also reference the new sitemap.xml.
-19. Dark-mode token audit: confirm every ported token still matches the Astro visual output (esp. `--color-amber` which I intentionally darkened for light mode contrast — verify it reads right).
+18. `robots.txt`: keep sitemap-index URL but also reference the new sitemap.xml. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+19. Dark-mode token audit: confirm every ported token still matches the Astro visual output (esp. `--color-amber` which I intentionally darkened for light mode contrast — verify it reads right). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 20. Scroll-reveal on docs pages: `[data-animate]` only wraps landing sections; check docs content isn't invisibly gated by any leftover reveal logic.
-21. Add `<meta name="color-scheme">` consistency check: Base emits `light dark`; site forces via `html` CSS — verify no UA-widget flicker.
+21. Add `<meta name="color-scheme">` consistency check: Base emits `light dark`; site forces via `html` CSS — verify no UA-widget flicker. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 22. Print stylesheet for docs (Starlight had print.css; we dropped it silently).
-23. Wire `website` into the root README's project map / docs index.
+23. Wire `website` into the root README's project map / docs index. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 
 **P2 — polish & hardening**
-24. Prev/next cards: keyboard focus styles + aria-current verification.
-25. TOC active-section highlighting on scroll (Starlight had it).
-26. Mobile docs nav: sidebar collapses to nothing below lg — add a docs index dropdown or link list for small screens.
-27. Add `Content-Security-Policy` report-only phase before enforcing.
+24. Prev/next cards: keyboard focus styles + aria-current verification. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+25. TOC active-section highlighting on scroll (Starlight had it). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+26. Mobile docs nav: sidebar collapses to nothing below lg — add a docs index dropdown or link list for small screens. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
+27. Add `Content-Security-Policy` report-only phase before enforcing. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 28. `X-Robots-Tag`/header audit in firebase.json alongside the CSP work.
 29. 404 page: add the "Go back" behavior test and ensure it doesn't trap direct visits (ShowGoBack=true uses history — verify on cold load).
 30. Cache headers: fonts are immutable-cached ✓; confirm app.css/chroma.css cache-busting strategy (filename is unversioned today — consider content hash or `must-revalidate`).
 31. Consider inlining critical CSS or at least `font-display: swap` verification to kill FOIT.
 32. Landing "Live Demo" button: verify demo Cloud Run URL still current in `config.go`.
-33. Compress OG PNGs (Astro output was unoptimized) — 30–60% size win.
+33. Compress OG PNGs (Astro output was unoptimized) — 30–60% size win. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 34. Add `alt`/`aria-hidden` sweep over all rendered SVGs (icons are aria-hidden ✓; Logo has role=img ✓ — verify generated pages).
 35. Tab-order pass on landing (CTA order vs DOM order, mobile menu focus return).
 36. Reduced-motion: verify code-copy fade + pulse-dot respect `prefers-reduced-motion`.
@@ -138,10 +138,10 @@ The conversion itself is **real and shippable-quality on the code level**: every
 **P3 — delight / next iteration**
 40. Search page as its own `/search` route (pagefind full UI) in addition to sidebar widget.
 41. Component showcase page: render 20–30 real library components live on the site (the ultimate dogfood page; also feeds the demo).
-42. Auto-generated API docs: feed `go doc`/pkgsite output into the docs engine.
+42. Auto-generated API docs: feed `go doc`/pkgsite output into the docs engine. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 43. Changelog page: render CHANGELOG.md directly into `/changelog` instead of linking out.
 44. Related-projects page: pull logo/description data into typed Go structs (drift-proof).
-45. Newsletter archive link + Buttondown styling pass.
+45. Newsletter archive link + Buttondown styling pass. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 46. Add `lastmod` to docs pages' `<meta property="article:modified_time">`.
 47. Consider `Speculation Rules` API for hover-prefetch (replaces the dropped Astro prefetch properly).
 48. Dark/light toggle transition animation (small fade) behind motion-reduce guard.

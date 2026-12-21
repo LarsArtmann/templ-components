@@ -117,7 +117,7 @@
 **Repair / hardening (highest first):**
 
 1. `scripts/check-replace-directives.sh` guard + CI step + pre-commit wiring (from e1).
-2. Run the FULL visual regression suite (`nix run .#visual`) over this session's markup changes; capture/eyeball.
+2. Run the FULL visual regression suite (`nix run .#visual`) over this session's markup changes; capture/eyeball. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 3. FEATURES.md entries: Calendar MonthNav, NavLink Wire, HTML-validation gate, coverage floors, RelativeTime clock injection.
 4. Wire `RetryOnce` into one known-flaky browser flow or mark dormant in the policy doc.
 5. SKILL.md: guard-table rows (props-ID contract, HTML validation), NavLink Wire in Part 1, calendar MonthNav one-liner, "run visual on element-kind changes" process line.
@@ -132,7 +132,7 @@
 10. forced-colors audit over all components (`@media (forced-colors)` rules, system-color fallbacks).
 11. prefers-contrast variant pass (border/text).
 12. Touch-target audit: 44px rule over icon-only buttons at 375px viewport.
-13. Skip-to-content component + AppShell slot + demo + golden.
+13. Skip-to-content component + AppShell slot + demo + golden. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 14. Zoom-reflow: 200%/400% viewport presets in visualtest; fix overflows found.
 15. aria-live politeness policy doc; toast assertive→polite decision + tests.
 
@@ -145,18 +145,18 @@
 23. #214 benchstat PR comments (runbook inside).
 24. #215 gremlins mutation pilot (runbook inside).
 25. #80/#162 vision-model golden review — blocked on the API key answer.
-26. #211 consumerless CSS artifacts — blocked on owner decision.
+26. #211 consumerless CSS artifacts — blocked on owner decision. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 27. M05 F030 gate-policy doc (small; carried two sessions now).
 
 **Depth-test follow-ons (cheap, compounding):**
-28. Extend `FuzzDecodeForm` corpus with nested-slice and map-field targets (currently struct/slice/int only).
+28. Extend `FuzzDecodeForm` corpus with nested-slice and map-field targets (currently struct/slice/int only). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 29. Property-test `BuildSmoothPath` (Catmull-Rom) — curve stays within bbox + monotone parametrization.
-30. Property-test `computeArcPath` (pie slices sum ≈ full circle for any partition).
+30. Property-test `computeArcPath` (pie slices sum ≈ full circle for any partition). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 31. Golden-diff test for the class-normalization regex (attribute containing quotes/escapes).
-32. Boundary table for `formatRelativeAgo` singular/plural via fuzz (1..5 units).
+32. Boundary table for `formatRelativeAgo` singular/plural via fuzz (1..5 units). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 33. `TestPropsIDRendersInOutput`: add htmx-package components (ConfirmDelete, SwapOOB, PolledRegion, GlobalErrorHandling, LoadingButton, InlineLoadingOverlay) — currently absent.
 34. Add per-package coverage floors for the sub-modules (current file covers root-module packages only — sub-module tests don't feed the same profile).
-35. HTML validation: also validate the demo routes (live HTML, not just goldens) once per CI run.
+35. HTML validation: also validate the demo routes (live HTML, not just goldens) once per CI run. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 36. benchstat baseline capture on master (even without the PR-comment workflow) so #214 has data when built.
 37. `tc doctor` check for replace directives in sub-modules (consumer-side unaffected; library-side useful) — overlaps #1 but in the doctor UX.
 
@@ -167,7 +167,7 @@
 
 **Test-debt observations from this session (quick wins):**
 41. ~~Toggle has no visual goldens at all — capture one light/dark pair (it now renders spans; pin it).~~ done (PARTIAL - sparkline/barchart/heatmap goldens captured since; Toggle still missing (routed to TODO_LIST #255))
-42. Sparkline/BarChart/Heatmap have no visual goldens either — same capture pass.
+42. Sparkline/BarChart/Heatmap have no visual goldens either — same capture pass. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 43. `layout.ThemeToggle` takes no Props struct — consider a Props-based signature in v2 (ADR candidate; listed so it's not forgotten).
 44. The `form action` omission should get a string-test pin (`AssertNotContains action=""`) so it can't regress — validation gate covers it, but a fast unit pin is cheaper.
 

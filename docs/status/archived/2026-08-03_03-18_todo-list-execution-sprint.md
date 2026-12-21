@@ -98,7 +98,7 @@ No regressions, no broken builds, no data loss. All 16 packages pass `go test ./
 3. Finish #82: run each overlay visual test 10×, set MaxMismatch at p99
 4. Human-eyeball all 43 golden PNGs (especially dropdown/popover/contextmenu/modal/drawer) — AI cannot do this
 5. Run `golangci-lint run` on the full package list to zero findings (the gofumpt reformat may have introduced new ones)
-6. Add `[Unreleased]` CHANGELOG entry for all the changes this session
+6. Add `[Unreleased]` CHANGELOG entry for all the changes this session **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 7. Verify the `nixpkgs-chromium` pin survives `nix flake update` (test it)
 8. Update `docs/cli.md` with the new `tc version` and `tc add --list-deps` commands
 9. Add visual golden for `recipes.AuthLayout` (the recipe itself has no visual test)
@@ -106,46 +106,46 @@ No regressions, no broken builds, no data loss. All 16 packages pass `go test ./
 
 ### Medium priority (quality + coverage)
 
-11. Add `props.Icon` to `AuthLayoutProps` so consumers can customize the feature-list icon
+11. Add `props.Icon` to `AuthLayoutProps` so consumers can customize the feature-list icon **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 12. Add `props.Icon` to `AuthLayoutProps` for the branding panel background (or a `PanelClass` field)
 13. Convert `htmx/polled_region_test.go` assertion checks to golden snapshots (the component has goldens but the test file still uses ~15 substring checks)
-14. Convert `htmx/view_transitions_test.go` to use golden snapshots (4 assertions → 1 snapshot)
+14. Convert `htmx/view_transitions_test.go` to use golden snapshots (4 assertions → 1 snapshot) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 15. Add a browser test for popover edge-flipping (position trigger near viewport edge, verify flip)
 16. Add a test for `StateHover` targeting the first interactive child (the fix has no dedicated test)
 17. Generate `packageDeps` automatically instead of maintaining a manual map in `cmd/tc/main.go`
 18. Add `tc add <component> --list-deps --json` for machine-readable output
-19. Add `tc add <component> --copy-deps` to actually copy the sibling `.go` files too
-20. Pin `templ` CLI version in `flake.nix` (currently uses nixpkgs `templ` which may drift from `go.mod` v0.3.1020)
+19. Add `tc add <component> --copy-deps` to actually copy the sibling `.go` files too **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+20. Pin `templ` CLI version in `flake.nix` (currently uses nixpkgs `templ` which may drift from `go.mod` v0.3.1020) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 21. Add `nix run .#lint` CI check that runs `nix fmt --check` (verify gofumpt compliance without modifying files)
 22. Add a `TestCSSFreshness` exception for manual CSS recompiles (currently warns locally, fails in CI)
-23. Add visual regression tests for dark mode on all new components (currently only Spinner has dark mode)
-24. Add visual regression tests for RTL on components with directional layout (Card, Nav, Tabs)
+23. Add visual regression tests for dark mode on all new components (currently only Spinner has dark mode) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+24. Add visual regression tests for RTL on components with directional layout (Card, Nav, Tabs) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 25. Add `FormLayoutHorizontal` option to `forms.Form` (currently only vertical/stack) — filter bar pattern from docs/recipes/horizontal-filter-bar.md
-26. Add `recipes.EmptyState` recipe (was in TODO #87 but `display.EmptyState` already exists — decide if a recipe wrapper is needed)
+26. Add `recipes.EmptyState` recipe (was in TODO #87 but `display.EmptyState` already exists — decide if a recipe wrapper is needed) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 27. Add `recipes.SignupCard` (companion to LoginCard with name+email+password fields)
-28. Add `recipes.ForgotPasswordCard` (email-only form with back-to-login link)
-29. Add `recipes.TwoFactorCard` (6-digit code input + verify button)
-30. Add `recipes.OAuthCallback` (loading state for OAuth redirect)
+28. Add `recipes.ForgotPasswordCard` (email-only form with back-to-login link) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+29. Add `recipes.TwoFactorCard` (6-digit code input + verify button) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+30. Add `recipes.OAuthCallback` (loading state for OAuth redirect) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ### Lower priority (polish + DX)
 
-31. Add `tc init --force` to overwrite existing files (currently silently skips)
+31. Add `tc init --force` to overwrite existing files (currently silently skips) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 32. Add `tc ls --json` for machine-readable component listing
-33. Add `tc add <component> --all` to copy all components in a package
-34. Add `tc diff <component>` to show what changed in the vendored copy vs the library
-35. Add `tc update <component>` to re-copy an updated version
-36. Add a `Makefile` target for `nix run .#css` (for non-Nix users)
+33. Add `tc add <component> --all` to copy all components in a package **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+34. Add `tc diff <component>` to show what changed in the vendored copy vs the library **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+35. Add `tc update <component>` to re-copy an updated version **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+36. Add a `Makefile` target for `nix run .#css` (for non-Nix users) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 37. Document the `nix run .#css` command in `CONTRIBUTING.md` and `docs/tailwind-v4-adoption-guide.md`
 38. Add CSS source map generation to `nix run .#css` (for dev debugging)
-39. Add `--watch` mode to `nix run .#css` (recompile on .templ change)
-40. Add `TestInteractionStateString` to the main test suite (currently only in `visualtest/options_test.go` — ensure it runs in CI)
+39. Add `--watch` mode to `nix run .#css` (recompile on .templ change) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+40. Add `TestInteractionStateString` to the main test suite (currently only in `visualtest/options_test.go` — ensure it runs in CI) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 41. Add `TestViewportPresets` to verify preset dimensions match real device widths
-42. Add `TestResolveOptionsTriState` documentation to `docs/visual-testing.md`
-43. Update `docs/visual-testing.md` with the new `Bool()`, `ViewportMobile`, `InteractionState.String()` API
+42. Add `TestResolveOptionsTriState` documentation to `docs/visual-testing.md` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+43. Update `docs/visual-testing.md` with the new `Bool()`, `ViewportMobile`, `InteractionState.String()` API **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 44. Add `dialogOpen` helper documentation to `docs/visual-testing.md`
 45. Add `TestDarkModeCompliance` coverage for `recipes.AuthLayout` (the component uses `blue-600`/`blue-900` — verify dark variants)
-46. Add `TestMotionReduceCompliance` coverage for `recipes.AuthLayout`
-47. Add `TestRTLLogicalProperties` coverage for `recipes.AuthLayout`
+46. Add `TestMotionReduceCompliance` coverage for `recipes.AuthLayout` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+47. Add `TestRTLLogicalProperties` coverage for `recipes.AuthLayout` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 48. Add `htmx/golden_sweep_test.go` to the golden test count in `TestDocsCountDrift`
 49. Consider extracting `dialogOpen`/`overlayOpen` into shared test helpers for future overlay components
 50. Consider adding `MaxMismatchAuto` mode that runs the test 5× and takes the median (self-calibrating threshold)

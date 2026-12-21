@@ -88,12 +88,12 @@
 ~~25. `layout.Minimal` head-content support (TODO #160)~~ done — MinimalProps.HeadContent v1.18.0 (CHANGELOG)
 26. `RelativeTime` component doc comment: SSE/innerHTML limitation note
 ~~27. TC demo: HTMX-content Modal example (living proof of the C5 recipe)~~ done — demo Modal example (examples/demo/display_demo.templ)
-28. TC: SSE recipe cross-links from transport-wiring + datastar docs
+28. TC: SSE recipe cross-links from transport-wiring + datastar docs **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 29. TC: `StatCard` ValueID + SSE recipe (admin + pipeline both prove it)
-30. TC: `EmptyState` ActionAttrs + delegated-JS recipe example
+30. TC: `EmptyState` ActionAttrs + delegated-JS recipe example **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 31. TC: `ssetest.DrainInitialState` helper extraction (the flake lesson as API)
 ~~32. TC: SKILL.md catalogue sweep after the three merges (Base/Render done; check others)~~ done — SKILL.md actively maintained (2026-09-17 resolution)
-33. TC: `internal/contract` — record why `SEOMeta`/`CustomIcon` are intentionally unregistered
+33. TC: `internal/contract` — record why `SEOMeta`/`CustomIcon` are intentionally unregistered **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 34. TC: consider `PersistState` adoption for the demo's collapsible sections (dogfood)
 ~~35. CV: chat page — untouched by design; keep out of all sweeps until ruling changes~~ Won't implement — chat-page ruling (recorded)
 ~~36. CV: measure output.css size delta after the next build~~ Won't implement — CV-side (2026-09-17 resolution)
@@ -106,7 +106,7 @@
 ~~43. TC: document the isolated-worktree convention for parallel sessions (AGENTS.md daemon section)~~ done — AGENTS.md daemon section: detached-worktree convention
 ~~44. CV: revisit `PageHeader` → `DashboardHero` rename fallout in any docs referencing the old name~~ Won't implement — CV-side (2026-09-17 resolution)
 ~~45. CV: check `test-ateam-validation` script against the B1 form contract change~~ Won't implement — CV-side (2026-09-17 resolution)
-46. TC: `PolledRegion` doc comment — add the `"load, every 30s"` real-world example
+46. TC: `PolledRegion` doc comment — add the `"load, every 30s"` real-world example **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-07" row**
 47. TC: `FilterDropdown.Wire` vs CV's client-side filter toolbar — document when each applies
 ~~48. CV: status-report v5 after release + round-trip~~ Won't implement — CV-side (2026-09-17 resolution)
 49. TC: revisit the `TestDocsCountDrift` goldens count source — it raced sibling goldens twice this week; consider auto-counting

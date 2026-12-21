@@ -84,7 +84,7 @@
 ### Previous session's unfinished work (from prior status report)
 
 11. Write Popover BDD test — `display/bdd_test.go`
-12. Write `ExamplePopover` — godoc example
+12. Write `ExamplePopover` — godoc example **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 13. ~~Add Popover to CSP nonce integration test — `integration/csp_nonce_test.go`~~ **Won't implement — zero-JS v0.20.0.**
 14. ~~Add Popover to `examples/demo` — wire into demo binary~~ done — display demo.templ
 15. Add Popover to `integration/composition_test.go`
@@ -105,17 +105,17 @@
 
 25. ~~BDD tests for Dropdown, Tooltip, Modal, Drawer (all lack BDD specs)~~ done — v0.17.0
 26. Fuzz test for `PopoverPosition` validation
-27. Benchmark for Popover render
+27. Benchmark for Popover render **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 28. ~~Dark golden test variant for Popover~~ done — visualtest overlay goldens
-29. RTL test for Popover — verify logical properties mirror correctly
+29. RTL test for Popover — verify logical properties mirror correctly **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 30. ~~Coverage analysis: write targeted analysis rather than blindly chasing 80%~~ done — reassessed v0.17.0
 
 ### Documentation
 
 31. ~~ADR: why Popover uses `role="dialog"` not `role="tooltip"`~~ **Won't implement — superseded ADR-0017.**
-32. Recipe doc: Popover + filter form
+32. Recipe doc: Popover + filter form **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 33. ~~SKILL.md: add Popover to authoring playbook examples~~ done — skill/SKILL.md
-34. CONTRIBUTING.md: mention Popover
+34. CONTRIBUTING.md: mention Popover **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 35. ~~Update CHANGELOG with json/v2 guard addition~~ done — CHANGELOG v0.13.0
 
 ### v1.0 track (deferred)

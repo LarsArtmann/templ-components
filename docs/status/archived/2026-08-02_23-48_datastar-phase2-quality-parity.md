@@ -229,62 +229,62 @@ The working tree is clean and `nix run .#verify` passes end-to-end.
 
 ### Critical / Blocking
 
-1. **Add CHANGELOG `[Unreleased]` entries** for the entire datastar package (Phase 1 + Phase 2).
-2. **Recompile demo CSS** (`examples/demo/static/app.css`) so the datastar demo sections render correctly locally.
+1. **Add CHANGELOG `[Unreleased]` entries** for the entire datastar package (Phase 1 + Phase 2). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+2. **Recompile demo CSS** (`examples/demo/static/app.css`) so the datastar demo sections render correctly locally. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 3. **Push the 6 unpushed commits** to `origin/master`.
 
 ### High Priority — Quality & Polish
 
-4. **Add a drift test for lint scope** — `scripts/check-lint-scope.sh` or a Go test that asserts `flake.nix` lint commands include all packages with `.go` files.
-5. **Add visual regression snapshots** for datastar SDKScript + LiveRegion + Indicator in `visualtest/`.
+4. **Add a drift test for lint scope** — `scripts/check-lint-scope.sh` or a Go test that asserts `flake.nix` lint commands include all packages with `.go` files. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+5. **Add visual regression snapshots** for datastar SDKScript + LiveRegion + Indicator in `visualtest/`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 6. **Write `docs/adr/0031-datastar-phase2-quality-parity.md`** documenting the lint scope gap discovery and fix.
-7. **Add fuzz tests** for `DatastarVersionIsValid` and `LivePolitenessIsValid`.
+7. **Add fuzz tests** for `DatastarVersionIsValid` and `LivePolitenessIsValid`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 8. **Cut release v1.7.0** — the datastar package is a significant new feature addition.
-9. **Add `[Unreleased]` entries to CHANGELOG** for all the sub-features (SDKScript, LiveRegion, Indicator, action helpers, demo, lint scope fix).
+9. **Add `[Unreleased]` entries to CHANGELOG** for all the sub-features (SDKScript, LiveRegion, Indicator, action helpers, demo, lint scope fix). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 10. **Update `docs/FEATURES.md`** to list datastar components individually (currently only counted in totals).
 
 ### Medium Priority — Developer Experience
 
-11. **Add a `datastar.LiveRegion` variant that accepts `templ.Component` children** (currently only `{ children... }` — no typed slot).
+11. **Add a `datastar.LiveRegion` variant that accepts `templ.Component` children** (currently only `{ children... }` — no typed slot). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 12. **Document the SSE lifecycle pattern** (connection management, context cancellation) in `docs/recipes/datastar-integration.md`.
 13. **Add a `datastar.Signals` helper component** that renders `data-signals` JSON from a Go struct — common pattern, currently each consumer hand-rolls `templ.JSONString`.
-14. **Add a dark-mode visual test** for the datastar Indicator spinner.
-15. **Add an RTL test** for the datastar components (currently no `@container` or RTL-specific logic, but the demo button uses `gap` which should mirror).
-16. **Create `docs/recipes/datastar-sse-dashboard.md`** — a complete server-side SSE handler example with signal patching.
+14. **Add a dark-mode visual test** for the datastar Indicator spinner. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+15. **Add an RTL test** for the datastar components (currently no `@container` or RTL-specific logic, but the demo button uses `gap` which should mirror). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+16. **Create `docs/recipes/datastar-sse-dashboard.md`** — a complete server-side SSE handler example with signal patching. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 17. **Consider a `datastar.MergeSignals` helper** that wraps the SSE response format — currently consumers need to know the `datastar-merge-fragments` event format.
-18. **Add a `datastar.SDKScriptProps.Defer` option** — currently always `type="module"` (deferred by default), but some consumers may want synchronous loading.
+18. **Add a `datastar.SDKScriptProps.Defer` option** — currently always `type="module"` (deferred by default), but some consumers may want synchronous loading. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 19. **Add `datastar.SDKScriptProps.Integrity` field** — for SRI hash when self-hosting (Datastar doesn't publish SRI, but consumers can compute their own).
 20. **Add `datastar.SDKScriptProps.Preconnect` bool** — render `<link rel="preconnect">` for the CDN origin (the `datastarCDNOrigin` helper exists but isn't wired).
 
 ### Low Priority — Nice to Have
 
 21. **Add `datastar.ViewTransitions` parity** with `htmx.ViewTransitions` — Datastar has built-in View Transitions support via signals.
-22. **Add container-query awareness** to LiveRegion (like `Grid.ContainerResponsive`).
+22. **Add container-query awareness** to LiveRegion (like `Grid.ContainerResponsive`). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 23. **Add a `datastar.Form` variant** that uses `data-on:submit` instead of `hx-post` — for consumers who want pure-Datastar forms.
-24. **Add a `datastar.CountBadge` variant** driven by a signal.
+24. **Add a `datastar.CountBadge` variant** driven by a signal. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 25. **Create a Datastar + HTMX coexistence guide** — how to use both on the same page without attribute conflicts.
-26. **Add golden tests for the demo page** — assert the datastar demo section renders without errors.
+26. **Add golden tests for the demo page** — assert the datastar demo section renders without errors. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 27. **Add a contract test for action expression safety** — fuzz with URLs containing backticks, newlines, and other expression-breaking characters.
 28. **Consider adding `datastar.OnClick`, `datastar.OnInput` helpers** — currently action expressions are raw strings; typed helpers for common events would reduce errors.
 29. **Add `datastar.Bind` helper** — renders `data-bind` attribute for signal-to-element binding.
-30. **Add `datastar.Computed` helper** — renders a computed signal expression.
-31. **Document the Datastar + go-error-family integration** — SSE error responses using the errorpage package's JSON mode.
+30. **Add `datastar.Computed` helper** — renders a computed signal expression. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+31. **Document the Datastar + go-error-family integration** — SSE error responses using the errorpage package's JSON mode. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 32. **Add a `datastar.SyncedForm` component** — form that syncs field values to signals in real-time.
 33. **Add a `datastar.Search` component** — debounced search input that triggers a Datastar GET on input.
 34. **Add a `datastar.InfiniteScroll` component** — Datastar-native infinite scroll using `data-on:scroll` + signal-based cursor.
 35. **Add a `datastar.ConfirmDialog` component** — native `<dialog>` + Datastar signals for confirmation flows.
 36. **Create `docs/recipes/datastar-realtime-table.md`** — SSE-patched table rows.
-37. **Create `docs/recipes/datastar-collaborative-editing.md`** — multi-user field syncing via signals.
-38. **Add a benchmark comparing LiveRegion render vs PolledRegion render** — quantify the SSE vs polling overhead at render time.
-39. **Add `datastar.SDKScriptProps.Async` option** — for consumers who want `type="module" async`.
+37. **Create `docs/recipes/datastar-collaborative-editing.md`** — multi-user field syncing via signals. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+38. **Add a benchmark comparing LiveRegion render vs PolledRegion render** — quantify the SSE vs polling overhead at render time. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
+39. **Add `datastar.SDKScriptProps.Async` option** — for consumers who want `type="module" async`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 40. **Add a test that the demo SSE endpoint actually streams** — integration test using httptest.
-41. **Add `datastar.IndicatorProps.Size` field** — typed size enum for the fallback spinner (currently hardcoded h-4 w-4).
+41. **Add `datastar.IndicatorProps.Size` field** — typed size enum for the fallback spinner (currently hardcoded h-4 w-4). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 42. **Add `datastar.LiveRegionProps.RetryOnError` bool** — auto-reconnect on SSE connection failure.
-43. **Add `datastar.LiveRegionProps.OnError` templ.Component** — error state slot.
+43. **Add `datastar.LiveRegionProps.OnError` templ.Component** — error state slot. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 44. **Document CSP considerations for Datastar** — the runtime is an ES module, which requires `script-src 'self' 'nonce-...'` (not `'unsafe-inline'`).
 45. **Add `datastar.LoadMore` component** — Datastar-native load-more using `data-on:click` + signal cursor (deferred per Pareto plan, but would complete the HTMX feature parity).
 46. **Add a `datastar.ThemeToggle` variant** — signal-driven theme toggle (currently uses localStorage + JS, could use Datastar signals).
-47. **Add `datastar.Tooltip` variant** — signal-driven tooltip (currently pure CSS).
+47. **Add `datastar.Tooltip` variant** — signal-driven tooltip (currently pure CSS). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-27" row**
 48. **Create `docs/adr/0032-datastar-sse-lifecycle-pattern.md`** — document the recommended SSE handler pattern (context cancellation, client disconnect).
 49. **Add a `datastar.Debounce` helper** — render `data-on:input-debounce` or similar for debounced signal updates.
 50. **Add a test that verifies `datastar.Get`/`Post`/etc. produce valid Datastar expressions** by cross-referencing the Datastar runtime docs.

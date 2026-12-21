@@ -92,48 +92,48 @@
 
 ### Critical (blocks public launch)
 
-| # | Task                                                                | Est.   |
-| - | ------------------------------------------------------------------- | ------ |
-| 1 | Push all commits to remote                                          | 1 min  |
-| 2 | Verify CI workflow passes on GitHub Actions                         | 5 min  |
-| 3 | Verify website workflow passes on GitHub Actions                    | 5 min  |
-| 4 | Pin `templ@v0.3.1020` in both CI workflows (replace `@latest`)      | 3 min  |
-| 5 | Whitelist Namecheap API IP and run `terraform apply` for DNS        | 10 min |
-| 6 | Verify DNS propagation (`dig templcomponents.lars.software`)        | 5 min  |
-| 7 | Verify Firebase SSL cert transitions to `CERT_ACTIVE`               | 5 min  |
-| 8 | Verify `https://templcomponents.lars.software` loads with valid SSL | 2 min  |
+| #                                                                                                               | Task                                                                | Est.   |
+| --------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- | ------ |
+| 1 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Push all commits to remote                                          | 1 min  |
+| 2 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Verify CI workflow passes on GitHub Actions                         | 5 min  |
+| 3 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Verify website workflow passes on GitHub Actions                    | 5 min  |
+| 4 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Pin `templ@v0.3.1020` in both CI workflows (replace `@latest`)      | 3 min  |
+| 5 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Whitelist Namecheap API IP and run `terraform apply` for DNS        | 10 min |
+| 6 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Verify DNS propagation (`dig templcomponents.lars.software`)        | 5 min  |
+| 7 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Verify Firebase SSL cert transitions to `CERT_ACTIVE`               | 5 min  |
+| 8                                                                                                               | Verify `https://templcomponents.lars.software` loads with valid SSL | 2 min  |
 
 ### High value (improves first impression)
 
-| #  | Task                                                                        | Est.   |
-| -- | --------------------------------------------------------------------------- | ------ |
-| 9  | Add loading state to demo (skeleton or spinner while Tailwind CDN compiles) | 15 min |
-| 10 | Add "Open in GitHub" links on each demo section                             | 10 min |
-| 11 | Verify OG images render correctly (fetch and visually inspect `home.png`)   | 5 min  |
-| 12 | Add demo link to Starlight docs sidebar                                     | 5 min  |
-| 13 | Add `og:image` to individual doc pages (not just home)                      | 10 min |
-| 14 | Submit sitemap to Google Search Console                                     | 5 min  |
-| 15 | Add structured data (SoftwareLibrary schema) to demo page                   | 10 min |
-| 16 | Write a "Getting Started" blog post / announcement for the docs             | 30 min |
+| #                                                                                                                | Task                                                                        | Est.   |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------ |
+| 9 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row**  | Add loading state to demo (skeleton or spinner while Tailwind CDN compiles) | 15 min |
+| 10 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add "Open in GitHub" links on each demo section                             | 10 min |
+| 11                                                                                                               | Verify OG images render correctly (fetch and visually inspect `home.png`)   | 5 min  |
+| 12                                                                                                               | Add demo link to Starlight docs sidebar                                     | 5 min  |
+| 13 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add `og:image` to individual doc pages (not just home)                      | 10 min |
+| 14 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Submit sitemap to Google Search Console                                     | 5 min  |
+| 15                                                                                                               | Add structured data (SoftwareLibrary schema) to demo page                   | 10 min |
+| 16                                                                                                               | Write a "Getting Started" blog post / announcement for the docs             | 30 min |
 
 ### Medium value (polish and completeness)
 
-| #  | Task                                                                        | Est.    |
-| -- | --------------------------------------------------------------------------- | ------- |
-| 17 | Rename `forms_demo.templ` → `forms_standalone.templ` for clarity            | 5 min   |
-| 18 | Add per-component documentation pages (start with top 10 most used)         | 2 hours |
-| 19 | Add "Copy to clipboard" on all code blocks in docs                          | 15 min  |
-| 20 | Add search functionality to demo page (filter components by name)           | 30 min  |
-| 21 | Add dark mode toggle to demo page (currently relies on system preference)   | 10 min  |
-| 22 | Add responsive testing notes to docs (which components are mobile-friendly) | 20 min  |
-| 23 | Add browser support matrix to docs                                          | 15 min  |
-| 24 | Write migration guide from templUI                                          | 30 min  |
-| 25 | Add code sandbox / play button on examples                                  | 1 hour  |
-| 26 | Add "Edit this page on GitHub" links to docs                                | 10 min  |
-| 27 | Add last-updated dates to doc pages                                         | 10 min  |
-| 28 | Add reading time estimates to doc pages                                     | 5 min   |
-| 29 | Add prev/next navigation at bottom of doc pages                             | 10 min  |
-| 30 | Add table of contents to long doc pages                                     | 15 min  |
+| #                                                                                                                | Task                                                                        | Est.    |
+| ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------- |
+| 17 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Rename `forms_demo.templ` → `forms_standalone.templ` for clarity            | 5 min   |
+| 18 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add per-component documentation pages (start with top 10 most used)         | 2 hours |
+| 19 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add "Copy to clipboard" on all code blocks in docs                          | 15 min  |
+| 20 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add search functionality to demo page (filter components by name)           | 30 min  |
+| 21 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add dark mode toggle to demo page (currently relies on system preference)   | 10 min  |
+| 22 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add responsive testing notes to docs (which components are mobile-friendly) | 20 min  |
+| 23 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add browser support matrix to docs                                          | 15 min  |
+| 24 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Write migration guide from templUI                                          | 30 min  |
+| 25 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add code sandbox / play button on examples                                  | 1 hour  |
+| 26 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add "Edit this page on GitHub" links to docs                                | 10 min  |
+| 27                                                                                                               | Add last-updated dates to doc pages                                         | 10 min  |
+| 28                                                                                                               | Add reading time estimates to doc pages                                     | 5 min   |
+| 29 **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-13" row** | Add prev/next navigation at bottom of doc pages                             | 10 min  |
+| 30                                                                                                               | Add table of contents to long doc pages                                     | 15 min  |
 
 ### Quality and robustness
 

@@ -69,7 +69,7 @@
 ### Immediate (this session's unfinished work)
 
 1. **Write Popover BDD test** — `display/bdd_test.go`, user-visible behavior spec
-2. **Write `ExamplePopover`** — godoc example compiles + renders
+2. **Write `ExamplePopover`** — godoc example compiles + renders **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 3. ~~**Add Popover to CSP nonce integration test** — `integration/csp_nonce_test.go`~~ **Won't implement — popover zero-JS v0.20.0.**
 4. ~~**Add Popover to `examples/demo`** — wire into demo binary~~ done — display demo.templ
 5. ~~**Write Popover snapshot composition test** — broader than golden~~ done — visualtest overlay goldens
@@ -88,22 +88,22 @@
 12. ~~**Reassess the 80% coverage target** (TODO #12) — the 72-76% numbers are in generated templ error branches, not real logic. Write a targeted analysis rather than blindly adding tests.~~ done — reassessed v0.17.0 retro
 13. ~~**Add dark golden test variants for Popover** — `popover_dark.golden`~~ done — visualtest overlay goldens
 14. **Fuzz test for `PopoverPosition` validation** — match the `FuzzInputType`/`FuzzButtonHTMLType` pattern
-15. **Benchmark for Popover render** — match the benchmark suite pattern in other packages
+15. **Benchmark for Popover render** — match the benchmark suite pattern in other packages **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Medium value — polish & DX
 
-16. **Popover `Trigger` slot** — currently `TriggerText string`; a `templ.Component` trigger slot would allow icon-only triggers
+16. **Popover `Trigger` slot** — currently `TriggerText string`; a `templ.Component` trigger slot would allow icon-only triggers **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 17. ~~**Popover `Open` prop** — server-controlled open state (like Modal's `Open` field) for HTMX-driven popovers~~ **Won't implement — superseded ADR-0017 native popover.**
 18. **Popover `DismissButton`** — explicit close button inside the panel
-19. **Popover arrow/pointer** — visual arrow pointing to trigger (like Tooltip has)
-20. **Recipe doc: Popover + filter form** — `docs/recipes/popover-filter-panel.md`
+19. **Popover arrow/pointer** — visual arrow pointing to trigger (like Tooltip has) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
+20. **Recipe doc: Popover + filter form** — `docs/recipes/popover-filter-panel.md` **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### Documentation
 
 21. ~~**SKILL.md: add Popover to the authoring playbook examples**~~ done — skill/SKILL.md
 22. ~~**SKILL.md: update component count in the process section**~~ done — TestDocsCountDrift
 23. ~~**Add Popover to `docs/adr/` — decision: why Popover uses `role="dialog"` not `role="tooltip"`**~~ **Won't implement — superseded ADR-0017.**
-24. **CONTRIBUTING.md: mention Popover in the component list**
+24. **CONTRIBUTING.md: mention Popover in the component list** **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-07-06" row**
 
 ### v1.0 track (deferred, from TODO_LIST)
 

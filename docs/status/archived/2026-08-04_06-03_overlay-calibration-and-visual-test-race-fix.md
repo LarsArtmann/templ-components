@@ -234,7 +234,7 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 ### Critical (do first)
 
 1. ~~**Commit the 2 uncommitted files** (`CHANGELOG.md`, `docs/visual-testing.md`)~~ done — committed by daemon.
-2. **Human-verify `dropdown/open_dark.png` golden** (#80) — still blocked (→ TODO_LIST #80).
+2. **Human-verify `dropdown/open_dark.png` golden** (#80) — still blocked (→ TODO_LIST #80). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 3. ~~**Update `AGENTS.md`** with `waitAnimationSettled` knowledge~~ done — AGENTS.md visual testing section.
 4. ~~**Add a unit test for `waitAnimationSettled`**~~ done — `TestWaitAnimationSettled` (v1.8.0, #99).
 5. ~~**Wire `go test ./...` into pre-commit**~~ → TODO_LIST #93 (blocked on `larsartmann/buildflow`).
@@ -250,7 +250,7 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 ### Medium value
 
 11. ~~**Modernize `b.N` → `b.Loop()`**~~ done.
-12. **Add `waitAnimationSettled` as an opt-out `Options` field** ← open (nice-to-have).
+12. **Add `waitAnimationSettled` as an opt-out `Options` field** ← open (nice-to-have). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 13. ~~**Document the calibration methodology in a reproducible script**~~ → ROADMAP (`nix run .#calibrate` idea).
 14. ~~**Expand visual test coverage**~~ done — 66 goldens (v1.8.0).
 15. ~~**Fix the `overlayOpen` comment to mention the race fix**~~ done — comments updated.
@@ -263,35 +263,35 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 19. **#28 — `awesome-templ` PR submission** → TODO_LIST #28 (blocked).
 20. **#29 — `templ.guide` listing submission** → TODO_LIST #29 (blocked).
 21. **#93 — BuildFlow daemon honest commit messages** → TODO_LIST #93 (blocked).
-22. **#33 — `Validate() error` methods** → TODO_LIST #33 (deferred).
+22. **#33 — `Validate() error` methods** → TODO_LIST #33 (deferred). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 23. **#34 — Move test helpers to `internal/testutil/`** → TODO_LIST #34 (deferred).
-24. **#35 — Flip defaults** → TODO_LIST #35 (v2.0).
-25. **#38 — Remove aliases** → TODO_LIST #38 (v2.0).
+24. **#35 — Flip defaults** → TODO_LIST #35 (v2.0). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+25. **#38 — Remove aliases** → TODO_LIST #38 (v2.0). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 26. **#39 — Compound component pattern** → TODO_LIST #39 (v2.0).
 27. **Audit all visual goldens for staleness** ← open (periodic maintenance).
-28. **Add a `visualtest.AssertScreenshotStable` helper** → ROADMAP.
+28. **Add a `visualtest.AssertScreenshotStable` helper** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 29. **Investigate whether Popover API menus also need `waitAnimationSettled`** ← open (3× parallel passes; likely fine).
 30. **Document the `@starting-style` transition timing in CSS** ← open (nice-to-have).
-31. **Consider `chromedp.WaitReady` vs `chromedp.WaitVisible`** ← open.
+31. **Consider `chromedp.WaitReady` vs `chromedp.WaitVisible`** ← open. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 32. **Add transition-duration constants to `display/shared.go`** → ROADMAP.
 33. **Profile the visual test suite** ← open (nice-to-have).
-34. **Add a `nix run .#visual-diff` app** → ROADMAP.
+34. **Add a `nix run .#visual-diff` app** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 35. **Consider Playwright as an alternative to chromedp** **Won't implement** — chromedp works well; migration cost far exceeds benefit.
-36. **Add visual regression for RTL layouts** ← partially done (RTL goldens exist for some components); expanding → ROADMAP.
-37. **Add visual regression for responsive breakpoints** → ROADMAP.
+36. **Add visual regression for RTL layouts** ← partially done (RTL goldens exist for some components); expanding → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+37. **Add visual regression for responsive breakpoints** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 38. **Standardize `MaxMismatch` across all visual tests** ← open (audit).
-39. **Add a `visualtest.Benchmark` helper** → ROADMAP.
+39. **Add a `visualtest.Benchmark` helper** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 40. **Document the Chromium pinning strategy** ← open (nice-to-have).
 41. **Consider container queries for the visual test viewport** → ROADMAP.
-42. **Add a `tc visual` CLI subcommand** → ROADMAP.
-43. **Investigate flaky `unhandled node event` log messages** ← open (harmless noise).
+42. **Add a `tc visual` CLI subcommand** → ROADMAP. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+43. **Investigate flaky `unhandled node event` log messages** ← open (harmless noise). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 44. **Add golden file size regression detection** → ROADMAP.
 45. **Consider `pointer-events: none` audit** ← open.
-46. **Add a CSP nonce audit for visual test pages** ← open.
-47. **Document `captureTimeout`/`settleDelay` constants** ← open.
+46. **Add a CSP nonce audit for visual test pages** ← open. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+47. **Document `captureTimeout`/`settleDelay` constants** ← open. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 48. **Consider parallel test isolation** ← open.
-49. **Add a `visualtest.SkipIfSlow` helper** **Won't implement** — low value.
-50. **Write an ADR for the `waitAnimationSettled` approach** ← open (nice-to-have).
+49. **Add a `visualtest.SkipIfSlow` helper** **Won't implement** — low value. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+50. **Write an ADR for the `waitAnimationSettled` approach** ← open (nice-to-have). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ---
 

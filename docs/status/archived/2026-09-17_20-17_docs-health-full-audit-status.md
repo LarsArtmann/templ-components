@@ -94,17 +94,17 @@ verified).
 10. #240: migrate the ~48 remaining raw `chromedp.Poll` sites (kanban ~12, wire_forms_pack ~10, wire ×2, datastar ×2, loading_button, polled_region), then ban raw Poll.
 11. #246: errorpage verification bundle (ExampleErrorPage, orchestration alert + 6/6 matrix, mobile/RTL goldens, Detail/Alert goldens, go-back e2e, FromError StatusCode parity) — full plan exists (`2026-09-17_18-20`).
 12. #247: ADR-0041 test lenses (BDD specs, a11y assertions, optimistic godoc example).
-13. #249: kanban concurrency tests (success-then-fail no-op, double-failure revert, interval-leak).
+13. #249: kanban concurrency tests (success-then-fail no-op, double-failure revert, interval-leak). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 14. #244/#245: SidebarNav pixel goldens + browser-proof of the permanently-dark opt-out + migration note + snippet dedupe.
 15. #250: `TestPrerenderMatchesLiveServer` minute-boundary flake — deterministic or retry-tolerant.
-16. #255: Toggle visual goldens (flagged 09-14, still missing — I re-verified the gap during the count reconciliation).
+16. #255: Toggle visual goldens (flagged 09-14, still missing — I re-verified the gap during the count reconciliation). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 17. #256: delete or consolidate orphaned `examples/demo/forms_demo.templ` (re-confirmed: no Go references).
 18. #268: server-side-validation recipe → `forms.ValidationError` (the item I forgot to route; now tracked).
 19. #253: `_sources` sync guard script + pre-commit wiring (two manual re-syncs this week prove the need).
 20. #254: derive `goldenStats` from `build.CountStats` — retires the website's last hand-typed counts (same doctrine as D3).
 21. #243: CI lint module-set drift guard + continue-past-failure aggregate (today's golines red rode in on the sequential-masking design).
-22. #242: website module CI lint lane (last unlinted Go module).
-23. #257: `ci-repro.sh` explicit verdict line (the verdict was tail-consumed twice this week).
+22. #242: website module CI lint lane (last unlinted Go module). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+23. #257: `ci-repro.sh` explicit verdict line (the verdict was tail-consumed twice this week). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 24. #258–#263: kanban single-transport screenshots, JS syntax gate, transport-wiring interplay docs + recipe pending-register, javascript-guide worked example, flaky-board helper, hash-based CSS freshness.
 25. #264–#267: demo security re-audit post-#236, sitemap lastmod check, `-count=1` guard convention, `visual-update` flake app.
 26. #194–#197: route-golden dark/mobile/RTL matrix + keyboard-only traversal (unchanged, capture-session-shaped).
@@ -113,11 +113,11 @@ verified).
 29. #216: vnu ignore re-triage on the next nixpkgs html5validator bump (event-gated).
 30. ⫱ #233–#239: the seven remaining owner gates (flake.lock nudge, recipes-guard shape, npm pin policy, errorpage demo routes, sidebar chrome default, kanban retry policy, pending-timeout hatch) + #190/#211.
 31. #80/#150/#162/#267: run `scripts/vision-review-goldens.sh` with an API key; human-confirm SUSPECTs (flagged set now includes kanban action/tone + the new pending-state captures when tracked).
-32. ⫱ #28/#29: awesome-templ + templ.guide submissions (still queued, still ~15 min).
+32. ⫱ #28/#29: awesome-templ + templ.guide submissions (still queued, still ~15 min). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **Docs-health process debt**
 
-33. #212-adjacent: item-level annotation depth for the pre-09-13 banner-treated files (12-46 residue), if (a) wins.
+33. #212-adjacent: item-level annotation depth for the pre-09-13 banner-treated files (12-46 residue), if (a) wins. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 34. Add a closure cross-check to the harvest procedure (e-6): re-grep source §f open items against the rebuilt TODO_LIST.
 35. Consider recording banner-vs-item depth per annotated file in a one-line ledger (e-5).
 36. Next audit should start from `TestDocsCountDrift` + the archived completeness gate, not from `find` (D3/D1 lessons codified).
@@ -137,7 +137,7 @@ verified).
 47. The 17:40 HTML dashboard is now doubly superseded (18-09 pointer + ROADMAP section) — candidate for a one-line header pointer inside the HTML itself.
 48. `docs/planning/2026-09-17_18-20_ERRORPAGE-VISUAL-PARITY-PARETO-PLAN.md` is fresh and unexecuted — its §f25 HARVEST step can be skipped: this pass already routed its M01/M02/M03/M06–M10 heads into #236/#246.
 49. When #236 lands: re-check errorpage demo section axe-cleanliness (source report f38) + the #264 security re-audit in the same edit.
-50. Standing: keep `[Unreleased]` warm per commit — this pass added one Fixed entry; the next feature commit owes the next one.
+50. Standing: keep `[Unreleased]` warm per commit — this pass added one Fixed entry; the next feature commit owes the next one. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF
 
