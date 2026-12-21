@@ -15,6 +15,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   pins equal: `scripts/check-lint-config.sh` blocks a commit on a drift,
   and `TestGolangciLintWorkflowPinsLockstep` fails the test lane.
 
+### Fixed
+
+- **The twenty bundle rows of the 2026-12-16 archive batch carry their text
+  again.** The merge that archived the 2026-09 and early 2026-10 status
+  reports left rows 538 to 558 of `TODO_LIST.md` as empty table cells, so
+  26 archived reports pointed at rows that named nothing. The text is
+  restored from the pre-squash version of that pull request, under the IDs
+  the merged reports cite.
+
 ## [1.30.0] — 2026-12-19
 
 ### Added
