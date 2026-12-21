@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-21 by the cadence ritual (routing pass, nothing re-verified).
+> Every unstruck table row and numbered item of this report carries a routed arrow to TODO_LIST.md
+> row 655 ("Harvested 2026-12-21", the "2026-12-01 05-13 Status 2026-12-01 05:13 — daemon commit ce967782 bundled legal pages W" row); items the report struck itself keep their
+> verdict, and nothing else was re-verified. Triage that row once, then strike it.
+
 # Status 2026-12-01 05:13 — daemon commit `ce967782` bundled legal pages WITH pre-v1.28.0 residue onto `origin/wip/legal-pages`; skills.sh snapshots 392/417 valid; review not started
 
 **Scope line.** This report covers this session's second half: the downloader's final report and the git state

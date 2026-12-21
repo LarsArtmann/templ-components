@@ -1,3 +1,8 @@
+> **Live remainder:** archived 2026-12-21 by the cadence ritual (routing pass, nothing re-verified).
+> Every unstruck table row and numbered item of this report carries a routed arrow to TODO_LIST.md
+> row 654 ("Harvested 2026-12-21", the "2026-12-01 04-51 Status 2026-12-01 04:51 — git commit + push unblocked on master; main " row); items the report struck itself keep their
+> verdict, and nothing else was re-verified. Triage that row once, then strike it.
+
 # Status 2026-12-01 04:51 — git commit + push unblocked on master; main checkout carries 95 unreviewed entries; skills.sh review still not started
 
 **Scope line.** This report covers THIS session only: the request "make sure git commit and push works".
