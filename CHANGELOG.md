@@ -24,7 +24,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `docs/status/archived/`, leaving 14 live reports. Nothing was verified or
   closed by claim; `docs-gates` now reports freshness, audit-all, routing
   and cadence green.
-
+- **The 2026-12-21 session status report is published with its next tasks
+  harvested.** Seven new TODO rows (683 to 688) and one ROADMAP decision row
+  carry what the report left open, each still-open item of the report points
+  at its row, and the items finished in the same session are struck there with
+  their evidence. The lessons of the backlog purge live in
+  `docs/agent-context-history.md`.
 
 ### Fixed
 
