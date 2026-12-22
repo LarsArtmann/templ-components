@@ -313,7 +313,7 @@ dependency then impact.
 | A-129 | Final counts/CHANGELOG polish + fleet report                                                  | 8   | S32    |
 | A-130 | Plan post-mortem status doc + link from this file                                             | 8   | S32    |
 | A-131 | Reread ADR-0039 + draft `/v2` migration checklist (F058 decision evidence ⫱)                  | 12  | S33    |
-| A-132 | Rewrite module paths in all 7 go.mod`s + go.work to`/v2`                                      | 12  | S33    |
+| A-132 | Rewrite module paths in all 7 `go.mod` files and `go.work` to `/v2`                           | 12  | S33    |
 | A-133 | Rewrite imports + sibling requires; replace targets unchanged (local paths)                   | 12  | S33    |
 | A-134 | Update guard literals: check-module-sync.sh, check-module-layers.sh, release tag-set          | 12  | S33    |
 | A-135 | website + visualtest migrate in the same commit; build+test all modules                       | 12  | S33    |

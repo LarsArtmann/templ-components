@@ -210,14 +210,14 @@ _(25 items — nothing else in this session's blast radius justifies queue space
 
 ## 7. Questions for the owner (cannot be figured out from the repo)
 
-~~1. **Ratify the breaking `ContainerProps.Pad →`NoPad`rename?** It's compile-safe,~~ done — kept —`NoPad`is the shipped API; CHANGELOG carries the breaking rename
-   migration-documented, and green — but it breaks every consumer literal using`Pad`(go-cqrs-lite docserver included) and rides whatever release cuts next. Keep as-is,
-   or revert to a doc-only fix until you explicitly gate a breaking release?
+~~1. **Ratify the breaking `ContainerProps.Pad` to `NoPad` rename?** It's compile-safe,~~ done — kept: `NoPad` is the shipped API; CHANGELOG carries the breaking rename
+migration-documented, and green — but it breaks every consumer literal using `Pad` (go-cqrs-lite docserver included) and rides whatever release cuts next. Keep as-is,
+or revert to a doc-only fix until you explicitly gate a breaking release?
 ~~2. **Commit now or after the sibling session lands?** ~24 files of this session's work sit~~ done — overtaken — daemon-committed and pushed by later sessions
-   uncommitted next to a sibling session's half-broken demo state; the daemon can mix
-   them into one hallucinated-message commit. Do you want a deliberate commit of my
-   scope now, or wait for the other session to finish first?
-3. **Apply the same inversion to`TextareaProps.AutoGrow`** (godoc says default-true, literal **→ routed to TODO_LIST Harvested 2026-12-16, the "Consumer deep-dive learnings residue" row (#546) (TextareaProps.AutoGrow)**
+uncommitted next to a sibling session's half-broken demo state; the daemon can mix
+them into one hallucinated-message commit. Do you want a deliberate commit of my
+scope now, or wait for the other session to finish first?
+3. **Apply the same inversion to `TextareaProps.AutoGrow`** (godoc says default-true, literal **→ routed to TODO_LIST Harvested 2026-12-16, the "Consumer deep-dive learnings residue" row (#546) (TextareaProps.AutoGrow)**
 gets false — same class, confirmed live), **or** keep AutoGrow opt-in and just fix its
 godoc? Same ratification as #1, but textareas in forms make the blast radius wider.
 

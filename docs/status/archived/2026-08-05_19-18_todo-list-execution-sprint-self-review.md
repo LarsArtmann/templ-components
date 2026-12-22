@@ -69,7 +69,7 @@ or the hook needs a way to auto-discover scripts.
 
 This is the biggest gap. I wrote test code that references golden files that
 don't exist. The visual test harness auto-creates missing goldens and then
-`t.Errorf`s ("no golden yet"), so **the first CI visual run will fail**.
+`t.Errorf` calls ("no golden yet"), so **the first CI visual run will fail**.
 The correct workflow is: run `nix run .#visual` locally to seed the PNGs,
 inspect them, commit them. I could not do this (no Chromium in this session).
 
@@ -162,14 +162,14 @@ uncompilable code.
 
 ### High impact
 
-| #      | Task                                                                                                      | Why                                                                           |
-| ------ | --------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| ~~5~~  | ~~Review the 5 daemon commits for correctness~~ closed — released in v1.7.0.                              | Pre-existing changes were commingled with mine                                |
-| ~~6~~  | ~~Inspect the `forms/`, `layout/`, `internal/cdn/` changes I didn't author~~ closed — released in v1.7.0. | Unknown quality — were they ready to commit?                                  |
-| ~~7~~  | ~~Document `check-templ-sync.sh` in AGENTS.md~~ done.                                                     | Process improvement needs to be discoverable                                  |
-| ~~8~~  | ~~Verify CI YAML is valid (`yamllint` or `actionlint`)~~ done — CI runs green.                            | I hand-edited the workflow                                                    |
-| ~~9~~  | ~~Test `check-templ-sync.sh` with the `charts/echarts` and `datastar` packages~~ done — both pass.        | I added them to the package list but they may have different templ structures |
-| ~~10~~ | ~~Run `go test ./... -race` (CI uses `-race`, I didn't)~~ done — CI green.                                | Potential race conditions in new code                                         |
+| #      | Task                                                                                                                                                       | Why                                                                           |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| ~~5~~  | ~~Review the 5 daemon commits for correctness~~ closed — released in v1.7.0. (struck as recorded, not re-verified 2026-12-22)                              | Pre-existing changes were commingled with mine                                |
+| ~~6~~  | ~~Inspect the `forms/`, `layout/`, `internal/cdn/` changes I didn't author~~ closed — released in v1.7.0. (struck as recorded, not re-verified 2026-12-22) | Unknown quality — were they ready to commit?                                  |
+| ~~7~~  | ~~Document `check-templ-sync.sh` in AGENTS.md~~ done.                                                                                                      | Process improvement needs to be discoverable                                  |
+| ~~8~~  | ~~Verify CI YAML is valid (`yamllint` or `actionlint`)~~ done — CI runs green.                                                                             | I hand-edited the workflow                                                    |
+| ~~9~~  | ~~Test `check-templ-sync.sh` with the `charts/echarts` and `datastar` packages~~ done — both pass.                                                         | I added them to the package list but they may have different templ structures |
+| ~~10~~ | ~~Run `go test ./... -race` (CI uses `-race`, I didn't)~~ done — CI green.                                                                                 | Potential race conditions in new code                                         |
 
 ### Testing improvements
 
@@ -177,7 +177,7 @@ uncompilable code.
 | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------ |
 | 11                                                                                                               | Add fuzz test for `BuildSmoothPath` (Catmull-Rom spline) → ROADMAP chart ecosystem                                                                                                   | Complex math, untested with adversarial input          |
 | 12                                                                                                               | Add fuzz test for `BuildAreaPath` → ROADMAP chart ecosystem                                                                                                                          | Same class of math                                     |
-| ~~13~~                                                                                                           | ~~Add fuzz test for `SanitizeInnerRadius` edge cases (Inf, -Inf)~~ partial — NaN + boundary covered; Inf edge cases open.                                                            | I only tested NaN and boundary values                  |
+| ~~13~~                                                                                                           | ~~Add fuzz test for `SanitizeInnerRadius` edge cases (Inf, -Inf)~~ partial — NaN + boundary covered; Inf edge cases open. (struck as recorded, not re-verified 2026-12-22)           | I only tested NaN and boundary values                  |
 | 14                                                                                                               | Add unit tests for `computeChartRenderData()` → ROADMAP chart ecosystem                                                                                                              | New function with 12 params — needs direct tests       |
 | 15                                                                                                               | Add `FuzzSanitizeChartPadding` → ROADMAP chart ecosystem                                                                                                                             | Only table-driven tested; fuzzing may find edge cases  |
 | 16                                                                                                               | Add golden tests for chart shared sub-templates in isolation → ROADMAP                                                                                                               | Currently only tested via LineChart/AreaChart          |

@@ -18,7 +18,7 @@ Seven modules and eight sub-module tags make that migration mechanical but wide:
 
 ## Mechanics when option 1 fires (the checklist this ADR exists to pre-write)
 
-1. One release-cutting PR: `module …/v2` in all 7 `go.mod`s; sibling `require` bumps to `/v2` paths; `replace` targets unchanged (local paths).
+1. One release-cutting PR: `module …/v2` in all 7 `go.mod` files; sibling `require` bumps to `/v2` paths; `replace` targets unchanged (local paths).
 2. Tag set becomes `v2.0.0` + `utils/v2.0.0`, … — `scripts/release.sh` `SUBMODULE_PATHS` tag prefix logic already emits `<sub>/vX.Y.Z` and needs no change; `scripts/check-release-tags.sh` takes the version from the root tag.
 3. `check-module-sync.sh` compares sibling versions, not paths — verify its path table covers the `/v2` suffix (it matches by module path string; update the literals).
 4. Consumers run `go get github.com/larsartmann/templ-components/v2` and fix imports (gofmt -r or `go mod edit -replace` during transition). The migration guide pattern is standard; write `docs/migration/v1-to-v2-module-path.md` when it fires.

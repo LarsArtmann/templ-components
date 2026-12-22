@@ -272,7 +272,7 @@ multiple variants), but I asserted verification without doing the check.
 47. ~~**Add `@container` support to remaining components** — ROADMAP~~ **Won't implement — evaluated rejected ADR-0018.**
 48. **Datastar expand/collapse pattern** — ROADMAP **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 49. ~~**CSP nonce propagation audit for HTMX partials** — verify nonces survive OOB swaps~~ done — csp nonce integration test
-50. **Consumer integration test** — a minimal external project that `go get`s the library and renders a component, caught in CI **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
+50. **Consumer integration test** — a minimal external project that runs `go get` on the library and renders a component, caught in CI **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 
 ---
 

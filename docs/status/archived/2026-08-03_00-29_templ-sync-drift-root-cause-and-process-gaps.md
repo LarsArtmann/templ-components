@@ -162,15 +162,15 @@ integrity story. Roughly Pareto-ordered.
 3. ~~Add a CI step running `check-templ-sync.sh`~~ done.
 4. ~~Decide breadcrumbs v1-vs-v2 **permanently** and record an ADR~~ done — migrated to v2 (`c11d2e4`); no ADR needed (the migration IS the decision).
 5. ~~If decision = v2: migrate `breadcrumbs.templ` source + regenerate~~ done — `c11d2e4`.
-6. ~~If decision = v1: add code comment + ADR~~ N/A — chose v2.
-7. ~~Fix BuildFlow daemon to run `go test ./...` before committing~~ → TODO_LIST #93 (blocked).
-8. ~~Increase BuildFlow daemon commit budget~~ → TODO_LIST #93 (blocked).
-9. ~~Make the daemon derive commit messages from `git diff --stat`~~ → TODO_LIST #93 (blocked).
+6. ~~If decision = v1: add code comment + ADR~~ N/A — chose v2. (struck as recorded, not re-verified 2026-12-22)
+7. ~~Fix BuildFlow daemon to run `go test ./...` before committing~~ → TODO_LIST #93 (blocked). (struck as recorded, not re-verified 2026-12-22)
+8. ~~Increase BuildFlow daemon commit budget~~ → TODO_LIST #93 (blocked). (struck as recorded, not re-verified 2026-12-22)
+9. ~~Make the daemon derive commit messages from `git diff --stat`~~ → TODO_LIST #93 (blocked). (struck as recorded, not re-verified 2026-12-22)
 10. ~~Audit ALL `*_templ.go` for import-set drift beyond `encoding/json`~~ done — `TestTemplGeneratedInSync` passes.
-11. ~~Extend `TestTemplGeneratedInSync` to check reverse direction~~ open (nice-to-have; low priority).
+11. ~~Extend `TestTemplGeneratedInSync` to check reverse direction~~ open (nice-to-have; low priority). (struck as recorded, not re-verified 2026-12-22)
 12. ~~Extend sync test to cover `datastar`, `icons`, `examples` packages~~ done — `check-templ-sync.sh` covers all packages.
-13. ~~Add `TestTemplVersionMatches` asserting the `// templ: version:` comment~~ open (nice-to-have).
-14. ~~Add a pre-push hook running the full verify~~ → ROADMAP.
+13. ~~Add `TestTemplVersionMatches` asserting the `// templ: version:` comment~~ open (nice-to-have). (struck as recorded, not re-verified 2026-12-22)
+14. ~~Add a pre-push hook running the full verify~~ → ROADMAP. (struck as recorded, not re-verified 2026-12-22)
 15. Document the "daemon may re-drift" failure mode in AGENTS.md T-section
 16. Create `docs/runbooks/recurring-templ-drift.md` so the next session resolves it in 2 minutes, not 20
 17. Run `nix run .#verify` in CI as the single source of truth (generate+build+test+lint) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**

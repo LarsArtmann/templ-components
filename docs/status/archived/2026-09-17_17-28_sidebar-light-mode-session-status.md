@@ -130,9 +130,9 @@
 
 ## g) QUESTIONS I CANNOT ANSWER MYSELF
 
-1. ~~**Release vehicle for the default flip.**~~ answered — shipped in the v1.x `[Unreleased]` Changed entry with the CHANGELOG opt-out (migration note tracked as TODO_LIST #245).
-2. ~~**The concurrent session.**~~ overtaken by events — the recipes/chart/kanban/errorpage sessions all landed green the same day (15:27 + 18:10 verification).
-3. ~~**Product call on chrome defaults.**~~ harvested → owner gate TODO_LIST #237.
+1. ~~**Release vehicle for the default flip.**~~ answered — shipped in the v1.x `[Unreleased]` Changed entry with the CHANGELOG opt-out (migration note tracked as TODO_LIST #245). (struck as recorded, not re-verified 2026-12-22)
+2. ~~**The concurrent session.**~~ overtaken by events — the recipes/chart/kanban/errorpage sessions all landed green the same day (15:27 + 18:10 verification). (struck as recorded, not re-verified 2026-12-22)
+3. ~~**Product call on chrome defaults.**~~ harvested → owner gate TODO_LIST #237. (struck as recorded, not re-verified 2026-12-22)
 
 ---
 

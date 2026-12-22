@@ -65,7 +65,7 @@ document.addEventListener("click", function (e) {
 ## Checklist
 
 - [ ] `display.Modal` shell rendered server-side, `Open: false`
-- [ ] Fragment swaps into an inner `id`ed div, never over the `<dialog>`
+- [ ] Fragment swaps into an inner div that carries the `id`, never over the `<dialog>`
 - [ ] Open via `tcOpenModal(id)` after `htmx:afterSwap`
 - [ ] Close via `tcCloseModal(id)` + delegated `data-tc-close-modal`
 - [ ] Server fragment endpoints return 200-OK error fragments (htmx 2 does not swap 4xx/5xx by default — see `docs/recipes/server-rendered-htmx-error-feedback.md`)

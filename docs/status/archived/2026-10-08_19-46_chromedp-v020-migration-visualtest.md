@@ -111,7 +111,7 @@ module to the new chromedp/cdproto APIs, verify at runtime.
 1. Diagnose run-#2's route-golden failures (kanban/recipes/users) once the parallel session's **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-08 19-46 Status Report — 2026-10-08 19:46 CEST — chromedp v0.20 migration & vis" row**
    demo churn settles; pipe full output to a file this time.
 2. If those routes are genuine parallel-session redesigns: re-baseline via **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-08 19-46 Status Report — 2026-10-08 19:46 CEST — chromedp v0.20 migration & vis" row**
-   `nix run .#visual -- -update -run TestRoutes…` after eyeballing the `.actual.png`s.
+   `nix run .#visual -- -update -run TestRoutes…` after eyeballing the `.actual.png` files.
 3. Re-run the full visual suite to green on a quiescent tree. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-08 19-46 Status Report — 2026-10-08 19:46 CEST — chromedp v0.20 migration & vis" row**
 4. Re-run `buildflow -s "go-mod-update [visualtest]"` → confirm the 6-run loop is broken. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-08 19-46 Status Report — 2026-10-08 19:46 CEST — chromedp v0.20 migration & vis" row**
 5. Full `buildflow --fix --build-mode=full` → exit 0. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-10-08 19-46 Status Report — 2026-10-08 19:46 CEST — chromedp v0.20 migration & vis" row**

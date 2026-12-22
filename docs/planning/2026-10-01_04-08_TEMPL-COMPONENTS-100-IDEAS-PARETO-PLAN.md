@@ -118,7 +118,7 @@ Sorted by Pareto tier, then effort. `Ideas` = which of the 100 this task covers.
   _Proof:_ `go doc` shows examples; `go test ./...` green.
 - **M03** — Per-module build gate + torn-snapshot tripwire in BuildFlow config (#2/#3).
   _Proof:_ replay the 4 incident SHAs against the new gate.
-- **M04** — Release-lock signal wired into `release.sh`; CI job that `go get`s the fresh tag (#9/#10).
+- **M04** — Release-lock signal wired into `release.sh`; CI job that runs `go get` on the fresh tag (#9/#10).
   _Proof:_ CI job fails on a bad tag; daemon skips while lock present.
 - **M05** — Determinism byte-compare test, golden-orphan detector, art-dupl flip to blocking (#5/#37/#38).
   _Proof:_ new tests red→green; CI lane blocks on clones. `⫱` owner ratifies the block flip.
@@ -174,7 +174,7 @@ Every micro-task is at most 12 minutes of focused work. `(#n)` maps to the idea 
 | M03.02 | Implement torn-snapshot tripwire                     | #3     |
 | M03.03 | Replay the 4 incident SHAs against the new gate      | #2, #3 |
 | M04.01 | Design post-tag consumer smoke module                | #9     |
-| M04.02 | Add CI job that `go get`s the new tag                | #9     |
+| M04.02 | Add CI job that runs `go get` on the new tag         | #9     |
 | M04.03 | Add release-lock signal file to `release.sh`         | #10    |
 | M04.04 | Verify the daemon respects the lock                  | #10    |
 | M05.01 | Determinism test: render twice, byte-compare         | #5     |

@@ -189,7 +189,7 @@ The one process wart: the auto-commit daemon raced me on every squash attempt; t
 35. Reconcile `docs/planning/TEMPLATE.md` with the plan-authoring checklist step 5.
 36. #290 residue: sweep `templates/presets/*.css` against current custom.css for the same drift class. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
 37. Add `-parallel 4` hint to the CI visual job (matches the local lesson; CI runners are less loaded but cheap insurance). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**
-38. Capture-tools integration test: run all three `-selftest`s in one CI step.
+38. Capture-tools integration test: run all three `-selftest` flags in one CI step.
 39. Skill: document the session-CSRF middleware as the reference recipe for consumers adding CSRF to wired forms.
 40. ADR-0009: add the 2026-09-23 selftest-wiring entry (22) to the entry-count claims if any doc cites "21 entries".
 41. Prune `website/site.out.css`-style tracked artifacts if any lost their consumer (guard currently pins the set; re-audit). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-21" row**

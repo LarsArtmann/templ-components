@@ -28,7 +28,7 @@ props never silently disagree.
 
 ### 2. Typed `Href`/`URL` type
 
-Raw-string `href`s are the last stringly-typed boundary: open-redirect risks,
+Raw-string `href` values are the last stringly-typed boundary: open-redirect risks,
 lost `target=_blank` discipline, inconsistent fragment handling. A
 `utils.Href` (validated constructor: internal path / anchored fragment /
 external-with-rel) consumed by Button, Badge, ExternalLink, NavLink,

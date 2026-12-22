@@ -201,7 +201,7 @@ the commit is now pushed to remote with no message.
 1. ~~**Fix ROADMAP.md: 110→112, 10 packages→11.** One line edit.~~ done — 2026-08-09.
 2. ~~**Fix README.md version badge: v1.2.0→v1.7.0.** One line edit.~~ done — updated to v1.8.0 (2026-08-09).
 3. ~~**Add `EndOfList` row to FEATURES.md navigation component table.~~ done — 2026-08-09.
-4. ~~**Extend `TestDocsCountDrift` to cover ROADMAP.md and README.md**~~ → TODO_LIST #112 (open).
+4. ~~**Extend `TestDocsCountDrift` to cover ROADMAP.md and README.md**~~ → TODO_LIST #112 (open). (struck as recorded, not re-verified 2026-12-22)
 
 ### High Priority — ANNOTATE properly
 
@@ -255,8 +255,8 @@ the commit is now pushed to remote with no message.
 ### Release / process
 
 33. ~~Consider cutting v1.7.1 patch.~~ superseded — v1.8.0 shipped.
-34. ~~Wire `go test ./...` into pre-commit path~~ → TODO_LIST #93 (blocked).
-35. ~~Fix BuildFlow daemon commit message quality (#93)~~ → TODO_LIST #93 (blocked).
+34. ~~Wire `go test ./...` into pre-commit path~~ → TODO_LIST #93 (blocked). (struck as recorded, not re-verified 2026-12-22)
+35. ~~Fix BuildFlow daemon commit message quality (#93)~~ → TODO_LIST #93 (blocked). (struck as recorded, not re-verified 2026-12-22)
 36. Add pre-push hook running full verify suite. ← → ROADMAP.
 37. Fix the `tailwind-build` starter template error (pre-existing BuildFlow failure). ← → TODO_LIST #93 (blocked).
 

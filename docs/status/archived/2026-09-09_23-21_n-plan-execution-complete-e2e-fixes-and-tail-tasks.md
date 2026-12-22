@@ -85,7 +85,7 @@ synthetics + all component goldens) · `cmd/tc` sources sync PASS · docs count 
     ~~output vs `newMux()` live responses on all 7 routes are byte-identical after~~
     ~~normalizing exactly two by-design differences (live stylesheet link; fresh EnsureID~~
     ~~tokens). Commit `bf8a276`.~~
-16. ~~**N17 — upstream-watch dry-run (#128).** Triggered via `gh workflow run -f~~ done at`69880f6`~~dry-run=true`; run 34391305391 completed **success** in 10s with real pin-extraction~~
+16. ~~**N17 — upstream-watch dry-run (#128).** Triggered via `gh workflow run -f dry-run=true`; run 34391305391 completed **success** in 10s with real pin-extraction~~ done at `69880f6` (struck as recorded, not re-verified 2026-12-22)
     ~~and proxy/jq parsing in the log.~~
 17. ~~**N18 — Docs mini-pack (#180).** innerHTML-no-scripts runtime fact appended to~~ done at `69880f6`
     ~~`docs/datastar-runtime-facts.md`; KanbanBoard FEATURES line now states touch-visible~~

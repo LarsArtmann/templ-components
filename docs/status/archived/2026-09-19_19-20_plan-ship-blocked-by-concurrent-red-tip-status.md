@@ -26,9 +26,9 @@
 ## b) PARTIALLY DONE
 
 1. **PUSH — verified twice, delivered zero times.** VERDICT: PASS existed at `1ced1afa`; by push-check the tip had moved (M03 race check fired). A second quiescence window ended on a RED tip (`52bc5c77`). `master` is **ahead 36** and the backlog grows while the other actor churns. Everything is committed; nothing is lost; the ship step is blocked externally.
-   ~~2. **"VERY DETAILED commit message" for the plan** — written and used, but swallowed: the daemon's `git add -A` swept my staged, dprint-formatted plan file into `b1a81d70 chore: auto-commit 11 changed file(s) (heuristic)` before my commit retry landed. The detailed message survives only in chat history; the artifact's git message is the daemon's heuristic line. Content verified intact (`git show b1a81d70:<file>` = 179 lines as formatted).~~ Won't implement — G2 declined history rewrite (plan §2)
-2. **Plan execution (M1–M8)** — 0% executed BY DESIGN (plan-first instruction). An untracked `docs/status/2026-09-19_18-46_pareto-plan-execution-status.md` from ANOTHER session suggests plan execution may be owned elsewhere — unresolved (see g1).
-   ~~4. **CI truth at the CURRENT tip** — unknown/red: `layout` still failing at 19:20; my last full PASS predates 4 daemon commits.~~ done — VERDICT: PASS witnessed at tip (00-16)
+2. ~~**"VERY DETAILED commit message" for the plan** — written and used, but swallowed: the daemon's `git add -A` swept my staged, dprint-formatted plan file into `b1a81d70 chore: auto-commit 11 changed file(s) (heuristic)` before my commit retry landed. The detailed message survives only in chat history; the artifact's git message is the daemon's heuristic line. Content verified intact (`git show b1a81d70:<file>` = 179 lines as formatted).~~ Won't implement — G2 declined history rewrite (plan §2)
+3. **Plan execution (M1–M8)** — 0% executed BY DESIGN (plan-first instruction). An untracked `docs/status/2026-09-19_18-46_pareto-plan-execution-status.md` from ANOTHER session suggests plan execution may be owned elsewhere — unresolved (see g1).
+4. ~~**CI truth at the CURRENT tip** — unknown/red: `layout` still failing at 19:20; my last full PASS predates 4 daemon commits.~~ done — VERDICT: PASS witnessed at tip (00-16)
 
 ## c) NOT STARTED
 

@@ -153,7 +153,7 @@ The only "fucked up" thing is the templ version mismatch causing unnecessary reg
 
 3. **Nonce propagation audit** — Add a grep-based test that asserts every `<script nonce=` has a corresponding `Nonce` parameter in its component props. Prevents silent CSP violations.
 
-4. ~~**Verify `go get` works** — Before tagging v0.3.0, create a minimal test project that `go get`s this library and compiles. The committed `*_templ.go` pattern should work, but it's never been verified end-to-end.~~ done — scripts/release.sh
+4. ~~**Verify `go get` works** — Before tagging v0.3.0, create a minimal test project that runs `go get` on this library and compiles. The committed `*_templ.go` pattern should work, but it's never been verified end-to-end.~~ done — scripts/release.sh
 
 ### Medium Impact
 

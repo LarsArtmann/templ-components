@@ -29,7 +29,7 @@ audited consumers solved this independently (evidence E7, verified at source
 ### The mechanism landscape is worse than "three ways" — the default-looking one is broken
 
 `go mod vendor` + `@source "vendor/…"` LOOKS like the canonical answer, but
-**Tailwind v4.3 never scans `.gitignore`d paths — not even paths listed
+**Tailwind v4.3 never scans paths ignored by `.gitignore` — not even paths listed
 explicitly via `@source`** (dnsblockd's investigation, quoted in their
 generator's header; Nix build sandboxes have no `.gitignore` at all, making
 scans environment-dependent). DiscordSync's `vendor/` is gitignored
