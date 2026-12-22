@@ -72,7 +72,7 @@ Why 51%: these are the only items where current behavior is _wrong_ (double erro
 | ~~C6~~                                                                            | ~~Upstream: `docs/recipes/print-pdf.md` harvested from CV~~ done — docs/recipes/print-pdf.md                         | ~~100%~~   | ~~TC~~   | ~~60m~~  | ~~36~~                           | ~~D4~~     |
 | ~~D1~~ **NOT-DO — work lives in the external consumer repo (CV), tracked there.** | ~~CV RTL/logical-property sweep~~                                                                                    | ~~100%~~   | ~~CV~~   | ~~30m~~  | ~~23~~                           | ~~—~~      |
 | ~~D2~~ **NOT-DO — work lives in the external consumer repo (CV), tracked there.** | ~~CV AGENTS.md adoption table + datastar dep decision + share.js `layout.Script`~~                                   | ~~100%~~   | ~~CV~~   | ~~30m~~  | ~~24, 25, 26~~                   | ~~D4~~     |
-| ~~D3~~                                                                            | ~~Resolve CV's two `PageHeader`s (rename `common.PageHeader` or converge)~~ done — CV DashboardHero rename           | ~~100%~~   | ~~CV~~   | ~~30m~~  | ~~27~~                           | ~~—~~      |
+| ~~D3~~                                                                            | ~~Resolve CV's two `PageHeader` components (rename `common.PageHeader` or converge)~~ done — CV DashboardHero rename | ~~100%~~   | ~~CV~~   | ~~30m~~  | ~~27~~                           | ~~—~~      |
 | ~~D4~~                                                                            | ~~Read CV AGENTS.md/README/TODO_LIST; reconcile findings~~ done — CV context reads                                   | ~~100%~~   | ~~CV~~   | ~~30m~~  | ~~45~~                           | ~~—~~      |
 | ~~D5~~                                                                            | ~~Fix templ-components AGENTS.md "v2.0" vs v1.14.0 drift~~ **Won't implement — superseded v2.0 actually shipped.**   | ~~100%~~   | ~~TC~~   | ~~30m~~  | ~~38~~                           | ~~—~~      |
 | ~~D6~~ **NOT-DO — work lives in the external consumer repo (CV), tracked there.** | ~~Full reads of the 5 skimmed file regions (~1,800 lines)~~                                                          | ~~100%~~   | ~~CV~~   | ~~45m~~  | ~~39, 40~~                       | ~~—~~      |
@@ -109,17 +109,17 @@ Why 51%: these are the only items where current behavior is _wrong_ (double erro
 
 ### A3 — Skeletons + motion-reduce (1%)
 
-| ID      | Task                                                                                      | Est              |
-| ------- | ----------------------------------------------------------------------------------------- | ---------------- |
-| ~~F13~~ | ~~`rg 'animate-pulse~~ done — A3                                                          | ~~animate-spin~~ |
-| ~~F14~~ | ~~`ScoresSkeleton` → `feedback.Skeleton`/`SkeletonGroup`~~ done — A3                      | ~~12m~~          |
-| ~~F15~~ | ~~`QuickStatsSkeleton` → Skeleton variants~~ done — A3                                    | ~~10m~~          |
-| ~~F16~~ | ~~`RecentAnalysesSkeleton` → Skeleton variants~~ done — A3                                | ~~10m~~          |
-| ~~F17~~ | ~~`CommonIssuesSkeleton` → `SkeletonCardGrid`~~ done — A3                                 | ~~10m~~          |
-| ~~F18~~ | ~~`listSkeleton` (ui_common) → `SkeletonGroup`~~ done — A3                                | ~~10m~~          |
-| ~~F19~~ | ~~ATS `LoadingState` → `feedback.Spinner` (LG)~~ done — A3                                | ~~10m~~          |
-| ~~F20~~ | ~~SSE dot + stray pulses → add `motion-reduce:animate-none` or component swap~~ done — A3 | ~~5m~~           |
-| ~~F21~~ | ~~Note any skeleton shape the library lacks → library-feedback note~~ done — A3           | ~~10m~~          |
+| ID      | Task                                                                                                                                                                                    | Est     |
+| ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| ~~F13~~ | ~~`rg` for `animate-pulse` and `animate-spin` (the rest of the task and its estimate was cut when a formatter split this row at a pipe inside its code; rebuilt 2026-12-22)~~ done — A3 | ~~—~~   |
+| ~~F14~~ | ~~`ScoresSkeleton` → `feedback.Skeleton`/`SkeletonGroup`~~ done — A3                                                                                                                    | ~~12m~~ |
+| ~~F15~~ | ~~`QuickStatsSkeleton` → Skeleton variants~~ done — A3                                                                                                                                  | ~~10m~~ |
+| ~~F16~~ | ~~`RecentAnalysesSkeleton` → Skeleton variants~~ done — A3                                                                                                                              | ~~10m~~ |
+| ~~F17~~ | ~~`CommonIssuesSkeleton` → `SkeletonCardGrid`~~ done — A3                                                                                                                               | ~~10m~~ |
+| ~~F18~~ | ~~`listSkeleton` (ui_common) → `SkeletonGroup`~~ done — A3                                                                                                                              | ~~10m~~ |
+| ~~F19~~ | ~~ATS `LoadingState` → `feedback.Spinner` (LG)~~ done — A3                                                                                                                              | ~~10m~~ |
+| ~~F20~~ | ~~SSE dot + stray pulses → add `motion-reduce:animate-none` or component swap~~ done — A3                                                                                               | ~~5m~~  |
+| ~~F21~~ | ~~Note any skeleton shape the library lacks → library-feedback note~~ done — A3                                                                                                         | ~~10m~~ |
 
 ### A4 — Empty states (4%)
 

@@ -36,7 +36,7 @@ behavior was the bug).
 `tcKbSubmit` physically moves the card's DOM node to the target column at the
 same index the server receives, hides the target column's empty placeholder
 (`data-tc-kanban-empty`), and syncs both columns' count badges
-(`data-tc-kanban-count`) and `aria-label`s from the DOM. This happens inside
+(`data-tc-kanban-count`) and `aria-label` values from the DOM. This happens inside
 the shared submit pipeline, so it composes with htmx and Datastar alike —
 the transports only take over for the exchange itself.
 

@@ -57,20 +57,20 @@ Any component, even without a `Wire` field — spread the attributes yourself:
 
 ### Zero values and validation
 
-| Field            | Zero value behavior                                                                                                                                                                                 |
-| ---------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `Transport`      | `""` → htmx (library default)                                                                                                                                                                       |
-| `Method`         | `""` → GET — in both dialects (`hx-get` / `@get`). Mutations MUST set `Method` explicitly (`MethodPost`); an omitted Method silently turns a write into a read                                      |
-| `Event`          | `""` → htmx: attribute omitted (element defaults: click/submit/change); Datastar: `click`                                                                                                           |
-| `URL`            | `""` → renders nothing (inert)                                                                                                                                                                      |
-| `ContentType`    | `""` → Datastar signals as JSON (runtime default); `ContentTypeForm` serializes the enclosing form's fields; htmx ignores it                                                                        |
-| `Selector`       | `""` → renders nothing (closest form); a selector renders `{selector: '…'}` under Datastar ContentTypeForm ONLY — it picks which form serializes; it does NOT target patches (corrected 2026-10-02) |
-| `Swap`           | `""` → renders nothing in either dialect (both default to inner); a `PatchMode` renders `hx-swap` under htmx; under Datastar it renders nothing — the mode is response-header driven                |
-| `Headers`        | `nil` → renders nothing; htmx renders `hx-headers` (key-sorted JSON); Datastar merges the same JSON into the ONE fetch options object (`headers:`)                                                  |
-| `Payload`        | `""` → renders nothing; htmx renders `hx-vals` (JSON object of params), Datastar renders the `payload:` option (raw body) — the two runtimes read the string DIFFERENTLY, author for your dialect   |
-| `SignalsFilter`  | `nil` → runtime default (everything except `(^                                                                                                                                                      |
-| `OpenWhenHidden` | `false` → renders nothing (runtime per-method default: false for `@get`, true for writes); OPT-IN ONLY — `true` renders `openWhenHidden: true` under Datastar; htmx ignores it                      |
-| unknowns         | `TransportIsValid`/`MethodIsValid`/`EventIsValid`/`ContentTypeIsValid`/`PatchModeIsValid` exist; rendering falls back to defaults                                                                   |
+| Field            | Zero value behavior                                                                                                                                                                                                 |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Transport`      | `""` → htmx (library default)                                                                                                                                                                                       |
+| `Method`         | `""` → GET — in both dialects (`hx-get` / `@get`). Mutations MUST set `Method` explicitly (`MethodPost`); an omitted Method silently turns a write into a read                                                      |
+| `Event`          | `""` → htmx: attribute omitted (element defaults: click/submit/change); Datastar: `click`                                                                                                                           |
+| `URL`            | `""` → renders nothing (inert)                                                                                                                                                                                      |
+| `ContentType`    | `""` → Datastar signals as JSON (runtime default); `ContentTypeForm` serializes the enclosing form's fields; htmx ignores it                                                                                        |
+| `Selector`       | `""` → renders nothing (closest form); a selector renders `{selector: '…'}` under Datastar ContentTypeForm ONLY — it picks which form serializes; it does NOT target patches (corrected 2026-10-02)                 |
+| `Swap`           | `""` → renders nothing in either dialect (both default to inner); a `PatchMode` renders `hx-swap` under htmx; under Datastar it renders nothing — the mode is response-header driven                                |
+| `Headers`        | `nil` → renders nothing; htmx renders `hx-headers` (key-sorted JSON); Datastar merges the same JSON into the ONE fetch options object (`headers:`)                                                                  |
+| `Payload`        | `""` → renders nothing; htmx renders `hx-vals` (JSON object of params), Datastar renders the `payload:` option (raw body) — the two runtimes read the string DIFFERENTLY, author for your dialect                   |
+| `SignalsFilter`  | `nil` → the runtime default: every signal except the ones whose path segment starts with an underscore (the rest of the cell was cut when a formatter split this row at a pipe inside its code; rebuilt 2026-12-22) |
+| `OpenWhenHidden` | `false` → renders nothing (runtime per-method default: false for `@get`, true for writes); OPT-IN ONLY — `true` renders `openWhenHidden: true` under Datastar; htmx ignores it                                      |
+| unknowns         | `TransportIsValid`/`MethodIsValid`/`EventIsValid`/`ContentTypeIsValid`/`PatchModeIsValid` exist; rendering falls back to defaults                                                                                   |
 
 ## Dialect mapping
 
@@ -585,7 +585,7 @@ Facts worth knowing:
   request resolves - and wears `tc-kanban-pending` (dim + reduced-motion-safe
   spinner ring) with `aria-busy="true"` until the server's re-render
   replaces the board. The target column's "No cards" placeholder hides and
-  both columns' count badges (`data-tc-kanban-count`) and `aria-label`s
+  both columns' count badges (`data-tc-kanban-count`) and `aria-label` values
   sync optimistically, so the board reads consistently during the flight.
   A failed move (4xx/5xx, network error) reverts: the card snaps back to
   its exact original position, counts/aria-labels are recomputed from the

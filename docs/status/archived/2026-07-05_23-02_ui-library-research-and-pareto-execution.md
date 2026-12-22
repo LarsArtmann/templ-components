@@ -121,7 +121,7 @@
 1. ✅ ~~**Wire motion constants into ALL transition-bearing components**~~ → **Partially done:** 3/22 components now use them. The remaining 19 are tracked in Partially-Done #1.
 2. ✅ ~~**Add RTL rendering tests**~~ → Done (`display/rtl_test.go`).
 3. ✅ ~~**Fix the govalid-generate BuildFlow hook**~~ → Resolved (govalid removed from hook).
-4. ✅ ~~**Semantic token layer planning**~~ → ADR 0008 written, deferred to v1.0.
+4. ✅ ~~**Semantic token layer planning**~~ → ADR 0008 written, deferred to v1.0. (struck as recorded, not re-verified 2026-12-22)
 5. ✅ ~~**SKILL.md Part 2 needs the new conventions**~~ → Done (RTL, motion, container-query rules added).
 6. ✅ ~~**Container query documentation**~~ → Done (`docs/recipes/container-queries.md`).
 7. ✅ ~~**Motion design system page**~~ → Done (`docs/motion-design.md`).
@@ -134,33 +134,33 @@
 
 > Updated with current status. ✅ = done since original report.
 
-| #      | Task                                                                                                                                  | Impact     | Effort     | Status                |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | --------------------- |
-| 1      | ~~Update SKILL.md Part 2 with RTL/motion/container-query conventions~~                                                                | HIGH       | LOW        | ✅ Done               |
-| 2      | ~~Add RTL rendering tests (Card, Drawer, Nav with `dir="rtl"`)~~                                                                      | HIGH       | LOW        | ✅ Done               |
-| ~~3~~  | ~~Wire motion constants into remaining 19 transition-bearing components~~ done — utils/motion compliance test.go                      | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~🟡 3/22 done~~      |
-| 4      | ~~Fix or document govalid-generate BuildFlow hook failure~~                                                                           | MEDIUM     | LOW        | ✅ Resolved           |
-| 5      | ~~Plan semantic token layer migration (opt-in `tc-*` tokens)~~                                                                        | HIGH       | HIGH       | ✅ ADR written (v1.0) |
-| 6      | ~~Add `docs/recipes/container-queries.md` recipe~~                                                                                    | MEDIUM     | LOW        | ✅ Done               |
-| 7      | ~~Add `docs/motion-design.md` reference page~~                                                                                        | MEDIUM     | LOW        | ✅ Done               |
-| ~~8~~  | ~~Add Popover component (compound pattern, most requested missing component)~~ done — display/popover.templ                           | ~~HIGH~~   | ~~HIGH~~   | ~~⬜ Not started~~    |
-| ~~9~~  | ~~Migrate Modal to native `<dialog>` element (with ADR)~~ done — docs/adr/0014-dialog-migration.md                                    | ~~MEDIUM~~ | ~~HIGH~~   | ~~⬜ Not started~~    |
-| ~~10~~ | ~~Add HoverCard component~~ done — display/hover card.templ                                                                           | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~    |
-| ~~11~~ | ~~Add Slider component (ARIA slider pattern)~~ done — forms/slider.templ                                                              | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~    |
-| ~~12~~ | ~~Add DataTable component (sorting, filtering, pagination)~~ done — display/table data.templ                                          | ~~HIGH~~   | ~~HIGH~~   | ~~⬜ Not started~~    |
-| 13     | ~~Systematic motion-reduce audit~~                                                                                                    | MEDIUM     | LOW        | ✅ Done (0 gaps)      |
-| ~~14~~ | ~~Add CSS `@starting-style` support to Modal/Drawer (zero-JS enter/exit)~~ done — display/shared.templ                                | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~    |
-| ~~15~~ | ~~Add Calendar component (full calendar grid)~~ done — forms/calendar.templ                                                           | ~~MEDIUM~~ | ~~HIGH~~   | ~~⬜ Not started~~    |
-| ~~16~~ | ~~Add Rating component (star rating with keyboard support)~~ done — forms/rating.templ                                                | ~~LOW~~    | ~~LOW~~    | ~~⬜ Not started~~    |
-| ~~17~~ | ~~Add TagsInput component~~ done — forms/tags input.templ                                                                             | ~~LOW~~    | ~~MEDIUM~~ | ~~⬜ Not started~~    |
-| ~~18~~ | ~~Add ContextMenu component (right-click menu)~~ done — display/context menu.templ                                                    | ~~LOW~~    | ~~MEDIUM~~ | ~~⬜ Not started~~    |
-| ~~19~~ | ~~Add Carousel component~~ done — display/carousel.templ                                                                              | ~~LOW~~    | ~~HIGH~~   | ~~⬜ Not started~~    |
-| ~~20~~ | ~~Create formal "blocks" (dashboard, login, settings page examples)~~ done — recipes/dashboard.templ                                  | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~    |
-| ~~21~~ | ~~Add compound component pattern for future overlays (Trigger/Content/Close)~~ done — docs/adr/0023-compound-overlay-component-api.md | ~~MEDIUM~~ | ~~HIGH~~   | ~~⬜ Not started~~    |
-| 22     | ~~Audit all icon paths for RTL mirroring needs~~                                                                                      | LOW        | LOW        | ✅ Done (audit doc)   |
-| 23     | ~~Add `prefers-color-scheme` automatic dark mode option~~                                                                             | LOW        | LOW        | ✅ Pre-existing       |
-| ~~24~~ | ~~Performance benchmark suite (render time per component)~~ done — utils/benchmark test.go                                            | ~~LOW~~    | ~~MEDIUM~~ | ~~🟡 3/14 packages~~  |
-| 25     | ~~Write ADR for semantic token layer migration decision~~                                                                             | MEDIUM     | LOW        | ✅ Done (ADR 0008)    |
+| #      | Task                                                                                                                                  | Impact     | Effort     | Status                                                                 |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------- | ---------- | ---------- | ---------------------------------------------------------------------- |
+| 1      | ~~Update SKILL.md Part 2 with RTL/motion/container-query conventions~~                                                                | HIGH       | LOW        | ✅ Done                                                                |
+| 2      | ~~Add RTL rendering tests (Card, Drawer, Nav with `dir="rtl"`)~~                                                                      | HIGH       | LOW        | ✅ Done                                                                |
+| ~~3~~  | ~~Wire motion constants into remaining 19 transition-bearing components~~ done — utils/motion compliance test.go                      | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~🟡 3/22 done~~                                                       |
+| 4      | ~~Fix or document govalid-generate BuildFlow hook failure~~                                                                           | MEDIUM     | LOW        | ✅ Resolved                                                            |
+| 5      | ~~Plan semantic token layer migration (opt-in `tc-*` tokens)~~                                                                        | HIGH       | HIGH       | ✅ ADR written (v1.0) (struck as recorded, not re-verified 2026-12-22) |
+| 6      | ~~Add `docs/recipes/container-queries.md` recipe~~                                                                                    | MEDIUM     | LOW        | ✅ Done                                                                |
+| 7      | ~~Add `docs/motion-design.md` reference page~~                                                                                        | MEDIUM     | LOW        | ✅ Done                                                                |
+| ~~8~~  | ~~Add Popover component (compound pattern, most requested missing component)~~ done — display/popover.templ                           | ~~HIGH~~   | ~~HIGH~~   | ~~⬜ Not started~~                                                     |
+| ~~9~~  | ~~Migrate Modal to native `<dialog>` element (with ADR)~~ done — docs/adr/0014-dialog-migration.md                                    | ~~MEDIUM~~ | ~~HIGH~~   | ~~⬜ Not started~~                                                     |
+| ~~10~~ | ~~Add HoverCard component~~ done — display/hover card.templ                                                                           | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~                                                     |
+| ~~11~~ | ~~Add Slider component (ARIA slider pattern)~~ done — forms/slider.templ                                                              | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~                                                     |
+| ~~12~~ | ~~Add DataTable component (sorting, filtering, pagination)~~ done — display/table data.templ                                          | ~~HIGH~~   | ~~HIGH~~   | ~~⬜ Not started~~                                                     |
+| 13     | ~~Systematic motion-reduce audit~~                                                                                                    | MEDIUM     | LOW        | ✅ Done (0 gaps)                                                       |
+| ~~14~~ | ~~Add CSS `@starting-style` support to Modal/Drawer (zero-JS enter/exit)~~ done — display/shared.templ                                | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~                                                     |
+| ~~15~~ | ~~Add Calendar component (full calendar grid)~~ done — forms/calendar.templ                                                           | ~~MEDIUM~~ | ~~HIGH~~   | ~~⬜ Not started~~                                                     |
+| ~~16~~ | ~~Add Rating component (star rating with keyboard support)~~ done — forms/rating.templ                                                | ~~LOW~~    | ~~LOW~~    | ~~⬜ Not started~~                                                     |
+| ~~17~~ | ~~Add TagsInput component~~ done — forms/tags input.templ                                                                             | ~~LOW~~    | ~~MEDIUM~~ | ~~⬜ Not started~~                                                     |
+| ~~18~~ | ~~Add ContextMenu component (right-click menu)~~ done — display/context menu.templ                                                    | ~~LOW~~    | ~~MEDIUM~~ | ~~⬜ Not started~~                                                     |
+| ~~19~~ | ~~Add Carousel component~~ done — display/carousel.templ                                                                              | ~~LOW~~    | ~~HIGH~~   | ~~⬜ Not started~~                                                     |
+| ~~20~~ | ~~Create formal "blocks" (dashboard, login, settings page examples)~~ done — recipes/dashboard.templ                                  | ~~MEDIUM~~ | ~~MEDIUM~~ | ~~⬜ Not started~~                                                     |
+| ~~21~~ | ~~Add compound component pattern for future overlays (Trigger/Content/Close)~~ done — docs/adr/0023-compound-overlay-component-api.md | ~~MEDIUM~~ | ~~HIGH~~   | ~~⬜ Not started~~                                                     |
+| 22     | ~~Audit all icon paths for RTL mirroring needs~~                                                                                      | LOW        | LOW        | ✅ Done (audit doc)                                                    |
+| 23     | ~~Add `prefers-color-scheme` automatic dark mode option~~                                                                             | LOW        | LOW        | ✅ Pre-existing (struck as recorded, not re-verified 2026-12-22)       |
+| ~~24~~ | ~~Performance benchmark suite (render time per component)~~ done — utils/benchmark test.go                                            | ~~LOW~~    | ~~MEDIUM~~ | ~~🟡 3/14 packages~~                                                   |
+| 25     | ~~Write ADR for semantic token layer migration decision~~                                                                             | MEDIUM     | LOW        | ✅ Done (ADR 0008)                                                     |
 
 **Scorecard:** 12 of 25 complete (48%), 2 partial, 11 not started.
 

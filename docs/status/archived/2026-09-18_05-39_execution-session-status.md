@@ -158,8 +158,8 @@ rigor). Ordered roughly by impact within tiers._
 8. M19b: Dashboard-recipe kanban section wired to that state (#189)
 9. M20: sorted-view demo board exercising the advisory-index contract (#224)
 10. M20b: 422-rejection e2e, both transports (#224) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
-11. `scripts/lint-changed.sh` fast lane (lint exactly the files about to be committed)
-~~12. `nix run .#visual-update <pattern>` flake app (#267) — kills the wrong-env capture trap~~ done — flake.nix visual-update app; CHANGELOG v1.18.1
+11. `scripts/lint-changed.sh` fast lane (lint exactly the files about to be committed) **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+12. ~~`nix run .#visual-update <pattern>` flake app (#267) — kills the wrong-env capture trap~~ done — flake.nix visual-update app; CHANGELOG v1.18.1
 13. Visualtest harness warning when capturing outside the flake font env
 ~~14. #264: explicit HTTP-contract tests for the new `/errors/*` demo routes (kanban-pattern)~~ done — TestErrorRoutesServeStatusAndBody exists
 15. #258: `?transport=` single-view screenshots of the kanban section on Cloud Run

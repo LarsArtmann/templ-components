@@ -76,7 +76,7 @@ submitted (drop OR keyboard button, both transports):
 - the card moves in the DOM and wears `tc-kanban-pending` (dim + spinner
   ring in the card's top-right corner, `aria-busy="true"`),
 - the target column's "No cards" placeholder hides,
-- both columns' count badges and `aria-label`s update immediately.
+- both columns' count badges and `aria-label` values update immediately.
 
 On success the server's re-render lands and pending state is forgotten. On
 failure (4xx/5xx, network error) the card **snaps back to its exact original

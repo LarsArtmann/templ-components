@@ -75,13 +75,13 @@ visualtest → 49/49 PNGs pass (headless Chromium)
 
 ## E. WHAT WE SHOULD IMPROVE
 
-1. ~~**Always run `nix flake check` as part of the verify cycle.**~~ lesson absorbed.
+1. ~~**Always run `nix flake check` as part of the verify cycle.**~~ lesson absorbed. (struck as recorded, not re-verified 2026-12-22)
 
-2. ~~**The verify cycle should be: `nix run .#verify && nix flake check`.**~~ lesson absorbed.
+2. ~~**The verify cycle should be: `nix run .#verify && nix flake check`.**~~ lesson absorbed. (struck as recorded, not re-verified 2026-12-22)
 
-3. ~~**gopls stale diagnostics should be restarted immediately**~~ lesson absorbed.
+3. ~~**gopls stale diagnostics should be restarted immediately**~~ lesson absorbed. (struck as recorded, not re-verified 2026-12-22)
 
-4. ~~**Doc-count maintenance is a known brittle pattern**~~ → TODO_LIST #112 (extend drift guard to README + ROADMAP).
+4. ~~**Doc-count maintenance is a known brittle pattern**~~ → TODO_LIST #112 (extend drift guard to README + ROADMAP). (struck as recorded, not re-verified 2026-12-22)
 
 5. ~~**Dark-mode visual test coverage should be mandatory**~~ done — dark-mode variants shipped for all newer components (v1.8.0).
 
@@ -101,7 +101,7 @@ visualtest → 49/49 PNGs pass (headless Chromium)
 4. ~~Fix CHANGELOG typo: "Catull-Rom" → "Catmull-Rom"~~ done.
 5. ~~Add dark-mode visual variants for the 6 new tests~~ done — v1.8.0.
 6. ~~Run `nix fmt` as part of every verify cycle~~ done.
-7. ~~Extend `TestDocsCountDrift` to check visual golden count~~ → TODO_LIST #112.
+7. ~~Extend `TestDocsCountDrift` to check visual golden count~~ → TODO_LIST #112. (struck as recorded, not re-verified 2026-12-22)
 
 ### Visual Test Coverage Gaps
 
@@ -112,7 +112,7 @@ visualtest → 49/49 PNGs pass (headless Chromium)
 12. ~~Add visual test for BarChart~~ done — v1.8.0.
 13. ~~Add visual test for ExternalLink~~ done — v1.8.0.
 14. ~~Add visual tests for LineChart, PieChart, AreaChart~~ done — v1.8.0.
-15. ~~Add visual test for ECharts adapter~~ open — needs browser-based JS execution; → ROADMAP.
+15. ~~Add visual test for ECharts adapter~~ open — needs browser-based JS execution; → ROADMAP. (struck as recorded, not re-verified 2026-12-22)
 16. ~~Add visual test for DataTable~~ done — v1.8.0.
 17. Add visual test for ContextMenu open state ← open.
 18. Add visual test for Badge variants ← open.
@@ -121,9 +121,9 @@ visualtest → 49/49 PNGs pass (headless Chromium)
 
 ### Quality Hardening
 
-21. ~~Add negative test for `TestNoOrderedTailwindSubstringsInTests`~~ open (nice-to-have).
-22. ~~Add browser test for popover edge-flipping~~ open.
-23. ~~Review Tooltip test `templ.ComponentFunc` pattern~~ open.
+21. ~~Add negative test for `TestNoOrderedTailwindSubstringsInTests`~~ open (nice-to-have). (struck as recorded, not re-verified 2026-12-22)
+22. ~~Add browser test for popover edge-flipping~~ open. (struck as recorded, not re-verified 2026-12-22)
+23. ~~Review Tooltip test `templ.ComponentFunc` pattern~~ open. (struck as recorded, not re-verified 2026-12-22)
 24. ~~Verify chart components pass `TestMotionReduceCompliance`~~ done — drift-guard passes.
 25. ~~Verify chart components pass container-query compliance~~ done — drift-guard passes.
 26. ~~Add benchmarks for chart geometry helpers~~ done — #109.
@@ -146,12 +146,12 @@ visualtest → 49/49 PNGs pass (headless Chromium)
 
 ### Infrastructure
 
-40. ~~Fix BuildFlow blank commit messages~~ → TODO_LIST #93 (blocked).
+40. ~~Fix BuildFlow blank commit messages~~ → TODO_LIST #93 (blocked). (struck as recorded, not re-verified 2026-12-22)
 41. ~~Consider pinning `nixpkgs-chromium`~~ done — pinned via separate flake input.
 42. ~~Add `nix fmt` to pre-commit hook~~ done — treefmt runs via `nix flake check`.
 43. ~~Verify `.github/workflows/ci.yaml` runs `nix flake check`~~ done.
 44. ~~Review `visualtest/go.mod` dependencies~~ done.
-45. ~~Consider adding visual test count to CI output~~ open (nice-to-have).
+45. ~~Consider adding visual test count to CI output~~ open (nice-to-have). (struck as recorded, not re-verified 2026-12-22)
 
 ### Release Preparation
 

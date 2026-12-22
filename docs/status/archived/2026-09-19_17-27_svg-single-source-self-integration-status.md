@@ -72,11 +72,11 @@ Nothing shipped is broken. Self-inflicted friction, in order of embarrassment:
 1. Harvest section c.1–c.7 into `TODO_LIST.md` (docs-health HARVEST rules). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 2. Verify TagsInput is rendered by `integration/csp_nonce_test.go`; add if missing.
 3. Add `scripts/check-svg-paths.sh`-style shell guard to `.githooks/pre-commit` (mirror the tc-sources guard, <100ms).
-   ~~4. Run `nix run .#visual` once on this tip; witness PNG greens for calendar/tags_input/dismiss.~~ done — full suite green 189s (00-16)
+4. ~~Run `nix run .#visual` once on this tip; witness PNG greens for calendar/tags_input/dismiss.~~ done — full suite green 189s (00-16)
    ~~5. `git fetch` + confirm no daemon race landed on master after my last verification (M03); run `scripts/ci-repro.sh --lint --website` before any push.~~ done — fetched (22-45 f9); ci-repro PASS witnessed (00-16)
    ~~6. Fix `check-tc-sources-sync.sh --fix` to exit 0 after a successful fix.~~ done — exits 0 after successful fix (script :27,:183)
-4. Record the raw-`<table>` decision (heatmap/contextTable) in ADR-0009's accepted-clones list or a short note.
-5. Codify the byte-identical-refactor pattern in AGENTS.md Process + `skill/SKILL.md`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
+5. Record the raw-`<table>` decision (heatmap/contextTable) in ADR-0009's accepted-clones list or a short note.
+6. Codify the byte-identical-refactor pattern in AGENTS.md Process + `skill/SKILL.md`. **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-09-14" row**
 
 **P2 — design decisions needed (blockers for their items):**
 9. Carousel/Kanban arrow unification: filled 20×20 vs stroked 24×24 (needs pixel-change sign-off; if yes: regen display goldens + PNGs in one commit).

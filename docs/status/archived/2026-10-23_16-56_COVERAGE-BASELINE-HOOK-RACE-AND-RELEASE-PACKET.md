@@ -113,7 +113,7 @@ Blunt list. Every item is fixed or contained; none is silently open except #1.
 
 1. **I shipped a mathematically wrong ceiling.** The first version computed
    `raw_covered − generated_total`, i.e. `19864 − 24743 = −4879`, and printed
-   `raw ceiling … -2526/27096 = -9.3 %`. It was `--record`ed into
+   `raw ceiling … -2526/27096 = -9.3 %`. It was recorded with `--record` into
    `scripts/coverage-baseline.txt` and committed by the daemon before I read the
    output closely. Correct formula is `raw_covered − hand_covered + hand_total`
    (`19942/27096 = 73.6 %` on that toolchain). Fixed and re-recorded; the bad

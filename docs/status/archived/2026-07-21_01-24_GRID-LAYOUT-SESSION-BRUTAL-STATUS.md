@@ -262,7 +262,7 @@ I cannot pick because it depends on your theming philosophy (CSS vars vs. utilit
 **Recommended next 3 actions:**
 
 1. ~~Update `CHANGELOG.md [Unreleased]` (blocks next release).~~ **DONE.**
-2. ~~Smoke-test the demo binary (`nix run .#build && ./result/bin/demo`).~~ Deferred (no HTTP smoke harness; TODO_LIST #13).
+2. ~~Smoke-test the demo binary (`nix run .#build && ./result/bin/demo`).~~ Deferred (no HTTP smoke harness; TODO_LIST #13). (struck as recorded, not re-verified 2026-12-22)
 3. ~~Write `utils.TestRTLLogicalProperties` scanner (skipped from plan, protects RTL correctness).~~ **DONE** — written in the polish-pass session (#6).
 
 ---

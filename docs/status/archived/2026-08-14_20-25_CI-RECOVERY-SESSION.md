@@ -21,7 +21,7 @@
 4. ~~**Fixed `tc` CLI starter**: `cmd/tc/_sources/starter/app.css` imported~~ done at `6dbb2b25`
    ~~`templ-components-theme.css` that was never copied — every starter CSS compile failed~~
    ~~(BuildFlow tailwind-build: 36/36 failures). File added; tailwind-build now passes.~~
-5. ~~**Workflow lint repairs** (`1e91979`): ci.yaml SC2044 find-loop → `find -print0 |~~ done at`1e91979`~~while read`; SC2046 unquoted substitution → xargs; visual-job output no longer swallowed~~
+5. ~~**Workflow lint repairs** (`1e91979`): ci.yaml SC2044 find-loop → `find -print0` piped to `while read`; SC2046 unquoted substitution → xargs; visual-job output no longer swallowed~~ done at `1e91979` (struck as recorded, not re-verified 2026-12-22)
    ~~by `set -e` before `echo` (failures are now visible — this immediately paid off, see d).~~
    ~~**CI Lint job: GREEN for the first time since Aug 11.**~~
 6. ~~**Three drift-guard failures fixed** (`a0269ce`): SectionHeading `text-left/right` →~~ done at `a0269ce`

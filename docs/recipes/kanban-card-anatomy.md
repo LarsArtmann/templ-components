@@ -56,7 +56,7 @@ custom semantics (e.g. `BadgePurple` for "P1").
 ## 2. Tag overflow: render 2, then "+N"
 
 Five tags never fit on a card. The convention (same as `CountBadge`'s "N+"
-overflow): render at most two `Badge`s, then a muted "+N" remainder. Render
+overflow): render at most two `Badge` components, then a muted "+N" remainder. Render
 the remainder **once, at position 2**, instead of breaking out of the loop —
 templ has no `break` inside loops:
 

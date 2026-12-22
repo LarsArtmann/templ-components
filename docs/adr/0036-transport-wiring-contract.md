@@ -118,7 +118,7 @@ ADR-0033, whose rationale survives this analysis untouched:
 
 What _is_ true, and is now documented instead of hinted at: **light-DOM custom
 elements defined by consumers compose perfectly with everything this library
-ships.** A `customElements.define`d element that renders its children in the
+ships.** An element registered with `customElements.define` that renders its children in the
 light DOM receives the consumer's Tailwind classes, and htmx swaps and
 Datastar patches inside it work unchanged — the axes are orthogonal.
 `docs/transport-wiring.md` carries the complete recipe. The library ships no

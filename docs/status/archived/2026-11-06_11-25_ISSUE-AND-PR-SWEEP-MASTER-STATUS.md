@@ -112,7 +112,7 @@ green").
 
 1. Read the ADR appendix for the tool that is failing _before_ redesigning code.
 2. Make "regenerate submodules from their own directory" a script the hook enforces
-   (or make the guard detect root-generated `FileName`s).
+   (or make the guard detect root-generated `FileName` paths).
 3. One logical fix per commit, always — even on a bugfix PR.
 4. Check `git status` immediately before AND after any long tool run (daemon races).
 5. Prefer `.go` files for id/string builders; `.templ` is scanned as CSS text.

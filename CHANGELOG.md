@@ -43,6 +43,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   26 archived reports pointed at rows that named nothing. The text is
   restored from the pre-squash version of that pull request, under the IDs
   the merged reports cite.
+- **The annotate gate reports no finding, and no ratchet pin was used.**
+  Its 255 findings are each repaired at the source: 149 struck items carry a
+  verdict that keeps the author's note ("struck as recorded", never
+  re-verified), 26 table rows that a formatter had split at a pipe inside a
+  code span are rebuilt, among them TODO row 552, the `SignalsFilter` row of
+  `docs/transport-wiring.md` and the kanban move button row of
+  `docs/visual-testing.md` (a cell that was lost is named as lost), 69
+  spacing sites are reworded, two commit shas that no longer resolve and
+  four path claims are corrected, and the 18 rows the uniformity check
+  flagged on an escaped pipe carry no pipe instead of an exemption. Two
+  kanban items whose author had left the strike open are open again and
+  routed to row 676.
 
 ### Removed
 
@@ -2155,7 +2167,7 @@ derivation. Drift in any of them is red, not silent.
   monorepos; compiled whole-library CSS is rejected. Deciding evidence: of
   the three hand-rolled consumer mechanisms, the default-looking one
   (DiscordSync's vendor-dir `@source`) is inert under Tailwind v4.3 — v4.3
-  never scans `.gitignore`d paths, and their `vendor/` is gitignored — so
+  never scans paths ignored by `.gitignore`, and their `vendor/` is gitignored — so
   their library utilities ride a stale compiled artifact. Implementation is
   T2 (TODO_LIST #399).
 - **`layout.MetaRefresh` — zero-JS reload/redirect.** `<meta
@@ -3172,7 +3184,7 @@ derivation. Drift in any of them is red, not silent.
   `/recipes/*` demo routes now exercise their recipes end to end. The
   dashboard demo supplies the sidebar (`SidebarNav` with brand, sections,
   and user footer) and sticky search header that `Dashboard`'s AppShell
-  scaffold expects, fills the stat grid with four toned `StatCard`s, and
+  scaffold expects, fills the stat grid with four toned `StatCard` components, and
   completes the 2×2 content grid (line chart, bar chart, table-in-card,
   activity feed). The settings demo replaces its one-sentence cards with
   three submittable form sections (inputs, select, textarea, toggles) that
@@ -3364,7 +3376,7 @@ derivation. Drift in any of them is red, not silent.
   and the last could overflow the right edge. Boundary labels now anchor
   inward (start on the first tick, end on the last), middle labels are
   unchanged.
-- **Adjacent `Toggle`s no longer merge onto one line.** The toggle's root
+- **Adjacent `Toggle` components no longer merge onto one line.** The toggle's root
   `<label>` was `inline-flex` while `Checkbox` is block-level, so stacked
   toggles in a `space-y` form flowed together inline. The root is now
   `flex w-fit` (same rendered geometry in isolation, own line in a stack) —
@@ -3883,7 +3895,7 @@ derivation. Drift in any of them is red, not silent.
   naming). `display.RelativeTimeProps` gains an optional `Now` field so
   relative timestamps are testable against a pinned clock.
 - **Post-release consumer compile smoke** (`scripts/check-tag-compiles.sh` +
-  the `Release smoke` CI workflow): a throwaway module `go get`s the pushed
+  the `Release smoke` CI workflow): a throwaway module runs `go get` on the pushed
   tag from the module proxy and builds every import path (root + all 6
   sub-modules), on every `v*` tag push and via manual dispatch — the
   "tag missing `*_templ.go`" catastrophe is now caught by CI before
@@ -4488,7 +4500,7 @@ derivation. Drift in any of them is red, not silent.
 ### Added
 
 - **`wire.Handler` — the both-transports endpoint middleware.** The header-branching recipe (branch on `Datastar-Request`, set `Datastar-Selector`/`Datastar-Mode`, pass everyone else through) is now a library function: wrap your fragment handler and it serves htmx, Datastar, and plain-browser callers. `PatchTarget{Selector, Mode}` names the region (typed `PatchMode` enum: inner/outer/prepend/append/before/after/replace, all seven verified against the pinned v1.0.2 bundle; empty Selector degrades to Datastar's id-matched patching), `IsDatastar`/`IsHTMX` expose the predicates for custom branching. The demo endpoint delegates to it, and a browser-level E2E proves the whole contract end-to-end.
-- **Browser-level wire E2E + visual goldens (visualtest module).** Two chromedp tests drive real Chromium against a page composed from the production pieces — `layout.Base` (self-hosted htmx), `datastar.SDKScript` (pinned bundle served locally, readiness gated on the runtime's `datastar-ready` event), and wired `display.Button`s — clicking both buttons and asserting the fragment lands in `#wire-htmx-out` / `#wire-datastar-out` through `wire.Handler`. A `wire/dual_transport_{light,dark}` screenshot pair pins the section visually (91 visual goldens now).
+- **Browser-level wire E2E + visual goldens (visualtest module).** Two chromedp tests drive real Chromium against a page composed from the production pieces — `layout.Base` (self-hosted htmx), `datastar.SDKScript` (pinned bundle served locally, readiness gated on the runtime's `datastar-ready` event), and wired `display.Button` components — clicking both buttons and asserting the fragment lands in `#wire-htmx-out` / `#wire-datastar-out` through `wire.Handler`. A `wire/dual_transport_{light,dark}` screenshot pair pins the section visually (91 visual goldens now).
 - **Wired-Button golden snapshots + contract invariants.** Six golden snapshots pin the wired Button render (htmx full/post, datastar, custom event, empty-URL inert, link+wire), and the wire invariant pack pins the cross-dialect guarantees: empty URL → nil for every enum combination, the URL appears in BOTH dialects for every Method/Event/Target combo, Target never renders under Datastar, wire rendering never emits a `<script>` (CSP-safe by construction), plus `Attributes()` benchmarks and a Target-aware `FuzzAction`.
 - **`utils/wire` — the transport-agnostic wiring contract: one `wire.Action` spec, both HTMX and Datastar attribute dialects (ADR-0036).** Consumers no longer hand-write dialect-specific attributes per component: `Action{Method, URL, Event, Target}.Attributes()` renders `hx-get`/`hx-target` under htmx (the zero-value Transport default, ADR-0030) or `data-on:click="@get('…')"` under Datastar, composable with every existing component through `BaseProps.Attrs` — `display.Button` additionally takes it directly via a new `Wire` field, so the identical props render under whichever runtime the page loaded. The contract encodes the verified runtime facts rather than guessing: Datastar v1.0.2 fetch actions accept no target option, so `Target` renders only for htmx and Datastar targeting is response-driven — the package exports the `Datastar-Request`/`Datastar-Selector`/`Datastar-Mode`/`HX-Request` header constants that let one HTTP handler serve both transports (the demo's `/api/wire/fragment` endpoint does exactly that, and its test pins the branching). Typed enums ship `TransportIsValid`/`MethodIsValid`/`EventIsValid` with table tests and a fuzz target; `docs/transport-wiring.md` documents the mapping table, the handler recipe, and the consumer-side light-DOM Web Components recipe (library surface unchanged — ADR-0033 stands).
 - **Vulnerability gates: a release can no longer ship known-vulnerable dependencies unexamined.** The v1.12.0 push was followed within seconds by 4 HIGH GitHub alerts (`fast-uri`, website npm chain) and nobody had ever asked the question before cutting — so now three layers ask it: `release.sh` step 7 aborts the cut when govulncheck (pinned v1.7.0) finds a symbol-reachable vulnerability in the root module or any sub-module (missing binary fails loud with install instructions); CI's Build & Test runs the same gate on every push; and `scripts/ci-repro.sh --vuln` reproduces both locally, adding `pnpm audit --prod` over `website/` (the layer that actually carried the fast-uri exposure). Verified live: all modules clean, website audit clean after the fast-uri@3.1.7 bump.

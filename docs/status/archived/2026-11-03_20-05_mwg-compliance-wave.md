@@ -260,7 +260,7 @@ The three open questions were resolved autonomously; the verification chain is n
 ### Question resolutions
 
 1. **Cache purge scope → purged ALL verifiably corrupted entries.** Final tally: 54 extracted **→ routed to TODO_LIST Harvested 2026-12-21 section, the "2026-11-03 20-05 Status Report — Modern Web Guidance Full-Application Wave" row**
-   module dirs (0-byte `.go` sources or empty `go.mod`s — not 15; the first scan undercounted
+   module dirs (0-byte `.go` sources or empty `go.mod` files — not 15; the first scan undercounted
    2-component module paths like `charm.land/huh`) plus 95 download-cache
    `@v/{zip,ziphash,mod,info}` entries. Re-download + re-extract verified clean against go.sum.
    **Root cause found: the extracted dirs were re-corrupting on EVERY re-extract — a /tmp

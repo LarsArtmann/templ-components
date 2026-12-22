@@ -161,14 +161,14 @@ outcome; "verify" means a command whose output is the evidence, not a memory.
 
 ### C01 — Backlog truth (6 × 10m = 60m)
 
-| #     | Task (≤12m)                                                                                                                                               |
-| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| C01.1 | `git status` + `date`; open `TODO_LIST.md`, record the current header line verbatim                                                                       |
-| C01.2 | Rewrite the header to `Updated: 2026-10-30 / Version: 1.25.1` and point `Plan:` at this file                                                              |
-| C01.3 | Append rows 452–466 (capture/ritual/e2e cluster) with the evidence column filled                                                                          |
-| C01.4 | Append rows 467–482 (MWG platform cluster + dark-mode + dialog/invoker) with gate references                                                              |
-| C01.5 | Close #328 (shipped, verified by file existence); re-frame #335 with the 0.3.1020 gate probe; renumber the duplicate 316 → 483; set `_Next free ID: 484_` |
-| C01.6 | Verify: `grep -c '^                                                                                                                                       |
+| #     | Task (≤12m)                                                                                                                                                                                                                                   |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C01.1 | `git status` + `date`; open `TODO_LIST.md`, record the current header line verbatim                                                                                                                                                           |
+| C01.2 | Rewrite the header to `Updated: 2026-10-30 / Version: 1.25.1` and point `Plan:` at this file                                                                                                                                                  |
+| C01.3 | Append rows 452–466 (capture/ritual/e2e cluster) with the evidence column filled                                                                                                                                                              |
+| C01.4 | Append rows 467–482 (MWG platform cluster + dark-mode + dialog/invoker) with gate references                                                                                                                                                  |
+| C01.5 | Close #328 (shipped, verified by file existence); re-frame #335 with the 0.3.1020 gate probe; renumber the duplicate 316 → 483; set `_Next free ID: 484_`                                                                                     |
+| C01.6 | Verify: `grep -c` the lines of `TODO_LIST.md` that start with a pipe and a digit, and compare the count with the next free id (the rest of the command was cut when a formatter split this row at a pipe inside its code; rebuilt 2026-12-22) |
 
 ### C02 — Owner-decision packet (7 × 10m = 70m)
 
@@ -270,14 +270,14 @@ outcome; "verify" means a command whose output is the evidence, not a memory.
 
 ### C12 — e2e: overlay matrix (6 × 12m = 72m)
 
-| #     | Task (≤12m)                                                                        |
-| ----- | ---------------------------------------------------------------------------------- |
-| C12.1 | Lift the Modal e2e's box/point/mouse helpers into `visualtest/overlay.go` (shared) |
-| C12.2 | Re-point the Modal tests at the shared helper; assert zero behaviour change        |
-| C12.3 | Drawer: inside click stays open, backdrop press+release closes                     |
-| C12.4 | CommandPalette: same contract + Escape remains UA-native                           |
-| C12.5 | Lightbox: same contract + the trigger/close paths already covered stay green       |
-| C12.6 | Verify: `-run 'Test(Modal                                                          |
+| #     | Task (≤12m)                                                                                                                                                                                                                 |
+| ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| C12.1 | Lift the Modal e2e's box/point/mouse helpers into `visualtest/overlay.go` (shared)                                                                                                                                          |
+| C12.2 | Re-point the Modal tests at the shared helper; assert zero behaviour change                                                                                                                                                 |
+| C12.3 | Drawer: inside click stays open, backdrop press+release closes                                                                                                                                                              |
+| C12.4 | CommandPalette: same contract + Escape remains UA-native                                                                                                                                                                    |
+| C12.5 | Lightbox: same contract + the trigger/close paths already covered stay green                                                                                                                                                |
+| C12.6 | Verify: `go test` in `visualtest` with `-run` matching the Modal, Drawer, CommandPalette and Lightbox tests (the rest of the command was cut when a formatter split this row at a pipe inside its code; rebuilt 2026-12-22) |
 
 ### C13 — Demo content guard (5 × 12m = 60m)
 

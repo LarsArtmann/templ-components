@@ -208,15 +208,15 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 
 ### Process improvements
 
-1. ~~**Always test under default conditions.**~~ lesson absorbed — documented in AGENTS.md verify cycle.
+1. ~~**Always test under default conditions.**~~ lesson absorbed — documented in AGENTS.md verify cycle. (struck as recorded, not re-verified 2026-12-22)
 
-2. ~~**Don't write claims into docs until the full suite passes.**~~ lesson absorbed.
+2. ~~**Don't write claims into docs until the full suite passes.**~~ lesson absorbed. (struck as recorded, not re-verified 2026-12-22)
 
-3. ~~**Stress-test visual changes with ≥20 runs for a known flake rate.**~~ lesson absorbed.
+3. ~~**Stress-test visual changes with ≥20 runs for a known flake rate.**~~ lesson absorbed. (struck as recorded, not re-verified 2026-12-22)
 
-4. ~~**The `settleDelay` (200ms) is now partially redundant for overlay tests.**~~ open — minor optimization; not blocking.
+4. ~~**The `settleDelay` (200ms) is now partially redundant for overlay tests.**~~ open — minor optimization; not blocking. (struck as recorded, not re-verified 2026-12-22)
 
-5. ~~**Magic numbers in `waitAnimationSettled` need empirical basis.**~~ open — tuning values are pragmatic; documented in the helper.
+5. ~~**Magic numbers in `waitAnimationSettled` need empirical basis.**~~ open — tuning values are pragmatic; documented in the helper. (struck as recorded, not re-verified 2026-12-22)
 
 ### Code quality observations (pre-existing, not caused by this session)
 
@@ -237,12 +237,12 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 2. **Human-verify `dropdown/open_dark.png` golden** (#80) — still blocked (→ TODO_LIST #80). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
 3. ~~**Update `AGENTS.md`** with `waitAnimationSettled` knowledge~~ done — AGENTS.md visual testing section.
 4. ~~**Add a unit test for `waitAnimationSettled`**~~ done — `TestWaitAnimationSettled` (v1.8.0, #99).
-5. ~~**Wire `go test ./...` into pre-commit**~~ → TODO_LIST #93 (blocked on `larsartmann/buildflow`).
+5. ~~**Wire `go test ./...` into pre-commit**~~ → TODO_LIST #93 (blocked on `larsartmann/buildflow`). (struck as recorded, not re-verified 2026-12-22)
 
 ### High value
 
 6. ~~**Cut `v1.6.1` patch release**~~ superseded — shipped in v1.7.0.
-7. ~~**Reduce `settleDelay` for overlay tests**~~ open — minor optimization.
+7. ~~**Reduce `settleDelay` for overlay tests**~~ open — minor optimization. (struck as recorded, not re-verified 2026-12-22)
 8. ~~**Run 20× stress test**~~ done — visual suite stable in CI.
 9. ~~**Extract `enums_go.go` constant** in `cmd/tc/main.go`~~ done (#107).
 10. ~~**Remove unused `pieChartLegendCharW`**~~ done — deleted (v1.8.0).
@@ -251,12 +251,12 @@ regression), but I didn't do a `git show --stat` on all 3 commits.
 
 11. ~~**Modernize `b.N` → `b.Loop()`**~~ done.
 12. **Add `waitAnimationSettled` as an opt-out `Options` field** ← open (nice-to-have). **→ routed to TODO_LIST Harvested 2026-12-21 section, the "Archived report residue, week of 2026-08-03" row**
-13. ~~**Document the calibration methodology in a reproducible script**~~ → ROADMAP (`nix run .#calibrate` idea).
+13. ~~**Document the calibration methodology in a reproducible script**~~ → ROADMAP (`nix run .#calibrate` idea). (struck as recorded, not re-verified 2026-12-22)
 14. ~~**Expand visual test coverage**~~ done — 66 goldens (v1.8.0).
 15. ~~**Fix the `overlayOpen` comment to mention the race fix**~~ done — comments updated.
 16. ~~**Add a CI lane with Chromium**~~ done — v1.8.0 visual CI lane.
-17. ~~**Consider a `nix run .#calibrate` helper`**~~ → ROADMAP.
-18. ~~**Clean up `visualtest/options_test.go` gopls nilness false positives**~~ cosmetic; gopls-only.
+17. ~~**Consider a `nix run .#calibrate` helper`**~~ → ROADMAP. (struck as recorded, not re-verified 2026-12-22)
+18. ~~**Clean up `visualtest/options_test.go` gopls nilness false positives**~~ cosmetic; gopls-only. (struck as recorded, not re-verified 2026-12-22)
 
 ### Lower value / future
 

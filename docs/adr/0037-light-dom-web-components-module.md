@@ -39,7 +39,7 @@ axis (no demand). ADR-0035's "nobody has asked for it" test applies verbatim.
 A new `wc` module, opt-in like `charts/echarts` and `datastar`, with this
 narrow shape:
 
-1. **Light-DOM hosts only.** `customElements.define`d elements that render
+1. **Light-DOM hosts only.** Elements registered with `customElements.define` that render
    `createElement`-style light DOM — never Shadow DOM, never DSD. The Tailwind
    theming model survives because hosts carry no shadow boundary; consumer
    classes and both runtimes' swaps/patches traverse the light DOM unchanged.

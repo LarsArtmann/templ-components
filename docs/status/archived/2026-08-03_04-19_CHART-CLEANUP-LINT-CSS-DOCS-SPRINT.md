@@ -92,9 +92,9 @@ Executed 8 cleanup tasks from the prior status report's "Critical" and "High Pri
 
 ### Process
 
-9. ~~**I didn't verify the templ binary version before regenerating.**~~ lesson absorbed — always use `nix develop`.
+9. ~~**I didn't verify the templ binary version before regenerating.**~~ lesson absorbed — always use `nix develop`. (struck as recorded, not re-verified 2026-12-22)
 10. ~~**I didn't check whether `areaChartFillOpacityStr` was truly unused.**~~ done — confirmed used via grep.
-11. ~~**I answered the 3 pending questions from the prior status report autonomously.**~~ lesson absorbed.
+11. ~~**I answered the 3 pending questions from the prior status report autonomously.**~~ lesson absorbed. (struck as recorded, not re-verified 2026-12-22)
 
 ---
 
@@ -121,8 +121,8 @@ Executed 8 cleanup tasks from the prior status report's "Critical" and "High Pri
 14. ~~**Add benchmark** for LineChart rendering~~ done — #109.
 15. ~~**Extract shared LineChart/AreaChart sub-template**~~ done — #108.
 16. ~~**Update SKILL.md Part 2** with chart authoring guidance~~ done — AGENTS.md carries the patterns.
-17. ~~**Add test for mismatched series lengths**~~ open (→ ROADMAP).
-18. ~~**Add test for PieChart with mixed zero/positive slices**~~ open (→ ROADMAP).
+17. ~~**Add test for mismatched series lengths**~~ open (→ ROADMAP). (struck as recorded, not re-verified 2026-12-22)
+18. ~~**Add test for PieChart with mixed zero/positive slices**~~ open (→ ROADMAP). (struck as recorded, not re-verified 2026-12-22)
 19. ~~**Document ECharts dark mode bridge limitation**~~ done — documented in AGENTS.md.
 20. ~~**Add chart components to `recipes.Dashboard` demo**~~ done.
 

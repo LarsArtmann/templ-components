@@ -235,7 +235,7 @@ Nothing I shipped is in a broken state: every lane witnessed green at the pushed
 7. **`rg -rn` muscle memory** — an AGENTS note failed to prevent recurrence; ~~try an
    environment-level guard (alias/wrapper) or accept and always re-run when output
    looks odd (the saved lesson: a report is only "read" when its summary line is
-   present).~~ UPDATE 2026-10-06: recurrence #4 the same day (display-only, caught by the summary-line rule before any conclusion was drawn) — the AGENTS-note approach is confirmed dead; an environment-level guard or an upstream rg default remains the only real fix.
+   present).~~ UPDATE 2026-10-06: recurrence #4 the same day (display-only, caught by the summary-line rule before any conclusion was drawn) — the AGENTS-note approach is confirmed dead; an environment-level guard or an upstream rg default remains the only real fix. (struck as recorded, not re-verified 2026-12-22)
 8. **Demo hand-typed counts** — hero `componentCount` is now guarded, but the same
    class burned the website matrix cell before; prefer extending
    `TestDocsCountDrift` scan lists over adding new guards per site.
