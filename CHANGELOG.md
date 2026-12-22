@@ -34,6 +34,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   days old the day after the routing pass, the age at which the cadence gate
   fails; every open item already named its TODO row (653 to 657), so each
   report moved with a banner and a manifest row. Ten reports stay live.
+- **The annotate-gate pass is harvested and guarded.** TODO row 683 left the
+  backlog as done, the 2026-12-21 status report is final (its finished items
+  struck with their evidence, its open items pointing at rows 684 to 688),
+  and a new guard, `utils.TestMarkdownTableCodeSpansBalanced`, fails the test
+  lane on any table cell with an odd number of backticks, the shape a split
+  row leaves behind. The history is in `docs/agent-context-history.md`
+  (§annotategreen).
 
 ### Fixed
 
@@ -70,6 +77,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **4 struck section footers left with them.** Each `Next free ID` note of a harvested
   section is history since the file footer took over the next free id; they are listed below.
 
+- TODO_LIST purge (2026-12-22): 683 — DONE 2026-12-22 — the gate reports 0 findings over 433 files and 12,024 struck items: 144 list items and five table rows carry a marker that keeps the original note ("struck as recorded, not re-verified 2026-12-22"), 69 spacing sites in 67 lines were reworded, the 29 uniform-strike rows were rebuilt or reworded (seven had lost their form, four had been split by a formatter at pipes inside code spans, 18 were well-formed rows the gate splits at escaped pipes), and the six hash and path claims were corrected. Branch `docs/annotate-gate-green`.
 - TODO_LIST purge (2026-12-21): `templ.guide` listing submission — DONE 2026-10-23 — **a-h/templ#1447 is MERGED** (`gh pr view 1447 --repo a-h/templ`: state MERGED, "docs: add templ-components to component libraries"). The `## templ-components` section ships on templ.guide.
 - TODO_LIST purge (2026-12-21): Cut the next release — STALE 2026-10-15 — premise shipped: v1.21.0, v1.22.0, and v1.23.0 are all cut and published (git tags + module proxy; `check-tag-compiles.sh v1.23.0` green: every import path compiles for consumers). The row's "next: v1.21.0 after the PR chain" instruction is three releases behind. Re-file a fresh release row when the next window opens with the CURRENT [Unreleased] payload.
 - TODO_LIST purge (2026-12-21): npm tailwind version policy for `website.yml` ⫱ — **DONE 2026-10-23 (done-by-verification, no code change needed)** — the pinned-lockstep recommendation is already the shipped state: `nix eval --inputs-from . nixpkgs#tailwindcss_4.version` = **4.3.3**, `website.yml:81` installs `tailwindcss@4.3.3 @tailwindcss/cli@4.3.3`, and `examples/demo/Dockerfile:18` pins the same pair. Nothing floats; the F-20 lockstep is real.

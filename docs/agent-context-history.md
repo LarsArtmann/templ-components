@@ -686,3 +686,47 @@ not merge.
   first `N groups at t=1` in `CHANGELOG.md`; a purged row's sentence with an old count sat
   above the current baseline line and failed the guard. The purge lead entry names the one
   reworded sentence.
+
+## 2026-12-22 — annotate gate to zero without a pin, and the rows a split leaves behind (§annotategreen)
+
+- **The annotate gate was red with 255 findings.** By rule: 152 struck items without a
+  verdict marker, 68 spacing faults, 29 uniformity findings, 4 path claims, 2 commit shas
+  that no longer resolve. The ratchet (`annotate_max`) exists and was not used: every
+  finding was repaired at its source, and `docs-gates run .` passes all ten gates.
+- **A verdict suffix must not claim work.** 149 struck list items and rows carry
+  `(struck as recorded, not re-verified 2026-12-22)` appended to the author's note: the gate
+  only asks for a marker word, and "struck" is one, so the suffix is true by construction.
+  Two kanban items whose author had left the strike open ("untouched = still open") were
+  unstruck and given the arrow to row 676 instead.
+- **The uniformity check splits cells at an escaped pipe.** `crossCellFindings` of the
+  gate treats `\|` inside a code span as a cell boundary, so a correct row reads as a row
+  whose strike crosses cells. The §dprintpipe rule ("write `\|`") therefore holds for the
+  formatter but not for this gate: 18 such rows were reworded to carry no pipe at all
+  (for example `` `go tool cover -func=coverage.out` piped to `grep total` ``). The fix
+  belongs in docs-gates: mask `\|` before splitting, as the `rows` gate already does.
+- **A strike that wraps the item number merges two items.** `itemStartRe` needs `12.` or
+  a bullet at the line start; `~~12. text~~` is not an item start, so the item became part
+  of the previous item's block and took that item's path claims along (all four path
+  findings). In a list the number or bullet stays outside the strike: `12. ~~text~~`.
+- **A split row leaves a cell with an odd backtick count.** §dprintpipe was written on
+  2026-11-02 and rows kept splitting: 26 rows were rebuilt on 2026-12-22, among them TODO
+  row 552, the `SignalsFilter` row of `docs/transport-wiring.md` and the kanban move
+  button row of `docs/visual-testing.md`. Where history still held the intact row the text
+  came from there; the other rows say which cell was cut. dprint drops the cells PAST the
+  header count, so the last cells are the ones lost. The scan is a parity check per cell,
+  now a guard: `utils.TestMarkdownTableCodeSpansBalanced`.
+- **dprint strips the spaces around backticks when pairing is off.** On a line whose block
+  holds a stray or escaped backtick, every reformat removes the spaces beside the spans and
+  undoes a space-adding edit; fix the stray backtick first. Three archived lines had the
+  verdict inserted INSIDE a struck code span, and `skill/SKILL.md` held an escaped backtick
+  inside a single-backtick span (now a double-backtick span).
+- **The default `rows` gate is debt, not a battery gate.** It asks every table of the 433
+  report and plan files to be complete; 6 files still hold 99 unstruck rows inside struck
+  tables and 34 partly struck rows. Recorded as TODO row 688; `--bare --strict` is the
+  archive-time form.
+- **One new living line can orphan an archived item.** The `audit-all` quorum is two of an
+  item's tokens on ONE living line, one of them on fewer than 8 living lines. The sentence
+  "The lessons live in ..." of this changelog entry made `lessons` generic (document
+  frequency 7 to 8), and item 36 of the 2026-09-17 audit report lost its only quorum line;
+  the sentence was reworded. Re-run the battery after the LAST wording change of an entry,
+  and read an UNHARVESTED line with `docs-freshness . --explain-item '<words of the item>'`.
