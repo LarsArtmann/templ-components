@@ -49,6 +49,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   `nixpkgs-chromium`: the toolchain input stays where it is, and the guard
   that blocks a local commit while the dev shell and CI run different
   scanners holds again. All nine modules lint clean with no code change.
+- **The 2026-12-23 session status report is published with its next tasks
+  harvested.** The report holds the self-review of the documentation
+  campaign (release v1.30.0 to the annotate-gate repair); its next tasks
+  name TODO rows 689 to 706 and one ROADMAP row.
 
 ### Fixed
 
