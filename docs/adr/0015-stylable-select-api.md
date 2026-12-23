@@ -98,3 +98,42 @@ keyboard navigation and mobile UX.
 Considered. Rejected because the API is stable in Chrome/Safari/Edge, and
 progressive enhancement means non-supporting browsers get a working native
 select. The opt-in nature means no consumer is forced to use it.
+
+## Amendment (2026-12-22): the closed control belongs to its utility classes
+
+The decision above let the `.tc-select` CSS style the closed control
+(background, border, padding, hover, focus). That contradicted the
+"progressive enhancement, no broken UI" consequence it promised, and in
+practice it broke the control in every supporting browser:
+
+- `templates/custom.css` is unlayered, so each of those declarations
+  outranked the shared input classes the component emits. The closed select
+  carried a border under the inset ring, a second radius, another padding
+  and a second focus halo, and looked unlike the native select a browser
+  without `appearance: base-select` renders from the same markup.
+- The block never restated a display. The shared input class carries
+  `block`, which turned the UA's flex row into a block box, so
+  `::picker-icon` wrapped under the text: a 62px two-row control beside 36px
+  inputs.
+- The dark rules for the picker and the icon were nested inside the
+  pseudo-element rules. `@variant dark` there compiles to
+  `::picker(select):where(.dark *)`, which matches nothing, so the picker
+  opened white while the options took the dark variant's white text: in
+  the dark theme the open list was white on white. And the dark option
+  hover preceded the light one at equal specificity, so a hovered option
+  took the light background.
+
+The rule now: the closed control is its utility classes and nothing else.
+The unlayered block spends its rank only on what utilities cannot say: the
+flex row (`display: flex`, the block-level form of the UA's `inline-flex`),
+the disabled state, and the picker cluster (icon, popup, options). Dark
+rules hang off the select (`select.tc-select { @variant dark { &::picker(select) {...} } }`)
+and follow the light hover rule.
+
+Two guards hold it: `utils/stylable_select_css_test.go` reads the source
+rules, and `TestDistributionStylesheetLaysOutStylableSelect` reads the
+compiled distribution stylesheet, where Tailwind's expansion of the variant
+is visible.
+
+The file name in the decision is also history: the CSS lives in
+`templates/custom.css`, which `templates/templ-components.css` imports.

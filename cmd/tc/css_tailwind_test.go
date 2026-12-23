@@ -99,3 +99,81 @@ func TestDistributionStylesheetCentersModal(t *testing.T) {
 		t.Errorf("the dialog.tc-modal rule lacks %s; got declaration block:\n%s", declaration, block)
 	}
 }
+
+// TestDistributionStylesheetLaysOutStylableSelect reads the compiled
+// distribution stylesheet, where the source-level guards of the utils module
+// cannot look: Tailwind expands `@variant dark` while it compiles, and the
+// expansion decides whether a dark rule matches at all. Before 2026-12-22
+// the picker's dark variants compiled to `::picker(select):where(.dark *)`,
+// which matches nothing, so the dark picker opened white; the closed select
+// compiled without a display of its own, so the shared `block` class wrapped
+// the arrow under the text.
+func TestDistributionStylesheetLaysOutStylableSelect(t *testing.T) {
+	t.Parallel()
+
+	repoRoot := filepath.Join("..", "..")
+	stylesheet := readCSSFile(t, filepath.Join(repoRoot, "templates", "styles.css"))
+
+	const closedSelector = "select.tc-select{"
+
+	blocks := compiledRuleBlocks(stylesheet, closedSelector)
+	if len(blocks) == 0 {
+		t.Fatalf("the compiled stylesheet lacks a %s rule", closedSelector)
+	}
+
+	closed := strings.Join(blocks, ";")
+
+	for _, declaration := range []string{"display:flex", "align-items:center"} {
+		if !strings.Contains(closed, declaration) {
+			t.Errorf("the %s rule lacks %s; got declaration blocks:\n%s", closedSelector, declaration, closed)
+		}
+	}
+
+	const (
+		darkPicker = "select.tc-select:where(.dark,.dark *)::picker(select){background-color:var(--color-gray-800)"
+		darkHover  = "select.tc-select:where(.dark,.dark *) option:hover"
+		lightHover = "select.tc-select option:hover"
+		staleHint  = "recompile the targets listed in scripts/compiled-css-targets.txt"
+	)
+
+	if !strings.Contains(stylesheet, darkPicker) {
+		t.Errorf("the compiled stylesheet lacks %q, so the dark picker opens white "+
+			"(or the artifact is stale: %s)", darkPicker, staleHint)
+	}
+
+	for _, dead := range []string{"::picker(select):where(", "::picker-icon:where("} {
+		if strings.Contains(stylesheet, dead) {
+			t.Errorf("the compiled stylesheet carries %q: a dark variant attached to a picker "+
+				"pseudo-element matches nothing", dead)
+		}
+	}
+
+	lightIndex, darkIndex := strings.Index(stylesheet, lightHover), strings.Index(stylesheet, darkHover)
+	if lightIndex == -1 || darkIndex == -1 {
+		t.Fatalf("the compiled stylesheet lacks an option hover rule (light at %d, dark at %d; %s)",
+			lightIndex, darkIndex, staleHint)
+	}
+
+	if darkIndex < lightIndex {
+		t.Errorf("the dark option hover (offset %d) precedes the light one (offset %d): at equal "+
+			"specificity the light hover wins and a hovered option loses its dark background", darkIndex, lightIndex)
+	}
+}
+
+// compiledRuleBlocks returns the declaration blocks of every minified rule
+// that begins with the selector, in stylesheet order: a minifier may split a
+// selector list into one rule per selector, so one selector can own several.
+func compiledRuleBlocks(stylesheet, selector string) []string {
+	blocks := make([]string, 0, 2)
+
+	for rest := stylesheet; ; {
+		_, after, found := strings.Cut(rest, selector)
+		if !found {
+			return blocks
+		}
+
+		block, _, _ := strings.Cut(after, "}")
+		blocks = append(blocks, block)
+		rest = after
+	}
+}

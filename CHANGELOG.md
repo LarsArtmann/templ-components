@@ -56,6 +56,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **A Stylable select is one row again, its dark picker is dark, and it
+  focuses like every input.** The `.tc-select` CSS in `templates/custom.css`
+  re-declared the padding, border, radius, colors and focus halo of the
+  closed select, although the file is unlayered and outranks the shared
+  input classes. It never restated a display, so the `block` class those
+  classes carry wrapped `::picker-icon` under the text: a 62px control
+  beside 36px inputs, the arrow on its own row. Its dark rules for the
+  picker and the icon sat inside the pseudo-element rules, where
+  `@variant dark` compiles to `::picker(select):where(.dark *)` and matches
+  nothing, so the dark picker opened white, with a light hover under white
+  option text. The closed control now takes its look from its utility
+  classes alone; the unlayered block keeps what utilities cannot say: the
+  flex row (`display: flex`), the disabled state and the picker cluster,
+  whose dark rules hang off the select and follow the light hover. Verified
+  on the `/stylable-select` demo route in Chromium 149, before and after:
+  the closed select went from 384x62 with a border and an inset ring to
+  384x36 with the ring alone, the dark picker went from white to `gray-800`
+  on a `gray-600` border, the hovered dark option from `gray-100` to
+  `gray-700`, and the focus style is now the one the native select gets.
+  Two guards pin it, each proven red against the previous stylesheet: the
+  source rules in `utils/stylable_select_css_test.go` and the compiled
+  distribution stylesheet in `TestDistributionStylesheetLaysOutStylableSelect`.
+  The icon rotation and the option transition now also stop under
+  `prefers-reduced-motion: reduce`. ADR 0015 carries the amendment.
 - **The twenty bundle rows of the 2026-12-16 archive batch carry their text
   again.** The merge that archived the 2026-09 and early 2026-10 status
   reports left rows 538 to 558 of `TODO_LIST.md` as empty table cells, so
