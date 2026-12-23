@@ -638,13 +638,23 @@ input[type="range"][data-tc-slider] {
       var(--color-blue-600) var(--tc-slider-progress),
       var(--color-gray-200) var(--tc-slider-progress)
     );
+  }
 
+  /* Dark track. `@variant dark` nested inside the track rule above compiles
+     to `::-webkit-slider-runnable-track:where(.dark, .dark *)`, which matches
+     nothing: a pseudo-element is not an element inside .dark, so the track
+     kept its light colours in dark mode until 2026-12-23. The dark block
+     hangs off the input instead and sits after the light rule: the two tie
+     on specificity, so the dark one wins only by order. */
+  input[type="range"][data-tc-slider] {
     @variant dark {
-      background: linear-gradient(
-        var(--tc-slider-dir),
-        var(--color-blue-500) var(--tc-slider-progress),
-        var(--color-gray-700) var(--tc-slider-progress)
-      );
+      &::-webkit-slider-runnable-track {
+        background: linear-gradient(
+          var(--tc-slider-dir),
+          var(--color-blue-500) var(--tc-slider-progress),
+          var(--color-gray-700) var(--tc-slider-progress)
+        );
+      }
     }
   }
 }
@@ -1321,10 +1331,6 @@ input[type="range"][data-tc-slider] {
   height: 0.125rem;
   border-radius: 0.125rem;
   background-color: var(--color-blue-600);
-
-  @variant dark {
-    background-color: var(--color-blue-500);
-  }
 }
 
 [data-tc-kanban] .tc-kanban-drop-before::before {
@@ -1333,6 +1339,20 @@ input[type="range"][data-tc-slider] {
 
 [data-tc-kanban] .tc-kanban-drop-end::after {
   bottom: -0.25rem;
+}
+
+/* Dark insertion line. `@variant dark` nested inside the line rules above
+   matches nothing (a pseudo-element is not an element inside .dark), so the
+   dark colour was dropped at compile time. The dark block hangs off the board
+   and sits after the light rule: the two tie on specificity, so the dark one
+   wins only by order. */
+[data-tc-kanban] {
+  @variant dark {
+    & .tc-kanban-drop-before::before,
+    & .tc-kanban-drop-end::after {
+      background-color: var(--color-blue-500);
+    }
+  }
 }
 
 /* --- Kanban board: optimistic move register (ADR-0041) -------------------
@@ -1360,10 +1380,21 @@ input[type="range"][data-tc-slider] {
   border-top-color: var(--color-blue-600);
   border-radius: 9999px;
   animation: tc-kanban-pending-spin 0.8s linear infinite;
+}
 
+/* Dark ring. `@variant dark` nested inside the `::after` rule above compiles
+   to `::after:where()`, which matches nothing: a pseudo-element is not an
+   element inside .dark, so the ring kept its light colours in dark mode until
+   2026-12-23. The dark block hangs off the card instead and sits after the
+   light rule: the two tie on specificity, so the dark one wins only by order.
+   The reduced-motion rule below only stops the spin, so the static ring keeps
+   these colours. */
+[data-tc-kanban] [data-tc-kanban-card].tc-kanban-pending {
   @variant dark {
-    border-color: var(--color-blue-900);
-    border-top-color: var(--color-blue-400);
+    &::after {
+      border-color: var(--color-blue-900);
+      border-top-color: var(--color-blue-400);
+    }
   }
 }
 
