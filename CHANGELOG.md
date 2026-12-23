@@ -40,7 +40,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   and a new guard, `utils.TestMarkdownTableCodeSpansBalanced`, fails the test
   lane on any table cell with an odd number of backticks, the shape a split
   row leaves behind. The history is in `docs/agent-context-history.md`
-  (§annotategreen).
+  (§annotategreen), and TODO row 686 names the three docs-gates defects the
+  pass found (the uniformity check that splits at an escaped pipe, the item
+  number inside a strike, the purge entry filed under the wrong heading).
 - **CI and the dev shell lint with golangci-lint v2.16.0.** Both workflows install
   v2.16.0, and the dev shell takes its linter from its own nixpkgs pin
   (`nixpkgs-golangci`), the way the visual suite takes Chromium from
