@@ -42,7 +42,7 @@ bumped. That red is the trigger for this ritual:
    `HTML validation clean: N golden files, M documented ignore classes.`
    Local and CI report the same thing because they run the same jar.
 
-## Per-class ledger (2026-12-17, vnu 26.12.17 / pinned)
+## Per-class ledger (2026-12-22, vnu 26.12.22 / pinned)
 
 Raw errors: 130 over 371 goldens; ALL absorbed by the 3 arms (gate green).
 
@@ -63,3 +63,8 @@ before it checked a file): 371 goldens, 130 raw errors, the same number as
 under 26.12.12 — 124 attribute errors (the `hx-*` and `interestfor` arms) and
 6 body-style rules — and the gate reports the same 3 ignore classes. No prune
 candidate, so only `scripts/vnu-version.txt` moved.
+
+Re-triaged on 2026-12-22 after the pin moved 26.12.17 → 26.12.22 (same trigger:
+the HTML job failed on a documentation pull request before it checked a file):
+371 goldens, 130 raw errors, 121 / 3 / 6 across the three arms, none unignored.
+No prune candidate, so only `scripts/vnu-version.txt` moved again.
