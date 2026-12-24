@@ -782,3 +782,32 @@ and filed the pair as a fact.
 - **Fold it back when it stops insulating.** Once the toolchain input's revision ships
   the same linter, the pin can return to it (the `nixpkgs-go` fold of 2026-09-09 is the
   model).
+
+## 2026-12-24 — master red for nine hours: a half-done lockstep and a stylesheet prettier expanded (§masterred1224)
+
+- **What happened.** At 20:52 on 2026-12-23 the auto-commit daemon swept four files of
+  the main checkout into master: the toolchain input moved to a nixpkgs revision that
+  ships playwright-driver 1.65.2, an `npm install` in the cross-browser spike pinned
+  `playwright-core` 1.66.1 (the npm latest, not the nix side), and
+  `errorpage/static/shell.css` stood rewritten from 1 line into 2,049. Two CI jobs
+  went red (`TestCrossbrowserLockstep`, the CSS freshness job) and stayed red until
+  `f1a50f37`; every pull request opened meanwhile inherited both failures through its
+  merge commit.
+- **A compiled stylesheet goes into `.prettierignore` the day it is born.** The ignore
+  file documents the mechanism for `examples/demo/static/app.css` (2026-09-13) and
+  protected three of the four outputs; `errorpage/static/shell.css` was added on
+  2026-12-15 without it, and prettier's format step expanded it the first time a
+  commit hook ran over the tree. TODO #689 is the guard: every output of
+  `scripts/compiled-css-targets.txt` must be listed.
+- **The lockstep version comes from the lock, never from npm.** The test's own comment
+  names the remedy: `nix eval --inputs-from . nixpkgs#playwright-driver.version`, then
+  the constant, `package.json` and the lockfile in one commit. `npm install
+  playwright-core@<that version> --save-exact` keeps the lockfile consistent; a bare
+  install takes npm's latest and breaks the step.
+- **A pull request's checks read its merge commit.** A red base turns every open pull
+  request red on the same jobs, `gh run rerun` keeps the old merge ref, and the repair
+  is `gh pr update-branch` (a merge commit on the branch, no force push).
+- **A commit's pre-commit format step can undo a staged fix.** The first repair commit
+  staged the recompiled stylesheet; the hook expanded it again, the commit carried
+  nothing of it, and only `git show --stat HEAD` showed the truth. Read the commit,
+  not the working tree, before the message claims a file.
