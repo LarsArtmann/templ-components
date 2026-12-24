@@ -3,8 +3,9 @@
 # Readers (keep in sync with this format only):
 #   scripts/release.sh                 — recompiles every input→output pair
 #   scripts/check-css-minified.sh      — asserts every output is minified (<=5 lines)
-#   utils/compiled_css_inventory_test  — asserts the tracked *.out.css set and
-#                                        that every output exists on disk
+#   utils/compiled_css_inventory_test  — asserts the tracked *.out.css set,
+#                                        that every output exists on disk and
+#                                        that .prettierignore lists every output
 #
 # Format: <input stylesheet> <compiled output>, repo-relative, one per line.
 # Every output MUST have a named consumer (CONTRIBUTING.md rule
