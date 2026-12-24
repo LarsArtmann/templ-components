@@ -5,4 +5,7 @@
 examples/demo/static/app.css
 templates/styles.css
 templates/templ-components-theme.out.css
+# Added 2026-12-24: the same mechanism expanded the error page stylesheet
+# from 1 line to 2,049 on 2026-12-23 and turned the CSS freshness job red.
+errorpage/static/shell.css
 website/src/styles/
