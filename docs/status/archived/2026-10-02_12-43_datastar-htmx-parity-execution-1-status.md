@@ -135,8 +135,7 @@ ADR-0038/0042 refs)
 wire-guide counts/sections
 18. ~~L1-22 DOMAIN_LANGUAGE.md Patch-Mode/trigger rows + skill Part 2 interop note~~ done — `skill/SKILL.md` wire row + interop notes updated (2026-10-03 03:30 report a.4)
 19. ~~L1-28 finish: AGENTS.md daemon-flip note (normalized guard makes flips harmless)~~ done — AGENTS.md note rewritten — the toolchain orders `1.26` below `1.26.0` (2026-10-03 03:30 report a.4)
-20. ~~L1-25 real fuzz sessions (`-fuzz=FuzzAction -fuzztime=30s`, `-fuzz=FuzzDecodeForm~~ done — witnessed 2026-10-03 —`FuzzAction`2.06M execs,`FuzzDecodeForm`539k (03:30 report, L1-25)
-    -fuzztime=30s`) + corpus notes
+20. ~~L1-25 real fuzz sessions (`-fuzz=FuzzAction -fuzztime=30s`, `-fuzz=FuzzDecodeForm -fuzztime=30s`) + corpus notes~~ done — witnessed 2026-10-03 — `FuzzAction` 2.06M execs, `FuzzDecodeForm` 539k (03:30 report, L1-25)
 ~~21. L1-23 `nix run .#verify` at tip, then `scripts/ci-repro.sh --lint --website`;~~ done — overtaken — CI is green incl. the ci-repro lanes
 record witness output in a status doc (RITUAL M03: witness before any push)
 ~~22. L1-24 `nix run .#visual` full pass; triage load-flakes vs real mismatches; fix~~ done — overtaken — the Visual Regression job is green

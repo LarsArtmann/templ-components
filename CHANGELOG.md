@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Changed
+
+- **The 2026-12-23 20:08 session status report is published, and the main checkout is back on `master`.**
+  The report adds the self-review of the publish loop to the 06:35 status; its next tasks name TODO
+  rows 707 to 710, 712 and 713 and the rows that already owned the rest. TODO rows 698, 699 and 703
+  are done and purged: the toolchain bump is on `master`, v1.30.1 is released, and a stale worktree
+  no longer holds the `master` branch that blocked the switch to it.
+- **The 20:08 status report records the daemon sweep that turned `master` red for nine hours.**
+  Four auto-commits of 2026-12-23 20:52 pushed a half-finished toolchain bump from the main checkout
+  to `master`; the report names the two failing checks, the repair (`f1a50f37`), and the rule that
+  keeps it from repeating (TODO row 712).
+
+### Removed
+
+- TODO_LIST purge (2026-12-24): 699 — DONE 2026-12-24 — v1.30.1 was released by another session (`52160642`, 09:12 CET, tag `v1.30.1`); CI on `017f8040` success.
+- TODO_LIST purge (2026-12-24): 698 — DONE 2026-12-24 — the `nixpkgs` input is at `23bf3288` (2026-12-16) and pin and driver are 1.65.2 on `master` (`03a5f1f1`, `03b7ab83`, `f1a50f37`); CI and Website succeed on `5cbd7c65`. Not in one commit: the daemon swept the halves; the two tool versions the row names besides the driver were not read.
+- TODO_LIST purge (2026-12-23): 703 — DONE 2026-12-23 — the main checkout is on `master` at `95b56461`: the stale worktree that held the branch (`tc-signal-chip-repair`, detached HEAD now, its files untouched) released it, then `git switch master` and a fast-forward.
+
 ## [1.30.1] — 2026-12-24
 
 ### Changed
