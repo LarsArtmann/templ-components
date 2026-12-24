@@ -59,6 +59,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   tasks name TODO rows 707 to 710 and the rows that already owned the rest. TODO
   row 703 is done and purged: a stale worktree held the `master` branch, which
   blocked `git switch master` in the main checkout.
+- **The 20:08 status report records the daemon sweep that turned `master` red.**
+  Four auto-commits of 2026-12-23 20:52 pushed a half-finished toolchain bump from
+  the main checkout to `master`; the report names the two failing checks and the
+  one commit that finishes the work (TODO rows 711 and 712).
 
 ### Fixed
 

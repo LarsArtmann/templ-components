@@ -768,6 +768,11 @@ not merge.
   failed for the owner (`fatal: 'master' is already used by worktree`). The fix:
   `git -C <stale worktree> switch --detach` (it changes no file), `git switch master`,
   `git merge --ff-only origin/master`.
+- **A main checkout on `master` is loaded while the daemon watches it.** The switch above let the
+  owner work on `master` in their own checkout; forty minutes later the daemon pushed the next
+  session's intermediate state there as four commits, and `master` went red (the CI run on
+  `03b7ab83`). The daemon commits whatever is dirty in that checkout and pushes. Put it on `master` to
+  read; a session that edits works on a branch or in a worktree.
 - **Read what a foreign worktree holds before calling it foreign.** Its one untracked
   file was a status report nobody committed (2026-12-19 21-14): no gate saw it and its
   next steps were never harvested.
