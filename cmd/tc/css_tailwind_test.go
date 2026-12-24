@@ -3,6 +3,7 @@ package main
 import (
 	"os/exec"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 )
@@ -158,6 +159,98 @@ func TestDistributionStylesheetLaysOutStylableSelect(t *testing.T) {
 		t.Errorf("the dark option hover (offset %d) precedes the light one (offset %d): at equal "+
 			"specificity the light hover wins and a hovered option loses its dark background", darkIndex, lightIndex)
 	}
+}
+
+// TestDistributionStylesheetHasNoDeadDarkVariants sweeps every selector of the
+// compiled distribution stylesheet for the dark variant that matches nothing.
+// `@variant dark` nested inside a pseudo-element rule (`::name { @variant dark
+// {...} }`) compiles to `::name:where(.dark, .dark *)`, which a minifier
+// shortens to an empty `:where()`: a pseudo-element is not an element inside
+// `.dark`, so the selector never matches and the dark declarations are lost
+// without a word (the slider track and the Kanban pending ring kept their
+// light colours in dark mode until 2026-12-23). The legal form anchors the
+// dark block on the element and nests `&::name` inside it, which puts the
+// `:where(` after an element, a class or an attribute, as every compiled
+// `dark:` utility does.
+func TestDistributionStylesheetHasNoDeadDarkVariants(t *testing.T) {
+	t.Parallel()
+
+	repoRoot := filepath.Join("..", "..")
+	stylesheet := readCSSFile(t, filepath.Join(repoRoot, "templates", "styles.css"))
+
+	// A `:where(` directly after a pseudo-element: every `::name` form (the
+	// name may carry an argument list, as in `::picker(select)`) and the
+	// legacy single-colon `:after` / `:before` a minifier emits.
+	deadWhere := regexp.MustCompile(`(?:::[\w-]+(?:\([^()]*\))?|:(?:after|before)):where\(`)
+
+	const staleHint = "recompile the targets listed in scripts/compiled-css-targets.txt"
+
+	for _, selector := range compiledSelectors(stylesheet) {
+		// An empty `:is()` matches nothing as well: the compiler emitted it
+		// in front of the dead `:where()` for the Kanban insertion line.
+		empty := strings.Contains(selector, ":where()") || strings.Contains(selector, ":is()")
+		afterPseudoElement := deadWhere.MatchString(selector)
+
+		if !empty && !afterPseudoElement {
+			continue
+		}
+
+		t.Errorf("the compiled stylesheet carries the selector %q: its :where() matches nothing (empty, or "+
+			"attached to a pseudo-element), so the dark declarations inside never apply; anchor @variant dark on "+
+			"the element and nest &::name inside it (a stale artifact looks the same: %s)", selector, staleHint)
+	}
+}
+
+// compiledSelectors returns the prelude of every block of a stylesheet that is
+// not an at-rule: the selector of every rule, nested ones included. Only a
+// rule precedes a brace, so a prelude is never a declaration; comments, strings
+// and parenthesised values are skipped so a brace inside one cannot split a
+// selector.
+func compiledSelectors(stylesheet string) []string {
+	stylesheet = regexp.MustCompile(`/\*.*?\*/`).ReplaceAllString(stylesheet, "")
+
+	selectors := make([]string, 0, 512)
+
+	var (
+		start  int
+		quote  rune
+		parens int
+	)
+
+	for index, char := range stylesheet {
+		if quote != 0 {
+			if char == quote {
+				quote = 0
+			}
+
+			continue
+		}
+
+		switch char {
+		case '\'', '"':
+			quote = char
+		case '(':
+			parens++
+		case ')':
+			parens--
+		case '{':
+			if parens != 0 {
+				continue
+			}
+
+			if prelude := strings.TrimSpace(stylesheet[start:index]); !strings.HasPrefix(prelude, "@") {
+				selectors = append(selectors, prelude)
+			}
+
+			start = index + 1
+		case '}', ';':
+			if parens == 0 {
+				start = index + 1
+			}
+		}
+	}
+
+	return selectors
 }
 
 // compiledRuleBlocks returns the declaration blocks of every minified rule

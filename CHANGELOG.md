@@ -56,6 +56,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Fixed
 
+- **The dark slider track and the dark Kanban feedback show their dark
+  colours.** Three `@variant dark` blocks in `templates/custom.css` sat inside
+  pseudo-element rules (the slider's runnable track, the Kanban insertion line
+  and the pending ring), where the variant compiles to a `:where()` selector
+  that matches nothing: a pseudo-element is not an element inside `.dark`. The
+  dark track stayed `blue-600` on `gray-200`, and the insertion line's dark
+  colour was dropped at compile time. Each dark block now hangs off the
+  element, after its light rule, and
+  `TestDistributionStylesheetHasNoDeadDarkVariants` refuses the dead selector
+  form in the compiled stylesheet.
 - **A Stylable select is one row again, its dark picker is dark, and it
   focuses like every input.** The `.tc-select` CSS in `templates/custom.css`
   re-declared the padding, border, radius, colors and focus halo of the
