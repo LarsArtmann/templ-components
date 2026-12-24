@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+## [1.30.1] — 2026-12-24
+
 ### Changed
 
 - **The website workflow lints with the same golangci-lint as the rest of CI.**
@@ -259,7 +261,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - TODO_LIST purge (2026-12-21): Confirm the session-start `cmd/tc/_sources/starter/styles.css` modification was intentional, not daemon churn — done 2026-10-06 — it was churn: a daemon tailwind-build cycle re-minified a DEAD artifact (nothing consumes it; `tc init` scaffolds only app.css + custom.css). styles.css (and two sibling zombies, TODO #290) deleted; the inventory guard now refuses resurrection
 - TODO_LIST purge (2026-12-21): `nix run .#shots` the `/errors/playground` page light+dark after #333 (form select + code chip + width enum visuals) — done 2026-10-17 — `errors_playground_{light,dark}` added to the visual ROUTE GOLDENS (permanent pixel pin, additive not re-baseline: first run wrote, full suite re-run green 137.9s) + `/errors/playground` joined the `.#shots` page list. **BONUS BUG FIX:** the shots tool's light captures were silently DARK (headless prefers-color-scheme:dark → ThemeScript pre-applied `.dark`; light/dark PNGs were byte-identical) — tool now pins light by class removal; verified captures differ.
 - TODO_LIST purge (2026-12-21): DONE — Post-merge daemon re-verify: `nix run .#css` byte-stability + website typescript pin + CI status
-- TODO_LIST purge (2026-12-21): Sweep living docs for other falsified/fulfilled "Go 1.27" predictions (grep `Go 1\.27`) — installation.md was one of likely several — done — README build-flag callout + requirements, docs/cli.md, website installation.md, ADR-0013 realized-note
+- TODO_LIST purge (2026-12-21): Sweep living docs for other falsified/fulfilled "Go 1.27" predictions (grep `Go 1.27`) — installation.md was one of likely several — done — README build-flag callout + requirements, docs/cli.md, website installation.md, ADR-0013 realized-note
 - TODO_LIST purge (2026-12-21): DONE — Land the CI-unblock chain: merge PR #28 (10/12 checks green at last read 2026-10-06 — `Deploy Website + Demo` + `Release tag completeness` failing; diagnose first) → closes #25/#23; rebase + merge #31 (release guard) → closes #27; #32 (HTMLDataAttrs) → closes #18; #33 (Grid docs) → closes #21; rebase #30 (nonce sweep — expect its PolledRegion commit to drop as duplicate; re-verify the 10 route PNGs) → closes #24; delete merged branches; witness green master tip (RITUAL)
 - TODO_LIST purge (2026-12-21): Post-merge verification bundle — satisfied 2026-10-15 on master @ v1.23.0 — full per-module loop `-count=1` green (utils, icons, errorpage, charts/echarts, datastar, htmx + root); `check-tag-compiles.sh v1.23.0` green ("All import paths compile at v1.23.0. Consumers are safe."); `TestDocsCountDrift` green; datastar suite re-run green; the golangci-lint v2.14.0-pin parity note lives in AGENTS' lint section
 - TODO_LIST purge (2026-12-21): Docs surface for the nonce/HTMLDataAttrs wave — done 2026-10-17 — FEATURES utils Functions table gained `ScriptAttrs`/`ScriptComponent` rows (exact signatures), `Base` row documents `HTMLDataAttrs` (`<html>` data-* attributes), PolledRegion row states the aria-live polite default + assertive ban pointer; SKILL.md consumer catalogue utils table matches; CHANGELOG omit-empty entry now carries the consumer migration note (assert the `<script` tag, not the dead attribute)
