@@ -811,3 +811,7 @@ and filed the pair as a fact.
   staged the recompiled stylesheet; the hook expanded it again, the commit carried
   nothing of it, and only `git show --stat HEAD` showed the truth. Read the commit,
   not the working tree, before the message claims a file.
+- **The guard exists (#146, `eb410b42`).** `TestCompiledCSSOutputsArePrettierIgnored`
+  reads the targets list and fails naming an output `.prettierignore` does not
+  list; red on a dropped ignore line and on an unlisted new target. TODO #689 is
+  closed; #690 (the site golden flake under load) stays open.

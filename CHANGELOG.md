@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **A guard fails when a compiled stylesheet output is missing from
+  `.prettierignore`.** `TestCompiledCSSOutputsArePrettierIgnored` reads
+  `scripts/compiled-css-targets.txt` and names every output the ignore file
+  does not list. Prettier's format step expands a minified artifact into
+  thousands of lines and the CSS freshness job then answers "stale": the demo
+  stylesheet on 2026-09-13, the error page stylesheet on 2026-12-23, which
+  left master red on two jobs for nine hours (#146).
+
 ## [1.30.1] — 2026-12-24
 
 ### Changed
