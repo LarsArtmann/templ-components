@@ -161,6 +161,44 @@ func TestCompiledCSSInventory(t *testing.T) {
 	}
 }
 
+// TestCompiledCSSOutputsArePrettierIgnored keeps every compiled stylesheet
+// output out of prettier's reach.
+//
+// Prettier's format step rewrites a minified artifact into thousands of
+// lines; the CSS freshness job then answers "stale", and the pre-commit hook
+// re-expands the file on every attempt to commit the recompiled one. It
+// happened to examples/demo/static/app.css on 2026-09-13 (TODO #125) and to
+// errorpage/static/shell.css on 2026-12-23 (master red on two jobs for nine
+// hours). The ignore file is the mechanism and the targets list is the single
+// source of truth, so a new target that forgets the ignore file fails here.
+func TestCompiledCSSOutputsArePrettierIgnored(t *testing.T) {
+	t.Parallel()
+
+	data, err := os.ReadFile("../.prettierignore")
+	if err != nil {
+		t.Fatalf("read ../.prettierignore: %v", err)
+	}
+
+	ignored := map[string]bool{}
+
+	for line := range strings.SplitSeq(string(data), "\n") {
+		line = strings.TrimSpace(line)
+
+		if line != "" && !strings.HasPrefix(line, "#") {
+			ignored[strings.TrimSuffix(line, "/")] = true
+		}
+	}
+
+	for _, output := range readCompiledCSSTargets(t) {
+		if !ignored[output] {
+			t.Errorf(
+				"%s is a compiled stylesheet: add it to .prettierignore, or prettier's format step expands it and the CSS freshness job answers stale",
+				output,
+			)
+		}
+	}
+}
+
 // gitLsFiles reports whether the given repo-relative path is git-tracked.
 func gitLsFiles(repoRoot, path string) (bool, error) {
 	cmd := exec.CommandContext(context.Background(), "git", "-C", repoRoot, "ls-files", "--", path)
