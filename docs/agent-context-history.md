@@ -731,6 +731,40 @@ not merge.
   the sentence was reworded. Re-run the battery after the LAST wording change of an entry,
   and read an UNHARVESTED line with `docs-freshness . --explain-item '<words of the item>'`.
 
+## 2026-12-22 — a Stylable select rendered as a two-row control (§stylable-select)
+
+A consumer (the CRM) reported a select twice the height of the inputs beside it, its arrow
+on a second row, a white popup in dark mode and a second focus ring. All four were in
+`templates/custom.css`, and the library's own evidence had shown them without naming them:
+the `/stylable-select` route golden held the 62px control as the expected picture, and the
+M07 cross-engine probe (2026-10-15) measured Chromium at 384×62 against Firefox at 384×29
+and filed the pair as a fact.
+
+- **An unlayered component stylesheet outranks the utility classes the same component
+  emits.** The `.tc-select` block restyled the closed select (padding, border, radius,
+  colors, focus), and every declaration landed on top of the shared input classes: a
+  border under the inset ring, another radius and padding, a second focus halo, and a look
+  the native path never had. A rule there may say only what utilities cannot.
+  `utils/stylable_select_css_test.go` refuses the rest by property name.
+- **The one property the block did not write was the one that broke the layout.** The
+  shared class carries `block`; the UA stylesheet lays the selected option and
+  `::picker-icon` out in a flex row; a block box made the icon a second row. The fix
+  writes the row down (`display: flex`, the block-level form of the UA's `inline-flex`, so
+  the component's `block` intent holds on every path).
+- **`@variant dark` inside a `::picker(select)` or `::picker-icon` rule is dead CSS.** It
+  compiles to `::picker(select):where(.dark *)`; a picker pseudo-element is not an element
+  inside `.dark`, so the selector never matches and the dark picker opened white. Nest it
+  the other way round: on the select, with `&::picker(select)` inside. A dark hover that
+  ties the light rule on specificity wins only by order, so the dark cluster sits last.
+- **A source guard cannot see a variant's expansion.** Tailwind decides the selector while
+  it compiles, so the second guard reads the tracked artifact
+  (`TestDistributionStylesheetLaysOutStylableSelect`, `templates/styles.css`). Both guards
+  ran against the previous stylesheet before they were trusted, and every finding named a
+  real defect.
+- **A golden can pin a defect.** The route golden was re-recorded from the fixed
+  stylesheet, but the lesson is the review step: a golden accepted without reading its
+  picture keeps whatever the first capture held.
+
 ## 2026-12-23 — golangci-lint 2.16.0 in CI and the dev shell: a third nixpkgs pin (§gclpin)
 
 - **Why a separate pin.** The lockstep guard blocks every dev-shell commit while the

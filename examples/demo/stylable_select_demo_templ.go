@@ -125,7 +125,7 @@ func stylableSelectDemo() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<p class=\"text-sm text-gray-500 dark:text-gray-400 mb-2\">Error styling and the <code>.tc-select</code> border compose through the standard <code>aria-invalid</code> path:</p><div class=\"max-w-sm\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 6, "<p class=\"text-sm text-gray-500 dark:text-gray-400 mb-2\">The error ring is the shared input class, the same one the native select below carries for an error, wired through the standard <code>aria-invalid</code> path:</p><div class=\"max-w-sm\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
@@ -188,7 +188,7 @@ func stylableSelectDemo() templ.Component {
 				}()
 			}
 			ctx = templ.InitializeContext(ctx)
-			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<ul class=\"text-sm text-gray-600 dark:text-gray-400 list-disc list-inside space-y-1\"><li>Supporting engines (Chromium, Safari): the picker is styleable via <code>.tc-select</code>, including the <code>::picker-icon</code> and <code>::picker(select)</code> pseudo-elements.</li><li>Firefox: <code>appearance: base-select</code> is unsupported (Mozilla bugs 1944403 and 1958443, unshipped as of 2026-10). The inner <code>&lt;button&gt;&lt;selectedcontent&gt;</code> structure is ignored per HTML spec and the select renders fully native.</li><li>Both paths share one DOM and one accessibility tree — the label, help text, and error wiring are identical, so the cross-engine difference is purely visual.</li></ul><div class=\"mt-3 flex items-center gap-2\">")
+			templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 10, "<ul class=\"text-sm text-gray-600 dark:text-gray-400 list-disc list-inside space-y-1\"><li>Supporting engines (Chromium, Safari): the picker is styleable via <code>.tc-select</code>, including the <code>::picker-icon</code> and <code>::picker(select)</code> pseudo-elements.</li><li>Firefox: <code>appearance: base-select</code> is unsupported (Mozilla bugs 1944403 and 1958443, unshipped as of 2026-10). The inner <code>&lt;button&gt;&lt;selectedcontent&gt;</code> structure is ignored per HTML spec and the select renders fully native.</li><li>Both paths share one DOM and one accessibility tree, and the closed control is drawn by the same input classes on either: the label, help text, and error wiring are identical, so only the open picker differs between engines.</li></ul><div class=\"mt-3 flex items-center gap-2\">")
 			if templ_7745c5c3_Err != nil {
 				return templ_7745c5c3_Err
 			}

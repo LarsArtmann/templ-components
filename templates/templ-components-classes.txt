@@ -15437,8 +15437,11 @@ type SelectProps struct {
 	// Stylable, when true, opts into the modern customizable <select> API
 	// (appearance: base-select). Emits a <button><selectedcontent> structure
 	// inside the select for CSS styling. Non-supporting browsers ignore
-	// these elements — progressive enhancement, no breaking changes.
-	// Requires the .tc-select CSS from templates/app.css.
+	// these elements and render the select natively: progressive enhancement,
+	// no breaking changes. The closed control keeps the look of its input
+	// classes on every path; only the open picker is stylable.
+	// Requires the .tc-select CSS (templates/custom.css, imported by
+	// templates/templ-components.css).
 	Stylable bool
 	Error    string
 	HelpText string
