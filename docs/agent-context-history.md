@@ -748,3 +748,29 @@ not merge.
 - **Fold it back when it stops insulating.** Once the toolchain input's revision ships
   the same linter, the pin can return to it (the `nixpkgs-go` fold of 2026-09-09 is the
   model).
+
+## 2026-12-23 — a status report is published in the run that writes it (§statuspublish)
+
+- **What went wrong.** The 06:35 report was finished at 12:50 CET and sat in a side
+  worktree until 17:39 CET. Two rules say wait: the harness (never commit or push
+  without a word) and the status-report skill's Crush branch (skip the commit, the
+  daemon picks the file up). The daemon watches the main checkout only, and that was
+  on another session's branch. It took "merge things" to move the report.
+- **The loop that works, about 40 minutes for a documentation change.** Worktree off
+  `origin/master`; write the report; pre-flight the new living lines in a clean
+  extraction of the tree (`docs-gates freshness . --pre-flight` on stdin); add the
+  rows and the arrows; strike what is done in the earlier report; `docs-gates run .`,
+  `docs-gates rows`, the `utils` guards and `dprint check`; one commit; push; pull
+  request; `gh pr checks --watch`; `gh pr merge --rebase --delete-branch`; compare the
+  two trees; remove the worktree. Two rounds of CI are nine minutes.
+- **A finding with a three-command fix is done, not rowed.** The main checkout sat on
+  a feature branch and a four-day-old worktree held `master`, so `git switch master`
+  failed for the owner (`fatal: 'master' is already used by worktree`). The fix:
+  `git -C <stale worktree> switch --detach` (it changes no file), `git switch master`,
+  `git merge --ff-only origin/master`.
+- **Read what a foreign worktree holds before calling it foreign.** Its one untracked
+  file was a status report nobody committed (2026-12-19 21-14): no gate saw it and its
+  next steps were never harvested.
+- **Assert before write.** A reflow script corrupted a paragraph and the content check
+  ran after the write; the copy taken before the run restored it. A replace script
+  asserts the old text first, writes second, and greps the result.

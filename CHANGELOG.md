@@ -54,6 +54,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   campaign (release v1.30.0 to the annotate-gate repair); its next tasks
   name TODO rows 689 to 706 and one ROADMAP row.
 
+- **The 2026-12-23 20:08 session status report is published, and the main checkout is back on `master`.**
+  The report adds the self-review of the publish loop to the 06:35 status; its next
+  tasks name TODO rows 707 to 710 and the rows that already owned the rest. TODO
+  row 703 is done and purged: a stale worktree held the `master` branch, which
+  blocked `git switch master` in the main checkout.
+
 ### Fixed
 
 - **The twenty bundle rows of the 2026-12-16 archive batch carry their text
@@ -89,6 +95,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 - **4 struck section footers left with them.** Each `Next free ID` note of a harvested
   section is history since the file footer took over the next free id; they are listed below.
 
+- TODO_LIST purge (2026-12-23): 703 — DONE 2026-12-23 — the main checkout is on `master` at `95b56461`: the stale worktree that held the branch (`tc-signal-chip-repair`, detached HEAD now, its files untouched) released it, then `git switch master` and a fast-forward.
 - TODO_LIST purge (2026-12-23): 687 — DONE 2026-12-22 — the tree passes both scanners: CI and both workflows install v2.16.0, and the dev shell takes its linter from the new `nixpkgs-golangci` flake input (`nix run .#lint`: 0 issues in every module; the pre-commit lockstep guard reports the pins aligned). Rebased onto master and un-drafted with the commit that carries this row out, because finishing that pull request is this row's work.
 - TODO_LIST purge (2026-12-22): 683 — DONE 2026-12-22 — the gate reports 0 findings over 433 files and 12,024 struck items: 144 list items and five table rows carry a marker that keeps the original note ("struck as recorded, not re-verified 2026-12-22"), 69 spacing sites in 67 lines were reworded, the 29 uniform-strike rows were rebuilt or reworded (seven had lost their form, four had been split by a formatter at pipes inside code spans, 18 were well-formed rows the gate splits at escaped pipes), and the six hash and path claims were corrected. Branch `docs/annotate-gate-green`.
 - TODO_LIST purge (2026-12-21): `templ.guide` listing submission — DONE 2026-10-23 — **a-h/templ#1447 is MERGED** (`gh pr view 1447 --repo a-h/templ`: state MERGED, "docs: add templ-components to component libraries"). The `## templ-components` section ships on templ.guide.
