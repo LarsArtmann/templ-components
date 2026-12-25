@@ -16,6 +16,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   stylesheet on 2026-09-13, the error page stylesheet on 2026-12-23, which
   left master red on two jobs for nine hours (#146).
 
+### Fixed
+
+- **A finished visual run no longer leaves its demo server running.** The
+  route goldens build and start one `tc-demo-route` process for the whole
+  test process, and nothing ever ended it, so every completed run left an
+  orphan behind (twelve ran on one host on 2026-12-25, the oldest six days
+  old). `TestMain` stops the server after the last test and waits for it;
+  `TestStopProcessEndsAndReaps` pins the teardown. A run that is killed
+  cannot reach the teardown and still leaves its server behind.
+
 ## [1.30.1] — 2026-12-24
 
 ### Changed
