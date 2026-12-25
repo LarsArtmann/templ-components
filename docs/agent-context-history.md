@@ -815,3 +815,53 @@ and filed the pair as a fact.
   reads the targets list and fails naming an output `.prettierignore` does not
   list; red on a dropped ignore line and on an unlisted new target. TODO #689 is
   closed; #690 (the site golden flake under load) stays open.
+
+## 2026-12-24 — a status report is published in the run that writes it (§statuspublish)
+
+- **What went wrong.** The 06:35 report was finished at 12:50 CET and sat in a side
+  worktree until 17:39 CET. Two rules say wait: the harness (never commit or push
+  without a word) and the status-report skill's Crush branch (skip the commit, the
+  daemon picks the file up). The daemon watches the main checkout only, and that was
+  on another session's branch. It took "merge things" to move the report.
+- **The loop that works, about 40 minutes for a documentation change.** Worktree off
+  `origin/master`; write the report; pre-flight the new living lines in a clean
+  extraction of the tree (`docs-gates freshness . --pre-flight` on stdin); add the
+  rows and the arrows; strike what is done in the earlier report; `docs-gates run .`,
+  `docs-gates rows`, the `utils` guards and `dprint check`; one commit; push; pull
+  request; `gh pr checks --watch`; `gh pr merge --rebase --delete-branch`; compare the
+  two trees; remove the worktree. Two rounds of CI are nine minutes.
+- **A finding with a three-command fix is done, not rowed.** The main checkout sat on
+  a feature branch and a four-day-old worktree held `master`, so `git switch master`
+  failed for the owner (`fatal: 'master' is already used by worktree`). The fix:
+  `git -C <stale worktree> switch --detach` (it changes no file), `git switch master`,
+  `git merge --ff-only origin/master`.
+  - **The main checkout reads `master`; a session that edits works on a branch or in a worktree.** The
+    switch above let the owner onto `master` in that checkout, and so pointed the daemon's next sweep at
+    `master`. The section on the red master (`§masterred1224`) tells that night; TODO row 712 carries
+    the rule.
+- **Read what a foreign worktree holds before calling it foreign.** Its one untracked
+  file was a status report nobody committed (2026-12-19 21-14): no gate saw it and its
+  next steps were never harvested.
+- **Assert before write.** A reflow script corrupted a paragraph and the content check
+  ran after the write; the copy taken before the run restored it. A replace script
+  asserts the old text first, writes second, and greps the result.
+- **A rebase merge needs a linear branch.** `gh pr update-branch` adds a merge commit,
+  and GitHub's rebase merge then answers "Pull Request has merge conflicts" (PR #147,
+  2026-12-24) although the tree merges cleanly. When the base moved, cherry-pick the
+  commits onto a new branch at the tip and open a new pull request (#148); no force
+  push is needed.
+- **A pipeline hides the exit code of the step before a push.**
+  `git cherry-pick … | tail -2 && git push` pushed a branch that held nothing but
+  `master`: the conflicted cherry-pick reported through `tail`, and the chain went on.
+  Read `git log -1` and `git status` in their own command before every push.
+- **A strike closes after the item text, never inside a code span.** Item 20 of the
+  archived 2026-10-02 12-43 report carried its verdict inside an open code span since
+  2026-10-03. dprint 0.64.3, the formatter of the 2026-12-16 toolchain input, rewrote
+  the line and stripped the spaces around two code spans; `docs-annotate` fails on that
+  form (`F/spacing`), and a line restored by hand is undone by the next format run. The
+  repair closes the strike after the item text; formatter and gate both pass.
+- **A status report is finished and merged in one sitting.** The 20-08 report was
+  written across five interruptions and reconciled five times with a `master` that
+  moved by twelve commits and a release (PR #144, #147, #148). Verify counts and the
+  state line right before the commit, and merge while the tip is the one the report
+  read.
