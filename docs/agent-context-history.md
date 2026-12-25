@@ -845,3 +845,23 @@ and filed the pair as a fact.
 - **Assert before write.** A reflow script corrupted a paragraph and the content check
   ran after the write; the copy taken before the run restored it. A replace script
   asserts the old text first, writes second, and greps the result.
+- **A rebase merge needs a linear branch.** `gh pr update-branch` adds a merge commit,
+  and GitHub's rebase merge then answers "Pull Request has merge conflicts" (PR #147,
+  2026-12-24) although the tree merges cleanly. When the base moved, cherry-pick the
+  commits onto a new branch at the tip and open a new pull request (#148); no force
+  push is needed.
+- **A pipeline hides the exit code of the step before a push.**
+  `git cherry-pick … | tail -2 && git push` pushed a branch that held nothing but
+  `master`: the conflicted cherry-pick reported through `tail`, and the chain went on.
+  Read `git log -1` and `git status` in their own command before every push.
+- **A strike closes after the item text, never inside a code span.** Item 20 of the
+  archived 2026-10-02 12-43 report carried its verdict inside an open code span since
+  2026-10-03. dprint 0.64.3, the formatter of the 2026-12-16 toolchain input, rewrote
+  the line and stripped the spaces around two code spans; `docs-annotate` fails on that
+  form (`F/spacing`), and a line restored by hand is undone by the next format run. The
+  repair closes the strike after the item text; formatter and gate both pass.
+- **A status report is finished and merged in one sitting.** The 20-08 report was
+  written across five interruptions and reconciled five times with a `master` that
+  moved by twelve commits and a release (PR #144, #147, #148). Verify counts and the
+  state line right before the commit, and merge while the tip is the one the report
+  read.

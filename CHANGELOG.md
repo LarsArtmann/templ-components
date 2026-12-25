@@ -22,7 +22,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   The report adds the self-review of the publish loop to the 06:35 status; its next tasks name TODO
   rows 707 to 710, 712 and 713 and the rows that already owned the rest. TODO rows 698, 699 and 703
   are done and purged: the toolchain bump is on `master`, v1.30.1 is released, and a stale worktree
-  no longer holds the `master` branch that blocked the switch to it.
+  no longer holds the `master` branch that blocked the switch to it. The history file records the
+  four traps met while publishing it.
 - **The 20:08 status report records the daemon sweep that turned `master` red for nine hours.**
   Four auto-commits of 2026-12-23 20:52 pushed a half-finished toolchain bump from the main checkout
   to `master`; the report names the two failing checks, the repair (`f1a50f37`), and the rule that
