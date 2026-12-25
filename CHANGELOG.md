@@ -29,6 +29,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   to `master`; the report names the two failing checks, the repair (`f1a50f37`), and the rule that
   keeps it from repeating (TODO row 712).
 
+### Fixed
+
+- **A finished visual run no longer leaves its demo server running.** The
+  route goldens build and start one `tc-demo-route` process for the whole
+  test process, and nothing ever ended it, so every completed run left an
+  orphan behind (twelve ran on one host on 2026-12-25, the oldest six days
+  old). `TestMain` stops the server after the last test and waits for it;
+  `TestStopProcessEndsAndReaps` pins the teardown. A run that is killed
+  cannot reach the teardown and still leaves its server behind.
+
 ### Removed
 
 - TODO_LIST purge (2026-12-24): 699 — DONE 2026-12-24 — v1.30.1 was released by another session (`52160642`, 09:12 CET, tag `v1.30.1`); CI on `017f8040` success.

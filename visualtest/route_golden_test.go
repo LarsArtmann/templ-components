@@ -26,6 +26,10 @@ import (
 //
 // Run via `nix run .#visual`; update goldens with -update.
 
+// routeServer is the demo process demoRouteBase started. It lives for the
+// rest of the test process, so only TestMain (stopRouteServer) ends it.
+var routeServer *exec.Cmd
+
 // demoRouteBase lazily builds and serves the demo binary once per process;
 // all route tests share the server.
 var demoRouteBase = sync.OnceValue(func() string {
@@ -77,6 +81,8 @@ var demoRouteBase = sync.OnceValue(func() string {
 		return fmt.Sprintf("START-FAILED: %v", err)
 	}
 
+	routeServer = server
+
 	base := fmt.Sprintf("http://127.0.0.1:%d", port)
 
 	deadline := time.Now().Add(15 * time.Second)
@@ -101,6 +107,29 @@ var demoRouteBase = sync.OnceValue(func() string {
 
 	return "READY-TIMEOUT"
 })
+
+// stopRouteServer ends the demo process demoRouteBase started and waits for
+// it, so a finished run leaves no tc-demo-route behind (one server per
+// completed run stayed orphaned until 2026-12-25). A no-op when the route
+// goldens never ran. A run that is killed cannot reach it: such a server
+// stays until it is stopped by hand.
+func stopRouteServer() {
+	server := routeServer
+	routeServer = nil
+
+	stopProcess(server)
+}
+
+// stopProcess ends a started command and waits for it: the process is gone
+// and reaped when the function returns.
+func stopProcess(server *exec.Cmd) {
+	if server == nil || server.Process == nil {
+		return
+	}
+
+	_ = server.Process.Kill()
+	_ = server.Wait()
+}
 
 // captureRouteScreenshot runs the FULL demo-route capture chain (theme pin,
 // webfont block, settle waits) on a fresh tab and returns the PNG bytes. It is
