@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
-# Shared release-cut tree assertions, extracted from scripts/release.sh step 8b
-# so scripts/test-release-assertions.sh can exercise them against fixtures
-# without cutting a release.
+# Shared release-cut gates extracted from scripts/release.sh so
+# scripts/test-release-assertions.sh can exercise them against fixtures
+# without cutting a release: the step 8b tree assertions
+# (assert_release_tree, bump_internal_pins) and the step 0 daemon-pause
+# lease hold (hold_release_lease).
 #
 # Callers MUST have `set -o pipefail` active: the SIGPIPE class these
 # assertions guard against (v1.12.0 cut — `git show | grep -q` exit 141 once
@@ -88,4 +90,66 @@ bump_internal_pins() {
 			"$modfile"
 		rm -f "${modfile}.bak"
 	done
+}
+
+# hold_release_lease <lease-path>
+# The step 0 daemon-pause hold for a release cut. Returns 1 when the lease
+# is absent (the caller refuses the cut) or the stamp cannot be written;
+# 0 when the hold is secured.
+#
+# Stamping polarity (pma's inspectDaemonPause judgment, mirrored from CV's
+# tq-batch.sh/tq-commit.sh stamps):
+#   * a STAMPED lease (pid: <n> line) is judged by holder LIVENESS — a live
+#     holder is honored at any age, a dead holder is stale immediately;
+#   * an UNSTAMPED lease (the bare touch of the manual convention) is judged
+#     by AGE and broken past the 30-minute stale window — a release cut with
+#     govulncheck iterations outliving that window would lose the daemon
+#     protection mid-cut.
+# So: an unstamped lease is stamped with THIS cut's pid (the cut becomes the
+# recorded live holder and keeps its protection for its whole duration); a
+# lease whose stamped holder is DEAD is re-stamped with a loud line (the
+# orphaned hold would be broken by pma within one cycle, resuming the daemon
+# mid-cut); a lease with a LIVE foreign holder is left untouched — never
+# steal another holder's pause. After the cut exits, its dead pid makes the
+# lease pma-stale, so a forgotten lease self-heals instead of suppressing
+# the daemon (the 15-day leak class).
+hold_release_lease() {
+	local lease="${1:-.tq/daemon-pause}"
+	if [ ! -e "$lease" ]; then
+		return 1
+	fi
+	local holder_pid="" line
+	if [ -f "$lease" ]; then
+		while IFS= read -r line || [ -n "$line" ]; do
+			case "$line" in
+			pid:\ *)
+				holder_pid="${line#pid: }"
+				break
+				;;
+			esac
+		done <"$lease"
+	fi
+	case "$holder_pid" in
+	'' | *[!0-9]*) holder_pid="" ;;
+	esac
+	if [ -n "$holder_pid" ] && kill -0 "$holder_pid" 2>/dev/null; then
+		return 0
+	fi
+	# The pid: line must be FIRST: pma's parser reads the holder pid from
+	# the first field of the content (anything else reads as unstamped and
+	# falls back to the age judgment).
+	{
+		printf 'pid: %s\n' "$$"
+		printf 'started_at: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+		printf 'holder: release.sh\n'
+	} >"$lease" || {
+		echo "Error: cannot stamp the daemon-pause lease $lease — the cut cannot hold the daemon pause." >&2
+		return 1
+	}
+	if [ -n "$holder_pid" ]; then
+		echo "release lease: re-stamped $lease (holder pid $holder_pid is gone) — this cut now holds the pause" >&2
+	else
+		echo "release lease: stamped $lease with this cut's pid — pma judges the hold by holder liveness, so a long cut keeps its protection" >&2
+	fi
+	return 0
 }

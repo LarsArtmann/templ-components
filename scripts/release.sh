@@ -121,7 +121,12 @@ cd "$(dirname "$0")/.."
 #    in-flight version bumps were swept into footerless daemon carriers
 #    mid-release (twice now). The lease file is the pause marker; refuse to
 #    start without it. Remove the file after the cut's follow-up commit.
-if [ ! -e ".tq/daemon-pause" ]; then
+#    The hold is STAMPED with this cut's pid (hold_release_lease): pma
+#    judges a stamped lease by holder liveness (live = honored at any age)
+#    and an unstamped bare touch by age (broken past the 30-minute stale
+#    window), so a cut outliving that window keeps its protection instead
+#    of losing it mid-cut.
+if ! hold_release_lease ".tq/daemon-pause"; then
 	echo "Error: no .tq/daemon-pause lease — the auto-commit daemon is live and WILL sweep" >&2
 	echo "in-flight version bumps into footerless carriers mid-cut (v1.10.0 and v1.27.1)." >&2
 	echo "Pause it first: touch .tq/daemon-pause   (remove the file after the cut)." >&2
@@ -611,3 +616,4 @@ echo "Next steps:"
 echo "  1. Review the release: git show v${NEW_VERSION}"
 echo "  2. Push (when ready):  git push origin master --follow-tags"
 echo "  3. House rule says NEVER PUSH TO REMOTE — confirm with the user first."
+echo "  4. Lift the daemon pause: remove .tq/daemon-pause (if forgotten, pma breaks it once this cut's pid is gone)."

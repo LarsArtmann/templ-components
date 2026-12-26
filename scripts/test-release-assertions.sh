@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Fixture test for the release-cut tree assertions
-# (scripts/lib-release-assertions.sh, release.sh step 8b).
+# Fixture test for the release-cut gates
+# (scripts/lib-release-assertions.sh: release.sh step 8b tree assertions and
+# the step 0 daemon-pause lease hold).
 #
 # Builds a throwaway git repo in a tmpdir and runs the real assertion function
 # against it — no templ, no Go toolchain, no network; finishes in well under a
@@ -172,6 +173,102 @@ expect_line "    github.com/larsartmann/templ-components/utils v${VERSION}"
 expect_line "    github.com/larsartmann/templ-components/htmx v${VERSION} // indirect"
 expect_line "    github.com/larsartmann/templ-components v0.0.0-00010101000000-000000000000"
 expect_line "replace github.com/larsartmann/templ-components => ../"
+
+# hold_release_lease: the daemon-pause stamp polarity (pma's
+# inspectDaemonPause judgment — stamped = holder liveness, unstamped = age
+# and broken past the 30-minute stale window). The 2026-12-26 stale-lease
+# fix: a release cut that outlives the window must not lose the daemon
+# protection mid-cut.
+lease_fx="$TMP/daemon-pause-fixture"
+
+# Absent lease: refused (rc 1 — the caller prints the pause instructions).
+if hold_release_lease "$lease_fx" >/dev/null 2>&1; then
+	fail=$((fail + 1))
+	echo "FAIL (expected refusal): hold_release_lease on an absent lease" >&2
+else
+	pass=$((pass + 1))
+fi
+
+# Bare (empty) lease — the manual-convention touch: stamped with the
+# caller's LIVE pid. The pid: line must be FIRST (pma's parser reads the
+# holder pid from the first field of the content), with the started_at and
+# holder forensics lines behind it.
+: >"$lease_fx"
+if hold_release_lease "$lease_fx" >/dev/null 2>&1; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL: bare lease not stamped" >&2
+fi
+if [ "$(head -1 "$lease_fx")" = "pid: $$" ]; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL (want first line 'pid: $$'): $(head -1 "$lease_fx")" >&2
+fi
+if grep -q '^started_at: ' "$lease_fx"; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL: stamped lease lacks the started_at line" >&2
+fi
+if grep -qx 'holder: release.sh' "$lease_fx"; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL: stamped lease lacks the holder line" >&2
+fi
+
+# Live foreign holder: rc 0 and byte-identical lease — never steal a live
+# holder's pause.
+sleep 5 &
+foreign_pid=$!
+printf 'pid: %s\nstarted_at: fixture\nholder: foreign\n' "$foreign_pid" >"$lease_fx"
+foreign_lease="$(cat "$lease_fx")"
+if hold_release_lease "$lease_fx" >/dev/null 2>&1; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL: live foreign holder not accepted as held" >&2
+fi
+if [ "$(cat "$lease_fx")" = "$foreign_lease" ]; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL: live foreign holder's lease was modified" >&2
+fi
+
+# Dead holder: re-stamped with the caller's live pid (the orphaned hold
+# would be pma-stale within one cycle, resuming the daemon mid-cut).
+kill "$foreign_pid" 2>/dev/null || true
+wait "$foreign_pid" 2>/dev/null || true
+if hold_release_lease "$lease_fx" >/dev/null 2>&1; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL: dead-holder lease not re-stamped" >&2
+fi
+if [ "$(head -1 "$lease_fx")" = "pid: $$" ]; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL (dead-holder takeover lost the pid stamp): $(head -1 "$lease_fx")" >&2
+fi
+
+# Prose lease (garbage content, no pid:): treated unstamped, stamped.
+printf 'paused by hand this afternoon\n' >"$lease_fx"
+if hold_release_lease "$lease_fx" >/dev/null 2>&1; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL: prose lease not stamped" >&2
+fi
+if [ "$(head -1 "$lease_fx")" = "pid: $$" ]; then
+	pass=$((pass + 1))
+else
+	fail=$((fail + 1))
+	echo "FAIL (prose takeover lost the pid stamp): $(head -1 "$lease_fx")" >&2
+fi
 
 echo "release-assertions: ${pass} passed, ${fail} failed"
 [ "$fail" -eq 0 ]
