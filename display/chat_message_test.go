@@ -90,14 +90,12 @@ func TestChatMessageRender(t *testing.T) {
 	t.Run("propagates base props", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, ChatMessage(ChatMessageProps{
-			BaseProps: utils.BaseProps{
-				ID:        "msg-1",
-				Class:     "mt-4",
-				AriaLabel: "Greeting from Ada",
-				Attrs:     templ.Attributes{"data-msg": "1"},
-			},
-			Role: ChatRoleUser,
-			Text: "Hey",
+			ID:        "msg-1",
+			Class:     "mt-4",
+			AriaLabel: "Greeting from Ada",
+			Attrs:     templ.Attributes{"data-msg": "1"},
+			Role:      ChatRoleUser,
+			Text:      "Hey",
 		}))
 		utils.AssertContains(t, output, `id="msg-1"`)
 		utils.AssertContains(t, output, "mt-4")
@@ -112,9 +110,11 @@ func TestChatRoleHelpers(t *testing.T) {
 	if got := chatRole(""); got != ChatRoleAssistant {
 		t.Errorf("chatRole(\"\") = %q, want assistant", got)
 	}
+
 	if got := chatRole(ChatRole("bogus")); got != ChatRoleAssistant {
 		t.Errorf("chatRole(bogus) = %q, want assistant", got)
 	}
+
 	if got := chatRole(ChatRoleUser); got != ChatRoleUser {
 		t.Errorf("chatRole(user) = %q, want user", got)
 	}
@@ -122,9 +122,11 @@ func TestChatRoleHelpers(t *testing.T) {
 	if got := chatMessageLabel(ChatMessageProps{}, ChatRoleUser); got != "User message" {
 		t.Errorf("default user label = %q", got)
 	}
+
 	if got := chatMessageLabel(ChatMessageProps{Name: "Ada"}, ChatRoleUser); got != "Ada message" {
 		t.Errorf("named label = %q", got)
 	}
+
 	if !ChatRoleIsValid(ChatRoleSystem) || ChatRoleIsValid(ChatRole("bogus")) {
 		t.Error("ChatRoleIsValid broke")
 	}

@@ -35,6 +35,8 @@ func chatRoleLabel(r ChatRole) string {
 	switch r {
 	case ChatRoleUser:
 		return "User"
+	case ChatRoleAssistant:
+		return "Assistant"
 	case ChatRoleSystem:
 		return "System"
 	default:

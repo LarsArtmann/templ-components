@@ -21,13 +21,11 @@ func TestKbdRender(t *testing.T) {
 	t.Run("renders key text and propagates base props", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, Kbd(KbdProps{
-			BaseProps: utils.BaseProps{
-				ID:        "kbd-k",
-				Class:     "text-base",
-				AriaLabel: "Command K",
-				Attrs:     templ.Attributes{"data-shortcut": "palette"},
-			},
-			Key: "K",
+			ID:        "kbd-k",
+			Class:     "text-base",
+			AriaLabel: "Command K",
+			Attrs:     templ.Attributes{"data-shortcut": "palette"},
+			Key:       "K",
 		}))
 		utils.AssertContains(t, output, `id="kbd-k"`)
 		utils.AssertContains(t, output, "text-base")
@@ -58,13 +56,11 @@ func TestKbdGroupRender(t *testing.T) {
 	t.Run("propagates base props", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, KbdGroup(KbdGroupProps{
-			BaseProps: utils.BaseProps{
-				ID:        "shortcut",
-				Class:     "ms-2",
-				AriaLabel: "Command K",
-				Attrs:     templ.Attributes{"data-hint": "1"},
-			},
-			Keys: []string{"Ctrl", "K"},
+			ID:        "shortcut",
+			Class:     "ms-2",
+			AriaLabel: "Command K",
+			Attrs:     templ.Attributes{"data-hint": "1"},
+			Keys:      []string{"Ctrl", "K"},
 		}))
 		utils.AssertContains(t, output, `id="shortcut"`)
 		utils.AssertContains(t, output, "ms-2")

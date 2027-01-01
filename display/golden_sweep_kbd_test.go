@@ -15,7 +15,8 @@ func TestGoldenSweepKbd(t *testing.T) {
 		{
 			Name: "kbd_enter",
 			HTML: utils.Render(t, Kbd(KbdProps{
-				BaseProps: utils.BaseProps{ID: "kbd-enter", AriaLabel: "Enter"},
+				ID:        "kbd-enter",
+				AriaLabel: "Enter",
 				Key:       "Enter",
 			})),
 		},
@@ -26,8 +27,8 @@ func TestGoldenSweepKbd(t *testing.T) {
 		{
 			Name: "kbd_group_class",
 			HTML: utils.Render(t, KbdGroup(KbdGroupProps{
-				BaseProps: utils.BaseProps{Class: "ms-2"},
-				Keys:      []string{"Ctrl", "Shift", "P"},
+				Class: "ms-2",
+				Keys:  []string{"Ctrl", "Shift", "P"},
 			})),
 		},
 	})
