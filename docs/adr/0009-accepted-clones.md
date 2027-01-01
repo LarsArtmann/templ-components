@@ -767,10 +767,11 @@ The merged tip validates against the same pinned binary at **145 groups,
 ## Consequences
 
 - The canonical check is `art-dupl check -c .art-dupl.json -t 1 --type-aware`
-  — it fails ONLY on clones not in the accepted baseline (currently 144
-  groups at t=1, per the 2026-12-01 re-record with the same fork
-  detector `v0.9.1-0.20261017225421-93432fd910fb`; the 2026-11-06 merged
-  re-record was 145 groups, the 2026-10-23 full re-take 150 groups). The
+  — it fails ONLY on clones not in the accepted baseline (currently 147
+  groups at t=1, per the 2027-01-01 re-record with the same fork
+  detector `v0.9.1-0.20261017225421-93432fd910fb`; 144 at the 2026-12-01
+  re-record, 145 at the 2026-11-06 merged re-record, 150 at the 2026-10-23
+  full re-take). The
   analyzer-generation
   change made the prior 124 hashes incomparable (check reported every
   current group as new), so the re-record re-took the whole set AFTER the
@@ -945,3 +946,17 @@ adoption). ACCEPT. Re-recorded with the SAME pinned binary
 (`v0.9.1-0.20261017225421-93432fd910fb`): **144 groups** (144 - 1 stale hash
 of the same pair + 1 accepted; the count did not move). Gate green
 (`Found total 0`).
+
+**DONE 2027-01-01 (r/shadcn Kbd/InputOTP/ChatMessage):** the blocking gate
+flagged 5 groups on the new components. (1) `display/chat_message.templ`
+Content-slot fallback rendered twice (system note vs article bubble): EXTRACT
+into `chatMessageContent`, one template for both. (2) `forms/input_otp.go`
+two `if alphanumeric` one-line returns vs `forms/filter_chips.go` `if active`:
+EXTRACT into `inputOTPInputAttrs` returning mode + pattern together. (3)
+`InputOTPProps` referenced in `input_otp.go` and `input_otp.templ`, (4)
+`props.Key` vs `pair.Key`, (5) `props.Timestamp` vs `line.Timestamp`: single
+token/field references (t=1) shared with unrelated components — ACCEPT, the
+type-aware detector at t=1 matches common field names. Re-recorded with the
+SAME pinned binary (`v0.9.1-0.20261017225421-93432fd910fb`): **147 groups**
+(144 + 3 accepted; the two extracted pairs vanished before the record). Gate
+green (`Found total 0`).
