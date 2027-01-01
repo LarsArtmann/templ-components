@@ -87,6 +87,10 @@ func TestAllInlineScriptsHaveNonce(t *testing.T) {
 		{"Form", utils.Render(t, forms.Form(forms.FormProps{
 			Nonce: testNonce,
 		}))},
+		{"InputOTP", utils.Render(t, forms.InputOTP(forms.InputOTPProps{
+			Nonce: testNonce,
+			Name:  "code",
+		}))},
 		{"Slider", utils.Render(t, forms.Slider(forms.SliderProps{
 			Nonce: testNonce,
 			Name:  "vol",

@@ -90,6 +90,7 @@ func TestNoEmptyNonceAttribute(t *testing.T) {
 		}))},
 		{"ToastContainer", utils.Render(t, feedback.ToastContainer(""))},
 		{"Form", utils.Render(t, forms.Form(forms.FormProps{}))},
+		{"InputOTP", utils.Render(t, forms.InputOTP(forms.InputOTPProps{Name: "code"}))},
 		{"Slider", utils.Render(t, forms.Slider(forms.SliderProps{Name: "vol"}))},
 		{"GlobalErrorHandling", utils.Render(t, htmx.GlobalErrorHandling(htmx.ErrorHandlingConfig{}))},
 		{"ViewTransitions", utils.Render(t, htmx.ViewTransitions(htmx.ViewTransitionsProps{Global: true}))},
@@ -174,6 +175,7 @@ func TestEmptyNonceStillRendersScripts(t *testing.T) {
 		})),
 		"Toast":  utils.Render(t, feedback.Toast(feedback.ToastProps{Type: feedback.FeedbackInfo, Message: "m"})),
 		"Form":   utils.Render(t, forms.Form(forms.FormProps{})),
+		"InputOTP": utils.Render(t, forms.InputOTP(forms.InputOTPProps{Name: "code"})),
 		"Slider": utils.Render(t, forms.Slider(forms.SliderProps{Name: "vol"})),
 		"Tabs": utils.Render(
 			t,
