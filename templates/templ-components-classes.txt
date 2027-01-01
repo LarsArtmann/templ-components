@@ -2609,6 +2609,190 @@ templ lineAreaChartSVG(d ChartRenderData, series []LineChartSeries, style LineCh
 	</svg>
 }
 
+# ── display/chat_message.go ─────────────────────────────────────────────
+package display
+
+// ChatRole identifies who authored a chat message. The zero value and any
+// unknown value render as ChatRoleAssistant, the neutral left-aligned bubble.
+type ChatRole string
+
+const (
+	// ChatRoleUser is the human participant's message (accent bubble,
+	// aligned to the inline end).
+	ChatRoleUser ChatRole = "user"
+	// ChatRoleAssistant is the assistant's message (neutral bubble, aligned
+	// to the inline start). The default for an unset role.
+	ChatRoleAssistant ChatRole = "assistant"
+	// ChatRoleSystem is a centered transcript note (no bubble, no avatar).
+	ChatRoleSystem ChatRole = "system"
+)
+
+// ChatRoleIsValid reports whether r is one of the defined chat roles.
+func ChatRoleIsValid(r ChatRole) bool {
+	return r == ChatRoleUser || r == ChatRoleAssistant || r == ChatRoleSystem
+}
+
+// chatRole resolves a role, degrading empty and unknown values to the
+// assistant role.
+func chatRole(r ChatRole) ChatRole {
+	if ChatRoleIsValid(r) {
+		return r
+	}
+
+	return ChatRoleAssistant
+}
+
+// chatRoleLabel is the human-readable fallback author name.
+func chatRoleLabel(r ChatRole) string {
+	switch r {
+	case ChatRoleUser:
+		return "User"
+	case ChatRoleSystem:
+		return "System"
+	default:
+		return "Assistant"
+	}
+}
+
+// chatMessageLabel resolves the article's accessible name: the explicit
+// AriaLabel, else the author name (or role label) plus " message".
+func chatMessageLabel(props ChatMessageProps, role ChatRole) string {
+	if props.AriaLabel != "" {
+		return props.AriaLabel
+	}
+
+	name := props.Name
+	if name == "" {
+		name = chatRoleLabel(role)
+	}
+
+	return name + " message"
+}
+
+// chatMessageBubbleClass returns the bubble surface for a role. Each branch
+// stays on one line so the dark-mode guard sees every light class beside its
+// dark counterpart.
+func chatMessageBubbleClass(role ChatRole) string {
+	if role == ChatRoleUser {
+		return "max-w-full whitespace-pre-wrap break-words rounded-2xl rounded-ee-sm bg-accent-600 px-4 py-2.5 text-start text-sm text-white dark:bg-accent-500"
+	}
+
+	return "max-w-full whitespace-pre-wrap break-words rounded-2xl rounded-es-sm bg-gray-100 px-4 py-2.5 text-start text-sm text-gray-900 dark:bg-gray-800 dark:text-gray-100"
+}
+
+# ── display/chat_message.templ ─────────────────────────────────────────────
+package display
+
+import (
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// ChatMessageProps configures one message in a conversation transcript. The
+// role drives alignment and bubble styling; Name/Timestamp and Avatar render
+// beside it; Actions hosts message-level controls (copy, retry). For a
+// streaming or incoming reply set Pending.
+type ChatMessageProps struct {
+	utils.BaseProps
+
+	// Role selects the author style (zero value = ChatRoleAssistant).
+	Role ChatRole
+	// Name is the visible author label ("Assistant", "You").
+	Name string
+	// Text is plain-text message content (whitespace preserved).
+	Text string
+	// Content, when set, replaces Text with rich templ markup (markdown,
+	// code blocks, components).
+	Content templ.Component
+	// Timestamp is a human-readable time label shown beside the name.
+	Timestamp string
+	// Avatar, when set, renders in the author's gutter (e.g. display.Avatar).
+	Avatar templ.Component
+	// Actions, when set, renders message-level controls below the bubble.
+	Actions templ.Component
+	// Pending dims the bubble with a reduced-motion-safe pulse and marks the
+	// message aria-busy for an in-flight reply.
+	Pending bool
+}
+
+// DefaultChatMessageProps returns sensible defaults.
+func DefaultChatMessageProps() ChatMessageProps {
+	return ChatMessageProps{} //nolint:exhaustruct_v5 // zero role resolves to assistant
+}
+
+// ChatMessage renders one conversation message as an accessible article: a
+// role-aligned bubble with optional avatar, author metadata, and actions.
+//
+//	@display.ChatMessage(display.ChatMessageProps{
+//	   Role: display.ChatRoleUser,
+//	   Name: "You",
+//	   Text: "How do I theme this button?",
+//	})
+//
+// The bubble alignment uses logical flex directions so RTL mirrors without
+// extra props. For streaming chat, render the transcript inside a LiveRegion
+// (Datastar) or PolledRegion (HTMX) and set Pending while the reply gathers.
+templ ChatMessage(props ChatMessageProps) {
+	{{ role := chatRole(props.Role) }}
+	if role == ChatRoleSystem {
+		<div
+			if props.ID != "" {
+				id={ props.ID }
+			}
+			class={ utils.Class("my-2 text-center text-xs text-gray-500 dark:text-gray-400", props.Class) }
+			data-tc-chat-role="system"
+			if props.AriaLabel != "" {
+				aria-label={ props.AriaLabel }
+			}
+			{ props.Attrs... }
+		>
+			if props.Content != nil {
+				@props.Content
+			} else {
+				{ props.Text }
+			}
+		</div>
+	} else {
+		<article
+			if props.ID != "" {
+				id={ props.ID }
+			}
+			class={ utils.Class("flex w-full items-start gap-3", utils.Ternary(role == ChatRoleUser, "flex-row-reverse", ""), props.Class) }
+			data-tc-chat-role={ string(role) }
+			aria-label={ chatMessageLabel(props, role) }
+			if props.Pending {
+				aria-busy="true"
+			}
+			{ props.Attrs... }
+		>
+			if props.Avatar != nil {
+				<div class="shrink-0">@props.Avatar</div>
+			}
+			<div class={ utils.Class("flex max-w-[85%] min-w-0 flex-col gap-1", utils.Ternary(role == ChatRoleUser, "items-end", "items-start")) }>
+				if props.Name != "" || props.Timestamp != "" {
+					<div class="flex flex-wrap items-baseline gap-2 text-xs">
+						if props.Name != "" {
+							<span class="font-medium text-gray-700 dark:text-gray-300">{ props.Name }</span>
+						}
+						if props.Timestamp != "" {
+							<span class="text-gray-500 dark:text-gray-400">{ props.Timestamp }</span>
+						}
+					</div>
+				}
+				<div class={ utils.Class(chatMessageBubbleClass(role), utils.Ternary(props.Pending, "opacity-70 animate-pulse motion-reduce:animate-none", "")) }>
+					if props.Content != nil {
+						@props.Content
+					} else {
+						{ props.Text }
+					}
+				</div>
+				if props.Actions != nil {
+					<div class="flex items-center gap-1">@props.Actions</div>
+				}
+			</div>
+		</article>
+	}
+}
+
 # ── display/code_block.go ─────────────────────────────────────────────
 // CodeBlock component: a styled code display with an integrated copy
 // button — the shared shape behind "copyable command" rows (mr-sync's
@@ -3181,7 +3365,7 @@ templ CommandPalette(props CommandPaletteProps) {
 			>
 				{ props.TriggerLabel }
 				if props.Hotkey {
-					<kbd class="rounded border border-gray-300 bg-gray-50 px-1.5 font-mono text-xs text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-400">⌘K</kbd>
+					@Kbd(KbdProps{Key: "⌘K"})
 				}
 			</button>
 		}
@@ -6367,6 +6551,79 @@ templ kanbanCardInner(card KanbanCard, columnIndex, columnCount int, wired bool)
 			</div>
 		}
 	</div>
+}
+
+# ── display/kbd.templ ─────────────────────────────────────────────
+package display
+
+import "github.com/larsartmann/templ-components/utils"
+
+// kbdClass is the shared key-hint style: a small monospace keycap. Kept as
+// one single-line constant so the dark-mode guard sees each light class
+// beside its dark counterpart.
+const kbdClass = "rounded border border-gray-300 bg-gray-50 px-1.5 font-mono text-xs text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-400"
+
+// KbdProps configures a single keyboard key hint.
+type KbdProps struct {
+	utils.BaseProps
+
+	// Key is the visible key label ("K", "Enter", "⌘", "Ctrl").
+	Key string
+}
+
+// DefaultKbdProps returns sensible defaults.
+func DefaultKbdProps() KbdProps {
+	return KbdProps{} //nolint:exhaustruct_v5 // intentionally minimal defaults
+}
+
+// Kbd renders a keyboard key cap, e.g. for shortcut hints in a menu item or
+// a command palette trigger.
+//
+//	@display.Kbd(display.KbdProps{Key: "K"})
+templ Kbd(props KbdProps) {
+	<kbd
+		if props.ID != "" {
+			id={ props.ID }
+		}
+		class={ utils.Class(kbdClass, props.Class) }
+		if props.AriaLabel != "" {
+			aria-label={ props.AriaLabel }
+		}
+		{ props.Attrs... }
+	>{ props.Key }</kbd>
+}
+
+// KbdGroupProps configures a row of keyboard key caps describing one shortcut.
+type KbdGroupProps struct {
+	utils.BaseProps
+
+	// Keys render in order with a small gap between them ("⌘", "K").
+	Keys []string
+}
+
+// DefaultKbdGroupProps returns sensible defaults.
+func DefaultKbdGroupProps() KbdGroupProps {
+	return KbdGroupProps{} //nolint:exhaustruct_v5 // intentionally minimal defaults
+}
+
+// KbdGroup renders several Kbd key caps side by side for one shortcut.
+//
+//	@display.KbdGroup(display.KbdGroupProps{Keys: []string{"⌘", "K"}})
+templ KbdGroup(props KbdGroupProps) {
+	<span
+		if props.ID != "" {
+			id={ props.ID }
+		}
+		class={ utils.Class("inline-flex items-center gap-1", props.Class) }
+		if props.AriaLabel != "" {
+			aria-label={ props.AriaLabel }
+		}
+		{ props.Attrs... }
+	>
+		for _, key := range props.Keys {
+			@Kbd(KbdProps{Key: key})
+		}
+	</span>
 }
 
 # ── display/lightbox.go ─────────────────────────────────────────────
@@ -14419,6 +14676,401 @@ templ InputGroup(props InputGroupProps) {
 			</div>
 		}
 	</div>
+}
+
+# ── forms/input_otp.go ─────────────────────────────────────────────
+package forms
+
+import (
+	"fmt"
+	"net/http"
+	"strconv"
+	"strings"
+)
+
+const (
+	inputOTPDefaultLength = 6
+	inputOTPMaxLength     = 12
+)
+
+// inputOTPBaseClass is the shared slot style: a centered single-character
+// field sized for touch (44px tall). Kept single-line so the dark-mode guard
+// sees each light class beside its dark counterpart.
+const inputOTPBaseClass = "h-11 w-10 rounded-md border bg-white text-center text-lg font-semibold text-gray-900 caret-blue-600 transition-colors focus:outline-hidden focus:ring-2 motion-reduce:transition-none motion-reduce:duration-0 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-800 dark:text-white dark:caret-blue-400"
+
+// inputOTPClass returns the slot class with the error ring when invalid.
+func inputOTPClass(hasError bool) string {
+	if hasError {
+		return inputOTPBaseClass + " border-red-400 focus:border-red-500 focus:ring-red-500 dark:border-red-600 dark:focus:border-red-500 dark:focus:ring-red-500"
+	}
+
+	return inputOTPBaseClass + " border-gray-300 focus:border-blue-600 focus:ring-blue-600 dark:border-gray-600 dark:focus:border-blue-500 dark:focus:ring-blue-400"
+}
+
+// otpLength resolves the slot count: unset uses 6; values above the cap
+// clamp so a huge Length cannot render thousands of inputs.
+func otpLength(n int) int {
+	switch {
+	case n <= 0:
+		return inputOTPDefaultLength
+	case n > inputOTPMaxLength:
+		return inputOTPMaxLength
+	default:
+		return n
+	}
+}
+
+// inputOTPSlotValues distributes an initial code across the slots, rune by
+// rune so non-ASCII input never splits a byte sequence.
+func inputOTPSlotValues(value string, length int) []string {
+	runes := []rune(value)
+	values := make([]string, length)
+
+	for i := range length {
+		if i < len(runes) {
+			values[i] = string(runes[i])
+		}
+	}
+
+	return values
+}
+
+// inputOTPSlotID returns the DOM id of slot i: the base field id for the first
+// slot (so the label and error anchor target the first input) and derived ids
+// for the rest.
+func inputOTPSlotID(baseID string, i int) string {
+	if i == 0 {
+		return baseID
+	}
+
+	return baseID + "-" + strconv.Itoa(i)
+}
+
+// inputOTPSeparatorAfter reports whether a visual group separator follows
+// slot index: every GroupSize slots, never after the final slot.
+func inputOTPSeparatorAfter(index, length, groupSize int) bool {
+	if groupSize <= 0 || groupSize >= length {
+		return false
+	}
+
+	return (index+1)%groupSize == 0 && index+1 < length
+}
+
+// inputOTPGroupLabel names the group for assistive technology.
+func inputOTPGroupLabel(props InputOTPProps) string {
+	if props.AriaLabel != "" {
+		return props.AriaLabel
+	}
+
+	if props.Label != "" {
+		return props.Label
+	}
+
+	return "One-time code"
+}
+
+// inputOTPInputMode maps the accepted characters to the mobile keyboard.
+func inputOTPInputMode(alphanumeric bool) string {
+	if alphanumeric {
+		return "text"
+	}
+
+	return "numeric"
+}
+
+// inputOTPPattern is the per-slot validation pattern.
+func inputOTPPattern(alphanumeric bool) string {
+	if alphanumeric {
+		return "[A-Za-z0-9]"
+	}
+
+	return "[0-9]"
+}
+
+// inputOTPSlotLabel gives each slot its own accessible name ("Digit 2 of 6").
+func inputOTPSlotLabel(index, length int, alphanumeric bool) string {
+	unit := "Digit"
+	if alphanumeric {
+		unit = "Character"
+	}
+
+	return fmt.Sprintf("%s %d of %d", unit, index+1, length)
+}
+
+// OTPFormValue returns the submitted one-time code for a form field.
+//
+// With JavaScript the component mirrors the joined code into one hidden input
+// (one form value). Without JavaScript every slot submits a same-named entry,
+// so r.Form[name] carries one part per slot. Joining r.Form[name] covers both
+// modes without the silent "first digit only" trap of r.FormValue.
+func OTPFormValue(r *http.Request, name string) string {
+	if r == nil || name == "" {
+		return ""
+	}
+
+	if r.Form == nil {
+		if err := r.ParseForm(); err != nil {
+			return ""
+		}
+	}
+
+	return strings.Join(r.Form[name], "")
+}
+
+// inputOTPJS is the Input OTP singleton script body. The writer owns the page
+// guard, the nonce rules and the arrival rebinder; this body owns the slot
+// behavior: sanitizing per mode, auto-advance, multi-character paste and
+// autofill distribution, Backspace/Arrow/Home/End navigation (RTL-aware), and
+// mirroring the joined value into the hidden input. It also strips the
+// per-slot name attributes once JS is active so the hidden input becomes the
+// single submitted value (no-JS submissions still send one entry per slot).
+const inputOTPJS = `
+function tcOTPContainer(el){return el&&el.closest?el.closest('[data-tc-otp]'):null;}
+function tcOTPSlots(c){return Array.prototype.slice.call(c.querySelectorAll('[data-tc-otp-slot]'));}
+function tcOTPSanitize(c,v){
+var alpha=c.getAttribute('data-tc-otp-alpha')==='true';
+var out='';
+for(var i=0;i<v.length;i++){
+var ch=v.charAt(i);
+if(alpha?/[A-Za-z0-9]/.test(ch):/[0-9]/.test(ch))out+=ch;
+}
+return out;
+}
+function tcOTPSync(c){
+var slots=tcOTPSlots(c);
+var out='';
+for(var i=0;i<slots.length;i++)out+=slots[i].value;
+var hidden=c.querySelector('[data-tc-otp-value]');
+if(hidden)hidden.value=out;
+}
+function tcOTPFocus(slot){
+if(!slot)return;
+slot.focus();
+if(slot.select)slot.select();
+}
+function tcOTPWrite(c,idx,chars){
+var slots=tcOTPSlots(c);
+for(var i=idx;i<slots.length;i++)slots[i].value='';
+var last=null;
+for(var j=0;j<chars.length&&idx+j<slots.length;j++){
+slots[idx+j].value=chars.charAt(j);
+last=slots[idx+j];
+}
+tcOTPSync(c);
+tcOTPFocus(last||slots[idx]);
+}
+function tcOTPDistribute(slot,chars){
+var c=tcOTPContainer(slot);
+if(!c||!chars)return;
+var slots=tcOTPSlots(c);
+var idx=slots.indexOf(slot);
+if(idx<0)return;
+if(chars.length===1){
+slot.value=chars;
+tcOTPSync(c);
+tcOTPFocus(slots[idx+1]);
+} else {
+tcOTPWrite(c,idx,chars);
+}
+}
+function tcBindOTP(root){
+var scope=root||document;
+var cs=scope.querySelectorAll?Array.prototype.slice.call(scope.querySelectorAll('[data-tc-otp]')):[];
+if(scope.matches&&scope.matches('[data-tc-otp]')&&cs.indexOf(scope)<0)cs.unshift(scope);
+cs.forEach(function(c){
+if(c.dataset.tcBound)return;
+c.dataset.tcBound='1';
+var hidden=c.querySelector('[data-tc-otp-value]');
+var name=c.getAttribute('data-tc-otp-name')||'';
+var slots=tcOTPSlots(c);
+for(var i=0;i<slots.length;i++){
+if(name&&i===0&&hidden&&!hidden.hasAttribute('name'))hidden.setAttribute('name',name);
+slots[i].removeAttribute('name');
+}
+tcOTPSync(c);
+});
+}
+document.addEventListener('input',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(!slot)return;
+var c=tcOTPContainer(slot);
+if(!c)return;
+var chars=tcOTPSanitize(c,slot.value);
+if(!chars){slot.value='';tcOTPSync(c);return;}
+tcOTPDistribute(slot,chars);
+});
+document.addEventListener('keydown',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(!slot)return;
+if(e.isComposing||e.keyCode===229)return;
+var c=tcOTPContainer(slot);
+if(!c)return;
+var slots=tcOTPSlots(c);
+var idx=slots.indexOf(slot);
+if(idx<0)return;
+var rtl=(c.closest('[dir]')||document.documentElement).getAttribute('dir')==='rtl';
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+var forward=(!rtl&&e.key==='ArrowRight')||(rtl&&e.key==='ArrowLeft');
+var target=slots[idx+(forward?1:-1)];
+if(target){e.preventDefault();tcOTPFocus(target);}
+return;
+}
+if(e.key==='Home'){e.preventDefault();tcOTPFocus(slots[0]);return;}
+if(e.key==='End'){e.preventDefault();tcOTPFocus(slots[slots.length-1]);return;}
+if(e.key==='Backspace'){
+if(slot.value){slot.value='';tcOTPSync(c);e.preventDefault();}
+else if(idx>0){e.preventDefault();slots[idx-1].value='';tcOTPFocus(slots[idx-1]);tcOTPSync(c);}
+return;
+}
+if(e.key==='Delete'&&slot.value){slot.value='';tcOTPSync(c);e.preventDefault();}
+});
+document.addEventListener('paste',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(!slot)return;
+var c=tcOTPContainer(slot);
+if(!c)return;
+var data=(e.clipboardData||window.clipboardData).getData('text')||'';
+var chars=tcOTPSanitize(c,data);
+if(!chars)return;
+e.preventDefault();
+var slots=tcOTPSlots(c);
+var idx=slots.indexOf(slot);
+if(idx<0)return;
+tcOTPWrite(c,idx,chars);
+});
+document.addEventListener('focusin',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(slot&&slot.select)slot.select();
+});
+tcBindOTP();
+__tcRebindRegister('InputOTP',tcBindOTP);
+`
+
+# ── forms/input_otp.templ ─────────────────────────────────────────────
+package forms
+
+import (
+	"strconv"
+
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// InputOTPProps configures an accessible one-time-password / verification-code
+// input rendered as Length single-character slots. The initial Value is
+// distributed across the slots.
+//
+// With JavaScript, the slots auto-advance, accept a pasted or autofilled code,
+// navigate with the arrow keys (RTL-aware), and mirror the joined code into
+// one hidden input named Name. Without JavaScript every slot submits a
+// same-named entry, so read the field with OTPFormValue instead of FormValue.
+type InputOTPProps struct {
+	utils.BaseProps
+
+	// Name is the submitted form field name.
+	Name string
+	// Value is the initial code (optional) distributed across the slots.
+	Value string
+	// Length is the number of slots (0 uses 6; capped at 12).
+	Length int
+	// Label is the visible field label.
+	Label string
+	// Required marks the slots required (and the first slot aria-required).
+	Required bool
+	// Disabled disables every slot and the hidden mirror.
+	Disabled bool
+	// Alphanumeric accepts letters and digits; the zero value accepts digits
+	// only.
+	Alphanumeric bool
+	// GroupSize inserts a visual separator after every GroupSize slots
+	// (0 = none; e.g. 3 groups a six-digit code 3+3).
+	GroupSize int
+	// Error is the validation error message (sets aria-invalid on every slot).
+	Error string
+	// HelpText is the hint rendered below the field.
+	HelpText string
+	// Stacked wraps the field parts in a single element for flex/grid parents.
+	Stacked bool
+}
+
+// DefaultInputOTPProps returns sensible defaults.
+func DefaultInputOTPProps() InputOTPProps {
+	return InputOTPProps{
+		Length: inputOTPDefaultLength,
+	}
+}
+
+// InputOTP renders a one-time code input as Length single-character slots.
+//
+//	@forms.InputOTP(forms.InputOTPProps{
+//	   Name:   "code",
+//	   Label:  "Verification code",
+//	   Length: 6,
+//	   GroupSize: 3,
+//	})
+templ InputOTP(props InputOTPProps) {
+	{{ baseID := fieldID(props.ID, props.Name) }}
+	{{ id := utils.EnsureID("otp", baseID) }}
+	{{ length := otpLength(props.Length) }}
+	{{ slotValues := inputOTPSlotValues(props.Value, length) }}
+	{{ helpID := utils.Ternary(props.HelpText != "", HelpTextID(id), "") }}
+	@utils.SingletonScriptComponent(props.Nonce, "InputOTP", inputOTPJS, "forms.InputOTP")
+	@FormFieldWrapper(FormFieldProps{ID: id, Label: props.Label, Required: props.Required, Error: props.Error, HelpText: props.HelpText, Stacked: props.Stacked}) {
+		<div
+			data-tc-otp={ id }
+			data-tc-otp-name={ props.Name }
+			if props.Alphanumeric {
+				data-tc-otp-alpha="true"
+			}
+			role="group"
+			class={ utils.Class("flex flex-wrap items-center gap-2", props.Class) }
+			aria-label={ inputOTPGroupLabel(props) }
+			{ props.Attrs... }
+		>
+			<input
+				type="hidden"
+				data-tc-otp-value={ id }
+				value={ props.Value }
+				if props.Disabled {
+					disabled
+				}
+			/>
+			for i, slotValue := range slotValues {
+				<input
+					type="text"
+					id={ inputOTPSlotID(id, i) }
+					if props.Name != "" {
+						name={ props.Name }
+					}
+					value={ slotValue }
+					maxlength="1"
+					data-tc-otp-slot={ strconv.Itoa(i) }
+					inputmode={ inputOTPInputMode(props.Alphanumeric) }
+					pattern={ inputOTPPattern(props.Alphanumeric) }
+					if i == 0 {
+						autocomplete="one-time-code"
+					} else {
+						autocomplete="off"
+					}
+					autocorrect="off"
+					autocapitalize="off"
+					spellcheck="false"
+					class={ inputOTPClass(props.Error != "") }
+					if props.Required {
+						required
+						aria-required="true"
+					}
+					if props.Disabled {
+						disabled
+					}
+					aria-label={ inputOTPSlotLabel(i, length, props.Alphanumeric) }
+					{ ErrorAttrs(id, props.Error, helpID)... }
+				/>
+				if inputOTPSeparatorAfter(i, length, props.GroupSize) {
+					<span class="select-none text-gray-400 dark:text-gray-500" aria-hidden="true">–</span>
+				}
+			}
+		</div>
+	}
 }
 
 # ── forms/label.templ ─────────────────────────────────────────────
