@@ -173,10 +173,10 @@ func TestEmptyNonceStillRendersScripts(t *testing.T) {
 		"Combobox": utils.Render(t, forms.Combobox(forms.ComboboxProps{
 			Name: "c", Label: "C", Options: []forms.ComboboxOption{{Value: "a", Label: "A"}},
 		})),
-		"Toast":  utils.Render(t, feedback.Toast(feedback.ToastProps{Type: feedback.FeedbackInfo, Message: "m"})),
-		"Form":   utils.Render(t, forms.Form(forms.FormProps{})),
+		"Toast":    utils.Render(t, feedback.Toast(feedback.ToastProps{Type: feedback.FeedbackInfo, Message: "m"})),
+		"Form":     utils.Render(t, forms.Form(forms.FormProps{})),
 		"InputOTP": utils.Render(t, forms.InputOTP(forms.InputOTPProps{Name: "code"})),
-		"Slider": utils.Render(t, forms.Slider(forms.SliderProps{Name: "vol"})),
+		"Slider":   utils.Render(t, forms.Slider(forms.SliderProps{Name: "vol"})),
 		"Tabs": utils.Render(
 			t,
 			display.Tabs(display.TabsProps{Tabs: []display.Tab{{ID: "t1", Label: "Tab1"}}, ClientSide: true}),
