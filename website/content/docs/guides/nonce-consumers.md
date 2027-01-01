@@ -50,6 +50,7 @@ for the threading patterns.
 | `feedback.ToastContainer`  | Container for injected toasts                    |
 | `forms.Combobox`           | Filter/selection singleton script                |
 | `forms.DirtyGuard`         | Unsaved-changes guard script                     |
+| `forms.InputOTP`           | Auto-advance/paste/navigation singleton script   |
 | `forms.TagsInput`          | Tag add/remove script                            |
 | `htmx.GlobalErrorHandling` | Global error→toast pipeline script               |
 | `htmx.PolledRegion`        | Poll loop script when `Eager`                    |
