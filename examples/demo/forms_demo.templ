@@ -182,6 +182,26 @@ templ formsDemoContent() {
 			})
 		</div>
 	}
+	@demoSection("InputOTP", "forms-input-otp") {
+		<div class="max-w-sm space-y-4">
+			@forms.InputOTP(forms.InputOTPProps{
+				BaseProps: utils.BaseProps{Nonce: demoNonceConst},
+				Name:      "otp-demo",
+				Label:     "Verification code",
+				Length:    6,
+				GroupSize: 3,
+				HelpText:  "Enter the six-digit code from your authenticator app.",
+			})
+			@forms.InputOTP(forms.InputOTPProps{
+				BaseProps:    utils.BaseProps{Nonce: demoNonceConst},
+				Name:         "recovery-demo",
+				Label:        "Recovery code (alphanumeric)",
+				Length:       6,
+				Alphanumeric: true,
+				HelpText:     "Paste or type the six-character recovery code.",
+			})
+		</div>
+	}
 	@formsDemoSection()
 	@searchDemoSection()
 }

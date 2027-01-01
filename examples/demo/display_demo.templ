@@ -768,6 +768,31 @@ display.Grid(display.GridProps{Cols: display.GridColsAutoFit, MinColWidth: "190p
 			HighlightPeak: true,
 		})
 	}
+	@demoSection("Kbd", "display-kbd") {
+		<div class="flex flex-wrap items-center gap-4 text-sm text-gray-600 dark:text-gray-400">
+			<span>Command palette</span>
+			@display.KbdGroup(display.KbdGroupProps{Keys: []string{"⌘", "K"}})
+			<span>Quick search</span>
+			@display.KbdGroup(display.KbdGroupProps{Keys: []string{"Ctrl", "K"}})
+			<span>Submit</span>
+			@display.Kbd(display.KbdProps{Key: "Enter"})
+		</div>
+	}
+	@demoSection("ChatMessage", "display-chat-message") {
+		<div class="mx-auto flex max-w-xl flex-col gap-4">
+			@display.ChatMessage(display.ChatMessageProps{Role: display.ChatRoleSystem, Text: "Conversation started"})
+			@display.ChatMessage(display.ChatMessageProps{
+				Role:      display.ChatRoleAssistant,
+				Name:      "Assistant",
+				Timestamp: "09:41",
+				Avatar:    display.Avatar(display.AvatarProps{Initials: "AI", Size: display.AvatarSizeSM}),
+				Text:      "Which component would you like to explore?",
+				Actions:   display.CopyButton(display.CopyButtonProps{BaseProps: utils.BaseProps{Nonce: "demo-nonce"}, Text: "Which component would you like to explore?", Label: "Copy message"}),
+			})
+			@display.ChatMessage(display.ChatMessageProps{Role: display.ChatRoleUser, Name: "You", Timestamp: "09:42", Text: "Show me the one-time code input."})
+			@display.ChatMessage(display.ChatMessageProps{Role: display.ChatRoleAssistant, Name: "Assistant", Text: "Gathering the latest details…", Pending: true})
+		</div>
+	}
 }
 
 templ carouselSlide(label, colorClass string) {
