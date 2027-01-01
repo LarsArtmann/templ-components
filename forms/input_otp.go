@@ -28,14 +28,14 @@ func inputOTPClass(hasError bool) string {
 
 // otpLength resolves the slot count: unset uses 6; values above the cap
 // clamp so a huge Length cannot render thousands of inputs.
-func otpLength(n int) int {
+func otpLength(count int) int {
 	switch {
-	case n <= 0:
+	case count <= 0:
 		return inputOTPDefaultLength
-	case n > inputOTPMaxLength:
+	case count > inputOTPMaxLength:
 		return inputOTPMaxLength
 	default:
-		return n
+		return count
 	}
 }
 
@@ -45,10 +45,8 @@ func inputOTPSlotValues(value string, length int) []string {
 	runes := []rune(value)
 	values := make([]string, length)
 
-	for i := range length {
-		if i < len(runes) {
-			values[i] = string(runes[i])
-		}
+	for i := 0; i < len(runes) && i < length; i++ {
+		values[i] = string(runes[i])
 	}
 
 	return values
