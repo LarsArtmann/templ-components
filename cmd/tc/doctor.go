@@ -416,6 +416,7 @@ var nonceConsumers = []struct{ Qualified, Note string }{ //nolint:gochecknogloba
 	{"forms.Combobox", "filter/selection singleton script"},
 	{"forms.DirtyGuard", "unsaved-changes guard script"},
 	{"forms.Form", "validity-bridge singleton script"},
+	{"forms.InputOTP", "auto-advance/paste/navigation singleton script"},
 	{"forms.Slider", "track-fill value sync script"},
 	{"forms.TagsInput", "tag add/remove script"},
 	{"htmx.GlobalErrorHandling", "global error→toast pipeline script"},
