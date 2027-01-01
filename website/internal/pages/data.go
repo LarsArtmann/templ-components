@@ -206,7 +206,7 @@ var UseCases = []UseCase{
 	{
 		Icon:  icons.Clipboard,
 		Title: "Forms & CRUD",
-		Desc:  "28 form components with validation, comboboxes, date pickers, and accessible error handling.",
+		Desc:  "29 form components with validation, comboboxes, date pickers, and accessible error handling.",
 	},
 	{
 		Icon:  icons.Bars3,

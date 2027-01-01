@@ -103,7 +103,7 @@ type ErrorMaxWidth string // "lg" | "xl" | "2xl" | "4xl"
 
 ### Typed Enums
 
-75 typed string enums ship an `IsValid()` method (76 total), so invalid states are unrepresentable rather than merely undocumented.
+76 typed string enums ship an `IsValid()` method (77 total), so invalid states are unrepresentable rather than merely undocumented.
 
 ```go
 type BadgeType string
