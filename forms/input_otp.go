@@ -43,6 +43,7 @@ func otpLength(count int) int {
 // rune so non-ASCII input never splits a byte sequence.
 func inputOTPSlotValues(value string, length int) []string {
 	runes := []rune(value)
+	//nolint:makezero // fixed-length slot table; index assignment mirrors the rendered slots
 	values := make([]string, length)
 
 	for i := 0; i < len(runes) && i < length; i++ {

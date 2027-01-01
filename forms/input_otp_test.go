@@ -16,9 +16,11 @@ func TestInputOTPRender(t *testing.T) {
 	t.Run("default renders six numeric slots and the hidden mirror", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, InputOTP(DefaultInputOTPProps()))
+
 		if got := strings.Count(output, `data-tc-otp-slot="`); got != 6 {
 			t.Errorf("slot count = %d, want 6", got)
 		}
+
 		utils.AssertContains(t, output, `data-tc-otp-value=`)
 		utils.AssertContains(t, output, `role="group"`)
 		utils.AssertContains(t, output, `aria-label="One-time code"`)
@@ -45,8 +47,8 @@ func TestInputOTPRender(t *testing.T) {
 	t.Run("explicit nonce lands on the script", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, InputOTP(InputOTPProps{
-			BaseProps: utils.BaseProps{Nonce: "abc123"},
-			Name:      "code",
+			Nonce: "abc123",
+			Name:  "code",
 		}))
 		utils.AssertContains(t, output, `<script nonce="abc123">`)
 	})
@@ -54,14 +56,12 @@ func TestInputOTPRender(t *testing.T) {
 	t.Run("propagates base props to the group", func(t *testing.T) {
 		t.Parallel()
 		output := utils.Render(t, InputOTP(InputOTPProps{
-			BaseProps: utils.BaseProps{
-				ID:        "otp-code",
-				Class:     "justify-center",
-				AriaLabel: "Login code",
-				Attrs:     templ.Attributes{"data-x": "1"},
-			},
-			Name:  "code",
-			Label: "Verification code",
+			ID:        "otp-code",
+			Class:     "justify-center",
+			AriaLabel: "Login code",
+			Attrs:     templ.Attributes{"data-x": "1"},
+			Name:      "code",
+			Label:     "Verification code",
 		}))
 		utils.AssertContains(t, output, `id="otp-code"`)
 		utils.AssertContains(t, output, "justify-center")
@@ -79,9 +79,11 @@ func TestInputOTPRender(t *testing.T) {
 			Error:    "Invalid code",
 			HelpText: "Six digits from your app.",
 		}))
+
 		if got := strings.Count(output, `aria-invalid="true"`); got != 4 {
 			t.Errorf("aria-invalid count = %d, want 4", got)
 		}
+
 		utils.AssertContains(t, output, `aria-describedby="otp-code-error otp-code-help"`)
 		utils.AssertContains(t, output, `id="otp-code-error"`)
 		utils.AssertContains(t, output, "Invalid code")
@@ -97,12 +99,15 @@ func TestInputOTPRender(t *testing.T) {
 			Disabled: true,
 			Length:   3,
 		}))
+
 		if got := strings.Count(output, "required"); got < 3 {
 			t.Errorf("required occurrences = %d, want >= 3", got)
 		}
+
 		if got := strings.Count(output, "disabled"); got < 4 {
 			t.Errorf("disabled occurrences = %d, want >= 4 (3 slots + hidden)", got)
 		}
+
 		utils.AssertContains(t, output, `aria-required="true"`)
 	})
 
@@ -132,6 +137,7 @@ func TestInputOTPRender(t *testing.T) {
 		utils.AssertNotContains(t, output, `value="5"`)
 
 		capped := utils.Render(t, InputOTP(InputOTPProps{Name: "code", Length: 40}))
+
 		if got := strings.Count(capped, `data-tc-otp-slot="`); got != inputOTPMaxLength {
 			t.Errorf("capped slot count = %d, want %d", got, inputOTPMaxLength)
 		}
@@ -144,11 +150,13 @@ func TestInputOTPRender(t *testing.T) {
 			Length:    6,
 			GroupSize: 3,
 		}))
+
 		if got := strings.Count(output, `aria-hidden="true">–</span>`); got != 1 {
 			t.Errorf("separator count = %d, want 1", got)
 		}
 
 		two := utils.Render(t, InputOTP(InputOTPProps{Name: "code", Length: 5, GroupSize: 2}))
+
 		if got := strings.Count(two, `aria-hidden="true">–</span>`); got != 2 {
 			t.Errorf("two-group separator count = %d, want 2", got)
 		}
@@ -163,6 +171,7 @@ func TestInputOTPHelpers(t *testing.T) {
 	}{
 		{0, 6}, {-3, 6}, {4, 4}, {12, 12}, {99, 12},
 	}
+
 	for _, tt := range lengths {
 		if got := otpLength(tt.in); got != tt.want {
 			t.Errorf("otpLength(%d) = %d, want %d", tt.in, got, tt.want)
@@ -185,6 +194,7 @@ func TestInputOTPHelpers(t *testing.T) {
 	}{
 		{2, 6, 3, true}, {5, 6, 3, false}, {1, 5, 2, true}, {0, 4, 0, false}, {0, 4, 4, false},
 	}
+
 	for _, tt := range separatorCases {
 		if got := inputOTPSeparatorAfter(tt.index, tt.length, tt.group); got != tt.want {
 			t.Errorf("inputOTPSeparatorAfter(%d,%d,%d) = %v, want %v",
@@ -195,6 +205,7 @@ func TestInputOTPHelpers(t *testing.T) {
 	if !strings.Contains(inputOTPClass(false), "dark:border-gray-600") {
 		t.Error("normal slot class lost its dark border")
 	}
+
 	if !strings.Contains(inputOTPClass(true), "focus:ring-red-500") {
 		t.Error("error slot class lost its error ring")
 	}
@@ -206,23 +217,32 @@ func TestOTPFormValue(t *testing.T) {
 	if got := OTPFormValue(nil, "code"); got != "" {
 		t.Errorf("nil request = %q, want empty", got)
 	}
+
 	if got := OTPFormValue(&http.Request{}, "code"); got != "" {
 		t.Errorf("empty name/request = %q, want empty", got)
 	}
 
-	single := httptest.NewRequest(http.MethodPost, "/verify", strings.NewReader("code=123456"))
+	single := httptest.NewRequestWithContext(
+		t.Context(), http.MethodPost, "/verify", strings.NewReader("code=123456"),
+	)
 	single.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
 	if got := OTPFormValue(single, "code"); got != "123456" {
 		t.Errorf("single hidden-mirror value = %q, want 123456", got)
 	}
 
-	repeated := httptest.NewRequest(http.MethodPost, "/verify", strings.NewReader("code=1&code=2&code=3&code=4&code=5&code=6"))
+	repeated := httptest.NewRequestWithContext(
+		t.Context(), http.MethodPost, "/verify",
+		strings.NewReader("code=1&code=2&code=3&code=4&code=5&code=6"),
+	)
 	repeated.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+
 	if got := OTPFormValue(repeated, "code"); got != "123456" {
 		t.Errorf("no-JS repeated slot values = %q, want 123456", got)
 	}
 
-	query := httptest.NewRequest(http.MethodGet, "/verify?code=654321", nil)
+	query := httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/verify?code=654321", nil)
+
 	if got := OTPFormValue(query, "code"); got != "654321" {
 		t.Errorf("query value = %q, want 654321", got)
 	}
