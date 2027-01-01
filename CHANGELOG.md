@@ -10,8 +10,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 - **`display.Kbd` and `display.KbdGroup` — accessible keyboard-hint key caps
   (r/shadcn Kbd inspiration).** `Kbd` renders a semantic `<kbd>` with the
-  shared monospace keycap style and BaseProps propagation; `KbdGroup` renders
-  a row of keys for one shortcut. `CommandPalette` now composes `Kbd` for its
+  shared monospace keycap style and BaseProps propagation (a set `AriaLabel`
+  adds `role="img"` so `aria-label` is valid on `<kbd>`, e.g. for glyph
+  keys); `KbdGroup` renders a row of keys for one shortcut inside a
+  `role="group"` wrapper. `CommandPalette` now composes `Kbd` for its
   ⌘K hint instead of hard-coding the markup, and the demo paragraph uses the
   same components.
 - **`forms.InputOTP` + `forms.OTPFormValue` — one-time code input (r/shadcn
@@ -31,6 +33,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
   sections; `/forms` gains an InputOTP section with grouped numeric and
   alphanumeric examples. Domain-language terms, the component catalogue,
   FEATURES tables, SKILL index, README counts, and HTML goldens are updated.
+- **Clone-gate baseline re-recorded at 147 groups at t=1.** The new components
+  flagged five groups: two extracted (`chatMessageContent`, `inputOTPInputAttrs`)
+  and three single-field/type-reference matches accepted and recorded in
+  ADR-0009. Same pinned analyzer binary (`v0.9.1-…-93432fd`).
 
 - **A guard fails when a compiled stylesheet output is missing from
   `.prettierignore`.** `TestCompiledCSSOutputsArePrettierIgnored` reads
