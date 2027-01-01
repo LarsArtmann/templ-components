@@ -89,7 +89,7 @@ func inputOTPGroupLabel(props InputOTPProps) string {
 
 // inputOTPInputAttrs maps the accepted characters to the slot's mobile
 // keyboard and validation pattern.
-func inputOTPInputAttrs(alphanumeric bool) (mode, pattern string) {
+func inputOTPInputAttrs(alphanumeric bool) (string, string) {
 	if alphanumeric {
 		return "text", "[A-Za-z0-9]"
 	}
