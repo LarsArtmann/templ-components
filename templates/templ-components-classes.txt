@@ -6581,7 +6581,9 @@ func DefaultKbdProps() KbdProps {
 }
 
 // Kbd renders a keyboard key cap, e.g. for shortcut hints in a menu item or
-// a command palette trigger.
+// a command palette trigger. A provided AriaLabel applies role="img" so the
+// attribute is valid on <kbd> (HTML forbids aria-label on a roleless kbd); use
+// it for glyph keys like "⌘" whose accessible name should be "Command".
 //
 //	@display.Kbd(display.KbdProps{Key: "K"})
 templ Kbd(props KbdProps) {
@@ -6591,6 +6593,7 @@ templ Kbd(props KbdProps) {
 		}
 		class={ utils.Class(kbdClass, props.Class) }
 		if props.AriaLabel != "" {
+			role="img"
 			aria-label={ props.AriaLabel }
 		}
 		{ props.Attrs... }
@@ -6619,6 +6622,7 @@ templ KbdGroup(props KbdGroupProps) {
 			id={ props.ID }
 		}
 		class={ utils.Class("inline-flex items-center gap-1", props.Class) }
+		role="group"
 		if props.AriaLabel != "" {
 			aria-label={ props.AriaLabel }
 		}
@@ -14774,7 +14778,7 @@ func inputOTPGroupLabel(props InputOTPProps) string {
 
 // inputOTPInputAttrs maps the accepted characters to the slot's mobile
 // keyboard and validation pattern.
-func inputOTPInputAttrs(alphanumeric bool) (mode, pattern string) {
+func inputOTPInputAttrs(alphanumeric bool) (string, string) {
 	if alphanumeric {
 		return "text", "[A-Za-z0-9]"
 	}
