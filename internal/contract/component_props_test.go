@@ -102,6 +102,7 @@ func componentTypes() []any {
 		forms.RatingProps{},
 		forms.TagsInputProps{},
 		forms.CalendarProps{},
+		forms.InputOTPProps{},
 
 		// feedback (6)
 		feedback.AlertProps{},
@@ -164,6 +165,9 @@ func componentTypes() []any {
 		display.DataStateProps{},
 		display.StatusDotProps{},
 		display.LivePillProps{},
+		display.KbdProps{},
+		display.KbdGroupProps{},
+		display.ChatMessageProps{},
 		display.SegmentBarProps{},
 		display.LightboxProps{},
 		display.ProseProps{},
