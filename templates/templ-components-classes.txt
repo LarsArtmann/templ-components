@@ -2647,6 +2647,8 @@ func chatRoleLabel(r ChatRole) string {
 	switch r {
 	case ChatRoleUser:
 		return "User"
+	case ChatRoleAssistant:
+		return "Assistant"
 	case ChatRoleSystem:
 		return "System"
 	default:
@@ -14709,14 +14711,14 @@ func inputOTPClass(hasError bool) string {
 
 // otpLength resolves the slot count: unset uses 6; values above the cap
 // clamp so a huge Length cannot render thousands of inputs.
-func otpLength(n int) int {
+func otpLength(count int) int {
 	switch {
-	case n <= 0:
+	case count <= 0:
 		return inputOTPDefaultLength
-	case n > inputOTPMaxLength:
+	case count > inputOTPMaxLength:
 		return inputOTPMaxLength
 	default:
-		return n
+		return count
 	}
 }
 
@@ -14724,12 +14726,11 @@ func otpLength(n int) int {
 // rune so non-ASCII input never splits a byte sequence.
 func inputOTPSlotValues(value string, length int) []string {
 	runes := []rune(value)
+	//nolint:makezero // fixed-length slot table; index assignment mirrors the rendered slots
 	values := make([]string, length)
 
-	for i := range length {
-		if i < len(runes) {
-			values[i] = string(runes[i])
-		}
+	for i := 0; i < len(runes) && i < length; i++ {
+		values[i] = string(runes[i])
 	}
 
 	return values
