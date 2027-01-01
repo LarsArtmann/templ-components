@@ -77,6 +77,7 @@ ehthumbs.db
 audit-log.*
 workflow-audit-log.*
 .buildflow-workflow-baseline.json
+buildflow-fsprobe-*
 
 ## Reports and coverage
 reports/
@@ -99,9 +100,6 @@ result-*
 ## Javascript and typescript
 dist/
 build/
-# `build/` above targets JS build output; website/internal/build/ is a Go
-# SOURCE package (CSP/link/search site builders) — keep it tracked.
-!website/internal/build/
 *.tsbuildinfo
 .next/
 .nuxt/
