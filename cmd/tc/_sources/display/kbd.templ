@@ -1,0 +1,71 @@
+package display
+
+import "github.com/larsartmann/templ-components/utils"
+
+// kbdClass is the shared key-hint style: a small monospace keycap. Kept as
+// one single-line constant so the dark-mode guard sees each light class
+// beside its dark counterpart.
+const kbdClass = "rounded border border-gray-300 bg-gray-50 px-1.5 font-mono text-xs text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-400"
+
+// KbdProps configures a single keyboard key hint.
+type KbdProps struct {
+	utils.BaseProps
+
+	// Key is the visible key label ("K", "Enter", "⌘", "Ctrl").
+	Key string
+}
+
+// DefaultKbdProps returns sensible defaults.
+func DefaultKbdProps() KbdProps {
+	return KbdProps{} //nolint:exhaustruct_v5 // intentionally minimal defaults
+}
+
+// Kbd renders a keyboard key cap, e.g. for shortcut hints in a menu item or
+// a command palette trigger.
+//
+//	@display.Kbd(display.KbdProps{Key: "K"})
+templ Kbd(props KbdProps) {
+	<kbd
+		if props.ID != "" {
+			id={ props.ID }
+		}
+		class={ utils.Class(kbdClass, props.Class) }
+		if props.AriaLabel != "" {
+			aria-label={ props.AriaLabel }
+		}
+		{ props.Attrs... }
+	>{ props.Key }</kbd>
+}
+
+// KbdGroupProps configures a row of keyboard key caps describing one shortcut.
+type KbdGroupProps struct {
+	utils.BaseProps
+
+	// Keys render in order with a small gap between them ("⌘", "K").
+	Keys []string
+}
+
+// DefaultKbdGroupProps returns sensible defaults.
+func DefaultKbdGroupProps() KbdGroupProps {
+	return KbdGroupProps{} //nolint:exhaustruct_v5 // intentionally minimal defaults
+}
+
+// KbdGroup renders several Kbd key caps side by side for one shortcut.
+//
+//	@display.KbdGroup(display.KbdGroupProps{Keys: []string{"⌘", "K"}})
+templ KbdGroup(props KbdGroupProps) {
+	<span
+		if props.ID != "" {
+			id={ props.ID }
+		}
+		class={ utils.Class("inline-flex items-center gap-1", props.Class) }
+		if props.AriaLabel != "" {
+			aria-label={ props.AriaLabel }
+		}
+		{ props.Attrs... }
+	>
+		for _, key := range props.Keys {
+			@Kbd(KbdProps{Key: key})
+		}
+	</span>
+}

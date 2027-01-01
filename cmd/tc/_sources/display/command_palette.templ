@@ -36,7 +36,7 @@ templ CommandPalette(props CommandPaletteProps) {
 			>
 				{ props.TriggerLabel }
 				if props.Hotkey {
-					<kbd class="rounded border border-gray-300 bg-gray-50 px-1.5 font-mono text-xs text-gray-500 dark:border-gray-600 dark:bg-gray-900 dark:text-gray-400">⌘K</kbd>
+					@Kbd(KbdProps{Key: "⌘K"})
 				}
 			</button>
 		}

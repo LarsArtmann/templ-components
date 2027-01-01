@@ -199,7 +199,7 @@ var packageImports = map[string][]string{
 var packageDeps = map[string][]string{
 	pkgDisplay: {
 		"area_chart.go", "bar_chart.go", "button_go.go",
-		"carousel_go.go", "chart_geometry.go", "code_block.go",
+		"carousel_go.go", "chart_geometry.go", "chat_message.go", "code_block.go",
 		"collapsible_section.go", "command_palette.go",
 		"data_state.go", "drawer_go.go", enumsGoFile,
 		"external_link.go", "heading_tag.go", "heatmap.go",
@@ -211,7 +211,7 @@ var packageDeps = map[string][]string{
 	pkgForms: {
 		"aria.go", "calendar_nav.go", enumsGoFile,
 		"filter_bar.go", "filter_chips.go", "ids.go",
-		"input_classes.go", "radio.go", "search_input.go", "segmented_control.go",
+		"input_classes.go", "input_otp.go", "radio.go", "search_input.go", "segmented_control.go",
 	},
 	pkgLayout: {
 		"appshell_types.go", "container_types.go",
