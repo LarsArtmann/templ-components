@@ -6,10 +6,12 @@ package utils
 
 //lint:file-ignore SA4006 This context is only used if a nested component is present.
 
-import "github.com/a-h/templ"
-import templruntime "github.com/a-h/templ/runtime"
+import (
+	"unicode"
 
-import "unicode"
+	"github.com/a-h/templ"
+	templruntime "github.com/a-h/templ/runtime"
+)
 
 // TextSegment is one run of a text with its match state: highlighting is
 // data (ADR-0051). A scorer splits a result's text into segments and marks

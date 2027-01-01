@@ -6,10 +6,11 @@ package utils
 
 //lint:file-ignore SA4006 This context is only used if a nested component is present.
 
-import "github.com/a-h/templ"
-import templruntime "github.com/a-h/templ/runtime"
-
-import "github.com/larsartmann/templ-components/utils/svg"
+import (
+	"github.com/a-h/templ"
+	templruntime "github.com/a-h/templ/runtime"
+	"github.com/larsartmann/templ-components/utils/svg"
+)
 
 // DismissButton renders the shared alert/notification dismiss control used by
 // feedback.Alert and errorpage.ErrorAlert. The bg/text classes must be passed
