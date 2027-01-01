@@ -84,7 +84,7 @@ UI in a Go binary — without adopting a frontend stack.
 - **Security and polish are defaults, not TODOs.** CSP-nonce threading on every script, dark mode and `prefers-reduced-motion` support on every component, logical RTL properties throughout — each enforced by a regression test, not a code-review memo. Every nonce-consuming component is inventoried in [`docs/nonce-consumers.md`](docs/nonce-consumers.md), and `tc doctor` scans your repo for nonce-less call sites.
 - **Pay for what you use.** Pure Go + templ + Tailwind CSS v4 in seven small modules; import one package or all of them.
 
-143 server-rendered components · 76 typed string enums (75 with IsValid()) · 102 SVG icons — in one `go get`.
+147 server-rendered components · 77 typed string enums (76 with IsValid()) · 102 SVG icons — in one `go get`.
 
 The long-form pitch, with screenshots: [Why templ-components](https://templcomponents.lars.software/sales).
 
@@ -107,9 +107,9 @@ Components build on the native platform first — no polyfills, no framework JS:
 
 | Metric         | Value                                                                             |
 | -------------- | --------------------------------------------------------------------------------- |
-| Components     | 124                                                                               |
+| Components     | 147                                                                               |
 | SVG icons      | 102                                                                               |
-| Typed enums    | 76 (75 with IsValid)                                                              |
+| Typed enums    | 77 (76 with IsValid)                                                              |
 | Packages       | 19 (across 7 Go modules)                                                          |
 | Tests          | ~1850 test functions + ~1,950 subtests                                            |
 | Visual goldens | 210 pixel-level regression tests (chromedp)                                       |
@@ -130,8 +130,8 @@ hundred; both rows are computed live by `utils.TestDocsCountDrift`.
 | **CSS approach**      | Tailwind v4 (CSS-first)                        | Tailwind v4 + CSS vars, 8 style themes                               | Tailwind v4 + DaisyUI                          |
 | **JavaScript**        | HATEOAS (enhances HTML)                        | Vanilla JS (Base UI behavior ports, bundled runtime)                 | HTMX-driven                                    |
 | **Requires Node.js**  | No                                             | No                                                                   | Yes (CSS build only)                           |
-| **Components**        | 124                                            | ~64 + 27 installable blocks                                          | 52                                             |
-| **Typed props**       | 64 enums                                       | —                                                                    | —                                              |
+| **Components**        | 147                                            | ~64 + 27 installable blocks                                          | 52                                             |
+| **Typed props**       | 77 enums                                       | —                                                                    | —                                              |
 | **Dark mode**         | Built-in (tested)                              | CSS custom properties                                                | Via DaisyUI                                    |
 | **CSP compliant**     | Yes (nonce on all scripts)                     | Yes (nonce on runtime bundle)                                        | —                                              |
 | **Container queries** | 8 opt-in components + fluid typography (`cqi`) | —                                                                    | —                                              |
@@ -148,9 +148,9 @@ class of project is best at — lives in
 
 ## Component Catalog
 
-### `display` — Data Display (54 components)
+### `display` — Data Display (57 components)
 
-Cards, tables (Table + DataTable), tabs, modals, badges, buttons, avatars, tooltips, accordions, dropdowns, stat cards, page headers, definition lists, responsive grid, carousel, sparklines, bar charts, external links, collapsible sections, copyable code blocks, heatmaps, **native SVG charts** (LineChart, AreaChart, PieChart/Donut), **dual-transport kanban boards** (drag-and-drop + keyboard moves, optimistic moves with a pending register + failure revert), eyebrows, terminal-style log scrollbacks, and more.
+Cards, tables (Table + DataTable), tabs, modals, badges, buttons, avatars, tooltips, accordions, dropdowns, stat cards, page headers, definition lists, responsive grid, carousel, sparklines, bar charts, external links, collapsible sections, copyable code blocks, heatmaps, **native SVG charts** (LineChart, AreaChart, PieChart/Donut), **dual-transport kanban boards** (drag-and-drop + keyboard moves, optimistic moves with a pending register + failure revert), chat message bubbles (`ChatMessage`), keyboard hints (`Kbd`/`KbdGroup`), eyebrows, terminal-style log scrollbacks, and more.
 
 ```templ
 @display.Card(display.CardProps{Title: "Users", Subtitle: "Manage users"}) {
@@ -219,9 +219,9 @@ Alerts, toasts, spinners, progress bars, skeletons, step indicators, loading sta
 @feedback.SkeletonCardGrid(feedback.SkeletonCardGridProps{Count: 6})
 ```
 
-### `forms` — Form Controls (28 components)
+### `forms` — Form Controls (29 components)
 
-Inputs, selects, textareas, checkboxes, radios, toggles, file inputs, date pickers, comboboxes, sliders, ratings, tags input, validation, debounced filter inputs.
+Inputs, selects, textareas, checkboxes, radios, toggles, file inputs, date pickers, comboboxes, sliders, ratings, tags input, one-time code inputs (`InputOTP`), validation, debounced filter inputs.
 
 Forms are **dual-transport**: `FormProps.Wire` submits the same form over
 HTMX or Datastar (server-side validation round-trip included — see
@@ -358,7 +358,7 @@ mux.Handle("/api/thing", errorpage.ErrorHandler(err, errorpage.ErrorHandlerConfi
 
 ## Design Principles
 
-**Type-safe.** 76 typed string enums (75 with IsValid()) make invalid states unrepresentable. Props structs embed `utils.BaseProps` for consistent ID, class, attributes, ARIA label, and CSP nonce propagation.
+**Type-safe.** 77 typed string enums (76 with IsValid()) make invalid states unrepresentable. Props structs embed `utils.BaseProps` for consistent ID, class, attributes, ARIA label, and CSP nonce propagation.
 
 **Accessible.** ARIA attributes, roles, keyboard navigation, and screen-reader text across all interactive components. Native `<dialog>` for modals, `<details>` for accordions, `<search>` landmark for search inputs.
 

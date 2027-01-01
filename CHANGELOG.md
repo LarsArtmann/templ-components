@@ -8,6 +8,30 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ### Added
 
+- **`display.Kbd` and `display.KbdGroup` — accessible keyboard-hint key caps
+  (r/shadcn Kbd inspiration).** `Kbd` renders a semantic `<kbd>` with the
+  shared monospace keycap style and BaseProps propagation; `KbdGroup` renders
+  a row of keys for one shortcut. `CommandPalette` now composes `Kbd` for its
+  ⌘K hint instead of hard-coding the markup, and the demo paragraph uses the
+  same components.
+- **`forms.InputOTP` + `forms.OTPFormValue` — one-time code input (r/shadcn
+  Input OTP inspiration).** Length single-character slots with rune-safe
+  `Value` distribution, `Alphanumeric` and `GroupSize` options, per-slot
+  `aria-label`, `autocomplete="one-time-code"`, and a CSP-safe singleton
+  script for auto-advance, paste/autofill distribution, Backspace and RTL-aware
+  arrow/Home/End navigation. With JS the slots mirror into one hidden input;
+  without JS every slot submits a same-named entry and `OTPFormValue` joins
+  them so neither mode silently sends only the first digit.
+- **`display.ChatMessage` + `display.ChatRole` — role-aligned chat bubbles
+  (shadcn chat/AI-elements + r/shadcn chat-UI inspiration).** User, assistant,
+  and system messages with logical RTL-safe alignment, `Content` slot or plain
+  `Text`, optional name/timestamp/avatar/actions slots, and a `Pending` state
+  (`aria-busy` plus a reduced-motion-safe pulse) for in-flight replies.
+- **Demo + docs for the new components.** `/display` gains Kbd and ChatMessage
+  sections; `/forms` gains an InputOTP section with grouped numeric and
+  alphanumeric examples. Domain-language terms, the component catalogue,
+  FEATURES tables, SKILL index, README counts, and HTML goldens are updated.
+
 - **A guard fails when a compiled stylesheet output is missing from
   `.prettierignore`.** `TestCompiledCSSOutputsArePrettierIgnored` reads
   `scripts/compiled-css-targets.txt` and names every output the ignore file
