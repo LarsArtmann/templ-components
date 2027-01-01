@@ -6,8 +6,10 @@ package display
 
 //lint:file-ignore SA4006 This context is only used if a nested component is present.
 
-import "github.com/a-h/templ"
-import templruntime "github.com/a-h/templ/runtime"
+import (
+	"github.com/a-h/templ"
+	templruntime "github.com/a-h/templ/runtime"
+)
 
 // LineChart renders a pure-SVG line chart with Y-axis ticks, optional gridlines,
 // multi-series support, data-point dots, and a legend. Zero JavaScript — all
