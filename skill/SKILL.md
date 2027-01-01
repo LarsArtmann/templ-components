@@ -37,9 +37,9 @@ Bundled references (read on demand, not upfront):
 
 Released API: **v1.30.1**. The catalogue tracks the source tree, so a component can appear here before it reaches your pin — and names are exported from the package named in the per-package index (`FilterBar` is `forms.FilterBar`, not `display`). If a name is undefined on your pin, bump the pin before hand-rolling.
 
-143 components across 11 packages (nine counted templ packages, plus `utils` and `icons`)
+147 components across 11 packages (nine counted templ packages, plus `utils` and `icons`)
 
-- 143 templ components + 102 icons. Full signatures and one-liners live in `references/component-catalogue.md`; this
+- 147 templ components + 102 icons. Full signatures and one-liners live in `references/component-catalogue.md`; this
   section is the index. If you're about to hand-roll something, check here first.
 
 ### By use case (start here)
@@ -51,6 +51,8 @@ Released API: **v1.30.1**. The catalogue tracks the source tree, so a component 
 | **List / table page**          | `Table` (`Flush` for card nesting, `CellPadding` for compact rows, `Table.Body` for custom rows, `Row.Href` for clickable rows), `Badge`, `StatusBadge`/`StatusBadgeWith`, `Avatar`, `Pagination`, `LoadMore`, `EndOfList`, `EmptyState`, `DataState` (disabled→unavailable→empty→content ladder), `ListNote`                                                                           |
 | **Detail page**                | `Split`, `Card`, `DefinitionList`, `DefinitionGrid`, `Tabs`, `PageHeader`, `SectionHeading`, `DateRange`, `Breadcrumbs`                                                                                                                                                                                                                                                                 |
 | **Settings / data-entry form** | `Form`, `Input`, `Select` (supports `Groups` for optgroups), `Textarea`, `Toggle`, `Checkbox`, `RadioGroup`, `ValidationSummary`, `DirtyGuard`                                                                                                                                                                                                                                          |
+| **Auth / verification**        | `InputOTP` (one-time code slots, paste/autofill distribution, hidden mirror), `forms.OTPFormValue` for both JS and no-JS submissions                                                                                                                                                                                                                                                     |
+| **Chat / AI transcript**       | `ChatMessage` (user/assistant/system bubbles, optional avatar/metadata/actions, pending state), `LiveRegion` (Datastar) or `PolledRegion` (HTMX), `Kbd`/`KbdGroup` for shortcut hints                                                                                                                                                                                                    |
 | **Filter bar (horizontal)**    | `FilterBar` (auto-submit GET form, composite change trigger, Reset, noscript Apply, sticky opt-in, `Wire`) — children are plain controls; recipe `docs/recipes/horizontal-filter-bar.md` documents the footguns; `FilterChips` (zero-JS link-based chips, `aria-current`, `FilterToggleHref` query builder); `SegmentedControl` (segmented single-select — radio or link mode, zero JS) |
 | **Search**                     | `SearchBox` (GET `<search>` form, as-you-type wiring, `hx-sync` stale-response guard, optional static index) or bare `SearchInput` inside another form; `display.SearchResults` (polite count line, empty + clear, unavailable, truncated); `utils.MarkedText` for highlight-as-data; one CSP-safe client matcher for rows, index, palette, combobox. Recipe `docs/recipes/search.md`   |
 | **Feedback / notifications**   | `Toast`, `ToastContainer`, `Alert`, `Spinner`, `ProgressBar`, `CircularProgress`, `GlobalErrorHandling`                                                                                                                                                                                                                                                                                 |
@@ -62,20 +64,20 @@ Released API: **v1.30.1**. The catalogue tracks the source tree, so a component 
 
 ### By package
 
-#### `display` — 54 components
+#### `display` — 57 components
 
-Accordion, AreaChart, Avatar, Badge, BarChart, Button, Card, Carousel, CodeBlock,
+Accordion, AreaChart, Avatar, Badge, BarChart, Button, Card, Carousel, ChatMessage, CodeBlock,
 CollapsibleSection, CommandPalette, ContextMenu, CopyButton, CountBadge, DataState,
 DataTable, DateRange, DefinitionGrid, DefinitionList, Drawer, Dropdown, EmptyState,
-ExternalLink, Eyebrow, Grid, Heatmap, HoverCard, Image, KanbanBoard, Lightbox, LineChart,
+ExternalLink, Eyebrow, Grid, Heatmap, HoverCard, Image, KanbanBoard, Kbd, KbdGroup, Lightbox, LineChart,
 ListNote, LivePill, Modal, PageHeader, PieChart, Popover, Prose, RelativeTime, Scrollback,
 SearchResults, SectionHeading, SegmentBar, SimpleCard, SimpleEmptyState, Sparkline, StatCard, StatusBadge,
 StatusBadgeWith, StatusDot, Table, Tabs, Tooltip.
 
-#### `forms` — 28 components
+#### `forms` — 29 components
 
 Calendar, Checkbox, Combobox, DatePicker, DirtyGuard, FieldError, FileInput, FilterBar,
-FilterChips, FilterDropdown, FilterInput, Form, FormFieldWrapper, Input, InputGroup, Label,
+FilterChips, FilterDropdown, FilterInput, Form, FormFieldWrapper, Input, InputGroup, InputOTP, Label,
 SearchBox, SearchInput,Radio, RadioGroup, Rating, SegmentedControl, Select, Slider, TagsInput, Textarea, Toggle,
 ValidationSummary.
 

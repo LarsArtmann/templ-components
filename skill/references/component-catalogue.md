@@ -1,7 +1,7 @@
 # Component catalogue — templ-components
 
 Full per-package reference: exact Go signatures and one-line behaviour notes for all
-140 exported templ components, the 102-icon set, and the shared helper packages.
+147 exported templ components, the 102-icon set, and the shared helper packages.
 
 This file is the deep reference for `skill/SKILL.md` Part 1. The counts printed in the
 package headings are machine-guarded against the `.templ` sources by
@@ -10,7 +10,7 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 
 ### By package (import path reference)
 
-#### `display` — 52 components
+#### `display` — 57 components
 
 | Component            | Signature                                                  | One-liner                                                                                                                                                                                |
 | -------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -49,6 +49,9 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 | `HoverCard`          | `HoverCard(props HoverCardProps)`                          | CSS-only hover-activated card — 4 positions, focus-within support                                                                                                                        |
 | `ContextMenu`        | `ContextMenu(props ContextMenuProps)`                      | Right-click context menu — CSP-safe JS, role=menu, Escape/click-outside dismiss                                                                                                          |
 | `Carousel`           | `Carousel(props CarouselProps)`                            | Slide carousel with prev/next arrows and dot indicators                                                                                                                                  |
+| `ChatMessage`        | `ChatMessage(props ChatMessageProps)`                      | Role-aligned chat bubble — `ChatRole` (user/assistant/system), optional name/time/avatar/actions, `Content` slot or `Text`, `Pending` (aria-busy + motion-safe pulse)                   |
+| `Kbd`                | `Kbd(props KbdProps)`                                      | Semantic `<kbd>` key cap for shortcut hints                                                                                                                                              |
+| `KbdGroup`           | `KbdGroup(props KbdGroupProps)`                            | Row of `Kbd` caps describing one shortcut                                                                                                                                                |
 | `KanbanBoard`        | `KanbanBoard(props KanbanBoardProps)`                      | Dual-transport kanban — drag-and-drop + keyboard moves via one hidden form, per-column `Action` add-card slot, `Tone` status dot (`KanbanTone`), read-only without Wire                  |
 | `Sparkline`          | `Sparkline(props SparklineProps)`                          | Pure SVG mini line chart — trend visualization, `Filled`, `AriaLabel`, customizable dims                                                                                                 |
 | `BarChart`           | `BarChart(props BarChartProps)`                            | CSS bar chart (horizontal/vertical) — per-bar colors, links, value formatting, empty state                                                                                               |
@@ -67,11 +70,12 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 | `Lightbox`           | `Lightbox(props LightboxProps)`                            | Native-dialog image viewer — thumbnails or trigger button, prev/next, rotate, zoom, captions; CSP-safe singleton script                                                                  |
 | `Prose`              | `Prose(props ProseProps)`                                  | Longform-content container — `.tc-prose` descendant styling for rendered markdown (headings/lists/quotes/code/tables/images), typed `ProseSize`, dark+RTL safe                           |
 
-#### `forms` — 26 components
+#### `forms` — 29 components
 
 | Component           | Signature                                         | One-liner                                                                                                                            |
 | ------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
 | `Input`             | `Input(props InputProps)`                         | Typed input (text, email, password, search, url, tel, number) with label, error, help text                                           |
+| `InputOTP`          | `InputOTP(props InputOTPProps)`                   | One-time code slots — auto-advance/paste/arrow nav via singleton JS, hidden mirror, `Alphanumeric`/`GroupSize`, `OTPFormValue` helper |
 | `Checkbox`          | `Checkbox(props CheckboxProps)`                   | Checkbox with label, help text, error                                                                                                |
 | `Select`            | `Select(props SelectProps)`                       | Select dropdown with typed options, disabled, selected, optgroups; `Stylable` for customizable `<select>` API                        |
 | `Textarea`          | `Textarea(props TextareaProps)`                   | Multi-line text input with label, rows, max length; `AutoGrow` (field-sizing), `EnterKeyHint`                                        |
