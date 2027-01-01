@@ -49,7 +49,7 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 | `HoverCard`          | `HoverCard(props HoverCardProps)`                          | CSS-only hover-activated card — 4 positions, focus-within support                                                                                                                        |
 | `ContextMenu`        | `ContextMenu(props ContextMenuProps)`                      | Right-click context menu — CSP-safe JS, role=menu, Escape/click-outside dismiss                                                                                                          |
 | `Carousel`           | `Carousel(props CarouselProps)`                            | Slide carousel with prev/next arrows and dot indicators                                                                                                                                  |
-| `ChatMessage`        | `ChatMessage(props ChatMessageProps)`                      | Role-aligned chat bubble — `ChatRole` (user/assistant/system), optional name/time/avatar/actions, `Content` slot or `Text`, `Pending` (aria-busy + motion-safe pulse)                   |
+| `ChatMessage`        | `ChatMessage(props ChatMessageProps)`                      | Role-aligned chat bubble — `ChatRole` (user/assistant/system), optional name/time/avatar/actions, `Content` slot or `Text`, `Pending` (aria-busy + motion-safe pulse)                    |
 | `Kbd`                | `Kbd(props KbdProps)`                                      | Semantic `<kbd>` key cap for shortcut hints                                                                                                                                              |
 | `KbdGroup`           | `KbdGroup(props KbdGroupProps)`                            | Row of `Kbd` caps describing one shortcut                                                                                                                                                |
 | `KanbanBoard`        | `KanbanBoard(props KanbanBoardProps)`                      | Dual-transport kanban — drag-and-drop + keyboard moves via one hidden form, per-column `Action` add-card slot, `Tone` status dot (`KanbanTone`), read-only without Wire                  |
@@ -72,35 +72,35 @@ any add/remove. Anything with a trailing `(docs)` pointer lives in the repo unde
 
 #### `forms` — 29 components
 
-| Component           | Signature                                         | One-liner                                                                                                                            |
-| ------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `Input`             | `Input(props InputProps)`                         | Typed input (text, email, password, search, url, tel, number) with label, error, help text                                           |
+| Component           | Signature                                         | One-liner                                                                                                                             |
+| ------------------- | ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `Input`             | `Input(props InputProps)`                         | Typed input (text, email, password, search, url, tel, number) with label, error, help text                                            |
 | `InputOTP`          | `InputOTP(props InputOTPProps)`                   | One-time code slots — auto-advance/paste/arrow nav via singleton JS, hidden mirror, `Alphanumeric`/`GroupSize`, `OTPFormValue` helper |
-| `Checkbox`          | `Checkbox(props CheckboxProps)`                   | Checkbox with label, help text, error                                                                                                |
-| `Select`            | `Select(props SelectProps)`                       | Select dropdown with typed options, disabled, selected, optgroups; `Stylable` for customizable `<select>` API                        |
-| `Textarea`          | `Textarea(props TextareaProps)`                   | Multi-line text input with label, rows, max length; `AutoGrow` (field-sizing), `EnterKeyHint`                                        |
-| `Toggle`            | `Toggle(props ToggleProps)`                       | Toggle switch with label, required, error, help text                                                                                 |
-| `Radio`             | `Radio(props RadioProps)`                         | Radio button with label                                                                                                              |
-| `RadioGroup`        | `RadioGroup(props RadioGroupProps)`               | Group of radios with options                                                                                                         |
-| `Combobox`          | `Combobox(props ComboboxProps)`                   | Autocomplete input with filterable dropdown                                                                                          |
-| `DatePicker`        | `DatePicker(props DatePickerProps)`               | Date input with label                                                                                                                |
-| `FileInput`         | `FileInput(props FileInputProps)`                 | File upload input with label, accept types                                                                                           |
-| `Form`              | `Form(props FormProps)`                           | Form wrapper with action, method, CSRF token, `ContainerAware`, `Wire` for dual-transport submit (fields serialize in both dialects) |
-| `Label`             | `Label(forID, text string, required bool)`        | Form label element                                                                                                                   |
-| `FieldError`        | `FieldError(fieldID, message string)`             | Inline field error message                                                                                                           |
-| `FormFieldWrapper`  | `FormFieldWrapper(props FormFieldProps)`          | Wraps inputs with label, error, help text                                                                                            |
-| `InputGroup`        | `InputGroup(props InputGroupProps)`               | Input with prefix/suffix                                                                                                             |
-| `ValidationSummary` | `ValidationSummary(props ValidationSummaryProps)` | Accessible error summary with icon, count, linked fields                                                                             |
-| `DirtyGuard`        | `DirtyGuard(props DirtyGuardProps)`               | Page-level unsaved-changes guard (`beforeunload`); forms opt in via `FormProps.DirtyGuard`                                           |
-| `FilterDropdown`    | `FilterDropdown(props FilterDropdownProps)`       | Auto-submit select for filter bars — HTMX-native or dual-transport via `Wire`                                                        |
-| `FilterInput`       | `FilterInput(props FilterInputProps)`             | Debounced dual-transport search input — `<search>` form, auto-submits as you type (`Wire` + `DebounceMS`)                            |
-| `FilterBar`         | `FilterBar(props FilterBarProps)`                 | Horizontal auto-submit filter row — GET form, composite change trigger, Reset, noscript Apply, sticky opt-in, `Wire` dual-transport  |
-| `FilterChips`       | `FilterChips(props FilterChipsProps)`             | Zero-JS filter chips — link-based, `aria-current`, `FilterToggleHref` query builder; crawler-friendly                                |
-| `SegmentedControl`  | `SegmentedControl(props SegmentedControlProps)`   | Segmented single-select — radio mode (radiogroup, submits with the form) or link mode (aria-current); zero JS                        |
-| `Slider`            | `Slider(props SliderProps)`                       | Range input slider with label, value display, help text                                                                              |
-| `Rating`            | `Rating(props RatingProps)`                       | Accessible star rating — radio inputs, read-only mode, 3 sizes                                                                       |
-| `TagsInput`         | `TagsInput(props TagsInputProps)`                 | Tag input with add/remove — hidden inputs for submission, MaxTags/AllowDuplicate                                                     |
-| `Calendar`          | `Calendar(props CalendarProps)`                   | Month-view calendar — server-side navigation, day links, MinDate/MaxDate disabling                                                   |
+| `Checkbox`          | `Checkbox(props CheckboxProps)`                   | Checkbox with label, help text, error                                                                                                 |
+| `Select`            | `Select(props SelectProps)`                       | Select dropdown with typed options, disabled, selected, optgroups; `Stylable` for customizable `<select>` API                         |
+| `Textarea`          | `Textarea(props TextareaProps)`                   | Multi-line text input with label, rows, max length; `AutoGrow` (field-sizing), `EnterKeyHint`                                         |
+| `Toggle`            | `Toggle(props ToggleProps)`                       | Toggle switch with label, required, error, help text                                                                                  |
+| `Radio`             | `Radio(props RadioProps)`                         | Radio button with label                                                                                                               |
+| `RadioGroup`        | `RadioGroup(props RadioGroupProps)`               | Group of radios with options                                                                                                          |
+| `Combobox`          | `Combobox(props ComboboxProps)`                   | Autocomplete input with filterable dropdown                                                                                           |
+| `DatePicker`        | `DatePicker(props DatePickerProps)`               | Date input with label                                                                                                                 |
+| `FileInput`         | `FileInput(props FileInputProps)`                 | File upload input with label, accept types                                                                                            |
+| `Form`              | `Form(props FormProps)`                           | Form wrapper with action, method, CSRF token, `ContainerAware`, `Wire` for dual-transport submit (fields serialize in both dialects)  |
+| `Label`             | `Label(forID, text string, required bool)`        | Form label element                                                                                                                    |
+| `FieldError`        | `FieldError(fieldID, message string)`             | Inline field error message                                                                                                            |
+| `FormFieldWrapper`  | `FormFieldWrapper(props FormFieldProps)`          | Wraps inputs with label, error, help text                                                                                             |
+| `InputGroup`        | `InputGroup(props InputGroupProps)`               | Input with prefix/suffix                                                                                                              |
+| `ValidationSummary` | `ValidationSummary(props ValidationSummaryProps)` | Accessible error summary with icon, count, linked fields                                                                              |
+| `DirtyGuard`        | `DirtyGuard(props DirtyGuardProps)`               | Page-level unsaved-changes guard (`beforeunload`); forms opt in via `FormProps.DirtyGuard`                                            |
+| `FilterDropdown`    | `FilterDropdown(props FilterDropdownProps)`       | Auto-submit select for filter bars — HTMX-native or dual-transport via `Wire`                                                         |
+| `FilterInput`       | `FilterInput(props FilterInputProps)`             | Debounced dual-transport search input — `<search>` form, auto-submits as you type (`Wire` + `DebounceMS`)                             |
+| `FilterBar`         | `FilterBar(props FilterBarProps)`                 | Horizontal auto-submit filter row — GET form, composite change trigger, Reset, noscript Apply, sticky opt-in, `Wire` dual-transport   |
+| `FilterChips`       | `FilterChips(props FilterChipsProps)`             | Zero-JS filter chips — link-based, `aria-current`, `FilterToggleHref` query builder; crawler-friendly                                 |
+| `SegmentedControl`  | `SegmentedControl(props SegmentedControlProps)`   | Segmented single-select — radio mode (radiogroup, submits with the form) or link mode (aria-current); zero JS                         |
+| `Slider`            | `Slider(props SliderProps)`                       | Range input slider with label, value display, help text                                                                               |
+| `Rating`            | `Rating(props RatingProps)`                       | Accessible star rating — radio inputs, read-only mode, 3 sizes                                                                        |
+| `TagsInput`         | `TagsInput(props TagsInputProps)`                 | Tag input with add/remove — hidden inputs for submission, MaxTags/AllowDuplicate                                                      |
+| `Calendar`          | `Calendar(props CalendarProps)`                   | Month-view calendar — server-side navigation, day links, MinDate/MaxDate disabling                                                    |
 
 #### `feedback` — 15 components
 
