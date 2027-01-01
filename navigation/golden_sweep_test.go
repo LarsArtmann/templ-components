@@ -1,6 +1,7 @@
 package navigation
 
 import (
+	"strings"
 	"testing"
 
 	"github.com/larsartmann/templ-components/utils"
@@ -60,10 +61,13 @@ func TestGoldenSweepSimpleNav(t *testing.T) {
 func TestGoldenSweepFooter(t *testing.T) {
 	t.Parallel()
 
+	// Footer stamps the current year; pin it so the golden survives New Year.
+	html := strings.ReplaceAll(utils.Render(t, Footer(FooterProps{
+		BrandText: "MyApp",
+	})), utils.CurrentYear(), "2026")
+
 	golden.AssertSnapshots(t, []golden.Snapshot{
-		{Name: "footer_basic", HTML: utils.Render(t, Footer(FooterProps{
-			BrandText: "MyApp",
-		}))},
+		{Name: "footer_basic", HTML: html},
 	})
 }
 
