@@ -6,10 +6,12 @@ package layout
 
 //lint:file-ignore SA4006 This context is only used if a nested component is present.
 
-import "github.com/a-h/templ"
-import templruntime "github.com/a-h/templ/runtime"
+import (
+	"strconv"
 
-import "strconv"
+	"github.com/a-h/templ"
+	templruntime "github.com/a-h/templ/runtime"
+)
 
 // MetaRefresh renders a `<meta http-equiv="refresh">` tag that reloads or
 // redirects the page without JavaScript — the zero-JS retry/stale-session
