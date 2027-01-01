@@ -129,6 +129,14 @@ func TestIsValidEnums(t *testing.T) {
 			func() bool { return PieChartLabelModeIsValid(PieChartLabelMode("bogus")) },
 			false,
 		},
+		// ChatRole
+		{"ChatRole User", func() bool { return ChatRoleIsValid(ChatRoleUser) }, true},
+		{"ChatRole Assistant", func() bool { return ChatRoleIsValid(ChatRoleAssistant) }, true},
+		{"ChatRole System", func() bool { return ChatRoleIsValid(ChatRoleSystem) }, true},
+		{"ChatRole empty is invalid (renders assistant)", func() bool {
+			return ChatRoleIsValid(ChatRole(""))
+		}, false},
+		{"ChatRole invalid", func() bool { return ChatRoleIsValid(ChatRole("bogus")) }, false},
 	}
 
 	for _, tt := range tests {

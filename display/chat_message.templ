@@ -1,0 +1,111 @@
+package display
+
+import (
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// ChatMessageProps configures one message in a conversation transcript. The
+// role drives alignment and bubble styling; Name/Timestamp and Avatar render
+// beside it; Actions hosts message-level controls (copy, retry). For a
+// streaming or incoming reply set Pending.
+type ChatMessageProps struct {
+	utils.BaseProps
+
+	// Role selects the author style (zero value = ChatRoleAssistant).
+	Role ChatRole
+	// Name is the visible author label ("Assistant", "You").
+	Name string
+	// Text is plain-text message content (whitespace preserved).
+	Text string
+	// Content, when set, replaces Text with rich templ markup (markdown,
+	// code blocks, components).
+	Content templ.Component
+	// Timestamp is a human-readable time label shown beside the name.
+	Timestamp string
+	// Avatar, when set, renders in the author's gutter (e.g. display.Avatar).
+	Avatar templ.Component
+	// Actions, when set, renders message-level controls below the bubble.
+	Actions templ.Component
+	// Pending dims the bubble with a reduced-motion-safe pulse and marks the
+	// message aria-busy for an in-flight reply.
+	Pending bool
+}
+
+// DefaultChatMessageProps returns sensible defaults.
+func DefaultChatMessageProps() ChatMessageProps {
+	return ChatMessageProps{} //nolint:exhaustruct_v5 // zero role resolves to assistant
+}
+
+// ChatMessage renders one conversation message as an accessible article: a
+// role-aligned bubble with optional avatar, author metadata, and actions.
+//
+//	@display.ChatMessage(display.ChatMessageProps{
+//	   Role: display.ChatRoleUser,
+//	   Name: "You",
+//	   Text: "How do I theme this button?",
+//	})
+//
+// The bubble alignment uses logical flex directions so RTL mirrors without
+// extra props. For streaming chat, render the transcript inside a LiveRegion
+// (Datastar) or PolledRegion (HTMX) and set Pending while the reply gathers.
+templ ChatMessage(props ChatMessageProps) {
+	{{ role := chatRole(props.Role) }}
+	if role == ChatRoleSystem {
+		<div
+			if props.ID != "" {
+				id={ props.ID }
+			}
+			class={ utils.Class("my-2 text-center text-xs text-gray-500 dark:text-gray-400", props.Class) }
+			data-tc-chat-role="system"
+			if props.AriaLabel != "" {
+				aria-label={ props.AriaLabel }
+			}
+			{ props.Attrs... }
+		>
+			if props.Content != nil {
+				@props.Content
+			} else {
+				{ props.Text }
+			}
+		</div>
+	} else {
+		<article
+			if props.ID != "" {
+				id={ props.ID }
+			}
+			class={ utils.Class("flex w-full items-start gap-3", utils.Ternary(role == ChatRoleUser, "flex-row-reverse", ""), props.Class) }
+			data-tc-chat-role={ string(role) }
+			aria-label={ chatMessageLabel(props, role) }
+			if props.Pending {
+				aria-busy="true"
+			}
+			{ props.Attrs... }
+		>
+			if props.Avatar != nil {
+				<div class="shrink-0">@props.Avatar</div>
+			}
+			<div class={ utils.Class("flex max-w-[85%] min-w-0 flex-col gap-1", utils.Ternary(role == ChatRoleUser, "items-end", "items-start")) }>
+				if props.Name != "" || props.Timestamp != "" {
+					<div class="flex flex-wrap items-baseline gap-2 text-xs">
+						if props.Name != "" {
+							<span class="font-medium text-gray-700 dark:text-gray-300">{ props.Name }</span>
+						}
+						if props.Timestamp != "" {
+							<span class="text-gray-500 dark:text-gray-400">{ props.Timestamp }</span>
+						}
+					</div>
+				}
+				<div class={ utils.Class(chatMessageBubbleClass(role), utils.Ternary(props.Pending, "opacity-70 animate-pulse motion-reduce:animate-none", "")) }>
+					if props.Content != nil {
+						@props.Content
+					} else {
+						{ props.Text }
+					}
+				</div>
+				if props.Actions != nil {
+					<div class="flex items-center gap-1">@props.Actions</div>
+				}
+			</div>
+		</article>
+	}
+}
