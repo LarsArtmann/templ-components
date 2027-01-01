@@ -16,6 +16,7 @@ func TestKbdRender(t *testing.T) {
 		utils.AssertContains(t, output, "<kbd")
 		utils.AssertContains(t, output, "font-mono")
 		utils.AssertContains(t, output, "dark:bg-gray-900")
+		utils.AssertNotContains(t, output, `role="img"`)
 	})
 
 	t.Run("renders key text and propagates base props", func(t *testing.T) {
@@ -29,6 +30,7 @@ func TestKbdRender(t *testing.T) {
 		}))
 		utils.AssertContains(t, output, `id="kbd-k"`)
 		utils.AssertContains(t, output, "text-base")
+		utils.AssertContains(t, output, `role="img"`)
 		utils.AssertContains(t, output, `aria-label="Command K"`)
 		utils.AssertContains(t, output, `data-shortcut="palette"`)
 		utils.AssertContains(t, output, ">K</kbd>")
