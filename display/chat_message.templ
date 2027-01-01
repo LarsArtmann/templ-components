@@ -36,6 +36,16 @@ func DefaultChatMessageProps() ChatMessageProps {
 	return ChatMessageProps{} //nolint:exhaustruct_v5 // zero role resolves to assistant
 }
 
+// chatMessageContent renders the message body from the rich Content slot or
+// the plain Text fallback.
+templ chatMessageContent(props ChatMessageProps) {
+	if props.Content != nil {
+		@props.Content
+	} else {
+		{ props.Text }
+	}
+}
+
 // ChatMessage renders one conversation message as an accessible article: a
 // role-aligned bubble with optional avatar, author metadata, and actions.
 //
@@ -62,11 +72,7 @@ templ ChatMessage(props ChatMessageProps) {
 			}
 			{ props.Attrs... }
 		>
-			if props.Content != nil {
-				@props.Content
-			} else {
-				{ props.Text }
-			}
+			@chatMessageContent(props)
 		</div>
 	} else {
 		<article
@@ -96,11 +102,7 @@ templ ChatMessage(props ChatMessageProps) {
 					</div>
 				}
 				<div class={ utils.Class(chatMessageBubbleClass(role), utils.Ternary(props.Pending, "opacity-70 animate-pulse motion-reduce:animate-none", "")) }>
-					if props.Content != nil {
-						@props.Content
-					} else {
-						{ props.Text }
-					}
+					@chatMessageContent(props)
 				</div>
 				if props.Actions != nil {
 					<div class="flex items-center gap-1">@props.Actions</div>
