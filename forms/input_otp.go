@@ -87,22 +87,14 @@ func inputOTPGroupLabel(props InputOTPProps) string {
 	return "One-time code"
 }
 
-// inputOTPInputMode maps the accepted characters to the mobile keyboard.
-func inputOTPInputMode(alphanumeric bool) string {
+// inputOTPInputAttrs maps the accepted characters to the slot's mobile
+// keyboard and validation pattern.
+func inputOTPInputAttrs(alphanumeric bool) (mode, pattern string) {
 	if alphanumeric {
-		return "text"
+		return "text", "[A-Za-z0-9]"
 	}
 
-	return "numeric"
-}
-
-// inputOTPPattern is the per-slot validation pattern.
-func inputOTPPattern(alphanumeric bool) string {
-	if alphanumeric {
-		return "[A-Za-z0-9]"
-	}
-
-	return "[0-9]"
+	return "numeric", "[0-9]"
 }
 
 // inputOTPSlotLabel gives each slot its own accessible name ("Digit 2 of 6").
