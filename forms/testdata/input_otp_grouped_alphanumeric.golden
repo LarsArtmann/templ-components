@@ -1,0 +1,126 @@
+<script>
+if(!window.tcInputOTPAttached){window.tcInputOTPAttached=true;window.__tcRebindWatch=function(){if(window.__tcObserver)return;window.__tcObserver=new MutationObserver(function(muts){for(var i=0;i<muts.length;i++){var m=muts[i],a=m.addedNodes;for(var j=0;j<a.length;j++){var n=a[j];if(n.nodeType!==1)continue;for(var k in window.__tcRebind){try{window.__tcRebind[k](n);}catch(e){}}}var t=m.target;if(m.removedNodes.length&&t&&t.nodeType===1){for(var r in window.__tcRebindOnRemoveHooks){try{window.__tcRebindOnRemoveHooks[r](t);}catch(e){}}}}});window.__tcObserver.observe(document.documentElement,{childList:true,subtree:true});};window.__tcRebindRegister=function(n,f){window.__tcRebind=window.__tcRebind||{};window.__tcRebind[n]=f;window.__tcRebindWatch();};window.__tcRebindOnRemove=function(r,f){window.__tcRebindOnRemoveHooks=window.__tcRebindOnRemoveHooks||{};window.__tcRebindOnRemoveHooks[r]=f;window.__tcRebindWatch();};(function(){
+
+function tcOTPContainer(el){return el&&el.closest?el.closest('[data-tc-otp]'):null;}
+function tcOTPSlots(c){return Array.prototype.slice.call(c.querySelectorAll('[data-tc-otp-slot]'));}
+function tcOTPSanitize(c,v){
+var alpha=c.getAttribute('data-tc-otp-alpha')==='true';
+var out='';
+for(var i=0;i<v.length;i++){
+var ch=v.charAt(i);
+if(alpha?/[A-Za-z0-9]/.test(ch):/[0-9]/.test(ch))out+=ch;
+}
+return out;
+}
+function tcOTPSync(c){
+var slots=tcOTPSlots(c);
+var out='';
+for(var i=0;i<slots.length;i++)out+=slots[i].value;
+var hidden=c.querySelector('[data-tc-otp-value]');
+if(hidden)hidden.value=out;
+}
+function tcOTPFocus(slot){
+if(!slot)return;
+slot.focus();
+if(slot.select)slot.select();
+}
+function tcOTPWrite(c,idx,chars){
+var slots=tcOTPSlots(c);
+for(var i=idx;i<slots.length;i++)slots[i].value='';
+var last=null;
+for(var j=0;j<chars.length&&idx+j<slots.length;j++){
+slots[idx+j].value=chars.charAt(j);
+last=slots[idx+j];
+}
+tcOTPSync(c);
+tcOTPFocus(last||slots[idx]);
+}
+function tcOTPDistribute(slot,chars){
+var c=tcOTPContainer(slot);
+if(!c||!chars)return;
+var slots=tcOTPSlots(c);
+var idx=slots.indexOf(slot);
+if(idx<0)return;
+if(chars.length===1){
+slot.value=chars;
+tcOTPSync(c);
+tcOTPFocus(slots[idx+1]);
+} else {
+tcOTPWrite(c,idx,chars);
+}
+}
+function tcBindOTP(root){
+var scope=root||document;
+var cs=scope.querySelectorAll?Array.prototype.slice.call(scope.querySelectorAll('[data-tc-otp]')):[];
+if(scope.matches&&scope.matches('[data-tc-otp]')&&cs.indexOf(scope)<0)cs.unshift(scope);
+cs.forEach(function(c){
+if(c.dataset.tcBound)return;
+c.dataset.tcBound='1';
+var hidden=c.querySelector('[data-tc-otp-value]');
+var name=c.getAttribute('data-tc-otp-name')||'';
+var slots=tcOTPSlots(c);
+for(var i=0;i<slots.length;i++){
+if(name&&i===0&&hidden&&!hidden.hasAttribute('name'))hidden.setAttribute('name',name);
+slots[i].removeAttribute('name');
+}
+tcOTPSync(c);
+});
+}
+document.addEventListener('input',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(!slot)return;
+var c=tcOTPContainer(slot);
+if(!c)return;
+var chars=tcOTPSanitize(c,slot.value);
+if(!chars){slot.value='';tcOTPSync(c);return;}
+tcOTPDistribute(slot,chars);
+});
+document.addEventListener('keydown',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(!slot)return;
+if(e.isComposing||e.keyCode===229)return;
+var c=tcOTPContainer(slot);
+if(!c)return;
+var slots=tcOTPSlots(c);
+var idx=slots.indexOf(slot);
+if(idx<0)return;
+var rtl=(c.closest('[dir]')||document.documentElement).getAttribute('dir')==='rtl';
+if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+var forward=(!rtl&&e.key==='ArrowRight')||(rtl&&e.key==='ArrowLeft');
+var target=slots[idx+(forward?1:-1)];
+if(target){e.preventDefault();tcOTPFocus(target);}
+return;
+}
+if(e.key==='Home'){e.preventDefault();tcOTPFocus(slots[0]);return;}
+if(e.key==='End'){e.preventDefault();tcOTPFocus(slots[slots.length-1]);return;}
+if(e.key==='Backspace'){
+if(slot.value){slot.value='';tcOTPSync(c);e.preventDefault();}
+else if(idx>0){e.preventDefault();slots[idx-1].value='';tcOTPFocus(slots[idx-1]);tcOTPSync(c);}
+return;
+}
+if(e.key==='Delete'&&slot.value){slot.value='';tcOTPSync(c);e.preventDefault();}
+});
+document.addEventListener('paste',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(!slot)return;
+var c=tcOTPContainer(slot);
+if(!c)return;
+var data=(e.clipboardData||window.clipboardData).getData('text')||'';
+var chars=tcOTPSanitize(c,data);
+if(!chars)return;
+e.preventDefault();
+var slots=tcOTPSlots(c);
+var idx=slots.indexOf(slot);
+if(idx<0)return;
+tcOTPWrite(c,idx,chars);
+});
+document.addEventListener('focusin',function(e){
+var slot=e.target&&e.target.closest?e.target.closest('[data-tc-otp-slot]'):null;
+if(slot&&slot.select)slot.select();
+});
+tcBindOTP();
+__tcRebindRegister('InputOTP',tcBindOTP);
+
+})();
+}</script>
+<label for="otp-recovery" class="block dark:text-white font-medium leading-6 text-gray-900 text-sm">Recovery code </label><div data-tc-otp="otp-recovery" data-tc-otp-name="recovery" data-tc-otp-alpha="true" role="group" class="flex flex-wrap gap-2 items-center" aria-label="Recovery code"><input type="hidden" data-tc-otp-value="otp-recovery" value=""> <input type="text" id="otp-recovery" name="recovery" value="" maxlength="1" data-tc-otp-slot="0" inputmode="text" pattern="[A-Za-z0-9]" autocomplete="one-time-code" autocorrect="off" autocapitalize="off" spellcheck="false" class="bg-white border border-gray-300 caret-blue-600 dark:bg-gray-800 dark:border-gray-600 dark:caret-blue-400 dark:focus:border-blue-500 dark:focus:ring-blue-400 dark:text-white disabled:cursor-not-allowed disabled:opacity-50 focus:border-blue-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600 font-semibold h-11 motion-reduce:duration-0 motion-reduce:transition-none rounded-md text-center text-gray-900 text-lg transition-colors w-10" aria-label="Character 1 of 6"> <input type="text" id="otp-recovery-1" name="recovery" value="" maxlength="1" data-tc-otp-slot="1" inputmode="text" pattern="[A-Za-z0-9]" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="bg-white border border-gray-300 caret-blue-600 dark:bg-gray-800 dark:border-gray-600 dark:caret-blue-400 dark:focus:border-blue-500 dark:focus:ring-blue-400 dark:text-white disabled:cursor-not-allowed disabled:opacity-50 focus:border-blue-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600 font-semibold h-11 motion-reduce:duration-0 motion-reduce:transition-none rounded-md text-center text-gray-900 text-lg transition-colors w-10" aria-label="Character 2 of 6"> <input type="text" id="otp-recovery-2" name="recovery" value="" maxlength="1" data-tc-otp-slot="2" inputmode="text" pattern="[A-Za-z0-9]" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="bg-white border border-gray-300 caret-blue-600 dark:bg-gray-800 dark:border-gray-600 dark:caret-blue-400 dark:focus:border-blue-500 dark:focus:ring-blue-400 dark:text-white disabled:cursor-not-allowed disabled:opacity-50 focus:border-blue-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600 font-semibold h-11 motion-reduce:duration-0 motion-reduce:transition-none rounded-md text-center text-gray-900 text-lg transition-colors w-10" aria-label="Character 3 of 6"> <span class="dark:text-gray-500 select-none text-gray-400" aria-hidden="true">–</span><input type="text" id="otp-recovery-3" name="recovery" value="" maxlength="1" data-tc-otp-slot="3" inputmode="text" pattern="[A-Za-z0-9]" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="bg-white border border-gray-300 caret-blue-600 dark:bg-gray-800 dark:border-gray-600 dark:caret-blue-400 dark:focus:border-blue-500 dark:focus:ring-blue-400 dark:text-white disabled:cursor-not-allowed disabled:opacity-50 focus:border-blue-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600 font-semibold h-11 motion-reduce:duration-0 motion-reduce:transition-none rounded-md text-center text-gray-900 text-lg transition-colors w-10" aria-label="Character 4 of 6"> <input type="text" id="otp-recovery-4" name="recovery" value="" maxlength="1" data-tc-otp-slot="4" inputmode="text" pattern="[A-Za-z0-9]" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="bg-white border border-gray-300 caret-blue-600 dark:bg-gray-800 dark:border-gray-600 dark:caret-blue-400 dark:focus:border-blue-500 dark:focus:ring-blue-400 dark:text-white disabled:cursor-not-allowed disabled:opacity-50 focus:border-blue-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600 font-semibold h-11 motion-reduce:duration-0 motion-reduce:transition-none rounded-md text-center text-gray-900 text-lg transition-colors w-10" aria-label="Character 5 of 6"> <input type="text" id="otp-recovery-5" name="recovery" value="" maxlength="1" data-tc-otp-slot="5" inputmode="text" pattern="[A-Za-z0-9]" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" class="bg-white border border-gray-300 caret-blue-600 dark:bg-gray-800 dark:border-gray-600 dark:caret-blue-400 dark:focus:border-blue-500 dark:focus:ring-blue-400 dark:text-white disabled:cursor-not-allowed disabled:opacity-50 focus:border-blue-600 focus:outline-hidden focus:ring-2 focus:ring-blue-600 font-semibold h-11 motion-reduce:duration-0 motion-reduce:transition-none rounded-md text-center text-gray-900 text-lg transition-colors w-10" aria-label="Character 6 of 6"> </div>

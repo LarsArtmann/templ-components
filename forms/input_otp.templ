@@ -1,0 +1,125 @@
+package forms
+
+import (
+	"strconv"
+
+	"github.com/larsartmann/templ-components/utils"
+)
+
+// InputOTPProps configures an accessible one-time-password / verification-code
+// input rendered as Length single-character slots. The initial Value is
+// distributed across the slots.
+//
+// With JavaScript, the slots auto-advance, accept a pasted or autofilled code,
+// navigate with the arrow keys (RTL-aware), and mirror the joined code into
+// one hidden input named Name. Without JavaScript every slot submits a
+// same-named entry, so read the field with OTPFormValue instead of FormValue.
+type InputOTPProps struct {
+	utils.BaseProps
+
+	// Name is the submitted form field name.
+	Name string
+	// Value is the initial code (optional) distributed across the slots.
+	Value string
+	// Length is the number of slots (0 uses 6; capped at 12).
+	Length int
+	// Label is the visible field label.
+	Label string
+	// Required marks the slots required (and the first slot aria-required).
+	Required bool
+	// Disabled disables every slot and the hidden mirror.
+	Disabled bool
+	// Alphanumeric accepts letters and digits; the zero value accepts digits
+	// only.
+	Alphanumeric bool
+	// GroupSize inserts a visual separator after every GroupSize slots
+	// (0 = none; e.g. 3 groups a six-digit code 3+3).
+	GroupSize int
+	// Error is the validation error message (sets aria-invalid on every slot).
+	Error string
+	// HelpText is the hint rendered below the field.
+	HelpText string
+	// Stacked wraps the field parts in a single element for flex/grid parents.
+	Stacked bool
+}
+
+// DefaultInputOTPProps returns sensible defaults.
+func DefaultInputOTPProps() InputOTPProps {
+	return InputOTPProps{
+		Length: inputOTPDefaultLength,
+	}
+}
+
+// InputOTP renders a one-time code input as Length single-character slots.
+//
+//	@forms.InputOTP(forms.InputOTPProps{
+//	   Name:   "code",
+//	   Label:  "Verification code",
+//	   Length: 6,
+//	   GroupSize: 3,
+//	})
+templ InputOTP(props InputOTPProps) {
+	{{ baseID := fieldID(props.ID, props.Name) }}
+	{{ id := utils.EnsureID("otp", baseID) }}
+	{{ length := otpLength(props.Length) }}
+	{{ slotValues := inputOTPSlotValues(props.Value, length) }}
+	{{ helpID := utils.Ternary(props.HelpText != "", HelpTextID(id), "") }}
+	@utils.SingletonScriptComponent(props.Nonce, "InputOTP", inputOTPJS, "forms.InputOTP")
+	@FormFieldWrapper(FormFieldProps{ID: id, Label: props.Label, Required: props.Required, Error: props.Error, HelpText: props.HelpText, Stacked: props.Stacked}) {
+		<div
+			data-tc-otp={ id }
+			data-tc-otp-name={ props.Name }
+			if props.Alphanumeric {
+				data-tc-otp-alpha="true"
+			}
+			role="group"
+			class={ utils.Class("flex flex-wrap items-center gap-2", props.Class) }
+			aria-label={ inputOTPGroupLabel(props) }
+			{ props.Attrs... }
+		>
+			<input
+				type="hidden"
+				data-tc-otp-value={ id }
+				value={ props.Value }
+				if props.Disabled {
+					disabled
+				}
+			/>
+			for i, slotValue := range slotValues {
+				<input
+					type="text"
+					id={ inputOTPSlotID(id, i) }
+					if props.Name != "" {
+						name={ props.Name }
+					}
+					value={ slotValue }
+					maxlength="1"
+					data-tc-otp-slot={ strconv.Itoa(i) }
+					inputmode={ inputOTPInputMode(props.Alphanumeric) }
+					pattern={ inputOTPPattern(props.Alphanumeric) }
+					if i == 0 {
+						autocomplete="one-time-code"
+					} else {
+						autocomplete="off"
+					}
+					autocorrect="off"
+					autocapitalize="off"
+					spellcheck="false"
+					class={ inputOTPClass(props.Error != "") }
+					if props.Required {
+						required
+						aria-required="true"
+					}
+					if props.Disabled {
+						disabled
+					}
+					aria-label={ inputOTPSlotLabel(i, length, props.Alphanumeric) }
+					{ ErrorAttrs(id, props.Error, helpID)... }
+				/>
+				if inputOTPSeparatorAfter(i, length, props.GroupSize) {
+					<span class="select-none text-gray-400 dark:text-gray-500" aria-hidden="true">–</span>
+				}
+			}
+		</div>
+	}
+}
