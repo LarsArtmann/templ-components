@@ -2721,6 +2721,16 @@ func DefaultChatMessageProps() ChatMessageProps {
 	return ChatMessageProps{} //nolint:exhaustruct_v5 // zero role resolves to assistant
 }
 
+// chatMessageContent renders the message body from the rich Content slot or
+// the plain Text fallback.
+templ chatMessageContent(props ChatMessageProps) {
+	if props.Content != nil {
+		@props.Content
+	} else {
+		{ props.Text }
+	}
+}
+
 // ChatMessage renders one conversation message as an accessible article: a
 // role-aligned bubble with optional avatar, author metadata, and actions.
 //
@@ -2747,11 +2757,7 @@ templ ChatMessage(props ChatMessageProps) {
 			}
 			{ props.Attrs... }
 		>
-			if props.Content != nil {
-				@props.Content
-			} else {
-				{ props.Text }
-			}
+			@chatMessageContent(props)
 		</div>
 	} else {
 		<article
@@ -2781,11 +2787,7 @@ templ ChatMessage(props ChatMessageProps) {
 					</div>
 				}
 				<div class={ utils.Class(chatMessageBubbleClass(role), utils.Ternary(props.Pending, "opacity-70 animate-pulse motion-reduce:animate-none", "")) }>
-					if props.Content != nil {
-						@props.Content
-					} else {
-						{ props.Text }
-					}
+					@chatMessageContent(props)
 				</div>
 				if props.Actions != nil {
 					<div class="flex items-center gap-1">@props.Actions</div>
@@ -14770,22 +14772,14 @@ func inputOTPGroupLabel(props InputOTPProps) string {
 	return "One-time code"
 }
 
-// inputOTPInputMode maps the accepted characters to the mobile keyboard.
-func inputOTPInputMode(alphanumeric bool) string {
+// inputOTPInputAttrs maps the accepted characters to the slot's mobile
+// keyboard and validation pattern.
+func inputOTPInputAttrs(alphanumeric bool) (mode, pattern string) {
 	if alphanumeric {
-		return "text"
+		return "text", "[A-Za-z0-9]"
 	}
 
-	return "numeric"
-}
-
-// inputOTPPattern is the per-slot validation pattern.
-func inputOTPPattern(alphanumeric bool) string {
-	if alphanumeric {
-		return "[A-Za-z0-9]"
-	}
-
-	return "[0-9]"
+	return "numeric", "[0-9]"
 }
 
 // inputOTPSlotLabel gives each slot its own accessible name ("Digit 2 of 6").
@@ -15014,6 +15008,7 @@ templ InputOTP(props InputOTPProps) {
 	{{ length := otpLength(props.Length) }}
 	{{ slotValues := inputOTPSlotValues(props.Value, length) }}
 	{{ helpID := utils.Ternary(props.HelpText != "", HelpTextID(id), "") }}
+	{{ inputMode, slotPattern := inputOTPInputAttrs(props.Alphanumeric) }}
 	@utils.SingletonScriptComponent(props.Nonce, "InputOTP", inputOTPJS, "forms.InputOTP")
 	@FormFieldWrapper(FormFieldProps{ID: id, Label: props.Label, Required: props.Required, Error: props.Error, HelpText: props.HelpText, Stacked: props.Stacked}) {
 		<div
@@ -15045,8 +15040,8 @@ templ InputOTP(props InputOTPProps) {
 					value={ slotValue }
 					maxlength="1"
 					data-tc-otp-slot={ strconv.Itoa(i) }
-					inputmode={ inputOTPInputMode(props.Alphanumeric) }
-					pattern={ inputOTPPattern(props.Alphanumeric) }
+					inputmode={ inputMode }
+					pattern={ slotPattern }
 					if i == 0 {
 						autocomplete="one-time-code"
 					} else {

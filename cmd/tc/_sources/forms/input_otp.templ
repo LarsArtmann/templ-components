@@ -64,6 +64,7 @@ templ InputOTP(props InputOTPProps) {
 	{{ length := otpLength(props.Length) }}
 	{{ slotValues := inputOTPSlotValues(props.Value, length) }}
 	{{ helpID := utils.Ternary(props.HelpText != "", HelpTextID(id), "") }}
+	{{ inputMode, slotPattern := inputOTPInputAttrs(props.Alphanumeric) }}
 	@utils.SingletonScriptComponent(props.Nonce, "InputOTP", inputOTPJS, "forms.InputOTP")
 	@FormFieldWrapper(FormFieldProps{ID: id, Label: props.Label, Required: props.Required, Error: props.Error, HelpText: props.HelpText, Stacked: props.Stacked}) {
 		<div
@@ -95,8 +96,8 @@ templ InputOTP(props InputOTPProps) {
 					value={ slotValue }
 					maxlength="1"
 					data-tc-otp-slot={ strconv.Itoa(i) }
-					inputmode={ inputOTPInputMode(props.Alphanumeric) }
-					pattern={ inputOTPPattern(props.Alphanumeric) }
+					inputmode={ inputMode }
+					pattern={ slotPattern }
 					if i == 0 {
 						autocomplete="one-time-code"
 					} else {
